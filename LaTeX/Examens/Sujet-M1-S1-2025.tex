@@ -1,0 +1,647 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+    \input{D:/Codage/LateX/commun/personnalisation/UPEC.tex}
+
+% -----------------------------------------------------
+% Barème
+% -----------------------------------------------------
+    \bareme
+    \nodetail
+
+\begin{document}
+    \Examen{2025-2026}{1}{1}{2}{2.1}{Mathématiques et didactique des mathématiques}{7 janvier 2026}{3}{40}
+    \begin{exercice}
+		Voici deux techniques anciennes appliquées au calcul de la différence $\np{6483}-\np{2857}$ :
+		\begin{center}
+			\begin{tblr}{hline{1,3},vline{1,3},columns={c,7cm}}
+				Technique de Ramus (vers 1550)&Par emprunt (vers 1100)\\
+				{\begin{minipage}{65mm}
+					\begin{center}
+						\begin{tblr}{colspec={*{10}{c}}}
+                            &6&4&8&3&$\rightarrow$&6&9&8&9\\
+                            -&2&8&5&7&$\rightarrow$&3&3&6&3\\
+                            \cline{1-5}\cline{6-10}
+                            &3&6&2&6&$\leftarrow$&3&6&2&6\\
+                        \end{tblr}
+					\end{center}
+				\end{minipage}}
+				&
+				{\begin{minipage}{65mm}
+					\begin{center}
+						\begin{tblr}{colspec={*{5}{c}}}
+                            &5&&7&\\
+                            &$\cancel{6}$&$_{1}$4&$\cancel{8}$&$_{1}$3\\
+                            -&2&8&5&7\\
+                            \hline
+                            &3&6&2&6
+                        \end{tblr}
+					\end{center}
+				\end{minipage}}
+			\end{tblr}
+		\end{center}
+		\begin{questions}
+			\item\brm{2} Effectuer les différences suivantes $\np{2856}-\np{478}$ et $\np{1005}-847$ en utilisant pour chacune d'elles les deux techniques présentées ci-dessus.
+			\begin{correction}
+				Pour $\np{2856}-\np{478}$ :
+				\begin{center}
+					\begin{tblr}{hline{1,3},vline{1,3},columns={c,7cm}}
+						Technique de Ramus (vers 1550)&Par emprunt (vers 1100)\\
+						\begin{minipage}{65mm}
+							\begin{center}
+								\begin{tblr}{colspec={*{10}{c}}}
+									&2&8&5&6&$\rightarrow$&2&8&9&9\\
+									-&&4&7&8&$\rightarrow$&&5&2&1\\
+									\cline{1-5}\cline{6-10}
+									&2&3&7&8&$\leftarrow$&2&3&7&8\\
+								\end{tblr}
+							\end{center}
+						\end{minipage}
+						&
+						\begin{minipage}{65mm}
+							\begin{center}
+								\begin{tblr}{colspec={*{5}{c}}}
+									&&7&$_{1}$4&\\
+									&2&$\cancel{8}$&$\cancel{5}$&$_{1}$6\\
+									-&&4&7&8\\
+									\hline
+									&2&3&7&8
+								\end{tblr}
+							\end{center}
+						\end{minipage}
+					\end{tblr}
+				\end{center}
+				Pour $\np{1005}-\np{847}$ :
+				\begin{center}
+					\begin{tblr}{hline{1,3},vline{1,3},columns={c,7cm}}
+						Technique de Ramus (vers 1550)&Par emprunt (vers 1100)\\
+						\begin{minipage}{65mm}
+							\begin{center}
+								\begin{tblr}{colspec={*{10}{c}}}
+									&1&0&0&5&$\rightarrow$&1&9&9&9\\
+									-&&8&4&7&$\rightarrow$&1&8&4&1\\
+									\cline{1-5}\cline{6-10}
+									&&1&5&8&$\leftarrow$&&1&5&8\\
+								\end{tblr}
+							\end{center}
+						\end{minipage}
+						&
+						\begin{minipage}{65mm}
+							\begin{center}
+								\begin{tblr}{colspec={*{5}{c}}}
+									&&9&9&\\
+									&$\cancel{1}$&$\cancel{0}$&$\cancel{0}$&$_{1}$5\\
+									-&&8&4&7\\
+									\hline
+									&&1&5&8
+								\end{tblr}
+							\end{center}
+						\end{minipage}
+					\end{tblr}
+				\end{center}
+			\end{correction}
+			\item\brm{2} Décrire en quelques lignes chacune de ces techniques.
+			\begin{correction}
+				\textbf{La technique de Ramus} consiste à transformer par ajout le terme \enquote{du haut} de la différence afin qu'il comporte un 9 à chaque fois que le chiffre correspondant dans le terme \enquote{du bas} est supérieur ou égal.\\
+				Ensuite, on ajoute le même nombre au terme du bas et on effectue la nouvelle soustraction posée.\\
+				On trouve la différence, que l'on recopie sous la soustraction initiale. Cette technique permet, grâce à une addition, d'effectuer une soustraction "sans retenue".\\
+				
+				\textbf{La technique par emprunt} consiste, lorsque, pour une colonne, le calcul est impossible, à emprunter une unité au rang supérieur dans le nombre du haut. Le chiffre de la colonne de rang supérieur du nombre du haut se voit donc diminué d'une unité et le chiffre de rang juste inférieur est augmenté de 10, ce qui permet ainsi d'effectuer la soustraction sans passer par les "retenues".
+			\end{correction}
+			\item\brm{2} Identifier les propriétés mathématiques qui permettent de justifier ces techniques.
+			\begin{correction}
+				\textbf{La technique de Ramus} repose sur \enquote{la règle des écarts} c'est-à-dire  sur l'invariance des distances par translation.\\
+				Pour tout nombre $a$, $b$ et $c$, on a $a-b=(a+c)-(b+c)$.\\
+				Autrement dit, comme on a ajouté le même nombre à chaque terme de la soustraction initiale, la différence est la même.\\
+				
+				\textbf{La technique par emprunt} repose sur la signification des chiffres dans l'écriture d'un nombre dans notre système de numération écrite (système décimal).\\
+				Autrement dit, 1 dizaine = 10 unités et 1 centaine = 10 dizaines, ...\\
+				Pour tout chiffre $a\neq 0$, $b$ et $c$, on a $100a+10b+c=100a+10(b-1)+10+c$ et ce travail effectué à l'ordre des unités peut être réalisé à n'importe quel autre ordre.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		\vspace*{-7mm}
+		\hspace*{36mm}\footnote{Dans ce sujet, les exercices à analyser sont extraits du fichier \enquote{Maths tout terrain} CE1 pages 57 et 61 (Bordas, 2009)}
+		\vspace*{2mm}\begin{questions}
+			\item\brm{1} Expliciter les informations qui doivent avoir été données auparavant par le maître pour lever les implicites de la consigne dans l'exercice suivant.
+			\begin{cadre}{14cm}
+				 \begin{Large}\ding{184}\end{Large} Relie chaque nombre au dessin qui lui correspond.
+				 \begin{center}
+				 	\begin{tikzpicture}[scale=0.85,x=2mm,y=2mm,step=2mm]
+				 		\draw[rounded corners](-1,18)rectangle(32,35);
+				 		\draw[ultra thick,fill=vert!50](0,19)rectangle(10,29);
+				 		\draw(0,19)grid(10,29);
+				 		\draw[ultra thick,fill=vert!50](8,24)rectangle(18,34);
+				 		\draw(8,24)grid(18,34);
+				 		\draw[ultra thick,fill=rouge!50](21,21)rectangle(22,31);
+				 		\draw(21,21)grid(22,31);
+				 		\foreach\i in {1,3,5,7}\draw[ultra thick,fill=bleu!50](23+\i,29)rectangle(24+\i,30);
+				 		\draw(35,29)rectangle(40,33)node[midway]{\Large 241};
+				 		\draw(35,20)rectangle(40,24)node[midway]{\Large 142};
+				 		\draw[rounded corners](43,18)rectangle(76,35);
+				 		\draw[ultra thick,fill=vert!50](45,21)rectangle(55,31);
+				 		\draw(45,21)grid(55,31);
+				 		\draw[ultra thick,fill=rouge!50](60,29)rectangle(70,30);
+				 		\draw(60,29)grid(70,30);
+				 		\draw[ultra thick,fill=rouge!50](60,26)rectangle(70,27);
+				 		\draw(60,26)grid(70,27);
+				 		\draw[ultra thick,fill=bleu!50](59,23)rectangle(60,24);
+				 		\draw[ultra thick,fill=bleu!50](63,23)rectangle(64,24);
+				 		\draw[ultra thick,fill=bleu!50](60,20)rectangle(61,21);
+				 		\draw[ultra thick,fill=bleu!50](64,20)rectangle(65,21);
+				 		\draw[rounded corners](-1,-1)rectangle(32,16);
+				 		\draw[ultra thick,fill=vert!50](3,1)rectangle(13,11);
+				 		\draw(3,1)grid(13,11);
+				 		\foreach\i in {1,4,7,10}{
+				 			\draw[ultra thick,fill=rouge!50](16,1+\i)rectangle(26,2+\i);
+				 			\draw(16,1+\i)grid(26,2+\i);
+				 		}
+				 		\draw[ultra thick,fill=bleu!50](29,9)rectangle(30,10);
+				 		\draw[ultra thick,fill=bleu!50](29,6)rectangle(30,7);
+				 		\draw(35,10)rectangle(40,14)node[midway]{\Large 214};
+				 		\draw(35,1)rectangle(40,5)node[midway]{\Large 124};
+				 		\draw[rounded corners](43,-1)rectangle(76,16);
+				 		\foreach\i in{0,14}{
+				 			\draw[ultra thick,fill=vert!50](45+\i,5)rectangle(55+\i,15);
+				 			\draw(45+\i,5)grid(55+\i,15);
+				 			\draw[ultra thick,fill=rouge!50](45+\i,2)rectangle(55+\i,3);
+				 			\draw(45+\i,2)grid(55+\i,3);
+				 			\draw[ultra thick,fill=rouge!50](45+\i,0)rectangle(55+\i,1);
+				 			\draw(45+\i,0)grid(55+\i,1);
+				 		}
+				 		\draw[ultra thick,fill=bleu!50](72,3)rectangle(73,4);
+				 	\end{tikzpicture}
+				 \end{center}
+			\end{cadre}
+			\begin{correction}
+				L'élève doit comprendre qu'il faut trouver le nombre de petits carreaux pour écrire le nombre. Dix petits cubes bleus sont représentés par une barre rouge et que dix barres rouges sont représentées par un carré vert.  
+			\end{correction}
+			\item\brm{1} Décrire une procédure permettant à un élève de fournir la réponse attendue sans que le maitre soit assuré que cet élève ait donné du sens aux différents chiffres composant le nombre.
+			\begin{correction}
+				L'élève compte le nombre de carrés verts, puis le nombre de barres rouges et enfin le nombre de carrés bleus et écrit le nombre trouvé. La disposition du matériel ne permet pas de voir si l'élève a réellement compris la numération de position.
+			\end{correction}
+			\item\brm{2} Un enseignant conçoit ses propres exercices en s'appuyant sur les représentations de ce fichier. Dans les trois cas suivants, la consigne est : \enquote{écris en chiffres le nombre de carreaux}. Indiquer le but probablement poursuivi par l'enseignant en proposant chacun de ces trois cas.
+			\begin{center}
+				\begin{tikzpicture}[scale=0.85,x=2mm,y=2mm,step=2mm]
+					\path(-2,20)node{\Large\bf A};
+					\draw[ultra thick](0,18)rectangle(30,33);
+					\draw[ultra thick,fill=vert!50](2,21)rectangle(12,31);\draw[gris](2,21)grid(12,31);
+					\path(7,27)node{\large cent};
+					\path(7,25)node{\large carreaux};
+					\draw[ultra thick,fill=rouge!50](17,27)rectangle(27,28);\draw(17,27)grid(27,28);
+					\draw[ultra thick,fill=bleu!50](15,23)rectangle(16,24);
+					\draw[ultra thick,fill=bleu!50](19,23)rectangle(20,24);
+					\draw[ultra thick,fill=bleu!50](16,20)rectangle(17,21);
+					\draw[ultra thick,fill=bleu!50](20,20)rectangle(21,21);
+					\path(38,20)node{\Large\bf B};
+					\draw[ultra thick](40,18)rectangle(70,33);
+					\draw[ultra thick,fill=vert!50](42,21)rectangle(52,31);\draw(42,21)grid(52,31);
+					\draw[ultra thick,fill=vert!50](54,21)rectangle(64,31);\draw(54,21)grid(64,31);
+					\foreach\i in{0,2,4}{
+						\draw[ultra thick,fill=bleu!50](66,24+\i)rectangle(67,25+\i);
+						\draw[ultra thick,fill=bleu!50](68,24+\i)rectangle(69,25+\i);
+					}
+					\path(18,2)node{\Large\bf C};
+					\draw[ultra thick](20,0)rectangle(51,14);
+					\draw[ultra thick,fill=vert!50](21,1)rectangle(31,11);\draw(21,1)grid(31,11);
+					\draw[ultra thick,fill=vert!50](32,1)rectangle(42,11);\draw(32,1)grid(42,11);
+					\draw[ultra thick,fill=rouge!50](27,12)rectangle(37,13);\draw(27,12)grid(37,13);
+					\foreach\i in{0,2,4,6}{
+						\foreach\j in {0,2,4}{
+							\draw[ultra thick,fill=bleu!50](43+\i,4+\j)rectangle(44+\i,5+\j);
+						}
+					}
+				\end{tikzpicture}
+			\end{center}
+			\begin{correction}
+				Dans le cas A, pas de difficulté particulière. Le nombre est 114.\\
+				Dans le cas B, il n'y a pas de dizaine seule donc il y a un zéro en deuxième position dans l'écriture chiffrée.  Le nombre est donc 206.\\
+				Dans le cas C, il y a 12 carrés bleus donc les élèves doivent échanger les 12 contre une barre rouge de 10 et il reste 2 petits cubes bleus seuls. Le nombre sera donc 222.
+			\end{correction}
+			\item On trouve, dans le même ouvrage, l'extrait suivant :
+			\begin{center}
+				\includegraphics[scale=1]{img1-M1-S1-2025.png}
+			\end{center}
+			Cet extrait montre une façon de calculer $440+230$ en s'appuyant sur le tableau de nombres ci-dessus et généralise la méthode de calcul utilisée (voir l'encadré).
+			\begin{questions}
+				\item\brm{1} Cette méthode de calcul est-elle toujours pertinente pour additionner deux nombres dont le chiffre des unités est \enquote{0} et dont la somme est inférieure à \np{1000} ? Justifier  la réponse.
+				\item\brm{1} Décrire précisément une procédure avec laquelle des élèves de CE1 peuvent effectuer $170+720$ en calcul réfléchi, sans se servir de ce tableau.
+			\end{questions}
+			\begin{correction}
+				\begin{questions}
+					\item Cette méthode n'est pas pertinente si la somme des chiffres des dizaines est supérieure à 9 (c'est à dire quand il y a une "retenue").
+					On va alors arriver en dernière colonne et devoir continuer à aller vers la droite alors qu'il faut "revenir à la ligne" (c'est à dire passer à la ligne du dessous et reprendre dans la colonne la plus à gauche).
+					\item L'élève peut décomposer 170 en 70 + 100 puis additionner 70 à 720 puis ajouter ensuite 100.
+					$$720+170=720+70+100=790+100=890$$
+					L'élève peut aussi décomposer en centaines et dizaines puis ajouter les centaines entre elles puis les dizaines entre elles. On obtient donc 
+					$$170+720=100+70+700+20=800+90=890$$ 
+				\end{questions}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		\begin{questions}
+			\item\brm{1} Les travaux de G. Vergnaud sur le champ additif ont permis d'identifier quatre catégories de problèmes :
+			\begin{itemize}[label=$\blacktriangleright$]
+				\item Les problèmes où un état initial subit une transformation pour aboutir à un état final ;
+				\item Les problèmes dans lesquels deux états sont combinés pour obtenir un troisième état ;
+				\item Les problèmes de comparaison, dans lesquels on est amené à quantifier l'écart entre deux états ;
+				\item Les problèmes où deux transformations sont composées pour en former une troisième.
+			\end{itemize}
+			 En utilisant ces travaux, préciser en le justifiant la catégorie à laquelle appartient chacun des quatre énoncés de l'ANNEXE 1.
+			 \begin{correction}
+			 	Le problème 1 est un problème où un état initial subit une transformation pour aboutir à un état final.\\
+			 	Le problème 2 est un problème où un état initial subit une transformation pour aboutir à un état final.\\
+			 	Le problème 3 est un problème dans lesquels deux états sont combinés pour obtenir un troisième état (de réunion).\\
+			 	Le problème 4 est un problème de comparaison, dans lesquels on est amené à quantifier l'écart entre deux états.
+			 \end{correction}
+			 \item\brm{2} Pour l'énoncé 4, la sémantique de l'énoncé est en relation avec l'opération mathématique à effectuer : \enquote{Lilou a 4 perles de moins} et le problème se résout avec $23-4$. Construire un énoncé appartenant à la même catégorie de problèmes que le problème 4 mais pour lequel la sémantique de l'énoncé n'est pas en cohérence avec l'opération mathématique à effectuer. Le justifier.
+			 \begin{correction}
+			 	Jeanne a des perles. Lilou a 4 perles de moins que Jeanne. Lilou a 23 perles. Combien de perles a Jeanne ?\\
+			 	
+			 	Si Lilou a 4 perles de moins que Jeanne alors Jeanne a 4 perles de plus que Lilou et comme on connait le nombre de perles de Lilou, nous pouvons trouver le nombre de perles de Jeanne $23+4=27$. Dans l'énoncé, on a bien l'expression \enquote{de moins que} qui donne envie d'utiliser une soustraction pour résoudre le problème mais finalement c'est une addition.
+			 \end{correction}
+			 \item\brm{2} Pour résoudre le problème 2, un élève décide de calculer $37+6$. Quelle peut-être l'origine de cette erreur? Proposer une aide qui pourrait permettre à l'élève de remettre en cause sa production.
+			 \begin{correction}
+			     Le verbe donner peut être entendu comme un gain et donc correspondre à une addition.\\
+			     On peut demander à l'élève si on a plus ou moins de billes quand on en a donné à quelqu'un. S'il ne parvient pas à répondre, on peut théâtraliser en lui confiant quelques objets et en lui demandant de nous en donner quelques-uns. Il reste alors à lui poser la même question : "En as-tu plus ou moins maintenant que tu m'en as donné ?"
+			 \end{correction}
+			 \item\brm{2} Décrire deux procédures de résolution susceptibles d'être mises en \oe uvre par un élève de CP pour résoudre le problème 3.
+			 \begin{correction}
+			 	\begin{arabe}
+			 		\item Il peut utiliser un schéma en barre :
+			 		\begin{center}
+			 			\begin{tikzpicture}
+			 			    \draw(0,0)rectangle(1.5,0.75)node[midway]{9};
+			 			    \draw(1.5,0)rectangle(4,0.75)node[midway]{?};
+			 			    \draw(0,0.5)rectangle(4,1.5)node[midway]{14};
+			 			\end{tikzpicture}
+			 		\end{center}
+			 		Il écrira $14=9+?$. Donc, il y a 5 avions cachés.
+			 		\item Il peut aussi faire un schéma représentant les 14 avions, puis barrer les 9 qu'il voit. Puis compter ce qui reste.\\
+			 		\begin{center}
+			 			\begin{tikzpicture}
+			 				\foreach\i in{1,...,5}{
+			 					\fill[bleu](\i/2,0.5)circle(2mm);
+			 					\fill[bleu](\i/2,0)circle(2mm);
+			 				}
+			 				\foreach\i in{1,2}{
+			 					\fill[bleu](3+\i/2,0.5)circle(2mm);
+			 					\fill[bleu](3+\i/2,0)circle(2mm);
+			 				}
+			 				\draw[ultra thick,rouge](0.25,0.5)--(2.75,0.5);
+			 				\draw[ultra thick,rouge](0.25,0)--(2.25,0);
+			 			\end{tikzpicture}
+			 		\end{center}
+			 	\end{arabe}
+			 \end{correction}
+		\end{questions}
+	\end{exercice}
+	\newpage
+	\begin{exercice}
+		\vspace*{-7mm}
+		\hspace*{36mm}\footnote{La situation présentée dans cet exercice est inspirée d'une séquence en fin de Grande Section de maternelle, relatée dans un article publié par la revue Grand N : Valentin, D., Ganem, M., Plamond, I., Vergne, C. (1999). Deux oiseaux dans chaque nid. Grand N spécial maternelle, tome 1, p. 139-148. IREM de Grenoble.}
+	
+		\begin{cadre}{17cm}
+			\textbf{Objectif de la séquence :}\\
+			Construire une collection d'objets de cardinal double de celui d'une collection donnée en utilisant une procédure de dénombrement.\\
+			Utiliser les désignations orales des nombres pour mémoriser la taille d'une collection.\\
+			
+			 \textbf{Matériel :}
+			 \begin{itemize}[label=$\star$]
+			 	\item Un arbre feuillu confectionné par les enfants de la classe sur une grande plaque en carton.
+			 	\item Des petits nids pouvant être collés ou décollés à volonté.
+			 	\item 25 oiseaux en carton coloriés en brun et tous identiques.\\
+			 \end{itemize}
+			 
+			 \textbf{Choix pour la mise en \oe uvre :}\\
+			 Le nombre de nids posés dans l'arbre est inférieur à 12 et est variable suivant les élèves.\\
+			 Les oiseaux sont placés loin des nids (les oiseaux sont sur une table, les nids sur une autre table).\\
+			 L'élève peut aller chercher les oiseaux seul ou les demander à un autre élève (ou à l'enseignant) suivant la phase de la séquence.\\
+			 
+			 \textbf{Déroulement :}\\
+			 \begin{enumerate}[label=Phase~\arabic*~,leftmargin=15mm]
+			 	\item\textit{Avec toute la classe}\\
+			 	L'enseignant présente collectivement le matériel et la consigne qui ne doit pas induire la procédure : \enquote{Il faut aller chercher, en un seul voyage, juste ce qu'il faut d'oiseaux pour qu'il y ait un père et une mère oiseaux dans chaque nid}.\\
+			 	Au départ 6 nids sont collés sur l'arbre, les oiseaux sont posés assez près de l'arbre. Quelques élèves sont invités à faire l'activité et doivent se prononcer sur leur réussite.\\
+			 	\item\textit{En petits groupes avec la présence de l'enseignant}\\
+			 	Les élèves sont regroupés par 6 à 8, autour d'une table sur laquelle est posée une plaque où figure le dessin du grand arbre. La boite contenant les 25 oiseaux, tous identiques, est posée sur une table éloignée d'eux.\\
+			 	Six nids en carton ont été placés sur l'arbre et le maitre redonne la consigne en montrant la table où sont posés les oiseaux.\\
+			 	Le nombre de nids varie ensuite pour chaque élève, qui à son tour, va chercher les oiseaux.\\
+			 	Dans un second temps, chaque élève à tour de rôle explique comment il a fait et s'il a réussi.\\
+			 	Les différentes procédures sont ainsi verbalisées avec l'aide de l'enseignant, sans qu'aucune ne soit privilégiée.\\
+			 	\item\textit{En petits groupes avec la présence de l'enseignant}\\
+			 	La situation initiale est modifiée ainsi : Un premier élève passe oralement la commande des oiseaux à un deuxième élève qui fournit la quantité d'oiseaux demandée.\\
+			 	Les élèves changent de rôles durant cette phase.
+			 \end{enumerate}
+		\end{cadre}
+		\begin{questions}
+			\item\textbf{Phase 1}\\
+			Les questions suivantes portent sur les choix faits par l'enseignant :
+			\begin{questions}
+				\item\brm{1} La consigne est lue par l'enseignant mais certains élèves éprouvent des difficultés de compréhension. Donner deux points sur lequel le maître doit insister et reformuler ces points.
+				\item\brm{1} Dans le matériel on note que les 25 oiseaux sont identiques. Si les oiseaux \enquote{pères} et \enquote{mères} n'étaient pas identiques, expliquer en quoi la situation proposée serait différente.
+				\item\brm{1} Proposer deux raisons pour lesquelles les nids ne sont pas déjà dessinés sur l'arbre, mais sont des cartons que le maître dépose sur l'affiche représentant l'arbre.
+			\end{questions}
+			\begin{correction}
+				\begin{questions}
+					\item Il faut aller chercher \enquote{juste ce qu'il faut} : cela signifie qu'il faut que, lorsque vous ramenez les oiseaux et que vous les positionnez dans les nids, il ne vous en reste pas. Mais il faut aussi que tous les nids aient les deux parents. Il ne peut pas y avoir de nids sans oiseaux, ni avec un oiseau, ni aucun oiseau.\\
+					\enquote{un seul voyage} : vous ne pouvez pas faire plusieurs voyages. Il faudra donc bien réfléchir avant de se déplacer et trouver un moyen de ramener juste ce qu'il faut.
+					\item Les oiseaux étant identiques, les élèves vont vraiment travailler par 2 oiseaux par nid alors que si les pères et les mères étaient différents, les élèves ramèneraient autant de pères que de mères et que de nids. Alors on ne travaillerait pas le double.
+					\item Une première raison est que le maitre peut adapter en fonction des élèves le nombre de nids dans l'arbre.\\
+					Une deuxième raison est que le maitre peut positionner les nids en constellation de dé afin de faciliter la reconnaissance de la quantité des nids pour certains élèves.  
+				\end{questions}
+			\end{correction}
+			\item\textbf{Phase 2}
+			\begin{questions}
+				\item\brm{1} Pour un nombre de 6 nids, décrire deux procédures différentes qui permettraient aux élèves de grande section de maternelle de réussir le problème posé.\\
+				\item\brm{1} Décrire une procédure qui permet à un élève d'obtenir le bon nombre d'oiseaux sans savoir à quel nombre de nids il correspond.
+			\end{questions}
+			\begin{correction}
+			    \begin{questions}
+			        \item 
+			        \begin{arabe}
+			            \item L'élève peut commencer par prendre 6 oiseaux puis en prendre à nouveau 6.
+			            \item L'élève peut compter "un" et prendre 2 oiseaux puis continuer la comptine avec "deux" et en prendre 2 autres, et ainsi de suite jusqu'à "six".
+			        \end{arabe}
+			        \item L'élève peut faire une correspondance terme à terme entre les nids et ses doigts puis associer les oiseaux avec ses doigts de la même façon (deux fois de suite ou deux par deux à nouveau).
+			    \end{questions}
+			\end{correction}
+			\item\textbf{Phase 3}
+			\begin{questions}
+				\item\brm{1} Après avoir demandé aux élèves comment ils ont résolu le premier problème qui leur a été posé, le maître modifie la situation initiale en introduisant une commande orale. Pour un nombre de 6 nids, donner deux messages oraux justes auxquels on peut s'attendre.
+				\item\brm{1} À l'issue de cette 3\ieme{} phase, le maître envisage de faire un bilan : Quel pourrait être le contenu de cette synthèse ?
+			\end{questions}
+			\begin{correction}
+			    \begin{questions}
+			        \item 
+			        \begin{arabe}
+			            \item "Va chercher juste ce qu'il faut d'oiseaux pour 6 nids."
+			            \item "Va chercher 12 oiseaux."
+			        \end{arabe}
+			        \item L'objectif étant de travailler sur la notion de double, la synthèse doit faire le lien entre le nombre de nids et le nombre d'oiseaux qui lui correspond. Par exemple : "Si j'ai 6 nids, le nombre d'oiseaux est le double de 6, c'est à dire 6 et encore 6, c'est à dire 12 oiseaux."
+			    \end{questions}
+			\end{correction}
+			\item\brm{1}\textbf{Sur l'ensemble de la séquence}\\
+			Dans cette situation, l'enseignant peut jouer sur différentes variables (données de l'énoncé et/ou choix dans la mise en \oe uvre). Ces choix ont un impact sur les procédures des élèves. Donner deux variables de la situation, autres que celles vues en 1~b) et 1~c), en explicitant l'impact que peut avoir leur variation sur les procédures des élèves.
+			\begin{correction}
+			    Quelques exemples de variables didactiques et leurs impacts :
+			    \begin{arabe}
+			        \item Le nombre de nids. S'il est trop petit, l'usage du nombre n'est pas nécessaire. S'il est trop grand le double peut dépasser les quantités réalisables en GS.
+			        \item Les nids sont-ils transportables par les élèves. Si c'est le cas, le dénombrement des nids et la mémorisation de ce nombre ne sont pas nécessaires.
+			        \item L'élève est-il chargé d'aller chercher les oiseaux lui-même ou doit-il passer commande ? S'il doit passer commander, il peut donner le nombre de nids ou le nombre d'oiseaux nécessaires.
+			        \item La commande peut-elle être donnée par écrit ? Procédure intéressante a priori mais si l'élève dessine simplement les nids, la mise à distance est supprimée.
+			    \end{arabe}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Les six images (ANNEXE 2), numérotées de (1) à (6), d'un \enquote{film géométrique} ont été mélangées.\\
+		Il manque quelques codages \enquote{évidents}.
+		\begin{questions}
+			\item\brm{1} Reconstituer l'ordre chronologique des images-étapes, afin de préciser de quelle construction géométrique particulière il s'agit.
+			\begin{correction}
+				La chronologie du film géométrique est d'abord l'image \no5, puis l'image \no1, puis l'image \no3, puis l'image \no6, puis l'image \no4, et enfin image \no2.
+			\end{correction}
+			\item\brm{3} Compléter le \enquote{programme de construction} constitué de \enquote{phrases-instructions} successives suivant, qui reprend l'ordre chronologique :
+			\begin{arabe}
+				\item Construire un cercle $\manus{C}$ de centre $O$ et de rayon quelconque ;
+			\end{arabe}
+			\begin{correction}
+				Un programme de construction pourrait être :
+				\begin{arabe}
+					\item Construire un cercle $\manus{C}$ de centre $O$ et de rayon quelconque ;
+					\item Tracer deux diamètres $[AB]$ et $[CD]$ perpendiculaires ; avec les points sur le cercle ;
+					\item Tracer le cercle $\manus{C}'$ de diamètre $[A0]$ et appeler $M$ le centre de ce cercle ;
+					\item Tracer la demi-droite $[DM)$, qui coupe le cercle $\manus{C}'$ en $I$ et $J$ ;
+					\item Tracer les deux arcs de cercle de centre D l'un passant par $I$, l'autre par $J$.\\
+					Marquer les quatre points d'intersection de ces deux arcs de cercle avec le cercle $\manus{C}$.
+					\item Tracer le pentagone régulier, dit de \enquote{pentacle de Pythagore}, à l'aide du point $C$ et des points marqués sur $\manus{C}$.
+				\end{arabe}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Les questions portent sur deux pages d'un manuel de CP (Euromaths, Hatier) présentées en ANNEXE 3.
+		\begin{questions}
+			\item\textbf{Analyse de la partie \enquote{Découverte} p.46}\\
+			Dans l'activité préparatoire, les auteurs proposent de comparer les tailles des enfants de la classe en passant par la comparaison de bâtons coupés à leur taille.
+			\begin{questions}
+				\item\brm{1} Explicitez une procédure plus simple pour comparer la taille de deux enfants.
+				\item\brm{1} Proposez une procédure plus simple pour comparer la taille de plusieurs enfants.
+				\item\brm{1} Détaillez deux procédures que peuvent réaliser en classe les élèves de CP pour ranger les bâtons en fonction de leur longueur.
+			\end{questions}
+			\begin{correction}
+			    \begin{questions}
+			        \item On peut procéder par une comparaison directe : les enfants se mettent côte à côte (sur un sol horizontal).
+			        \item On peut procéder par comparaison indirecte en marquant la taille au tableau.\\
+			        (On pourrait aussi comparer directement deux à deux pour trouver le plus petit, puis le deuxième, etc.)
+			        \item 
+			        \begin{arabe}
+			            \item Les élèves peuvent placer tous les bâtons côte à côté sur une même ligne horizontale.
+			            \item Les élèves peuvent comparer deux à deux pour trouver le plus petit, le deuxième, etc.
+			        \end{arabe}
+			    \end{questions}
+			\end{correction}
+			\item\textbf{Analyse de l'\enquote{Exercice} p.46}
+			\begin{questions}
+				\item\brm{1} Décrivez une procédure qui permette à des élèves de CP de réaliser la tâche demandée dans cet \enquote{Exercice}.
+				\item\brm{1} Identifier la variable de la situation de comparaison qui conduit les élèves à mettre en \oe uvre ce type de procédure.
+			\end{questions}
+			\begin{correction}
+			    \begin{questions}
+			        \item Une procédure peut consister à découper une bandelette de papier de même longueur qu'un des bâtons et de comparer sa longueur avec les bâtons. Reproduire cette procédure tant que nécessaire.\\
+			        Une autre procédure consisterait à utiliser une bande de longueur plus grande comme objet intermédiaire pour marquer les longueurs sur celle-ci (à condition de choisir une extrémité comme origine).
+			        \item Les bâtons ne sont pas déplaçables et ne sont pas disposés pour être comparés facilement.
+			    \end{questions}
+			\end{correction}
+			\item\textbf{Analyse des activités de la p.47}
+			\begin{questions}
+				\item\brm{1} Une deuxième activité préparatoire se déroulant dans la cour est proposée. Imaginez une procédure permettant de comparer les longueurs de plusieurs trajets dans la cour.
+				\item\brm{1} À l'\enquote{Application} p.47, certains élèves répondent que le chemin le plus long est le chemin bleu. Quel a pu être leur raisonnement ?
+				\item\brm{1} Si ce raisonnement est mis en \oe uvre dans l'\enquote{Exercice} p.47, cet exercice permet-il de l'invalider ?
+			\end{questions}
+			\begin{correction}
+			    \begin{questions}
+			        \item Les élèves peuvent utiliser une unité étalon du contexte comme la longueur d'un pieds mais on risque de ne pas avoir que des nombres entiers. On peut alors proposer une unité étalon adaptée pour cela.
+			        \item Le chemin bleu est formé d'un plus grand nombre de segments ce qui peut entraîner cette erreur.
+			        \item Si l'élève applique ce raisonnement, il répondra que le chemin noir est le plus long (puisqu'il a un plus grand nombre de segments) ce qui est la bonne réponse. On ne pourra donc pas savoir s'il a fait cette erreur.
+			    \end{questions}
+			\end{correction}
+			\item\brm{1} Quel type d'activités peut-on envisager pour poursuivre la progression en CP ?
+			\begin{correction}
+			    On peut envisager d'utiliser des unités étalons mises bout à bout pour former une règle et ainsi ne pas avoir à reporter l'unité plusieurs fois pour mesurer un segment.\\
+			    La suite de la progression consiste à en faire de même avec l'unité usuelle : le centimètre.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+% ***********
+% * ANNEXES *
+% ***********
+	\newpage
+	\begin{center}
+		\fbox{
+		    \begin{minipage}{14cm}
+			    \begin{center}
+				    \begin{Large}
+					    \textbf{ANNEXE 1}
+				    \end{Large}
+			    \end{center}
+			    \begin{Large}\ding{182}\end{Large}\\
+			    \begin{minipage}{8cm}
+				    \hspace*{5mm}\includegraphics[scale=1]{img2-M1-S1-2025.png}
+			    \end{minipage}
+			    \hspace*{-5mm}\begin{minipage}{6cm}
+				    Combien de voitures Rémi a-t-il\\maintenant ?\\
+				    
+				    \vspace*{-3mm}\begin{tikzpicture}
+					    \draw[rounded corners,gris](0,0)rectangle(6,1.5);
+				    \end{tikzpicture}
+				    \begin{cursive}
+				    	Maintenant, Rémi a ...... voitures.
+				    \end{cursive}
+			    \end{minipage}
+			    
+			    \vspace*{5mm}\begin{Large}\ding{183}\end{Large} Jeanne a 37 billes. Elle donne 6 billes à Paco.\\
+			    \hspace*{5mm}Combien de billes Jeanne a-t-elle maintenant ?\\
+			    
+			    \vspace*{-3mm}\begin{tikzpicture}
+				    \hspace*{5mm}\draw[rounded corners,gris](2,0)rectangle(15,1.5);
+			    \end{tikzpicture}
+			    \begin{cursive}
+				    \hspace*{6mm}Maintenant, Jeanne a ...... billes.
+			    \end{cursive}
+			    
+			    \vspace*{5mm}\begin{Large}\ding{184}\end{Large} Rémi a 14 avions. On en voit 9.\\
+			    \hspace*{5mm}\begin{minipage}{6cm}
+				    \vspace*{-4mm}Combien d'avions sont cachés ?\\
+				    
+				    \vspace*{-3mm}\begin{tikzpicture}
+					    \draw[rounded corners,gris](0,0)rectangle(5.75,1.5);
+				    \end{tikzpicture}
+				    \begin{cursive}
+					    ...... avions sont cachés.
+				    \end{cursive}
+			    \end{minipage}
+			    \begin{minipage}{8cm}
+				    \includegraphics[scale=1]{img3-M1-S1-2025.png}
+		    	\end{minipage}
+			    
+			    \vspace*{5mm}
+			    \begin{Large}\ding{185}\end{Large} Jeanne a 23 perles. Lilou a 4 perles de moins que Jeanne.\\
+			    \hspace*{5mm}Combien de perles Lilou a-t-elle ?\\
+			
+			    \vspace*{-3mm}\begin{tikzpicture}
+				    \hspace*{5mm}\draw[rounded corners,gris](2,0)rectangle(15,1.5);
+			    \end{tikzpicture}
+		    \end{minipage}
+	    }
+	\end{center}
+   	\newpage
+	\begin{center}
+		\begin{Large}
+			\textbf{ANNEXE 2}
+		\end{Large}
+	\end{center}
+	\begin{minipage}{8cm}
+		\begin{center}
+			Image \no 1\\
+			\begin{tikzpicture}[scale=0.75]
+				\draw(-5,0)--(5,0);
+				\draw(0,-5)--(0,5);
+				\fill(0,0)circle(3pt);
+				\draw(0,0)rectangle(0.25,0.25);
+				\draw(0,0)circle(3);
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	\begin{minipage}{8cm}
+		\begin{center}
+			Image \no 2\\
+			\begin{tikzpicture}[scale=0.75]
+				\draw(-5,0)--(5,0);
+				\draw(0,-5)--(0,5);
+				\fill(0,0)circle(3pt);
+				\draw(0,0)circle(3);
+				\draw[fill](18:3)circle(3pt)--(0,3)circle(3pt)--(162:3)circle(3pt)--(234:3)circle(3pt)--(306:3)circle(3pt)--(18:3)circle(3pt);
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}\\
+	
+	\vspace*{5mm}\begin{minipage}{8cm}
+		\begin{center}
+			Image \no 3\\
+			\begin{tikzpicture}[scale=0.75]
+				\draw(-5,0)--(5,0);
+				\draw(0,-5)--(0,5);
+				\fill(0,0)circle(3pt);
+				\draw(0,0)circle(3);
+				\draw(-1.5,0)circle(1.5);
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	\begin{minipage}{8cm}
+		\begin{center}
+			Image \no 4\\
+			\begin{tikzpicture}[scale=0.75]
+				\draw(-5,0)--(5,0);
+				\draw(0,-5)--(0,5);
+				\fill(0,0)circle(3pt);
+				\tkzDefPoint(0,0){O}
+				\draw(0,0)circle(3);
+				\tkzDefPoint(0,-3){A}
+				\tkzDefPoint(-1.5,0){B}
+				\tkzDrawLine[add=0 and 1](A,B)
+				\tkzInterLC(A,B)(B,O)\tkzGetPoints{C}{D}
+				\draw(-1.5,0)circle(1.5cm);
+				\fill(18:3)circle(3pt);
+				\fill(0,3)circle(3pt);
+				\fill(162:3)circle(3pt);
+				\fill(234:3)circle(3pt);
+				\fill(306:3)circle(3pt);
+				\tkzDrawArc[angles,dashed](A,C)(0,180)
+				\tkzDrawArc[angles,dashed](A,D)(0,180)
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}\\
+	
+	\vspace*{5mm}\begin{minipage}{8cm}
+		\begin{center}
+			Image \no 5\\
+			\begin{tikzpicture}[scale=0.75]
+				\path(0,5);\path(0,-5);
+				\fill(0,0)circle(3pt);
+				\draw(0,0)circle(3);
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	\begin{minipage}{8cm}
+		\begin{center}
+			Image \no 6\\
+			\begin{tikzpicture}[scale=0.75]
+				\draw(-5,0)--(5,0);
+				\draw(0,-5)--(0,5);
+				\fill(0,0)circle(3pt);
+				\draw(0,0)circle(3);
+				\draw(-1.5,0)circle(1.5);
+				\tkzDefPoint(0,-3){A}
+				\tkzDefPoint(-1.5,0){B}
+				\tkzDrawLine[add=0 and 1](A,B)
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	\newpage
+	\begin{center}
+		\begin{Large}
+			\textbf{ANNEXE 3}
+		\end{Large}
+		\includegraphics[scale=1.12]{img4-M1-S1-2025.png}
+	\end{center}
+\end{document}

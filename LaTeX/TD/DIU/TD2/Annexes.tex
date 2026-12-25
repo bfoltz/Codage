@@ -1,0 +1,74 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \usepackage{geometry}
+        \geometry{a4paper,landscape,left=8mm,right=8mm,top=8mm,bottom=8mm}
+    \usepackage{fancyhdr}
+        \pagestyle{empty}
+    \usepackage{parskip}
+        \setlength{\parindent}{0pt}
+        \setlength{\parskip}{0pt}
+
+% ----------------------------------------------------------
+% Figures
+% ----------------------------------------------------------
+
+% Figure A :
+\newcommand{\figureA}{%
+    \begin{tikzpicture}[scale=0.54]
+        \draw(0,0)grid(14,10);
+        \draw[line width=2.5pt](2,2)--(4,2)--(5,5)--(4,8)--(2,8)--cycle;
+        \draw[line width=2.5pt](6,0)--(6,10);
+    \end{tikzpicture}%
+}
+
+% Figure B :
+\newcommand{\figureB}{%
+    \begin{tikzpicture}[scale=0.54]
+        \draw[line width=2.5pt](2,2)--(4,2)--(5,6)--(4,8)--(2,8)--cycle;
+        \draw[line width=2.5pt](6,0)--(2.5,10);
+    \end{tikzpicture}%
+}
+
+% Figure C :
+\newcommand{\figureC}{%
+    \begin{tikzpicture}[scale=0.54]
+        \draw (0,0)grid(14,10);
+        \draw[line width=2.5pt](2,2)--(4,2)--(4,8)--(2,8)--cycle;
+        \draw[line width=2.5pt](6,0)--(6,10);
+    \end{tikzpicture}%
+}
+
+% ----------------------------------------------------------
+% Carte individuelle
+% ----------------------------------------------------------
+
+\newcommand{\carte}[1]{%
+    \begin{tikzpicture}
+        % Cadre de découpe
+        \draw[dashed,line width=0.4pt](0,0)rectangle(13.8,5.8);
+        % Figure centrée
+        \node at (6.9,2.9){#1};
+    \end{tikzpicture}%
+}
+
+% ----------------------------------------------------------
+% Planche de 6 cartes
+% ----------------------------------------------------------
+
+\newcommand{\planche}[1]{%
+    \begin{center}
+        \begin{tabular}{@{}c@{\hspace{5mm}}c@{}}
+            \carte{#1}&\carte{#1}\\[5mm]
+            \carte{#1}&\carte{#1}\\[5mm]
+            \carte{#1}&\carte{#1}
+        \end{tabular}
+    \end{center}
+    \newpage
+}
+
+\begin{document}
+    \planche{\figureA}
+    \planche{\figureB}
+    \planche{\figureC}
+\end{document}

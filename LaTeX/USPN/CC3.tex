@@ -1,0 +1,159 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LaTeX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/article/pagination.tex}
+	\input{D:/Codage/LaTeX/commun/article/structure.tex}
+	\input{D:/Codage/LaTeX/commun/article/exercices.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+	\input{D:/Codage/LaTeX/commun/personnalisation/USPN.tex}
+
+\begin{document}
+    \vspace*{5mm}\Controle{3}
+    \question
+    \begin{arabe}
+    	\item Soit $f$ une application d'un ensemble E dans un ensemble F. Écrire en langage formel le fait que c'est une application surjective.\\
+    	\feuillePtKRo[34]{5}
+    	\begin{correction}
+    		Soit $f:E\dans F$ une application.\\
+    		L'application $f$ est surjective si et seulement si $\forall y\in F, \exists x\in E\,\mid\, f(x)=y$.
+    	\end{correction}
+    	\item Soient $f:E\dans F$ et $g:F\dans G$ deux applications. La propriété suivante est-elle vraie ? Justifier.
+    	$$(g\text{ injective }\land f\text{ injective})\implies g\circ f\text{ injective}$$
+    	\feuillePtKRo[34]{15}
+    	\begin{correction}
+    		Si $x_1,x_2\in E$ tels que $(g\circ f)(x_1)=(g\circ f)(x_2)$, alors $g(f(x_1))=g(f(x_2))$.\\
+    		D'où $f(x_1)=f(x_2)$, car $g$ est injective et $x_1=x_2$, car $f$ est injective.\\
+    		Donc $g\circ f$ est injective.
+    	\end{correction}
+    	\item On considère l'application
+    	\vspace*{-10mm}\begin{center}
+    		$\begin{array}{lrcl}
+	    		f:&\R[*]&\dans&\R[*]\times\{-1,1\}\\
+	    		&x&\donne&\left(|x|,\dfrac{|x|}{x}\right)
+	    	\end{array}$
+    	\end{center}
+    	est-ce une bijection ? Si oui, donner une expression pour l'application inverse $f^{-1}$\\
+    	\feuillePtKRo[34]{15}
+	    \begin{correction}
+	    	\begin{itemize}
+	    		\item $f$ est injective, car\\
+	    		Si $f(x_1)=f(x_2)$, alors $\left(|x_1|,\frac{|x_1|}{x_1}\right)=\left(|x_2|,\frac{|x_2|}{x_2}\right)$ c'est-à-dire $|x_1|=|x_2|$ et $\frac{|x_1|}{x_1}=\frac{|x_2|}{x_2}$.\\
+	    		Or $\frac{|x|}{x}=\begin{cases}1&\text{si }x\pgq 0,\\-1&\text{si }x<0.\end{cases}$
+	    		Donc $x_1$ et $x_2$ ont le même signe et, comme $|x_1|=|x_2|$, on a $x_1=x_2$.
+				\item $f$ est surjective, car\\
+				Si $(y,z)\in\R[*]\times\{-1, 1\}$, alors il faut trouver $x\in\R[*]$ tel que $f(x)=(y,z)$.\\
+				\begin{itemize}[label=\star]
+					\item Si $z=1$, alors $x=y$ convient car $f(y)=\left(|y|,\frac{|y|}{y}\right)=(y,1)$.
+					\item Si $z=-1$, alors $x=-y$ convient car $f(-y)=\left(|-y|,\frac{|-y|}{-y}\right)=(y,-1)$.
+				\end{itemize}
+			\end{itemize}
+			Donc $f$ est une bijection, car $f$ est à la fois injective et surjective.\\
+			L'application inverse est
+			\begin{center}
+				$\begin{array}{lrcl}
+					f^{-1}:&\R[*]\times\{-1,1\}&\dans&\R[*]\\
+					&(x,y)&\donne&\begin{cases}x&\text{si }y=1,\\-x&\text{si }y=-1.\end{cases}
+				\end{array}$
+			\end{center}
+	    \end{correction}
+    \end{arabe}
+    \question
+    \begin{arabe}
+    	\item Écrire à l'aide des symboles $\sum$ et $\prod$ l'expression
+    	$$1\times(1+2)\times(1+2+3)\times(1+2+3+4)\times(1+2+3+4+5)$$
+    	\feuillePtKRo[34]{5}
+    	\begin{correction}
+    		$1\times(1+2)\times(1+2+3)\times(1+2+3+4)\times(1+2+3+4+5)=\prod_{j=1}^{5}\left(\sum_{i=1}^{j}i\right)$.
+    	\end{correction}
+    	\item Montrer par récurrence que la proposition suivante est vraie pour tout entier naturel $n$ :\\
+    	$$\mathcal{P}(n) :\sum_{k=1}^{n}k^2-k=\dfrac{(n+1)n(n-1)}{3}$$
+    	\feuillePtKRo[34]{20}
+    	\begin{correction}
+    		\begin{itemize}
+    			\item\textbf{Initialisation :}\\
+    			Pour $n=1 : \sum_{k=1}^{1}k^2-k=1^2-1=0$ et $\frac{(1+1)\cdot 1\cdot(1-1)}{3}=0$.\\
+    			Donc, $\mathcal{P}(1)$ est vraie.
+    			\item\textbf{Hérédité :}\\
+    			Supposons que $\mathcal{P}(n)$ est vraie pour un entier $n\pgq 1$, c'est-à-dire que $\sum_{k=1}^{n}k^2-k=\frac{(n+1)n(n-1)}{3}$.\\
+    			Alors $\mathcal{P}(n+1)$ est vraie, car\\
+    			\vspace*{-5mm}\begin{align*}
+    				\sum_{k=1}^{n+1}k^2-k&=\left(\sum_{k=1}^{n}k^2-k\right)+(n+1)^2-(n+1)\\
+    				&=\frac{(n+1)n(n-1)}{3}+(n+1)^2-(n+1)\text{ d'après l'hypothèse de récurrence}\\
+    				&=\frac{(n+1)n(n-1)}{3}+(n+1)(n+1-1)\\
+    				&=\frac{(n+1)n(n-1)}{3}+(n+1)n\\
+    				&=\frac{(n+1)n(n-1)+3n(n+1)}{3}\\
+    				&=\frac{(n+1)n\left((n-1)+3\right)}{3}\\
+    				&=\frac{n(n+1)(n+2)}{3}
+    			\end{align*}
+    		\end{itemize}
+    	\end{correction}
+    \end{arabe}
+    \question On définit dans \Z l'opération
+    $\begin{array}[t]{lrcl}
+    	\star :&\Z\times\Z&\dans&\Z\\
+    	&(a,b)&\donne&a\star b=a+b-ab
+    \end{array}$
+    \begin{arabe}
+    	\item Est-ce une loi de composition interne dans $\Z$ ?\\
+    	\feuillePtKRo[34]{5}
+    	\begin{correction}
+    		L'opération $\star$ est une loi de composition interne dans $\Z$, car pour tout $(a,b)\in\Z[2]$, $a+b\in\Z$ et $ab\in\Z$, donc $a+b-ab\in\Z$.
+    	\end{correction}
+    	\item Est-elle commutative ?\\
+    	\feuillePtKRo[34]{5}
+    	\begin{correction}
+    		L'opération $\star$ est commutative, car
+    		\begin{itemize}
+    			\item $a\star b=a+b-ab$
+    			\item $b\star a=b+a-ba$
+    		\end{itemize}
+    		Or $a+b=b+a$, car l'addition est commutative dans $\Z$ et $ab=ba$, car la multiplication est commutative dans $\Z$.
+    	\end{correction}
+    	\item Est-elle associative ?\\
+    	\feuillePtKRo[34]{10}
+    	\begin{correction}
+    		L'opération $\star$ est associative, car
+    		\begin{itemize}
+    			\item $(a\star b)\star c=(a+b-ab)\star c=(a+b-ab)+c-(a+b-ab)c=a+b+c-ab-ac-bc+abc$,
+    			\item $a\star(b\star c)=a\star(b+c-bc)=a+(b+c-bc)-a(b+c-bc)=a+b+c-bc-ab-ac+abc$.
+    		\end{itemize}
+    		Donc $(a\star b)\star c=a\star(b\star c)$.
+    	\end{correction}
+    	\item Possède-t-elle un élément neutre ?\\
+    	\feuillePtKRo[34]{5}
+    	\begin{correction}
+    		L'opération $\star$ possède un élément neutre, si $\forall a\in\Z, \exists e\in\Z\,\mid\, a\star e=e\star a=a$.\\
+    		
+    		0 est l'élément neutre de l'opération $\star$, car $\forall a\in\Z$, $a\star e=a+e-ae=a\implies e-ae=0\implies(1-a)e=0$.
+    		Remarquons que si $a\neq 1$, alors $e=0$ et si $a=1$, alors $1\star 0=1$.
+    		Donc $\forall a\in\Z, a\star 0=a$.
+    	\end{correction}
+    	\item Possède-t-elle un élément absorbant ?\\
+    	\feuillePtKRo[34]{5}
+    	\begin{correction}
+    		L'opération $\star$ possède un élément absorbant, si $\forall a\in\Z, \exists z\in\Z\,\mid\, a\star z=z\star a=z$.\\
+    		
+    		1 est l'élément absorbant de l'opération $\star$, car $\forall a\in\Z$, $a\star z=a+z-az=z\implies a-az=0\implies(1-z)a=0$.
+    		Remarquons que si $a\neq 0$, alors $z=1$ et si $a=0$, alors $1\star 0=1$.\\
+    		Donc $\forall a\in\Z, a\star 1=1$.
+    	\end{correction}
+    	\item Quels éléments ont un inverse ?\\
+    	\feuillePtKRo[34]{5}
+    	\begin{correction}
+    		Un élément $a\in\Z$ a un inverse, \ssi il existe un élément, noté $a^{-1}$, tel que $a\star a^{-1}=a^{-1}\star a=e$.\\
+    		
+    		S'il existe un inverse $a'$ pour $a$, alors $a\star a'=a+a'-aa'=0$.\\
+    		Or, $a'-aa'=-a\implies a'(1-a)=-a\implies a'=\frac{-a}{1-a}=\dfrac{a}{a-1}$ si $a\neq 1$.\\
+			Donc, tout $a\neq 1$ a un inverse pour $\star$ et $a^{-1}=\dfrac{a}{a-1}$.
+    	\end{correction}
+    	\item Résoudre en $x$ l'équation $2\star x=8$.\\
+    	\feuillePtKRo[34]{10}
+    	\begin{correction}
+    		$2\star x=8\implies 2+x-2x=8\implies x-2x=6\implies -x=6\implies x=-6$.
+    		Donc, la solution de l'équation est $x=-6$.
+    	\end{correction}
+    \end{arabe}
+\end{document}

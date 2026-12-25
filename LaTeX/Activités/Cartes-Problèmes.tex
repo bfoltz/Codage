@@ -1,0 +1,263 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/jeux.tex}
+
+\pagestyle{empty}
+\begin{document}
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Porte-monnaie}
+			Dans mon porte-monnaie, il n'y a que des pièces de 1 € et de 2 € et des billets de 5 € et 10 €.
+			
+			\medskip
+			Trouve comment faire 66 € en utilisant le moins de pièces possibles.
+		\end{carte}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Drapeaux}
+			Solène a un drapeau vide avec 3 rectangles :
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)rectangle(3,1.5);
+					\draw(1,0)rectangle(2,1.5);
+				\end{tikzpicture}
+			\end{center}
+			Elle veut le colorier avec 3 couleurs : rouge, bleu, vert.
+			
+			\medskip
+			Combien de drapeaux différents peut-elle colorier ?
+		\end{carte}
+	\end{minipage}
+	
+	\medskip
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{À la plage}
+			Voici ce qu'Océane a dessiné dans le sable :
+			\begin{center}
+				\begin{tikzpicture}[scale=0.5]
+					\draw(0,0)rectangle(3,2);
+					\draw(1,1)rectangle(4,3);
+					\draw(0,0)rectangle(1,1);
+					\draw(3,2)rectangle(4,3);
+					\draw(2,0)--(2,3);
+					\node at (0.5,0.5){10};
+					\node at (1.5,2.5){5};
+					\node at (3.5,1.5){7};
+				\end{tikzpicture}
+			\end{center}
+			Elle avait écrit un nombre de 1 à 10 par case. Mais le vent en a effacé quelque-uns.\\
+			Elle avait fait attention que les cases avec deux nombres qui se suivent ne se touchent jamais ni par un côté, ni par un sommet.
+			
+			Retrouvez la place de chaque nombre.
+		\end{carte}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Les bouquets}
+			Marius vient de cueillir 12 tulipes et 8 iris. Il veut faire des bouquets et les offrir à ses amis, mais Marius doit respecter trois consignes :
+			\begin{itemize}
+				\item Faire le plus de bouquets possibles. Il a beaucoup d'amis !
+				\item Faire des bouquets tous semblables. Il a des amis jaloux !
+				\item Distribuer toutes les fleurs.
+			\end{itemize}
+			
+			Combien de bouquets fera Marius ? Comment seront les bouquets ?
+		\end{carte}
+	\end{minipage}
+	
+	\medskip
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Le trésor}
+			Voici un mur de pierres :
+			\begin{center}
+				\begin{tabular}{|*{5}{c|}}
+					\hline
+					41&71&24&73&81\\
+					\hline
+					58&29&63&45&72\\
+					\hline
+					73&45&71&60&97\\
+					\hline
+					42&38&68&35&63\\
+					\hline
+					88&91&81&72&75\\
+					\hline
+				\end{tabular}
+			\end{center}
+			Le trésor est caché derrière une pierre. Cette pierre est entourée de pierres marquées de nombres plus grands que 59.\\
+			Où est le trésor.
+		\end{carte}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{L'étagère}
+			Quatre jeux (un robot, un camion, un puzzle, une marionnette) sont rangés sur des étagères :
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)--(0,2);\draw(1,0)--(1,2);
+					\draw(0,0.25)rectangle(1,0.75);\draw(0,1.25)rectangle(1,1.75);
+				\end{tikzpicture}
+			\end{center}
+			Le camion est tout en dessous.\\
+			Le puzzle n'est pas au-dessus du robot.\\
+			La marionnette est tout en haut.\\
+			Place les jeux au bon endroit.
+		\end{carte}
+	\end{minipage}
+	
+	\medskip
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Le chemin le plus court}
+			Roméo veut rejoindre son amie Juliette.\\
+			Il doit suivre les lignes du quadrillage et faire un parcours le plus court possible.
+			Trouve tous les chemins différents possibles.
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)rectangle(2,2);
+					\draw(1,0)--(1,2);\draw(0,1)--(2,1);
+					\draw[fill=white](0,2)circle(4pt)node[above left]{Roméo};
+					\draw[fill=white](2,0)circle(4pt)node[below right]{Juliette};
+				\end{tikzpicture}
+			\end{center}
+		\end{carte}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Le fermier}
+			Un fermier a des poules et des lapins.\\
+			
+			En regardant tous les animaux, il voit 5 têtes et 16 pattes.
+			
+			\bigskip
+			Combien le fermier a –t-il de lapins et de poules ?
+		\end{carte}
+	\end{minipage}
+	\newpage
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{L'escalier}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.75]
+					\foreach\i in {0,...,4}{
+						\draw(\i,0)rectangle(5,\i+1);
+					}
+				\end{tikzpicture}
+			\end{center}			
+			Combien faut-il de briques pour construire 2 étages de plus ?
+		\end{carte}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{}
+			Sur une table, il y a un livre ouvert.\\
+			Si j'ajoute le nombre indiquant le numéro de la page gauche avec celui qui indique le numéro de la page de droite, je trouve 25.\\
+			
+			\bigskip
+			 À quelles pages le livre est-il ouvert ?
+		\end{carte}
+	\end{minipage}
+	
+	\medskip
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{La brocante}
+			\begin{small}
+				À la brocante, Tintin, Haddock, Tournesol, Milou et les Dupondt ont réalisé chacun un achat différent : tableau, sculpture, livres, meuble, timbres.\\
+				Trouve ce que chacun a acheté en utilisant les indications suivantes :
+				\begin{itemize}
+					\item Tournesol a en horreur la peinture et la lecture.
+					\item Les timbres ont été choisis par deux personnes portant le même nom.
+					\item Ce n'est pas un homme qui s'est offert la sculpture.
+					\item Haddock n'a pas résisté à la vue du portrait de son ancêtre.
+				\end{itemize}
+			\end{small}
+		\end{carte}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Le Clown}
+			Pour se déguiser un clown dispose de :
+			\begin{itemize}
+				\item 3 chapeaux (un rouge, un jaune, un bleu).
+				\item 3 vestes (une rouge, une jaune, une bleue).
+				\item 3 pantalons (un rouge, un jaune, un bleu).
+			\end{itemize}
+			
+			\medskip
+			Trouve différents costumes pour ce clown.
+		\end{carte}
+	\end{minipage}
+	
+	\medskip
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Les poignées de main}
+			5 amis se rencontrent et se serrent la main.\\
+			
+			\bigskip
+			Combien de poignées de mains cela fait-il en tout ?
+		\end{carte}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Le chiffre 4}
+			Pour écrire la suite des nombres de 0 à 50, combien de fois utilise-t-on le chiffre 4 ?
+		\end{carte}
+	\end{minipage}
+	
+	
+	\medskip
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Le coffre fort}
+			Pour ouvrir un coffre fort, vous devez trouver les trois chiffres du code :\\
+			
+			\begin{tikzpicture}
+				\draw(0,0)rectangle(0.5,0.5)node[midway]{2};
+				\draw(0.75,0)rectangle(1.25,0.5)node[midway]{1};
+				\draw(1.5,0)rectangle(2,0.5)node[midway]{8};
+				\node[right] at (2.25,0.25){un seul chiffre correct – mal placé};
+				\draw(0,0.75)rectangle(0.5,1.25)node[midway]{7};
+				\draw(0.75,0.75)rectangle(1.25,1.25)node[midway]{4};
+				\draw(1.5,0.75)rectangle(2,1.25)node[midway]{5};
+				\node[right] at (2.25,1){un seul chiffre correct – bien placé};
+				\draw(0,1.5)rectangle(0.5,2)node[midway]{4};
+				\draw(0.75,1.5)rectangle(1.25,2)node[midway]{5};
+				\draw(1.5,1.5)rectangle(2,2)node[midway]{6};
+				\node[right] at (2.25,1.75){un seul chiffre correct – bien placé};
+				\draw(0,2.25)rectangle(0.5,2.75)node[midway]{6};
+				\draw(0.75,2.25)rectangle(1.25,2.75)node[midway]{1};
+				\draw(1.5,2.25)rectangle(2,2.75)node[midway]{2};
+				\node[right] at (2.25,2.5){un seul chiffre correct – mal placé};
+				\draw(0,3)rectangle(0.5,3.5)node[midway]{1};
+				\draw(0.75,3)rectangle(1.25,3.5)node[midway]{2};
+				\draw(1.5,3)rectangle(2,3.5)node[midway]{3};
+				\node[right] at (2.25,3.25){aucun chiffre correct};
+			\end{tikzpicture}
+		\end{carte}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{carte}[vert][6.4cm]{Le Petit Poucet}
+			Le Petit Poucet s'amuse avec ses cailloux.\\
+			Il pose les 36 cailloux sur les marches d'un escalier.
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)--(5,0);
+					\draw(0,0)--(0,0.5);\draw(0,0.5)--(1,0.5);
+					\draw(1,0.5)--(1,1);\draw(1,1)--(2,1);
+					\draw(2,1)--(2,1.5);\draw(2,1.5)--(3,1.5);
+					\draw(3,1.5)--(3,2);
+					\draw(0.5,0.65)circle(4pt);
+					\draw(1.35,1.15)circle(4pt);\draw(1.65,1.15)circle(4pt);
+					\draw(2.35,1.65)circle(4pt);\draw(2.65,1.65)circle(4pt);\draw(2.5,1.9)circle(4pt);
+					\node at (0.5,0.25){\small 1};
+					\node at (1.5,0.75){\small 2};
+					\node at (2.5,1.25){\small 3};
+				\end{tikzpicture}
+			\end{center}
+												
+			Sur quel numéro de marche, le Petit Poucet va-t-il poser son dernier caillou ?
+		\end{carte}
+	\end{minipage}
+\end{document}

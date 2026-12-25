@@ -1,0 +1,75 @@
+% =====================================================
+% Socle pour les diaporamas (Beamer)
+% =====================================================
+
+% -----------------------------------------------------
+% Ouverture plein écran
+% -----------------------------------------------------
+
+\hypersetup{pdfpagemode=FullScreen}
+
+% -----------------------------------------------------
+% Thème et apparence des diapositives
+% -----------------------------------------------------
+
+\usetheme[progressbar=frametitle,sectionpage=progressbar,subsectionpage=progressbar]{moloch}
+
+% Dimension de la diapositive
+\setbeamersize{text margin left=10mm,text margin right=5mm}
+
+% Couleurs des diapositives
+\definecolor{couleur1}{RGB}{0,0,255}						   % couleur1
+\definecolor{couleur2}{RGB}{76,138,225}					   % couleur1 clair
+\definecolor{couleur3}{RGB}{225,180,76}					   % Orange
+\setbeamercolor{palette primary}{bg=couleur2,fg=white}			% Bandeau
+\setbeamercolor{frametitle}{bg=couleur2,fg=white}
+\setbeamercolor{background canvas}{bg=white}					% Fond
+\setbeamercolor{titlelike}{fg=couleur1}							% Titre
+\setbeamercolor{structure}{fg=couleur1}							% Structure
+\setbeamercolor{title separator}{fg=couleur3}					% Ligne séparatrice du titre
+\setbeamercolor{progress bar in section page}{fg=couleur3}		% Ligne séparatrice des sections
+
+% Barres de progression du bandeau
+\usepackage{totcount}
+\setbeamercolor{progress bar}{fg=couleur3,bg=white}
+\makeatletter
+	\setlength{\moloch@titleseparator@linewidth}{3pt}
+	\setlength{\moloch@progressinheadfoot@linewidth}{3pt}		
+	\setlength{\moloch@progressonsectionpage@linewidth}{3pt}
+	\setbeamertemplate{progress bar in section page}{
+		\setlength{\moloch@progressonsectionpage}{\textwidth}
+		\begin{tikzpicture}
+			\fill[bg](0,0)rectangle(\textwidth,\moloch@progressonsectionpage@linewidth);
+			\fill[fg](0,0)rectangle(\moloch@progressonsectionpage,\moloch@progressonsectionpage@linewidth);
+		\end{tikzpicture}%
+	}
+\makeatother
+\newcounter{totalsection}
+\regtotcounter{totalsection}
+\AtBeginDocument{%
+	\pretocmd{\section}{\refstepcounter{totalsection}}{}{}%
+}
+
+% -----------------------------------------------------
+% Table des matières
+% -----------------------------------------------------
+	
+% Section dans le sommaire ---
+\setbeamertemplate{section in toc}{%
+	\leavevmode
+	\hspace*{0em}\sphere{\inserttocsectionnumber}\hspace{0.7em}%
+	\usebeamercolor[fg]{structure}\inserttocsection\par
+}
+% Sous-section dans le sommaire ---
+\setbeamertemplate{subsection in toc}{%
+	\leavevmode
+	\hspace*{2.5em}\color{couleur1}\inserttocsubsectionnumber.\hspace{0.7em}%
+	\usebeamercolor[fg]{structure}\inserttocsubsection\par
+}
+
+% -----------------------------------------------------
+% Suppression de l'environnement definition de beamer
+% -----------------------------------------------------
+
+\let\definition\undefined
+\let\enddefinition\undefined

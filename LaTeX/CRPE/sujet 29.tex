@@ -1,0 +1,38 @@
+\begin{exercice}
+    On considère le programme Scratch suivant :
+    \begin{center}
+        \begin{scratch}
+            \blockinit{quand \greenflag est cliqué}
+            \blockvariable{mettre \selectmenu{x} à \ovalnum{1}}
+            \blockvariable{mettre \selectmenu{S} à \ovalnum{0}}
+            \blockrepeat{répéter \ovalnum{5} fois}{
+                \blockvariable{mettre \selectmenu{S} à \ovalnum{S+x}}
+                \blockvariable{mettre \selectmenu{x} à \ovalnum{2x+1}}
+            }
+            \blocklook{dire \ovalvariable{S} pendant \ovalnum{3} secondes}
+        \end{scratch}
+    \end{center}
+    \begin{questions}
+        \item\textbf{Exécuter le programme}
+        \begin{questions}
+            \item Compléter un tableau donnant les valeurs successives de $x$ et de $S$ à chaque itération.
+            \item Quelle valeur finale est affichée par le programme ?
+        \end{questions}
+        \item\textbf{Interprétation mathématique}
+        \begin{questions}
+            \item Exprimer la valeur de $x$ après la n-ième itération.
+            \item Identifier la suite définie par la variable $x$ et préciser sa nature.
+        \end{questions}
+        \item\textbf{Expression de la somme}
+        \begin{questions}
+            \item Exprimer $S$ en fonction des termes de la suite précédente.
+            \item Déterminer une expression explicite de $S$ après 5 itérations.
+        \end{questions}
+        \item\textbf{Modification du programme}\\
+        On modifie le programme en remplaçant l'instruction \enquote{Répéter 5 fois} par \enquote{Répéter $n$ fois}, où $n$ est un entier naturel strictement positif.
+        \begin{questions}
+            \item Donner l'expression de $S$ en fonction de $n$.
+            \item Étudier le comportement de $S$ lorsque $n$ devient grand.
+        \end{questions}
+    \end{questions}
+\end{exercice}

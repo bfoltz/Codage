@@ -1,0 +1,404 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[Cours]{Proportionnalité}[Master 2]
+	\section{Définiton}
+	\begin{definition}
+		Deux suites de $n$ nombres réels \nuplet{a_1 a_2 \dots{} a_n} et \nuplet{b_1 b_2 \dots{} b_n} sont \textbf{proportionnelles} si tout nombre de l'une est obtenu en multipliant tout nombre de même rang de l'autre par un nombre constant appelé \textbf{coefficient de proportionnalité}.
+	\end{definition}
+	\begin{exemple}
+		Soient les deux suites (0 ; 1 ; 3 ; 5 ; 8 ; 10) et (0 ; 2,5 ; 7,5 ; 12,5 ; 20 ; 25).\\
+		Ces deux suites de nombres sont proportionnelles car chaque terme de la deuxième suite est obtenu par le produit du terme de même rang de la première suite par un coefficient de proportionnalité qui est égal à 2,5.\\
+		Ceci peut être représenté dans un tableau :
+		\begin{center}
+			\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=\w,minimum height=\h](c11){0};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){1};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){3};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c13](c14){5};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c14](c15){8};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c15](c16){10};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c11](c21){0};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){2,5};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){7,5};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c14](c24){12,5};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c15](c25){20};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c16](c26){25};
+				\draw[pointeF](c16.east)..controls+(10mm,0) and +(10mm,0)..node[midway,draw,circle,fill=blue!10]{$\times 2,5$}(c26.east);
+			\end{tikzpicture}
+		\end{center}
+	\end{exemple}
+	\section{Propriétés de la proportionnalité}
+	\subsection{Linéarité additive}
+	\begin{theoreme}
+		Si les deux suites de nombres $(a~;~b)$ et $(a'~;~b')$ sont proportionnelles alors les nombres $a+b$ et $a'+b'$ sont dans le même rapport de proportionnalité.
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c}}
+				$a$  & $b$  & $a+b$ \\
+				$a'$ & $b'$ & $a'+b'$
+			\end{tblr}
+		\end{center}
+	\end{theoreme}
+	\begin{exemple}
+		\begin{center}
+			\vspace*{-5mm}\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=\w,minimum height=\h](c11){2};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){5};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){7};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c11](c21){6};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){15};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){21};
+				\draw(c11.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10](plus1){+}(c12.north);
+				\draw[pointeF](plus1.east)..controls+(5mm,0) and +(0,5mm)..(c13.north);
+				\draw(c21.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10](plus2){+}(c22.south);
+				\draw[pointeF](plus2.east)..controls+(5mm,0) and +(0,-5mm)..(c23.south);
+			\end{tikzpicture}
+		\end{center}
+	\end{exemple}
+	\subsection{Linéarité multiplicative}
+	\begin{theoreme}
+		Soit $k$ un nombre.\\
+		Si les deux nombres $a$ et $a'$ sont proportionnels alors les nombres $ka$ et $ka'$ sont dans le même rapport de proportionnalité.
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c}}
+				$a$  & $ka$ \\
+				$a'$ & $ka'$
+			\end{tblr}
+		\end{center}
+	\end{theoreme}
+	\begin{exemple}
+		\begin{center}
+			\vspace*{-5mm}\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=\w,minimum height=\h](c11){6};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){12};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){4};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c11](c21){-18};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){-36};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){-12};
+				\draw[pointeF](c11.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10]{$\times 2$}(c12.north);
+				\draw[pointeF](c12.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10]{$\div 3$}(c13.north);
+				\draw[pointeF](c21.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10]{$\times 2$}(c22.south);
+				\draw[pointeF](c22.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10]{$\div 3$}(c23.south);
+			\end{tikzpicture}
+		\end{center}
+	\end{exemple}
+	\subsection{Rapports égaux}
+	\begin{theoreme}
+		Dans le cas de deux suites proportionnelles, les rapports obtenus en calculant le quotient d'un nombre de la deuxième suite par le nombre de même rang de la première suite sont tous égaux au coefficient de proportionnalité.
+	\end{theoreme}
+	\begin{exemple}
+		\begin{center}
+			\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=\w,minimum height=\h](c11){2};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){9};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){7};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c13](c14){15};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c11](c21){1,6};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){7,2};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){5,6};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c14](c24){12};
+				\draw[pointeF](c14.east)..controls+(10mm,0) and +(10mm,0)..node[midway,draw,circle,fill=blue!10]{$\times 0,8$}(c24.east);
+			\end{tikzpicture}
+		\end{center}
+		On obtient $\dfrac{1,6}{2}=\dfrac{7,2}{9}=\dfrac{5,6}{7}=\dfrac{12}{15}=0,8$
+	\end{exemple}
+	\begin{attention}
+		Il suffit qu'un quotient ne soit pas égal aux autres pour qu'il y ait \textbf{non-proportionnalité}.
+	\end{attention}
+	\begin{exemple}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c,10mm}}
+				3	& 	 7 & 4 & 12\\
+				4,5 & 10,5 & 6 & 15
+			\end{tblr}
+		\end{center}
+		Dans ce tableau, les deux suites ne sont pas proportionnelles car $\dfrac{4,5}{3}=\dfrac{10,5}{7}=\dfrac{6}{4}=1,5$ mais $\dfrac{15}{12}=1,25$
+	\end{exemple}
+	\subsection{Produit en croix}
+	\begin{theoreme}
+		Dans un tableau de proportionnalité, les produits \enquote{en diagonale} (ou produits en croix) sont deux à deux égaux.\\
+		Dans le tableau suivant, l'égalité des produits en croix donne $a\times b'=a'\times b$.
+		\begin{center}
+			\vspace*{-2mm}\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=\w,minimum height=\h](c11){a};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){b};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c11](c21){a'};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){b'};
+				\draw[pointeF,thick,rounded corners=8pt]([xshift=2mm,yshift=-5mm]c21.north)--([xshift=-2mm,yshift=5mm]c12.south)--([xshift=2mm,yshift=5mm]c11.south)--([xshift=-2mm,yshift=5mm]c22.south);
+			\end{tikzpicture}
+		\end{center}
+	\end{theoreme}
+	\subsection{Déterminer une quatrième proportionnelle}
+	Nous allons voir différentes techniques de résolutions à partir du problème suivant :
+	\begin{activite*}
+		Dix objets identiques coûtent 22 euros. Combien coûtent quinze de ces objets ?
+	\end{activite*}
+	\begin{enumerate}[label=\bf Technique~\arabic*~:,leftmargin=25mm]
+		\item\textbf{Par passage à l'unité}\\
+		Cette technique consiste à chercher le prix d'une unité, puis de multiplier par le nombre d'objets recherché.\\
+		Dix objets identiques coûtent 22 euros, donc un objet coûte $\dfrac{22}{10}=2,2$ euros.\\
+		Ainsi quinze objets coûtent $15\times 2,2=33$ euros.
+		\begin{center}
+			\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=40mm,minimum height=\h](c11){Nombres d'objets};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){10};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){1};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c13](c14){15};
+				\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){22};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){2,2};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c14](c24){33};
+				\draw[pointeF](c12.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10]{$\div 10$}(c13.north);
+				\draw[pointeF](c13.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10]{$\times 15$}(c14.north);
+				\draw[pointeF](c22.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10]{$\div 10$}(c23.south);
+				\draw[pointeF](c23.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10]{$\times 15$}(c24.south);
+			\end{tikzpicture}
+		\end{center}
+		\item\textbf{En utilisant le coefficient de proportionnalité}\\
+		On cherche par quel nombre on multiplie 10 pour obtenir 22 : c'est le nombre $\dfrac{22}{10}=2,2$.\\
+		Ainsi quinze objets coûtent $15\times 2,2=33$ euros.
+		\begin{center}
+			\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=40mm,minimum height=\h](c11){Nombres d'objets};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){10};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){15};
+				\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){22};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){33};
+				\draw[pointeF](c13.east)..controls+(10mm,0) and +(10mm,0)..node[midway,draw,circle,fill=blue!10]{$\times 2,2$}(c23.east);
+			\end{tikzpicture}
+		\end{center}
+		\item\textbf{En utilisant la linéarité multiplicative}\\
+		On cherche par quel nombre il faut multiplier 10 pour obtenir 15 : c'est le nombre $\dfrac{15}{10}=1,5$.\\
+		Ainsi quinze objets coûtent $22\times 1,5=33$ euros.
+		\begin{center}
+			\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=40mm,minimum height=\h](c11){Nombres d'objets};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){10};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){15};
+				\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){22};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){33};
+				\draw[pointeF](c12.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10]{\small $\times 1,5$}(c13.north);
+				\draw[pointeF](c22.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10]{\small $\times 1,5$}(c23.south);
+			\end{tikzpicture}
+		\end{center}
+		\newpage
+		\item\textbf{En utilisant la linéarité multiplicative et additive}
+		\begin{center}
+			\begin{tikzpicture}
+			    \def\w{15mm}   % largeur colonnes
+			    \def\h{10mm}   % hauteur lignes
+			    \node[draw,minimum width=40mm,minimum height=\h](c11){Nombres d'objets};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){10};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){5};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c13](c14){15};
+				\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){22};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){11};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c14](c24){33};
+				\node[draw,circle,fill=blue!10,minimum size=9mm,inner sep=1pt,above=17mm of c12](op1) at (c12.east){+};
+    			\node[draw,circle,fill=blue!10,minimum size=9mm,inner sep=1pt,above=6mm of c12](op2) at (c12.east){$\div 2$};
+    			\node[draw,circle,fill=blue!10,minimum size=9mm,inner sep=1pt,below=6mm of c12](op3) at (c22.east){$\div 2$};
+    			\node[draw,circle,fill=blue!10,minimum size=9mm,inner sep=1pt,below=17mm of c22](op4) at (c22.east){+};
+    			\draw([xshift=-4mm]c12.north)..controls+(0,4mm) and +(0,4mm)..(op1.west);
+				\draw(op1.east)..controls+(0,4mm) and +(0,4mm)..([xshift=4mm]c13.north);
+				\draw[pointeF]([xshift=-1mm,yshift=2mm]op1.east)..controls+(4mm,0) and +(0,4mm)..(c14.north);
+				\draw(c12.north)..controls+(0,2mm) and +(0,2mm)..(op2.west);
+				\draw[pointeF](op2.east)..controls+(0,2mm) and +(0,2mm)..(c13.north);
+				\draw(c22.south)..controls+(0,-2mm) and +(0,-2mm)..(op3.west);
+				\draw[pointeF](op3.east)..controls+(0,-2mm) and +(0,-2mm)..(c23.south);
+				\draw([xshift=-4mm]c22.south)..controls+(0,-4mm) and +(0,-4mm)..(op4.west);
+				\draw(op4.east)..controls+(0,-4mm) and +(0,-4mm)..([xshift=4mm]c23.south);
+				\draw[pointeF]([xshift=-1mm,yshift=-2mm]op4.east)..controls+(5mm,0) and +(0,-5mm)..(c24.south);
+			\end{tikzpicture}
+		\end{center}
+		\item\textbf{En utilisant les produits en croix}
+		En posant $P$ le prix de quinze objets, on obtient l'égalité des produits en croix : $P\times 10=15\times 22$ ce qui donne $P=\dfrac{15\times 22}{10}=\dfrac{330}{10}=33$ euros.
+		\begin{center}
+			\vspace*{-2mm}\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=40mm,minimum height=\h](c11){Nombres d'objets};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){10};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){15};
+				\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){22};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){$P$};
+				\draw[pointeF,thick,rounded corners=8pt]([xshift=2mm,yshift=-5mm]c22.north)--([xshift=-2mm,yshift=5mm]c13.south)--([xshift=2mm,yshift=5mm]c12.south)--([xshift=-2mm,yshift=5mm]c23.south);
+			\end{tikzpicture}
+		\end{center}
+		\begin{remarque}
+			On appelle \enquote{règle de trois} la méthode qui consiste à poser ce calcul en une opération :
+			$$P=\dfrac{15\times 22}{10}$$
+		\end{remarque}
+	\end{enumerate}
+	\section{Applications de la proportionnalité}
+	\subsection{Échelles}
+	Lorsqu'on réalise un plan à l'échelle (carte ou dessin), il y a proportionnalité entre les distances réelles et celles sur le plan.
+	\begin{definition}
+		L'\textbf{échelle} est le coefficient de proportionnalité entre les distances réelles et les distances reproduites.
+		$$\text{Échelle}=\dfrac{\text{ditance reproduite}}{\text{distance réelle}}$$
+	\end{definition}
+	\begin{attention}
+		Les distances doivent être exprimées dans la même unité.
+	\end{attention}
+	\begin{exemple}
+		\begin{center}
+			\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=60mm,minimum height=\h](c11){Distance réelle (en cm)};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){150};
+				\node[draw,minimum width=60mm,minimum height=\h,below=0pt of c11](c21){Distance sur le plan (en cm)};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){3};
+				\draw[pointeF](c12.east)..controls+(10mm,0) and +(10mm,0)..node[right]{$\times$ échelle}(c22.east);
+			\end{tikzpicture}
+		\end{center}
+		L'échelle du plan est $\dfrac{3}{150}=\dfrac{1}{50}$. (\textit{On simplifie toujours la fraction pour obtenir 1 au numérateur})
+	\end{exemple}
+	\begin{remarque}
+		\begin{itemize}
+			\item L'échelle d'un plan s'exprime sous la forme d'une fraction dont le numérateur est 1.
+			\item Une échelle est le quotient de deux distances dans la même unité, elle n'a donc pas d'unité.
+		\end{itemize}
+	\end{remarque}
+	\subsection{Vitesse}
+	\subsubsection{Vitesse, distance et durée}
+	\begin{definition}
+		La vitesse moyenne $v$ d'un mobile est le quotient de la distance $d$ par la durée $t$ du parcours.
+		$$v=\dfrac{d}{t}$$
+	\end{definition}
+	\begin{remarque}
+		\begin{itemize}
+			\item Si on connait la distance et la vitesse, on calcule la durée du parcours :
+			$$t=\dfrac{d}{v}$$
+			\item Si on connait la durée et la vitesse, on calcule la distance du parcours : 
+			$$d=v\times t$$
+		\end{itemize}
+	\end{remarque}
+	\begin{exemple}
+		\begin{itemize}
+			\item Un automobiliste effectue un trajet de 450 km en 6 h.\\
+			Sa vitesse moyenne est de $v=\dfrac{450}{6}=\np[km/h]{75}$.\\
+			\item Un chauffeur routier roule pendant 8 heures à la vitesse moyenne de 58 km/h.\\
+			Ce routier a parcouru une distance $d=58\times 8=\np[km]{464}$.\\
+			\item Un joggeur court \np[m]{4800} à la vitesse de 8 km/h.\\
+			Il a couru pendant une durée $t=\dfrac{4,8}{8}=0,6$ h soit 36 min.
+		\end{itemize}
+	\end{exemple}
+	\subsubsection{Unité de temps : heures/minutes/secondes et heure décimale}
+	Dans les formules précédentes, on utilise l'heure décimale.\\
+	Il est donc souvent utilise de faire une conversion heures/minutes/secondes en heure décimale avant de faire les calculs de vitesse.\\
+	
+	On sait que \textbf{1 heure = 60 minutes = 60$\times$60 secondes = \np{3600} secondes}.
+	\begin{methode}
+		On va convertir 2 h 15 min 18 s en heure décimale :\\
+		
+		D'une part, 15 min = $\dfrac{15}{60}$ h = 0,25 h.\\
+		D'autre part, 18 s = $\dfrac{18}{3600}$ h = 0,005 h.\\
+		Donc, on obtient 2 h 15 min 18 s = 2 + 0,25 + 0,005 h = 2,255 h (\textbf{c'est l'heure décimale}).
+	\end{methode}
+	\begin{remarque}
+		Pour effectuer des conversions rapides, il est souvent utile de manipuler les heures décimales sous forme de fractions en connaissant le tableau de correspondances suivant :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c}}
+				Minutes 		 & 30 & 20 & 15 & 12 & 10 & 6 & 5 & 4 & 3 & 2 & 1\\
+				Fraction d'heure & $\frac{1}{2}$ & $\frac{1}{3}$ & $\frac{1}{4}$ & $\frac{1}{5}$ & $\frac{1}{6}$ & $\frac{1}{10}$ & $\frac{1}{12}$ & $\frac{1}{15}$ & $\frac{1}{20}$ & $\frac{1}{30}$ & $\frac{1}{60}$\\
+			\end{tblr}
+		\end{center}
+	\end{remarque}
+	\begin{exemple}
+		\begin{itemize}
+			\item Un cycliste parcourt 12 km en 45 min.\\
+			La durée de parcours de 45 min peut s'exprimer comme $\dfrac{3}{4}$ h.\\
+			Sa vitesse moyenne est donc $v=\dfrac{12}{\dfrac{3}{4}}=12\times\dfrac{4}{3}=\np[km/h]{16}$.
+			\item Sur l'autoroute, un motard roule à une vitesse moyenne de 150 km/h pendant 1 h 24 min.\\
+			Or $\np[min]{24}=2\times\np[min]{12}=2\times\dfrac{1}{5}\text{ h }=\dfrac{2}{5}\text{ h}$, donc 1 h 24 min = $1+\dfrac{2}{5}$ h = $\dfrac{7}{5}$ h.\\
+			Le motard a donc parcouru une distance $d=150\times\dfrac{7}{5}=30\times 7=\np[km]{210}$.
+		\end{itemize}
+	\end{exemple}
+	\subsubsection{Unités de vitesse : km/h et m/s}
+	Pour passer d'une vitesse exprimée en km/h à une vitesse exprimée en m/s et inversement, on utilise le fait que $\np[km]{1}=\np[m]{1000}$ et que $\np[h]{1}=\np[s]{3600}$.
+	\begin{methode}
+		Un automobiliste roulant à 72 km/h parcourt en fait 72 km en 1 h, soit \np{72000} m en \np{3600} s.\\
+		Ainsi, sa vitesse moyenne est de $\dfrac{\np{72000}}{\np{3600}}=\np[m/s]{20}$.
+	\end{methode}
+	\begin{remarque}
+		De manière générale, on pourra utiliser le tableau de proportionnalité suivant :
+		\begin{center}
+			\begin{tikzpicture}
+				\def\w{15mm}   % largeur colonnes
+				\def\h{10mm}   % hauteur lignes
+				\node[draw,minimum width=50mm,minimum height=\h](c11){Vitesse (en m/s)};
+				\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){\np{1000}};
+				\node[draw,minimum width=50mm,minimum height=\h,below=0pt of c11](c21){Vitesse (en km/h)};
+				\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){\np{3600}};
+				\draw[pointeF](c12.east)..controls+(10mm,0) and +(10mm,0)..node[right]{$\times\dfrac{\np{3600}}{\np{1000}}=3,6$}(c22.east);
+			\end{tikzpicture}
+		\end{center}
+	\end{remarque}
+	\subsection{Pourcentages}
+	\subsubsection{Calculer une proportion en pourcentage}
+	\begin{exemple}
+		Dans une classe, il y a 18 filles et 12 garçons.\\
+		La proportion de filles dans cette classe peut se calculer à l'aide d'une situation de proportionnalité en se posant la question suivante : \enquote{S'il y avait 100 élèves dans cette classe, combien y aurait-il de filles ?}.\\
+		Dans un tableau de proportionnalité, on a :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c}}
+				Nombre de filles & 18 & x\\
+				Nombre d'élèves  & 30 & 100\\
+			\end{tblr}
+		\end{center}
+		La proportion de filles en pourcentage dans cette classe est de $\dfrac{18\times 100}{30}=\dfrac{18\times 10}{3}=\dfrac{3\times 6\times 10}{3}=60\,\%$.
+	\end{exemple}
+	On généralise cette situation qui consiste à calculer la proportion en pourcentage d'une quantité par rapport à une autre par la propriété suivante :\\
+	\begin{theoreme}
+		Soient $x$ et $y$ deux nombres.\\
+		Calculer la proportion, en pourcentage, de $x$ par rapport à $y$, c'est calculer $\dfrac{x}{y}\times 100$.
+	\end{theoreme}
+	\subsubsection{Appliquer un taux de pourcentage}
+	\begin{exemple}
+		Sur un emballage de yaourt, on peut lire 15 \% de fruits.\\
+		Cela signifie que la masse de fruits est proportionnelle à la masse de yaourt et que dans 100 grammes de yaourt, il y a 15 grammes de fruits.\\
+		On cherche à savoir quelle est la masse de fruits dans un yaourt de 120 grammes.\\
+		Dans un tableau de proportionnalité, on a :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c}}
+				Masse de fruits (en g) & 15 & x\\
+				Masse du yaourt (en g) & 100 & 120\\
+			\end{tblr}
+		\end{center}
+		La masse de fruits dans un yaourt est de $\dfrac{15\times 120}{100}=\dfrac{12\times 15}{10}=\dfrac{2\times 6\times 3\times 5}{10}=\np[g]{18}$.
+	\end{exemple}
+	On généralise cette situation qui consiste à appliquer un pourcentage à une quantité par la propriété suivante :\\
+	\begin{theoreme}
+		Soit $t$ un nombre.\\
+		Prendre $t$ \% d'une quantité, c'est multiplier cette quantité par $\dfrac{t}{100}$.
+	\end{theoreme}
+\end{document}

@@ -1,0 +1,78 @@
+% =====================================================
+% Pagination
+% =====================================================
+
+\usepackage{fancyhdr}
+\usepackage{zref-lastpage}
+
+\makeatletter
+    \newcommand{\TotalPages}{%
+        \zref@extractdefault{LastPage}{abspage}{??}%
+    }
+    \newcommand{\TotalPagesPartie}{%
+        \ifnum\zref@extractdefault{StartPartie}{abspage}{0}>0
+            \number\numexpr\zref@extractdefault{EndPartie}{abspage}{0}-\zref@extractdefault{StartPartie}{abspage}{0}+1\relax
+        \else
+            ??
+        \fi
+    }
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhfoffset[L,R]{0pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage/\TotalPages}
+
+% -----------------------------------------------------
+% Pagination relative d'une partie d'un document
+% -----------------------------------------------------
+
+\newenvironment{sousdocument}{%
+    \clearpage
+    \zlabel{StartPartie}%
+    \pagenumbering{gobble}%
+    \pagenumbering{arabic}%
+    \fancyfoot[C]{\thepage/\TotalPagesPartie}%
+}{%
+    \zlabel{EndPartie}%
+    \clearpage
+}
+
+% -----------------------------------------------------
+% Saut de page conditionnel
+% -----------------------------------------------------
+
+\newif\ifcorrection
+\correctionfalse
+\newcommand{\saut}{\correctiontrue}
+\newcommand{\nosaut}{\correctionfalse}
+
+\newcommand{\sautpage}{%
+    \ifcorrection\else\newpage\fi
+}
+
+% -----------------------------------------------------
+% Filigrane
+% -----------------------------------------------------
+
+\usepackage{eso-pic}
+% Définition du texte du filigrane
+\newcommand{\watermarktext}{}
+\newcommand{\filigrane}[1]{%
+    \renewcommand{\watermarktext}{#1}%
+}
+% Booléen pour activer/désactiver le filigrane
+\newif\ifwatermark
+\watermarkfalse
+\newcommand{\fond}{\watermarktrue}
+\newcommand{\nofond}{\watermarkfalse}
+% Ajout du filigrane en arrière-plan de chaque page
+\AddToShipoutPictureBG{%
+    \ifwatermark
+        \begin{tikzpicture}[remember picture,overlay]
+            \node[rotate=50,scale=6,text opacity=0.1] at (current page.center){\watermarktext};
+        \end{tikzpicture}
+    \fi
+}

@@ -1,0 +1,22 @@
+\begin{exercice}
+    Lire ce script Scratch associé à un lutin :
+    \begin{center}
+        \begin{scratch}[scale=0.9]
+            \blockinit{quand ce sprite est cliqué}
+            \blockvariable{mettre \selectmenu{Z} à \ovalnum{1}}
+            \blockmove{demander \ovalnum{Donne-moi un nombre entier} et attendre}
+            \blockrepeat{répéter \ovalsensing{réponse} fois}{
+                \blockif{si \booloperator{\ovaloperator{\ovalsensing{réponse} modulo \ovalvariable{Z}}=\ovalnum{0}} alors}{
+                    \blocklook{dire \ovaloperator{regrouper\ovaloperator{regrouper \ovalsensing{réponse} et \ovalnum{ est un multiple de }} et \ovalvariable{Z}} pendant \ovalnum{0.5} secondes}
+                }
+                \blockvariable{ajouter \ovalnum{1} à \selectmenu{Z}}
+            }
+        \end{scratch}
+    \end{center}
+    Cette brique \begin{scratch}\blockcontrol{\ovaloperator{\ovalnum{a} modulo \ovalnum{b}}}\end{scratch} donne le reste de la division euclidienne du nombre a par le nombre b.
+    \begin{questions}
+        \item Quelle action initiale permet de déclencher ce script ?
+        \item Combien ce script comporte-t-il de variables ?
+        \item Si le nombre saisi est 21, que dit précisément le lutin ?
+    \end{questions}
+\end{exercice}

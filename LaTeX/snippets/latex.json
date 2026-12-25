@@ -1,0 +1,195 @@
+{
+  "Document article minimal": {
+    "prefix": "doc_mini",
+    "body": [
+      "\\documentclass[a4paper,10pt]{article}",
+      "",
+      "\t\\input{D:/Codage/LaTeX/commun/base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/pagination.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/structure.tex}",
+      "",
+      "\\begin{document}",
+      "\t$0",
+      "\\end{document}"
+    ],
+    "description": "Article standard minimal"
+  },
+
+  "Document article mathématiques": {
+    "prefix": "doc_maths",
+    "body": [
+      "\\documentclass[a4paper,10pt]{article}",
+      "",
+      "\t\\input{D:/Codage/LaTeX/commun/base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/pagination.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/structure.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/exercices.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}",
+      "",
+      "\\begin{document}",
+      "\t$0",
+      "\\end{document}"
+    ],
+    "description": "Article standard mathématiques"
+  },
+
+  "Document article complet": {
+    "prefix": "doc_complet",
+    "body": [
+      "\\documentclass[a4paper,10pt]{article}",
+      "",
+      "\t\\input{D:/Codage/LaTeX/commun/base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/pagination.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/structure.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/exercices.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/enseignement/jeux.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/enseignement/python.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}",
+      "",
+      "\\begin{document}",
+      "\t$0",
+      "\\end{document}"
+    ],
+    "description": "Article standard complet"
+  },
+
+  "Article IREM standard": {
+    "prefix": "doc_irem",
+    "body": [
+      "\\documentclass[a4paper,10pt]{article}",
+      "",
+      "\t\\input{D:/Codage/LaTeX/commun/base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/pagination.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/structure.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/personnalisation/IREM.tex}",
+      "\t\\input{${1:2026}.tex}",
+      "",
+      "\\begin{document}",
+      "\t$0",
+      "\\end{document}"
+    ],
+    "description": "Article IREM standard"
+  },
+
+  "Article UPEC standard": {
+    "prefix": "doc_upec",
+    "body": [
+      "\\documentclass[a4paper,10pt]{article}",
+      "",
+      "\t\\input{D:/Codage/LaTeX/commun/base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/pagination.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/structure.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/personnalisation/UPEC.tex}",
+      "",
+      "\\begin{document}",
+      "\t$0",
+      "\\end{document}"
+    ],
+    "description": "Article UPEC standard"
+  },
+
+  "Article USPN standard": {
+    "prefix": "doc_uspn",
+    "body": [
+      "\\documentclass[a4paper,10pt]{article}",
+      "",
+      "\t\\input{D:/Codage/LaTeX/commun/base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/pagination.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/structure.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/personnalisation/USPN.tex}",
+      "",
+      "\\begin{document}",
+      "\t$0",
+      "\\end{document}"
+    ],
+    "description": "Article USPN standard"
+  },
+
+  "Article MathAlea standard": {
+    "prefix": "doc_mathalea",
+    "body": [
+      "\\documentclass[a4paper,10pt]{article}",
+      "",
+      "\t\\input{D:/Codage/LaTeX/commun/base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/pagination.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/structure.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/personnalisation/MathAlea.tex}",
+      "",
+      "\\begin{document}",
+      "\t$0",
+      "\\end{document}"
+    ],
+    "description": "Article MathALÉA standard"
+  },
+
+  "Article APMEP standard": {
+    "prefix": "doc_apmep",
+    "body": [
+      "\\documentclass[a4paper,10pt]{article}",
+      "",
+      "\t\\input{D:/Codage/LaTeX/commun/base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/pagination.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/article/structure.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/personnalisation/APMEP.tex}",
+      "",
+      "\t\\begin{document}",
+      "\t$0",
+      "\t\\end{document}"
+    ],
+    "description": "Article APMEP standard"
+  },
+
+  "Diaporama standard": {
+    "prefix": "diaporama",
+    "body": [
+      "\\documentclass[10pt]{beamer}",
+      "",
+      "\t\\input{D:/Codage/LaTeX/commun/base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/beamer/beamer-base.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/beamer/beamer-special.tex}",
+      "\t\\input{D:/Codage/LaTeX/commun/beamer/beamer-metadata.tex}",
+      "",
+      "\\title{Titre}",
+      "",
+      "\\begin{document}",
+      "\t\\maketitle",
+      "\t\\begin{frame}{Plan}",
+      "\t\t\\tableofcontents",
+      "\t\\end{frame}",
+      "\t\\begin{frame}{}",
+      "\t\t$0",
+      "\t\\end{frame}",
+      "\\end{document}"
+    ],
+    "description": "Diaporama standard"
+  },
+
+  "Environnement avec pagination propre": {
+    "prefix": "sousdocument",
+    "body": [
+      "\\begin{sousdocument}",
+      "\t$0",
+      "\\end{sousdocument}"
+    ],
+    "description": "Bloc avec pagination locale"
+  },
+
+  "Environnement Tableur Excel": {
+    "prefix": "TableurExcel",
+    "body": [
+      "\\begin{tblr}{hlines,vlines,colspec={Q[c,5mm]Q[c,50mm]*{2}{Q[c,15mm]}},column{1}={bg=gris!40, font=\\bfseries},row{1}={bg=gris!40, font=\\bfseries},row{2-Z}={valign=m}}",
+      "\t\\raggedleft\\Excel & A & B & C\\\\",
+      "\t$0",
+      "\\end{tblr}"
+    ],
+    "description": "Simulation d'un tableur Excel"
+  }
+}

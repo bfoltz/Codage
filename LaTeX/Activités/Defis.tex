@@ -1,0 +1,787 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/jeux.tex}
+
+% -----------------------------------------------------
+% Comptage des défis
+% -----------------------------------------------------
+
+\newcounter{nombredefi}
+\newcommand{\IncDefi}{\stepcounter{nombredefi}}
+\newcommand{\AffDefi}{Défi~\arabic{nombredefi}}
+
+\begin{document}
+	\pagestyle{empty}
+	\begin{center}
+		\begin{Huge}
+			Jeux mathématiques
+		\end{Huge}
+		\vfill
+		\includegraphics[scale=0.4]{img.jpg}
+		\vfill
+		\begin{LARGE}
+			École élémentaire
+		\end{LARGE}
+	\end{center}
+	\newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Shikaku}[]
+	\section*{Règles du jeu}
+	Le but du jeu est de diviser une grille en plusieurs rectangles, certains d'entre eux peuvent être des carrés.\\
+	Deux rectangles ne peuvent pas se chevaucher.\\
+	La grille doit être entièrement recouverte par les rectangles.\\
+	Des nombres apparaissent sur la grille : chaque rectangle doit en contenir un et un seul et il indique l'aire du rectangle qui le contient.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Shikaku[Creation,Graine=12]{}&\Shikaku[Creation,Graine=12,Solution]{}
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Shikaku[Creation,Graine=26]{}
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \Shikaku[Creation,Graine=26,Solution]{}
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : MidPoint}[]
+	\section*{Règles du jeu}
+	Tu joues seul.\\
+	Il faut tracer des lignes traversant les cellules pour former une boucle.\\
+	La boucle peut passer par le centre des cellules horizontalement ou verticalement.\\
+	La boucle ne se croise jamais, ne se ramifie jamais et ne traverse jamais deux fois la même cellule.\\La boucle doit traverser tous les cercles noirs.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\scalebox{0.6}{\MidPoint[Graine=18]}&\scalebox{0.6}{\MidPoint[Graine=18,Solution]}
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \MidPoint[Creation,Graine=26]{}
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \MidPoint[Creation,Graine=26,Solution]{}
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Kakurasu}[]
+	\section*{Règles du jeu}
+	Le but du jeu est de placer les cases noires en respectant les contraintes imposées par les nombres autour de la grille.\\
+	Les nombres sur le bas et la droite du plateau indiquent la valeur des cases noires lorsqu'elles sont placées dans la ligne ou la colonne correspondante.\\
+	Les nombres sur le haut et la gauche du plateau indiquent la somme des nombres représentés par les cases noires sur la ligne ou la colonne correspondante.
+	\section*{Un exemple corrigé}
+	\begin{center}
+        \Kakurasu[Longueur=6,Largeur=3,Graine=1]
+        
+        \begin{minipage}{85mm}
+       		\Kakurasu[Longueur=6,Largeur=3,Graine=1,Solution,Traces={%
+           		drawarrow u*(-2,-0.5)--u*(-1,-0.5);
+        		label.lft(btex L$_2$ etex,u*(-2,-0.5));
+            	drawarrow u*(4.5,2.75)--u*(4.5,1.75);
+           		label.top(btex C$_5$ etex,u*(4.5,2.75));
+           		drawoptions(dashed evenly);
+                drawarrow u*(0.5,-0.5)--u*(0.5,-2.25);
+                drawarrow u*(1.5,-0.5)--u*(1.5,-2.25);
+                drawarrow u*(4.5,0.5)--u*(6.25,.5);
+                drawarrow u*(4.5,-1.5)--u*(6.25,-1.5);
+            }]
+       	\end{minipage}
+       	\begin{minipage}{85mm}
+       		Pour l'exemple ci-contre, sur la ligne L$_2$, la somme est 3 car les cases noires se situent sur les colonnes 1 et 2. Sur la colonne C$_5$, la somme est 4 car les cases noires se situent sur les lignes 1 et 3.
+       	\end{minipage}
+    \end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Kakurasu[Longueur=8,Largeur=5,Graine=26]
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \Kakurasu[Longueur=8,Largeur=5,Graine={26},Solution]
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : SquarO}[]
+	\section*{Règles du jeu}
+	Tu joues seul.\\
+	Il faut colorier les ronds pour que dans chaque carré, le nombre de ronds coloriés doit être égal au nombre figurant dans le carré.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\SquarO[Graine=2718,Longueur=5,Largeur=5]&\SquarO[Graine=2718,Longueur=5,Largeur=5,Solution]
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \SquarO[Graine=26]{}
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \SquarO[Graine=26,Solution]{}
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Kakuro}[]
+	\section*{Règles du jeu}
+	Kakuro est comme une grille de mots croisés avec des chiffres.\\
+	La somme de chaque "mot" doit correspondre au nombre indiqué dans l'indice situé au-dessus ou à gauche.\\
+	Les mots ne peuvent utiliser que les chiffres de 1 à 9, et un chiffre donné ne peut être utilisé qu'une fois dans un mot.\\
+	Chaque puzzle kakuro n'a qu'une seule et unique solution, et peut être résolu par la seule logique.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Kakuro[Taille=8,Largeur=10pt]{%
+				*,*,28/,5/,*,30/,41/,*,%
+				*,3/4,1,3,/16,9,7,3/,%
+				/8,1,5,2,7/10,7,2,1,%
+				/9,2,7,11/13,1,6,4,2,%
+				*,13/21,4,1,2,8,6,17/,%
+				/14,5,3,2,4,15/14,5,9,%
+				/15,8,2,5,/23,6,9,8,%
+				*,/9,6,3,/17,9,8,*
+			}
+			&
+			\Kakuro[Taille=8,Largeur=10pt,Solution]{%
+				*,*,28/,5/,*,30/,41/,*,%
+				*,3/4,1,3,/16,9,7,3/,%
+				/8,1,5,2,7/10,7,2,1,%
+				/9,2,7,11/13,1,6,4,2,%
+				*,13/21,4,1,2,8,6,17/,%
+				/14,5,3,2,4,15/14,5,9,%
+				/15,8,2,5,/23,6,9,8,%
+				*,/9,6,3,/17,9,8,*
+			}
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Kakuro[Taille=9,Largeur=10pt]{%
+        	*,4/,5/,3/,*,*,*,10/,6/,%
+	        /6,1,3,2,15/,*,/4,1,3,%
+	        /11,3,2,1,5,15/,/5,3,2,%
+	        *,*,*,7,6,2,4,7/3,2,1,%
+	        *,*,10/15,5,3,1,2,4,*,%
+	        *,6/15,4,2,1,3,5,*,*,%
+	        /4,3,1,/9,4,5,4/,7/,3/,%
+	        /5,2,3,*,/10,2,3,4,1,%
+	        /3,1,2,*,*,/6,1,3,2%
+	        }
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	    	\Kakuro[Taille=9,Largeur=10pt,solution]{%
+		    	*,4/,5/,3/,*,*,*,10/,6/,%
+	            /6,1,3,2,15/,*,/4,1,3,%
+	            /11,3,2,1,5,15/,/5,3,2,%
+	            *,*,*,7,6,2,4,7/3,2,1,%
+	            *,*,10/15,5,3,1,2,4,*,%
+	            *,6/15,4,2,1,3,5,*,*,%
+	            /4,3,1,/9,4,5,4/,7/,3/,%
+	            /5,2,3,*,/10,2,3,4,1,%
+	            /3,1,2,*,*,/6,1,3,2%
+	        }
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Tectonic}[]
+	\section*{Règles du jeu}
+	Tectonic consiste à remplir la grille de façon à ce qu'une zone de 5 cases contienne les chiffres de 1 à 5, une zone de 4 cases contienne les chiffres de 1 à 4, etc.\\
+	Un chiffre placé dans une case ne peut se trouver dans aucune des cases qui l'entourent, y compris en diagonale.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Tectonic[TLargeur=7,THauteur=9,Largeur=10pt]{%
+		        /4/4,b//3,b//5,b//1,l//5,//1,l/4/4,%
+		        b//2,lb//1,l//2,lb/3/3,b//4,b//2,l//3,%
+		        //3,lb/4/4,//5,b//1,l//5,l//1,b//5,%
+		        b//1,b//2,lb//3,l//2,//3,lb//2,l//3,%
+		        b/4/4,//5,//1,lb/4/4,b//1,l//4,l//1,%
+		        //1,lb//3,b//2,l//3,l//2,//3,lb//2,%
+		        //5,/4/4,lb//1,/5/5,lb//1,b//5,lb//1,%
+		        b/2/2,b//3,l//2,lb//4,b//2,l//3,/4/4,%
+		        //4,/5/5,//1,//3,l//1,/5/5,//2%
+		    }
+		    &
+		    \Tectonic[TLargeur=7,THauteur=9,Largeur=10pt,Solution,CouleurSolution=bleu]{%
+		        /4/4,b//3,b//5,b//1,l//5,//1,l/4/4,%
+		        b//2,lb//1,l//2,lb/3/3,b//4,b//2,l//3,%
+		        //3,lb/4/4,//5,b//1,l//5,l//1,b//5,%
+		        b//1,b//2,lb//3,l//2,//3,lb//2,l//3,%
+		        b/4/4,//5,//1,lb/4/4,b//1,l//4,l//1,%
+		        //1,lb//3,b//2,l//3,l//2,//3,lb//2,%
+		        //5,/4/4,lb//1,/5/5,lb//1,b//5,lb//1,%
+		        b/2/2,b//3,l//2,lb//4,b//2,l//3,/4/4,%
+		        //4,/5/5,//1,//3,l//1,/5/5,//2%
+		    }
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Tectonic[TLargeur=6,THauteur=8,Largeur=10pt]{%
+        	//3,/4/4,l//5,lb//1,b/3/3,b//2,%
+        	b/2/2,b/1/1,l//3,/2/2,l//4,lb//1,%
+        	//3,l//5,lb//4,b//1,lb//5,//3,%
+        	//2,lb//1,b//2,b/3/3,b//4,l//1,%
+       		//5,l//4,l//5,//1,l//5,lb//2,
+       		//1,l//3,l//2,b/3/3,l//4,//1,%
+       		b//4,l//5,lb/4/4,l//5,lb//2,b//3,%
+        	//2,//1,l/2/2,//3,/1/1,/4/4%
+         }
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \Tectonic[TLargeur=6,THauteur=8,Largeur=10pt,Solution,CouleurSolution=bleu]{%
+            	//3,/4/4,l//5,lb//1,b/3/3,b//2,%
+	        	b/2/2,b/1/1,l//3,/2/2,l//4,lb//1,%
+	        	//3,l//5,lb//4,b//1,lb//5,//3,%
+	        	//2,lb//1,b//2,b/3/3,b//4,l//1,%
+	       		//5,l//4,l//5,//1,l//5,lb//2,
+	       		//1,l//3,l//2,b/3/3,l//4,//1,%
+	       		b//4,l//5,lb/4/4,l//5,lb//2,b//3,%
+	        	//2,//1,l/2/2,//3,/1/1,/4/4%
+	        }
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Futoshiki}[]
+	\section*{Règles du jeu}
+	Futoshiki est un jeu de puzzle basé sur le plateau. La grille est carrée et a une taille fixe donnée.\\
+    Le but du jeu est de découvrir les chiffres cachés à l'intérieur des cellules : chaque cellule est remplie d'un chiffre compris entre 1 et la taille de  la grille.\\
+    Sur chaque ligne et colonne, chaque chiffre apparaît exactement une fois.\\
+    Le tableau peut également contenir certaines inégalités entre les cellules du tableau : ces inégalités doivent être respectées et peuvent être utilisées comme indices pour découvrir les chiffres cachés restants.\\
+    Chaque puzzle est garanti d'avoir une solution et une seule.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Futoshiki[Largeur=10pt]{%
+		        1,,4,,3,,2,\\%
+		        2,,1,,4,,3,A\\%
+		        4,>,3,>,2,,1,\\%
+		        3,>,2,,1,v,4,%
+		    }
+		    &
+		    \Futoshiki[Largeur=10pt,Solution,CouleurSolution=bleu]{%
+		        1,,4,,3,,2,\\%
+		        2,,1,,4,,3,A\\%
+		        4,>,3,>,2,,1,\\%
+		        3,>,2,,1,v,4,%
+		    }
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Futoshiki[Largeur=10pt]{%
+        	2,,3,,7,>,6,,1,<,5,>,4,\\%
+            3,,6,>,4,,1,,5,,7,,2,v\\%
+            7,,1,,2,,5,,3,<,4,<,6,\\%
+            5,,4,,6,>,3,v,7,,2,,1,\\%
+            1,v,2,,5,<,7,A,4,,6,,3,\\%
+            6,,5,,3,<,4,,2,>,1,,7,\\%
+            4,,7,A,1,,2,,6,,3,<,5,v%
+        }
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \Futoshiki[Solution,CouleurSolution=bleu]{%
+            	2,,3,,7,>,6,,1,<,5,>,4,\\%
+                3,,6,>,4,,1,,5,,7,,2,v\\%
+                7,,1,,2,,5,,3,<,4,<,6,\\%
+                5,,4,,6,>,3,v,7,,2,,1,\\%
+                1,v,2,,5,<,7,A,4,,6,,3,\\%
+                6,,5,,3,<,4,,2,>,1,,7,\\%
+                4,,7,A,1,,2,,6,,3,<,5,v%
+            }
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Garam}[]
+	\section*{Règles du jeu}
+	Le Garam est un jeu de logique mathématique à base d'opérations simples.\\
+    Remplissez chaque case avec un seul chiffre de sorte que chaque ligne et chaque colonne forment une opération correcte.\\
+    Le résultat d'une opération verticale est un nombre à deux chiffres si deux cases suivent le symbole égal.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Garam{%
+		        !9/-/+,3/=/,!6//x,*,!9/-/+,4/=/,!5//x
+		        §9//=,*,!8/+/=,1/=/,!9//=,*,2//=
+		        §!1//,*,4//,*,1//,*,1//
+		        §!8/-/,0/=/+,8//,*,!8/-/,!8/=/-,0//
+		        §*,1//=,*,*,*,3//=,*
+		        §!4/-/x,!1/=/,!3//x,*,7/-/+,!5/=/,!2//x
+		        §!7//=,*,!9/-/=,6/=/,!3//=,*,6//=
+		        §!2//,*,2//,*,1//,*,1//
+		        §!8/-/,1/=/,7//,*,0/+/,2/=/,!2//
+		    }
+		    &
+		    \Garam[Solution,CouleurSolution=bleu]{%
+		        !9/-/+,3/=/,!6//x,*,!9/-/+,4/=/,!5//x
+		        §9//=,*,!8/+/=,1/=/,!9//=,*,2//=
+		        §!1//,*,4//,*,1//,*,1//
+		        §!8/-/,0/=/+,8//,*,!8/-/,!8/=/-,0//
+		        §*,1//=,*,*,*,3//=,*
+		        §!4/-/x,!1/=/,!3//x,*,7/-/+,!5/=/,!2//x
+		        §!7//=,*,!9/-/=,6/=/,!3//=,*,6//=
+		        §!2//,*,2//,*,1//,*,1//
+		        §!8/-/,1/=/,7//,*,0/+/,2/=/,!2//
+		    }
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Garam[]{%
+		    4/+/x,3/=/,!7//x,*,!5/-/x,0/=/,!5//x
+		    §8//=,*,!5/+/=,2/=/,!7//=,*,6//=
+		    §!3//,*,3//,*,3//,*,!1//
+		    §!2/+/,!3/=/-,!5//,*,!5/-/,!4/=/+,!1//
+		    §*,2//=,*,*,*,0//=,*
+		    §9/-/+,!1/=/,!8//x,*,!5/+/x,!4/=/,!9//+
+		    §!3//=,*,!4/+/=,3/=/,!7//=,*,!5//=
+		    §1//,*,3//,*,3//,*,1//
+		    §!2/+/,0/=/,!2//,*,!5/-/,1/=/,!4//
+		}
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \Garam[Solution,CouleurSolution=bleu]{%
+			    4/+/x,3/=/,!7//x,*,!5/-/x,0/=/,!5//x
+			    §8//=,*,!5/+/=,2/=/,!7//=,*,6//=
+			    §!3//,*,3//,*,3//,*,!1//
+			    §!2/+/,!3/=/-,!5//,*,!5/-/,!4/=/+,!1//
+			    §*,2//=,*,*,*,0//=,*
+			    §9/-/+,!1/=/,!8//x,*,!5/+/x,!4/=/,!9//+
+			    §!3//=,*,!4/+/=,3/=/,!7//=,*,!5//=
+			    §1//,*,3//,*,3//,*,1//
+			    §!2/+/,0/=/,!2//,*,!5/-/,1/=/,!4//
+			}
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Grades}[]
+	\section*{Règles du jeu}
+	Les nombres sur le haut et la gauche du plateau indiquent le nombre de chiffres dans la colonne ou la ligne.\\
+	Les nombres sur le bas et la droite du plateau indiquent la somme des chiffres contenus dans la colonne ou la ligne.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Grades[Graine=18,Echelle=6mm]
+			&
+			\Grades[Graine=18,Solution,Echelle=6mm]
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Grades[Graine=26,Echelle=6mm]
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \Grades[Graine=26,Echelle=6mm,Solution]
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Trio}[]
+	\section*{Règles du jeu}
+	49 jetons numérotés de 1 à 9 sont répartis au hasard en 7 rangées de 7 jetons.\\
+    Un jeton cible parmi 51 jetons ronds numérotés de 0 à 50 est retourné au hasard.\\
+    Ce nombre cible devra être obtenu grâce à trois jetons {\bfseries alignés} horizontalement, verticalement ou  en diagonale dont deux seront multipliés et le troisième ajouté ou soustrait.
+	\section*{Un exemple corrigé}
+	Pour la cible 26
+	\begin{center}
+		\Trio[Repere,Graine=100,Largeur=10pt,Cible=26]
+  		\begin{tblr}{colspec={Q[c,40mm]Q[c,40mm]Q[c,40mm]Q[c,40mm]}}
+			\TrioCourt[Repere,Ligne=2,Colonne=1,Cible=26,Largeur=10pt]
+			&
+			\TrioCourt[Repere,Ligne=2,Colonne=4,Cible=26,Largeur=10pt]
+			&
+			\TrioCourt[Repere,Ligne=5,Colonne=1,Vertical,Cible=26,Largeur=10pt]
+			&
+			\TrioCourt[Repere,Ligne=5,Colonne=3,Horizontal,Cible=26,Largeur=10pt]
+			\\
+            $\mathbf{7\times 5-9=26}$
+            &
+            $\mathbf{6\times 3+8=26}$
+            &
+            $\mathbf{7\times 5-9=26}$
+            &
+            $\mathbf{9\times 2+8=26}$\\
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    Trouve un maximum de TRIOS pour la cible 15 :
+    \begin{center}
+        \Trio[Repere,Graine=100,Largeur=10pt]
+    \end{center}
+    \begin{correction}
+    	\begin{center}
+	        \Trio[Repere,Graine=100,Largeur=10pt,Cible=15]
+	    \end{center}	    
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Monogramme}[]
+	\section*{Règles du jeu}
+	Trouver les cases noires des grilles proposées.\\
+	Les nombres affichés sur le côté et au dessus de la grille vous donnent les informations nécessaires. Ils indiquent la taille des blocs de cases noires de la ligne ou de la colonne sur lesquelles ils sont.\\
+	
+	Exemple : "3 4" sur la gauche d'une ligne indique que, de gauche à droite sur cette ligne, un bloc de 3 cases noires puis un bloc de 4 cases noires. Ces deux blocs ne pouvant pas être directement accolés.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Nonogramme[Unite=4mm,Taille=8]{%
+	            oXXXXXXo,%
+	            XooooooX,%
+	            XXXXXXXX,%
+	            XooooooX,%
+	            oXooooXo,%
+	            ooXXXXoo,%
+	            oooXXooo,%
+	            oooXXooo,%
+	            ooXooXoo,%
+	            oXooooXo,%
+	            XooooooX,%
+	            XoXXXXoX,%
+	            XXXXXXXX,%
+	            oXXXXXXo%
+	        }
+	        &
+	        \Nonogramme[Solution,Enonce=true,Unite=4mm,Taille=8]{%
+	            oXXXXXXo,%
+	            XooooooX,%
+	            XXXXXXXX,%
+	            XooooooX,%
+	            oXooooXo,%
+	            ooXXXXoo,%
+	            oooXXooo,%
+	            oooXXooo,%
+	            ooXooXoo,%
+	            oXooooXo,%
+	            XooooooX,%
+	            XoXXXXoX,%
+	            XXXXXXXX,%
+	            oXXXXXXo%
+	        }
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+		\Nonogramme[Unite=5mm,Taille=10]{
+        	ooXXXoooXX,
+        	oXXXXoooXo,
+    		XXXXXoooXo,
+           	XXXXXXXXXo,
+           	XXXXXXXXXo,
+           	oXXXXXXXoo,
+           	ooXoooXooo,
+           	oooXXXoooo,
+           	oXXoooXXoo,
+           	oXXoooXXoo
+    	}
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	    	\Nonogramme[Solution,Unite=5mm,Taille=10]{
+            	ooXXXoooXX,
+                oXXXXoooXo,
+                XXXXXoooXo,
+                XXXXXXXXXo,
+                XXXXXXXXXo,
+                oXXXXXXXoo,
+                ooXoooXooo,
+                oooXXXoooo,
+                oXXoooXXoo,
+                oXXoooXXoo
+        	}
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Grimiku}[]
+	\section*{Règles du jeu}
+	Compléter la grille en plaçant un nombre à un chiffre par case vide de manière à ce que le nombre qui précède la flèche soit le produit des nombres qui suivent.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Grimuku{%
+		        9/d/36/b,9,1,6/d/24/b,2,3,//27/b,%
+		        6,7,42/g//,6,9,54/g//,3,%
+		        6,63/h/12/d,3,4,18/h/45/d,5,9%
+		    }
+		    &
+		    \Grimuku[CouleurSolution=bleu]{%
+		        9/d/36/b,9,1,6/d/24/b,2,3,//27/b,%
+		        6,7,42/g//,6,9,54/g//,3,%
+		        6,63/h/12/d,3,4,18/h/45/d,5,9%
+		    }
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Grimuku[Largeur=35pt,TLargeur=7]{%
+        	27/d/36/b,3,9,//28/b,3,6,18/g/16/b,%
+            9,14/d//,2,7,8/d//,4,2,%
+            4,4,18/h/16/g,4,5,24/h/20/g,8%
+        }
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \Grimuku[Largeur=35pt,TLargeur=7,CouleurSolution=Evidence]{%
+                27/d/36/b,3,9,//28/b,3,6,18/g/16/b,%
+                9,14/d//,2,7,8/d//,4,2,%
+                4,4,18/h/16/g,4,5,24/h/20/g,8%
+            }
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Kenken}[]
+	\section*{Règles du jeu}
+	Remplir la grille de nombres de 1 à la taille de la grille.\\
+	Chaque nombre ne peut être présent qu'une et une seule fois dans n'importe quelle ligne ou colonne.\\
+	Il est nécessaire de combiner les nombres (dans n'importe quel ordre) dans chaque ensemble de cases, appelé « région », délimité par des lignes en gras, de façon à obtenir le nombre cible dans l'angle supérieur de la région, en effectuant l'opération mathématique avec l'opérateur indiqué.\\
+	Vous devez utiliser le nombre cible dans l’angle supérieur pour remplir les régions à une seule case.\\
+	Il est possible d'utiliser un nombre plusieurs fois dans une région tant qu'il ne se trouve pas dans la même ligne ou la même colonne.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\KenKen[Taille=5]{%
+		        /4+/1,l/2\div/4,l/75\times/3,b//5,lb/2/2,%
+		        b//3,lb//2,lb//5,l/2\times/1,lb//4,%
+		        b/5/5,l/60\times/3,b//4,lb//2,lb/1/1,%
+		        /8\times/2,lb//5,l/2\div/1,lb/1-/4,b//3,%
+		        //4,//1,l//2,l/8+/3,//5%
+		    }
+		    &
+		    \KenKen[Taille=5,Solution]{%
+		        /4+/1,l/2\div/4,l/75\times/3,b//5,lb/2/2,%
+		        b//3,lb//2,lb//5,l/2\times/1,lb//4,%
+		        b/5/5,l/60\times/3,b//4,lb//2,lb/1/1,%
+		        /8\times/2,lb//5,l/2\div/1,lb/1-/4,b//3,%
+		        //4,//1,l//2,l/8+/3,//5%
+		    }
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \KenKen[Taille=5]{%
+        	b/1-/4,b//5,lb/2/2,lb/3/3,lb/1/1,%
+            b/1/1,lb/1-/4,b//3,lb/3-/5,b//2,%
+            b/2\div/2,b//1,l/5\div/5,lb/4/4,lb/3/3,%
+            b/2-/5,b//3,lb//1,lb/2-/2,b//4,%
+            b/1-/3,b//2,lb/3-/4,b//1,lb/5/5%
+        }
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \KenKen[Taille=5,Solution]{%
+            	b/1-/4,b//5,lb/2/2,lb/3/3,lb/1/1,%
+                b/1/1,lb/1-/4,b//3,lb/3-/5,b//2,%
+                b/2\div/2,b//1,l/5\div/5,lb/4/4,lb/3/3,%
+                b/2-/5,b//3,lb//1,lb/2-/2,b//4,%
+                b/1-/3,b//2,lb/3-/4,b//1,lb/5/5%
+            }
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Rullo}[]
+	\section*{Règles du jeu}
+	Cette variante du Rullo est multiplicative, on la doit à Arnaud DURAND.\\
+	C'est un jeu de logique qui se joue sur une grille rectangulaire composée de cellules.\\
+	Chaque cellule peut contenir un nombre ou être vide.\\
+	Le but du jeu est d'éliminer certains nombres d'un tableau pour qu'il n'en reste qu'un certain nombre dans chaque ligne et chaque colonne, de manière à ce que la somme des nombres restants corresponde à des valeurs cibles indiquées à l'extrémité de chaque ligne et colonne.
+	\begin{itemize}
+	    \item Chaque ligne et chaque colonne de la grille a un produit cible indiqué à son extrémité.
+	    \item Il faut remplir les cellules de manière à ce que le produit des nombres restants dans chaque ligne et chaque colonne corresponde au produit cible indiquée.
+	    \item On ne peut pas utiliser le même nombre plus d'une fois dans une même ligne ou colonne.
+	\end{itemize}
+	\section*{Un exemple corrigé}
+	Les cases bleues indiquent les nombres à supprimer pour obtenir les produits cibles.
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Rullo[Graine=18]
+			&
+			\Rullo[Graine=18,CouleurSolution=bleu]
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Rullo[Taille=6,Graine=26]
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \Rullo[Taille=6,Graine=26,CouleurSolution=bleu]
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Fubuki}[]
+	\section*{Règles du jeu}
+	Placer les chiffres de 1 à 9 dans le jeu de manière à ce que les sommes, indiquées à droite de chaque ligne et sous chaque colonne, soient correctes.\\
+	Chaque chiffre ne peut être utilisé qu'une seule fois.\\
+	
+    \textbf{Astuce :} pour démarrer, essayer les sommes faciles à décomposer : 6 (1+2+3) ou 24 (9+8+7) et 23 (9+8+6), etc.
+	\section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\Fubuki[Graine=18,Indices={7,9}]{}
+			&
+			\Fubuki[Graine=18,Indices={7,9},CouleurSolution=bleu]{}&
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \Fubuki[Graine=26,Indices={5,7,9}]{}
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \Fubuki[Graine=26,Indices={5,7,9},CouleurSolution=bleu]{}
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Nombre astral}[]
+	\section*{Règles du jeu}
+	Il faut compléter les cases vides par les nombres proposés.\\
+    Le chiffre en gras est obtenu par la somme des nombres situés sur une branche de l'étoile.
+    \section*{Un exemple corrigé}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\NombreAstral[Graine=272,Echelle=0.5,Horizontal]
+			&
+			\NombreAstral[Graine=272,Echelle=0.5,horizontal,Solution,Couleur=bleu]
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \NombreAstral[Graine=26,Echelle=0.5,Horizontal]
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \NombreAstral[Graine=26,Echelle=0.5,Horizontal,Solution,Couleur=bleu]
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Le compte est bon}[]
+	\section*{Règles du jeu}
+	Trouver un calcul exact (ou le plus proche possible) pour atteindre un nombre cible à l'aide de 6 nombres tirés au hasard et des 4 opérations de base : addition $(+)$, soustraction $(–)$, multiplication $(\times)$, division $(\div)$.
+    \section*{Un exemple corrigé}
+    \CompteBon[Graine=271,NombreCalculs=2,Solution]
+    \section*{À toi de jouer}
+    Trouve le plus de calculs exacts, ou le plus proches possible, pour atteindre chacun des nombres \og{}cible\fg{} !
+    \begin{center}
+        \CompteBon[Graine=26,NombreCalculs=7]
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \CompteBon[Graine=26,NombreCalculs=7,Solution]
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Gratte-ciel}
+    \section*{Règles du jeu}
+    Chaque grille carrée représente un quartier d'une ville occupé par des immeubles de 1 à 4 étages.\\
+    Chaque case de la grille est occupée par un immeuble.\\
+    Ainsi, chaque ligne et chaque colonne devra contenir les chiffres 1, 2, 3 et 4 représentant les hauteurs des immeubles et les immeubles d'une même rangée (ligne ou colonne) sont tous de tailles différentes.\\
+    Les informations données sur les bords indiquent le nombre d'immeubles visibles sur la rangée correspondante par un observateur situé à cet endroit.\\
+    Le but du jeu est de trouver la disposition des immeubles dans la grille.
+    \section*{Un exemple corrigé}
+    \begin{center}
+    \begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\includegraphics[scale=1]{defi1.png}
+			%\GratteCiel{4,3,2,1,2,1,3,4,1,2,4,3,3,4,1,2}
+			&
+			\includegraphics[scale=1]{defi2.png}
+			%\GratteCiel[CouleurSolution=bleu]{4,3,2,1,2,1,3,4,1,2,4,3,3,4,1,2}
+		\end{tblr}
+	\end{center}
+    \VueCubes[Creation,Echelle=0.35,Seul,Angle=30,CouleurCube=bleu,Largeur=4,Profondeur=4,Hauteur=4]{
+        3,1,2,4,%
+		4,2,1,3,%
+		1,4,3,2,%
+		2,3,4,1%
+    }
+    \end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+    	\includegraphics[scale=1]{defi3.png}
+        %\GratteCiel[]{2,4,1,3,1,2,3,4,3,1,4,2,4,3,2,1}
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	    	\includegraphics[scale=1]{defi4.png}
+	        %\GratteCiel[CouleurSolution=bleu]{2,4,1,3,1,2,3,4,3,1,4,2,4,3,2,1}
+	    \end{center}
+		\VueCubes[Creation,Echelle=0.35,Seul,Angle=30,CouleurCube=bleu,Largeur=4,Profondeur=4,Hauteur=4]{
+			4,3,1,2,%
+			3,1,2,4,%
+			2,4,3,1,%
+			1,2,4,3%
+		}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Cryptarithmes}
+    \section*{Règles du jeu}
+    Les cryptarithmes, parfois appelés alphamétiques, sont des énigmes où l'on vous donne une expression arithmétique dont les chiffres sont remplacés par des lettres, chaque chiffre étant représenté par une lettre différente.\\
+    Votre tâche, si vous l'acceptez, consiste à \enquote{décrypter}, pour ainsi dire, afin de découvrir à quel chiffre correspond chaque lettre.
+    \section*{Un exemple corrigé}
+    \begin{center}
+		\begin{tblr}{colspec={Q[c,75mm]Q[c,75mm]}}
+			\CryptarithmeAdd[ListeLettres={E,J,L,O,P,S,N,A,U,T}]{10860}{427690}
+			&
+			\CryptarithmeAdd[ListeLettres={E,J,L,O,P,S,N,A,U,T},Indices={0,1,2,3,4,5,6,7,8,9},Solution]{10860}{427690}
+		\end{tblr}
+	\end{center}
+    \section*{À toi de jouer}
+    \begin{center}
+        \CryptarithmeMAdd[ListeLettres={E,B,R,-,C,U,P,A,O,S},Indices={0,9}]{{48560}{48560}}
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \CryptarithmeMAdd[ListeLettres={E,B,R,-,C,U,P,A,O,S},Indices={0,1,2,4,5,6,7,8,9},Solution]{{48560}{48560}}
+	    \end{center}
+    \end{correction}
+    \newpage
+	\IncDefi
+	\Titre[]{\AffDefi : Tables de multiplication}
+    \section*{Règles du jeu}
+    Les lettres de l'alphabet sont remplacées par des produits.\\
+    Les valeurs de ces produits permettent de retrouver les lettres cachées en identifiant deux facteurs dont la multiplication donne ces produits et en utilisant la table de Pythagore fournie avec le message.\\
+    Par exemple, pour le produit 24, on peut utiliser le fait que 24 est le produit de 6 et de 4 ou bien de 8 et de 3. À l'intersection de la ligne et de la colonne de chaque facteur on trouvera la lettre à utiliser à la place du produit pour décoder le message.
+    \section*{À toi de jouer}
+    \begin{center}
+        \DefiTable[Creation,Graine=26,Stretch=0.8]{Si tu veux aller vite, marche seul. Si tu veux aller loin, marchons ensemble.}
+        
+        \vspace*{10mm}
+        \DefiTableTexte*[Creation,Graine=26,LargeurT=4mm]{}{Si tu veux aller\\ vite, marche\\ seul. Si tu \\veux aller loin,\\ marchons\\ ensemble.}
+    \end{center}
+    \begin{correction}
+	    \begin{center}
+	        \DefiTable[Creation,Graine=26,Stretch=1]{Si tu veux aller vite, marche seul. Si tu veux aller loin, marchons ensemble.}
+	        
+	        \vspace*{10mm}
+            \DefiTableTexte*[Creation,Graine=26,LargeurT=4mm,Solution]{}{Si tu veux aller\\ vite, marche\\ seul. Si tu \\veux aller loin,\\ marchons\\ ensemble.}
+	    \end{center}
+    \end{correction}
+\end{document}

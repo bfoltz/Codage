@@ -1,0 +1,62 @@
+% =====================================================
+% Université (USPN)
+% =====================================================
+
+% -----------------------------------------------------
+% Travaux dirigés
+% -----------------------------------------------------
+	
+\newcommand{\TD}[3]{
+	% #1 : Groupe
+	% #2 : Type de document
+	% #3 : Titre du document
+	\pagestyle{empty}
+	\renewcommand{\headrulewidth}{0pt}
+	\renewcommand{\footrulewidth}{1pt}
+	\fancyhead[R]{}
+	\begin{tblr}{hlines,vlines,colspec={Q[c,m,50mm]Q[c,m,85mm]Q[c,m,35mm]},row{1}={ht=20mm}}
+		\vspace*{-8mm}\includegraphics[width=50mm]{"D:/Codage/LaTeX/commun/enseignement/images/IG.png"}
+		&
+		{\begin{minipage}{85mm}
+			\begin{center}
+				\LARGE\textsf{#2}\\
+				\Large\bf\textsf{#3}
+			\end{center}
+		\end{minipage}}
+		&
+		\large #1\\
+	\end{tblr}
+	\par\medskip
+	\fancyfoot[L]{#3}
+	\fancyfoot[C]{}
+	\fancyfoot[R]{\textsf{\thepage}}
+	\pagestyle{fancy}
+	\setcounter{section}{0}
+}
+
+% -----------------------------------------------------
+% Contrôles de connaissances
+% -----------------------------------------------------
+  
+\newcommand{\Controle}[1]{
+	% #1 : Numéro du contrôle
+	\pagestyle{fancy}
+	\renewcommand{\headrulewidth}{0pt}
+	\renewcommand{\footrulewidth}{1pt}
+	\fancyhead[L]{\textsc{Licence Informatique et Mathématiques - Parcours aménagé 2}}
+	\fancyhead[R]{\textsc{Institut Galilée}}
+	\begin{center}
+		\LARGE\textsf{Contrôle continu #1}
+	\end{center}
+	\begin{tblr}{hline{1,Z},vlines,colspec={Q[c,30mm]Q[l,110mm]Q[c,30mm]},rows={m,10mm}}
+		\large Groupe&\large\bf\textsf{NOM, Prénom :}&\large Note\\
+		&\large\textsf{Numéro d'étudiant :}&\\
+	\end{tblr}
+	\par\vspace*{2mm}\textit{La durée du contrôle est de 30 minutes.\\Les documents, calculatrices, téléphones et appareils électroniques ne sont pas autorisés.}\par
+	\vspace*{10mm}
+}
+
+% Questions
+\newcounter{quest}
+\newenvironment{question}{\stepcounter{quest}{\bfseries Question~\thequest.~}}{\par}
+\newcommand{\espace}{\hspace*{61pt}}

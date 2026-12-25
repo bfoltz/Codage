@@ -1,0 +1,112 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/Stages/Modeles/environnements.tex}
+    \input{D:/Codage/Stages/Modeles/competences.tex}
+
+    \setlist[itemize]{leftmargin=5mm}
+    
+    \def\DossierVisite{d:/Codage/Stages/Stagiaires/CHORA_Céline/visite_1}
+	\input{\DossierVisite/donnees_visite.tex}
+
+\begin{document}
+    % -----------------------------------------------------
+    % Logo et des coordonnées
+    % -----------------------------------------------------
+    \newsavebox{\boitelogo}
+    \newsavebox{\boitetexte}
+    \newlength{\hauteurlogo}
+    \newlength{\hauteurtexte}
+    \newlength{\hauteurentete}
+    \sbox{\boitelogo}{%
+        \includegraphics[scale=0.25]{D:/Codage/LaTeX/commun/personnalisation/images/UPEC.png}%
+    }
+    \sbox{\boitetexte}{%
+        \begin{minipage}{65mm}
+            \centering
+            \couleur{bleufonce}{\large Benoît FOLTZ}\\[5mm]
+            \href{mailto:benoit.foltz@u-pec.fr}{benoit.foltz@u-pec.fr}
+        \end{minipage}%
+    }
+    \setlength{\hauteurlogo}{\dimexpr\ht\boitelogo+\dp\boitelogo\relax}
+    \setlength{\hauteurtexte}{\dimexpr\ht\boitetexte+\dp\boitetexte\relax}
+    \setlength{\hauteurentete}{\hauteurlogo}
+    \ifdim\hauteurtexte>\hauteurentete
+        \setlength{\hauteurentete}{\hauteurtexte}
+    \fi
+    \begin{tblr}{
+        colspec={Q[c,80mm]Q[c,80mm]},
+        rows={m}
+    }
+        \parbox[c][\hauteurentete][c]{80mm}{\centering\usebox{\boitelogo}}
+        &
+        \parbox[c][\hauteurentete][c]{80mm}{\centering\usebox{\boitetexte}}
+    \end{tblr}
+    % -----------------------------------------------------
+    % Titre et visite
+    % -----------------------------------------------------
+    \begin{center}
+        \begin{LARGE}
+            \couleur{bleufonce}{\textsf{ÉCRIT CONSEIL}}
+        \end{LARGE}\\[5mm]
+        \begin{Large}
+            \couleur{turquoise}{\textsf{Visite conseil n° \NumeroVisite\ du \DateVisite}}
+        \end{Large}
+    \end{center}
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[l,50mm]Q[l,100mm]},rows={m,10mm},column{1}={bg=bleu!15,fg=bleufonce,font=\bfseries}}
+            Stagiaire       & \NomStagiaire\\
+            École           & \Ecole\\
+            Classe          & \Classe\\
+            Nombre d'élèves & \NombreEleves\\
+            Tuteur E.N.     & \NomTuteur\\
+        \end{tblr}
+    \end{center}
+    % -----------------------------------------------------
+    % Environnement
+    % -----------------------------------------------------
+    \titrepartie*{ENVIRONNEMENT}
+    \begin{documentsconsultes}
+        \begin{tblr}{
+            colspec={Q[l,55mm]Q[l,55mm]Q[l,55mm]},
+            rows={m},
+            column{1-3}={font=\color{bleufonce}}
+        }
+            \CahierJournal\;Cahier journal du jour
+            & \EmploiDuTemps\;Emploi du temps
+            & \Programmation\;Programmation\\
+
+            \FicheSequence\;Fiche séquence
+            & \FicheSeance\;Fiche séance
+            & \Affichages\;Affichages pédagogiques\\
+        \end{tblr}
+    \end{documentsconsultes}
+    \medskip
+    \begin{remarquesgenerales}
+        \Environnement
+    \end{remarquesgenerales}
+    % -----------------------------------------------------
+    % 1. OBSERVATION
+    % -----------------------------------------------------
+    \titrepartie{OBSERVATION}
+    \IfFileExists{\DossierVisite/observations.tex}{
+    \input{\DossierVisite/observations.tex}
+    }{
+        \begin{large}
+            \couleur{rouge}{Observations à compléter}
+        \end{large}
+    }
+    % -----------------------------------------------------
+    % 2. ANALYSE
+    % -----------------------------------------------------
+    \titrepartie{ANALYSE ET CONSEILS}
+    \IfFileExists{\DossierVisite/analyse.tex}{
+        \input{\DossierVisite/analyse.tex}
+    }{
+        \begin{large}
+            \couleur{rouge}{Analyse à compléter}
+        \end{large}
+    }
+\end{document}

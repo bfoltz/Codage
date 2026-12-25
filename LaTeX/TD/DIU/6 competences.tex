@@ -1,0 +1,175 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+	\Titre[Didactique]{Les six compétences en mathématiques}[Master 2]
+	\bandeau{CHERCHER}
+	La compétence \enquote{chercher} correspond au moment où l'élève, après avoir compris l'énoncé d'un problème, explore des pistes, formule des hypothèses et élabore des stratégies de résolution.\\
+	Un temps suffisant doit être consacré à cette activité pour permettre à l'élève de s'engager dans une démarche d'essais, d'erreurs et de vérifications, sans crainte de se tromper.\\
+	
+	Les problèmes pour chercher (problèmes atypiques) sont conçus pour favoriser la recherche : leur énoncé est court, peu guidé et admet plusieurs procédures de résolution possibles.
+	\begin{exemple}
+		J'ouvre mon livre au hasard. Je regarde les numéros des deux pages et je les additionne. Je trouve 253. À quelles pages, le livre est-il ouvert ?
+	\end{exemple}
+	La compétence \enquote{chercher} se construit par la pratique régulière de ce type de problèmes, que ce soit individuellement ou en petits groupes (binômes, trinômes...).\\
+	
+	\bandeau{MODÉLISER}
+	Reconnaître les problèmes relevant de situations additives, multiplicatives, de proportionnalité. Mobiliser les opérations et les outils mathématiques adaptés.\\
+	
+	Cette compétence \textbf{prioritaire} se construit de façon progressive et structurée.\\
+	
+	En particulier lors de la résolution de problèmes pour apprendre, il est recommandé d'en traiter 10 par semaine.
+	\begin{exemple}[Problème modélisé dans le champ multiplicatif par une division euclidienne]
+		5 pirates souhaitent partager équitablement 124 pièces d'or, après le partage, s'il reste des pièces, elles reviennent au capitaine. Combien de pièces chaque pirate recevra-t-il ?
+	\end{exemple}
+	\begin{exemple}[Problème modélisé dans le champ additif]
+		Pour son goûter d'anniversaire, Lilou a besoin de préparer 12 gâteaux. Elle a déjà préparé 7 tartes et 3 moelleux au chocolat. Combien doit-elle encore en faire ?
+	\end{exemple}
+	
+	\bandeau{REPRÉSENTER}
+	Utiliser, produire et mettre en relation des représentations de figures planes, de solides (par exemple perspective ou vue de dessus/de dessous) et de situations spatiales (schémas, croquis, maquettes, patrons, figures géométriques, plans).
+	\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\tkzDefPoint(0,4){A}
+			\tkzDefPoint(1.8,6.4){B}
+			\tkzDefPoint(5,4){C}
+			\tkzDefPoint(0,0){E}
+			\tkzDefPoint(5,0){F}
+			\tkzMarkRightAngle[size=0.2,fill=gris!20](A,B,C)
+			\tkzMarkRightAngle[size=0.2,fill=gris!20](C,A,E)
+			\tkzMarkRightAngle[size=0.2,fill=gris!20](A,C,F)
+			\tkzMarkRightAngle[size=0.2,fill=gris!20](C,F,E)
+			\tkzMarkRightAngle[size=0.2,fill=gris!20](F,E,A)
+			\tkzMarkSegment[mark=||](A,E)
+			\tkzMarkSegment[mark=||](B,C)
+			\tkzMarkSegment[mark=||](C,F)
+			\draw[mainlevee](A)--(B)--(C)--(F)--(E)--(A)--(C);
+			\node[below] at ($(E)!0.5!(F)$){5 cm};
+			\draw[pointeDF]($(A)+(-5mm,2mm)$)--($(B)+(-5mm,2mm)$)node[midway,above,rotate=52]{3 cm};
+			\draw[pointeDF]($(B)+(4mm,3mm)$)--($(C)+(4mm,3mm)$)node[midway,above,rotate=-38]{4 cm};
+		\end{tikzpicture}
+	\end{center}
+	Produire et utiliser plusieurs représentations des nombres.
+	\begin{center}
+		\begin{tikzpicture}
+			\draw[rouge,fill=rouge!20](0,0)circle(0.75cm)node(cercle){\Large $\dfrac{137}{100}$};
+			\draw[marron,fill=marron!20,rounded corners](-2.5,1.5)rectangle(2.5,3)node[midway,above](cadre1){\small Écriture en lettres :};
+			\draw[vert,fill=vert!10,rounded corners](-5.5,-0.75)rectangle(-1.5,0.75)node[midway,yshift=0.5cm]{\small Décomposition};
+			\draw[orange,fill=orange!10,rounded corners](1.5,-0.75)rectangle(5.5,0.75)node[midway,yshift=0.5cm]{\small Parties entière er décimale};
+			\draw[violet,fill=violet!10,rounded corners](-4,-1.5)rectangle(0,-3)node[midway,above]{\small Écriture décimale};
+			\draw[bleu,fill=bleu!10,rounded corners](1,-1.5)rectangle(5,-3)node[midway,above]{\small Décomposition décimale};
+			\draw(0,1.9)node{Cent-trente-sept centièmes};
+			\draw(-3.5,-0.25)node{$1+\frac{3}{10}+\frac{7}{100}$};
+			\draw(3.5,-0.25)node{$1+\dfrac{37}{100}$};
+			\draw(-2,-2.6)node{1,37};
+			\draw(3,-2.6)node{$1+3\times 0,1+7\times 0,01$};
+			\draw[rouge,ultra thick](0,0.75)--(0,1.5);
+			\draw[rouge,ultra thick](-0.75,0)--(-1.5,0);
+			\draw[rouge,ultra thick](0.75,0)--(1.5,0);
+			\draw[rouge,ultra thick](225:0.75)--(-2,-1.5);
+			\draw[rouge,ultra thick](315:0.75)--(3,-1.5);
+		\end{tikzpicture}
+	\end{center}
+	Représenter les données d'un problème.
+	\begin{center}
+		\begin{tikzpicture}
+			\draw(0,1.25)node[above left]{\textcursive{Lucie}}rectangle(6,2.25)node[midway]{?};
+			\draw(0,0)node[above left]{\textcursive{Léo}}rectangle(4,1)node[midway]{\textcursive{188 billes}};
+			\draw[pointeDF](4,0.5)--(6,0.5)node[midway,below]{\textcursive{75 billes}};
+		\end{tikzpicture}
+	\end{center}
+	
+	\bandeau{RAISONNER}
+	Raisonner, c'est mobiliser la logique pour relier les données d'un problème, établir des liens entre des règles connues et en déduire une conclusion. L'élève apprend à justifier ses choix, à vérifier la cohérence de ses raisonnements et à repérer d'éventuelles erreurs.
+	\begin{exemple}
+		5 manuels de mathématiques pèsent 750 g. Combien pèsent une pile de 15 manuels identiques ?\\
+		
+		\enquote{Les manuels sont tous identiques, donc ils ont tous la même masse. La masse d'une pile de manuels est proportionnelle au nombre de manuels : s'il y a trois fois plus de manuels dans la pile, alors elle est trois fois plus lourde\dots}.
+	\end{exemple}
+	
+	\bandeau{CALCULER}
+	Pratiquer le calcul sous toutes ses formes.\\
+	
+	Contrôler la vraisemblance de ses résultats, notamment en estimant des ordres de grandeur ou en utilisant des encadrements.
+	\begin{cadre}{10cm}
+		\begin{minipage}{5cm}
+			\begin{center}
+				\includegraphics[scale=0.1]{ardoise.png}
+			\end{center}
+		\end{minipage}
+		\begin{minipage}{5cm}
+			\begin{center}
+				\begin{Large}
+					$18+5+27+8$
+				\end{Large}
+			\end{center}
+		\end{minipage}\\
+		
+		\vspace*{5mm}
+		\begin{minipage}{5cm}
+			\centering\opidiv[dividendbridge,displayintermediary=all,voperation=top]{5609}{8}
+		\end{minipage}
+		\begin{minipage}{5cm}
+			\begin{center}
+				\includegraphics[scale=0.2]{boulier.png}
+			\end{center}
+		\end{minipage}
+	\end{cadre}
+	Compétence développée à travers le travail sur les faits numériques et les procédures pendant les rituels et lors de la résolution de problèmes.\\
+	
+	\bandeau{COMMUNIQUER}
+	Expliquer à l'oral ou à l'écrit (sa démarche, son raisonnement, un calcul, un protocole de construction géométrique), comprendre les explications d'un autre et argumenter dans l'échange.
+	\begin{center}
+		\includegraphics[scale=0.5]{image.png}
+	\end{center}
+	
+	\textbf{Quelques points de vigilance :}
+	\begin{itemize}
+		\item Priorité au premier degré, les compétences \enquote{modéliser} et \enquote{calculer} sont prioritaires.
+		\item Différencier \enquote{représenter} et \enquote{modéliser} : la représentation (exemple un schéma en barres) aide à la modélisation, mais n'en tient pas lieu.
+		\item Cibler les apprentissages : chaque activité doit viser une ou deux compétences majeures à développer.
+		\item Distinguer compétences majeures et savoir-faire mathématiques.
+		\begin{exemple}
+			Si on demande de reproduire la figure ci-dessous en vraie grandeur :
+			\begin{center}
+				\begin{tikzpicture}[scale=0.8]
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(1,0){B}
+					\tkzDefPoint(2,0){C}
+					\tkzDefPoint(3,0){D}
+					\tkzDefPoint(-2,1.8){E}
+					\tkzDefPoint(0,1.8){F}
+					\tkzDefPoint(1,1.8){G}
+					\tkzDefPoint(2,1.8){H}
+					\tkzDefPoint(3,1.8){I}
+					\tkzDefPoint(5,1.8){J}
+					\tkzDefPoint(0,4.8){K}
+					\tkzDefPoint(3,4.8){L}
+					\tkzDefPoint(1.5,4.8){O}
+					\tkzDrawPolygon[fill=bleu!80](A,B,G,F)
+					\tkzDrawPolygon[fill=rose](C,D,I,H)
+					\tkzDrawPolygon[fill=rouge!80](E,F,K)
+					\tkzDrawPolygon[fill=vert!80](F,I,L,K)
+					\tkzDrawPolygon[fill=orange!80](I,J,L)
+					\tkzDrawArc[R,fill=yellow](O,1.5)(0,180)
+					\tkzMarkSegments[mark=x](A,F B,G C,H D,I)
+					\tkzMarkSegments[mark=|](E,F I,J)
+					\tkzMarkSegments[mark=||](F,K F,I I,L)
+					\node[below] at (0.5,-0.25){1 cm};
+					\node[below] at (-1,1.65){2 cm};
+					\node[below] at (1.5,4.65){3 cm};
+					\node[above,rotate=-90] at (3.25,0.9){1.8 cm};
+					\tkzMarkRightAngles[size=0.2](F,A,B G,B,A H,C,D I,D,C K,F,E K,F,G L,I,G L,I,J F,K,L I,L,K)
+				\end{tikzpicture}
+			\end{center}
+			La compétence majeure mobilisée est \enquote{représenter} et les savoir-faire en jeux sont entre autres : comprendre le codage d'une figure, savoir utiliser le matériel de géométrie, tracer un segment de longueur donnée, construire un angle droit, \dots
+		\end{exemple}
+	\end{itemize}
+\end{document}

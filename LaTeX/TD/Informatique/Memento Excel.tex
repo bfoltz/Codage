@@ -1,0 +1,123 @@
+	\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \Titre[]{Memento Excel}[]
+	\section{La feuille de calcul}
+	Une feuille de calcul est composée de multiples lignes et colonnes formant des cellules. Chaque cellule est repérée par son adresse : une lettre désignant la colonne et un numéro désignant la ligne.\\
+	\begin{exemple}
+		La cellule A1 fait référence à la colonne A ligne numéro 1.\\
+		\begin{center}
+			\begin{tikzpicture}
+				\node[anchor=south west,inner sep=0](img)at(0,0){\includegraphics{tableur.png}};
+				\draw[very thick,pointeF](-0.5,8.5)node[above]{Nom de la cellule}--(1.25,3);
+				\draw[very thick,pointeF](7,8.5)node[above]{Barre de formule}--(7,3);
+				\draw[very thick,pointeF](-1,1.75)node[left]{Cellule}--(1.75,1.75);
+			\end{tikzpicture}
+		\end{center}
+	\end{exemple}
+	\begin{remarque}
+		La taille d'une cellule est variable. Sa largeur et sa hauteur peuvent être modifiées.
+	\end{remarque}
+	\begin{definition*}
+		Une cellule peut contenir trois types de données :
+		\begin{itemize}
+			\item du texte ;
+			\item un nombre ;
+			\item une formule.
+		\end{itemize}
+	\end{definition*}
+	section{Saisie d'une formule dans une cellule}
+	\begin{theoreme*}
+		Pour saisir une formule dans une cellule, il faut commencer par le signe \enquote{=} pour indiquer qu'il s'agit d'un calcul.
+	\end{theoreme*}
+	\begin{remarque}
+		Si on oublie le signe formule \enquote{=}, le contenu de la cellule n'est pas interprété comme une formule :
+		\begin{itemize}
+			\item l'écriture de \enquote{1 + 2} donne 1 + 2
+			\item l'écriture de \enquote{= 1 + 2} donne 3
+		\end{itemize}
+	\end{remarque}
+	\section{Les plages}
+	Le terme plage est utilisé dans un tableur pour la sélection d’une ou plusieurs cellules, soit horizontalement, soit verticalement ou même dans un bloc.
+	\begin{definition*}[Ligne]
+		Pour sélectionner une ligne entière en tant que plage, vous devez déplacer votre souris sur l’étiquette de la ligne, puis cliquer. Cela sélectionnera la ligne entière.
+		\begin{center}
+			\includegraphics{ligne.png}
+		\end{center}
+	\end{definition*}
+	\begin{definition*}[Colonne]
+		Pour sélectionner une colonne entière en tant que plage, vous devez déplacer votre souris sur l’étiquette de la colonne, puis cliquer. Cela sélectionnera la colonne entière.
+		\begin{center}
+			\includegraphics{colonne.png}
+		\end{center}
+	\end{definition*}
+	\begin{definition*}[Cellule]
+		Vous pouvez sélectionner une cellule spécifique en cliquant simplement dessus.
+		\begin{center}
+			\includegraphics{cellule.png}\\
+			Ici : $\mathtt{B2}$
+		\end{center}
+	\end{definition*}
+	\begin{remarque}
+		Vous pouvez sélectionner des cellules aléatoires en maintenant la touche enfoncée \enquote{Ctrl} puis en cliquant sur les cellules souhaitées.
+		\begin{center}
+			\includegraphics{cellules.png}\\
+			Ici : $\mathtt{A2\,\couleur{rouge}{\bf ;}\,B3\,\couleur{rouge}{\bf ;}\,C2\,\couleur{rouge}{\bf ;}\,D4}$ (signe point-virgule)
+		\end{center}
+	\end{remarque}
+	\begin{definition*}[Bloc]
+		Supposons que vous vouliez sélectionner toutes les cellules à partir de $\mathtt{B2}$ et se terminant par $\mathtt{D4}$.\\
+		Pour cela, vous devez cliquer puis faire glisser la souris de la cellule $\mathtt{B2}$ à la cellule $\mathtt{D4}$ en diagonale, ce qui sélectionnera le 9 cellules.
+		\begin{center}
+			\includegraphics{plage.png}\\
+			Ici : $\mathtt{B2\,\couleur{rouge}{\bf :}\,D4}$ (signe deux points)
+		\end{center}
+	\end{definition*}
+	\section{Calculs et fonctions}
+	\begin{center}
+		\includegraphics{operations.png}
+	\end{center}
+	Les calculs peuvent également être effectués à partir des données provenant de cellules.
+	\begin{center}
+		\includegraphics{calculs.png}
+	\end{center}
+	Il existe une multitude de fonctions.\\
+	Les plus utilisées sont :
+	\begin{itemize}
+		\item[] SOMME : Additionne les cellules sélectionnées
+		\item[] PRODUIT : Multiplie les cellules sélectionnées
+		\item[] MOYENNE : Calcule la moyenne arithmétique simple des cellules sélectionnées
+		\item[] MIN : Extrait la valeur minimale des cellules sélectionnées
+		\item[] MAX : Extrait la valeur maximale des cellules sélectionnées
+	\end{itemize}
+	\begin{remarque}
+		Comme pour tous les calculs la fonction est précédée du signe =.
+		\begin{exemple}
+			=SOMME(A2;B5) : calcule la somme des cellules $\mathtt{A2}$ et $\mathtt{B5}$\\
+			=SOMME(A2:B5) : calcule la somme des cellules du bloc de $\mathtt{A2}$ à $\mathtt{B5}$
+		\end{exemple}
+	\end{remarque}
+	\section{Étendre une formule}
+	Dans Excel, on peut insérer une formule dans une cellule quelconque.\\
+	
+	On peut aussi étendre la formule de cette cellule aux cellules adjacentes de sa ligne (étendre à droite) ou aux cellules adjacentes de sa colonne (étendre vers le bas).\\
+	L’outil qui permet cette recopie s’appelle « la poignée de recopie incrémentée » :
+	\begin{center}
+		\includegraphics{poignee.png}
+	\end{center}
+	Si on veut bloquer l’incrémentation, on utilise le symbole \enquote{\$} :
+	\begin{exemple}
+		\begin{itemize}
+			\item[] $\mathtt{\$A1}$ on bloque l’incrémentation de la colonne (à utiliser quand on étend vers la droite)
+			\item[] $\mathtt{A\$1}$ on bloque l’incrémentation de la ligne (à utiliser quand on étend vers le bas)
+			\item[] $\mathtt{\$A\$1}$ on bloque l’incrémentation de la colonne et de la ligne
+		\end{itemize}
+	\end{exemple}
+\end{document}

@@ -1,0 +1,471 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES SOLIDES}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[150mm]{Les polyèdres}{bleu}
+            Un \textbf{polyèdre} est un solide de l'espace délimité uniquement par des surfaces planes appelées \textbf{faces}, qui sont des polygones.\\[5mm]
+            \begin{itemize}
+                \item Les \textbf{arêtes} du polyèdre sont les côtés des polygones.
+                \item Les \textbf{sommets} du polyèdre sont les extrémités des arêtes.
+            \end{itemize}
+            \begin{center}
+                \begin{tikzpicture}[scale=0.85,line join=round,line cap=round]
+                    \coordinate(A)at(0,0.3);
+                    \coordinate(B)at(2.1,-0.3);
+                    \coordinate(C)at(3.6,0.7);
+                    \coordinate(A')at(0.2,2.3);
+                    \coordinate(B')at(2.0,1.8);
+                    \coordinate(C')at(3.4,2.9);
+                    \coordinate(D')at(1.5,3.4);
+                    \fill[blue!8](A')--(B')--(C')--(D')--cycle;
+                    \fill[blue!18](A)--(B)--(B')--(A')--cycle;
+                    \fill[blue!28](B)--(C)--(C')--(B')--cycle;
+                    \draw[thick](A)--(B)--(C)--(C')--(D')--(A')--cycle;
+                    \draw[thick](A')--(B')--(C');
+                    \draw[thick](B)--(B');
+                    \node[right](arete)at(4.5,0.75){arête};
+                    \node[right](face)at(4.5,1.75){face};
+                    \node[right](sommet)at(4.5,2.75){sommet};
+                    \draw[pointeF](arete.west)--($(B)!0.5!(C)$);
+                    \draw[pointeF](face.west)--($(B)!0.5!(C')$);
+                    \draw[pointeF](sommet.west)--(C');
+                \end{tikzpicture}
+            \end{center}
+            \begin{tblr}{colspec={Q[l,m,0.65\textwidth]Q[c,m,0.30\textwidth]},rowsep=4pt}
+                {\textbf{Cube :}\\6 faces carrées}
+                &
+                \begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(1.5,0);
+                    \coordinate(C)at(1.5,1.5);
+                    \coordinate(D)at(0,1.5);
+                    \coordinate(E)at(0.6,0.5);
+                    \coordinate(F)at(2.1,0.5);
+                    \coordinate(G)at(2.1,2);
+                    \coordinate(H)at(0.6,2);
+                    \draw[thick](A)--(B)--(C)--(D)--cycle;
+                    \draw[thick](D)--(H)--(G)--(C);
+                    \draw[thick](B)--(F)--(G);
+                    \draw[dashed](A)--(E)--(F) (E)--(H);
+                \end{tikzpicture}\\
+                {\textbf{Pavé droit :}\\6 faces rectangulaires}
+                & 
+                \begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(1.7,0);
+                    \coordinate(C)at(1.7,1);
+                    \coordinate(D)at(0,1);
+                    \coordinate(E)at(0.6,0.5);
+                    \coordinate(F)at(2.3,0.5);
+                    \coordinate(G)at(2.3,1.5);
+                    \coordinate(H)at(0.6,1.5);
+                    \draw[thick](A)--(B)--(C)--(D)--cycle;
+                    \draw[thick](D)--(H)--(G)--(C);
+                    \draw[thick](B)--(F)--(G);
+                    \draw[dashed](A)--(E)--(F) (E)--(H);
+                \end{tikzpicture}\\
+                {\textbf{Prisme droit :}\\2 bases identiques et parallèles}
+                & 
+                \begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(1.1,0);
+                    \coordinate(C)at(0.55,1);
+                    \coordinate(D)at(0.7,0.4);
+                    \coordinate(E)at(1.8,0.4);
+                    \coordinate(F)at(1.25,1.4);
+                    \draw[thick,dashed](A)--(D) (E)--(D)--(F);
+                    \draw[thick](A)--(B)--(C)--cycle;
+                    \draw[thick](E)--(F) (B)--(E) (C)--(F);
+                \end{tikzpicture}\\
+                {\textbf{Pyramide :}\\Une base polygonale et des faces latérales triangulaires}
+                & 
+                \begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(1.5,0);
+                    \coordinate(C)at(2,0.5);
+                    \coordinate(D)at(0.5,0.5);
+                    \coordinate(S)at(1,1.8);
+                    \draw[thick,dashed](C)--(D)--(A) (S)--(D);
+                    \draw[thick](A)--(B)--(C) (S)--(A) (S)--(B) (S)--(C);
+                \end{tikzpicture}\\
+            \end{tblr}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[150mm]{Les solides de révolution}{rose}
+            Un \textbf{solide de révolution} est généré par la rotation d'une courbe autour d'un axe de révolution (droite de l'espace).\\[5mm]
+            \begin{tblr}{colspec={Q[l,m,0.65\textwidth]Q[c,m,0.30\textwidth]},rowsep=4pt}
+                {\textbf{Cylindre :}\\Une droite strictement parallèle à l’axe de révolution génère un cylindre.}
+                &
+                \begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+                    \draw[bleu,ultra thick](0,-0.6)--(0,3.2);
+                    \draw[thick](0,0)ellipse(1cm and 0.3cm);
+                    \draw[thick](0,2.5)ellipse(1cm and 0.3cm);
+                    \foreach\angle in {0,15,...,345}{
+                        \draw[gris,thin]({cos(\angle)},{0.3*sin(\angle)})--({cos(\angle)},{2.5+0.3*sin(\angle)});
+                    }
+                    \draw[rouge,very thick](-1,0)--(-1,2.5);
+                \end{tikzpicture}\\
+                {\textbf{Cône :}\\Une droite sécante en un point $O$ à l’axe de révolution génère un cône de sommet $O$.}
+                &
+                \begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+                    \draw[bleu,ultra thick](0,-0.6)--(0,3.2);
+                    \draw[thick](0,0)ellipse(1cm and 0.3cm);
+                    \foreach\angle in {0,15,...,345}{
+                        \draw[gris,thin]({1.1*cos(\angle)},{0.3*sin(\angle)})--(0,2.5);
+                    }
+                    \draw[rouge,very thick](-1.1,0)--(0,2.5)node[left,blue]{$O$};
+                \end{tikzpicture}\\
+                {\textbf{Sphère :}\\Un cercle de centre $O$ point de l’axe et situé dans un plan contenant l'axe génère une sphère de centre $O$.}
+                &
+                \begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+                    \draw[bleu,ultra thick](0,-1.85)--(0,1.95);
+                    \foreach\x in {0.2,0.5,0.8,1.1,1.3}{
+                        \draw[gris,thin](0,0)ellipse(\x cm and 1.3cm);
+                    }
+                    \draw(0,0)ellipse(1.3cm and 0.35cm);
+                    \draw[rouge,very thick](0,0)ellipse(1.15cm and 1.3cm);
+                    \fill[blue](0,0)circle(2pt)node[right]{$O$};
+                \end{tikzpicture}\\
+            \end{tblr}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}
+    \begin{bloc}[85mm]{Les solides de Platon}{vert}
+        Les \textbf{solides de Platon} sont les cinq polyèdres réguliers convexes, dont toutes leurs faces sont des polygones réguliers identiques.
+        \begin{center}
+            \begin{tblr}{
+                width=175mm,colspec={Q[l,m,2.5cm]*{5}{X[c,m]}},hlines,vlines,rowsep=4pt}
+                Solide          & Tétraèdre              & Hexaèdre & Octaèdre               & Dodécaèdre           & Icosaèdre\\
+                Forme des faces & Triangles équilatéraux & Carrés   & Triangles équilatéraux & Pentagones réguliers & Triangles équilatéraux\\
+                Nombre de faces & 4                      & 6        & 8                      & 12                   & 20\\
+                Représentation &
+                \begin{tikzpicture}[scale=0.8,baseline=(current bounding box.center)]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(1.8,0);
+                    \coordinate(C)at(1.2,0.55);
+                    \coordinate(S)at(0.95,1.55);
+                    \draw[dashed](A)--(C)--(B)(S)--(C);
+                    \draw[thick](A)--(B)--(S)--cycle;
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.8,baseline=(current bounding box.center)]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(1.3,0);
+                    \coordinate(C)at(1.3,1.3);
+                    \coordinate(D)at(0,1.3);
+                    \coordinate(E)at(0.5,0.45);
+                    \coordinate(F)at(1.8,0.45);
+                    \coordinate(G)at(1.8,1.75);
+                    \coordinate(H)at(0.5,1.75);
+                    \draw[dashed](A)--(E)--(F)(E)--(H);
+                    \draw[thick](A)--(B)--(C)--(D)--cycle;
+                    \draw[thick](D)--(H)--(G)--(C)(B)--(F)--(G);
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.8,baseline=(current bounding box.center)]
+                    \coordinate(A)at(-1,0);
+                    \coordinate(B)at(0.3,-0.3);
+                    \coordinate(C)at(1,0);
+                    \coordinate(D)at(-0.3,0.3);
+                    \coordinate(S1)at(0,1.15);
+                    \coordinate(S2)at(0,-1.15);
+                    \draw[dashed](A)--(D)--(C) (S1)--(D)--(S2);
+                    \draw[thick](A)--(B)--(C);
+                    \draw[thick](S1)--(A)(S1)--(B)(S1)--(C);
+                    \draw[thick](S2)--(A)(S2)--(B)(S2)--(C);
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.75,baseline=(current bounding box.center),
+                    x={(0.92cm,-0.15cm)},y={(0.32cm,0.42cm)},z={(0cm,0.92cm)}]
+                    \pgfmathsetmacro{\p}{1.618034}
+                    \pgfmathsetmacro{\q}{0.618034}
+                    \coordinate(1)at(1,1,1);
+                    \coordinate(2)at(1,1,-1);
+                    \coordinate(3)at(1,-1,1);
+                    \coordinate(4)at(1,-1,-1);
+                    \coordinate(5)at(-1,1,1);
+                    \coordinate(6)at(-1,1,-1);
+                    \coordinate(7)at(-1,-1,1);
+                    \coordinate(8)at(-1,-1,-1);
+                    \coordinate(9)at(0,\q,\p);
+                    \coordinate(10)at(0,\q,-\p);
+                    \coordinate(11)at(0,-\q,\p);
+                    \coordinate(12)at(0,-\q,-\p);
+                    \coordinate(13)at(\q,\p,0);
+                    \coordinate(14)at(\q,-\p,0);
+                    \coordinate(15)at(-\q,\p,0);
+                    \coordinate(16)at(-\q,-\p,0);
+                    \coordinate(17)at(\p,0,\q);
+                    \coordinate(18)at(\p,0,-\q);
+                    \coordinate(19)at(-\p,0,\q);
+                    \coordinate(20)at(-\p,0,-\q);
+                    \draw[dashed, gray!80](6)--(10)(6)--(15)(6)--(20)(2)--(10)(2)--(13)(2)--(18)(1)--(13)(5)--(15)(10)--(12)(13)--(15);
+                    \draw[thick](1)--(17)--(3)--(11)--(9)--cycle;
+                    \draw[thick](3)--(14)--(16)--(7)--(11);
+                    \draw[thick](5)--(9)(5)--(19)--(7);
+                    \draw[thick](17)--(18)--(4)--(14);
+                    \draw[thick](4)--(12)--(8)--(16);
+                    \draw[thick](19)--(20)--(8);
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.75, baseline=(current bounding box.center),
+                    x={(0.92cm,-0.15cm)},y={(0.32cm,0.42cm)},z={(0cm,0.92cm)}]
+                    \pgfmathsetmacro{\p}{1.618034}
+                    \coordinate(1)at(0,1,\p);
+                    \coordinate(2)at(0,-1,\p);
+                    \coordinate(3)at(0,1,-\p);
+                    \coordinate(4)at(0,-1,-\p);
+                    \coordinate(5)at(1,\p,0);
+                    \coordinate(6)at(-1,\p,0);
+                    \coordinate(7)at(1,-\p,0);
+                    \coordinate(8)at(-1,-\p,0);
+                    \coordinate(9)at(\p,0,1);
+                    \coordinate(10)at(\p,0,-1);
+                    \coordinate(11)at(-\p,0,1);
+                    \coordinate(12)at(-\p,0,-1);
+                    \draw[dashed,gray!80](3)--(4)(3)--(5)(3)--(6)(3)--(10)(3)--(12)(5)--(6)(1)--(5)(1)--(6)(5)--(9)(5)--(10)(6)--(11)(6)--(12);
+                    \draw[thick](1)--(2)--(9)--cycle;
+                    \draw[thick](1)--(11)--(2)--cycle;
+                    \draw[thick](2)--(7)--(9)--cycle;
+                    \draw[thick](2)--(8)--(7)--cycle;
+                    \draw[thick](2)--(11)--(8)--cycle;
+                    \draw[thick](4)--(7)--(8)--cycle;
+                    \draw[thick](4)--(10)--(7)--cycle;
+                    \draw[thick](4)--(8)--(12)--cycle;
+                    \draw[thick](9)--(10) (11)--(12);
+                \end{tikzpicture}\\
+            \end{tblr}
+        \end{center}
+    \end{bloc}
+    \newpage
+    \tikzset{
+        section/.style={fill=rouge!15},
+        section bord/.style={draw=rouge!80!black,line join=round},
+        section cache/.style={draw=rouge!80!black,line join=round,dashed,dash pattern=on 3pt off 2pt},
+        cache/.style={dashed, dash pattern=on 3pt off 2pt},
+        axe/.style={dash pattern=on 6pt off 2pt on 1pt off 2pt}
+    }
+    \begin{bloc}[140mm]{Les sections par un plan}{violet}
+        \begin{center}
+            \begin{tblr}{width=\textwidth,colspec={X[c,m]X[c,m]X[c,m]},rowsep=4pt,
+                colsep = 6pt
+            }
+            {
+                \textbf{Pavé droit\\(parallèle à une face)}\\[5mm]
+                \begin{tikzpicture}[scale=0.75]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(1.4,-0.8);
+                    \coordinate(C)at(2.4,-0.4);
+                    \coordinate(D)at(1.0,0.4);
+                    \coordinate(E)at(0,2.6);
+                    \coordinate(F)at(1.4,1.8);
+                    \coordinate(G)at(2.4,2.2);
+                    \coordinate(H)at(1.0,3.0);
+                    \coordinate(S1)at(0,1.4);
+                    \coordinate(S2)at(1.4,0.6);
+                    \coordinate(S3)at(2.4,1.0);
+                    \coordinate(S4)at(1.0,1.8);
+                    \draw[cache](A)--(D)--(C)(D)--(H);
+                    \fill[section](S1)--(S2)--(S3)--(S4)--cycle;
+                    \draw[section bord](S1)--(S2)--(S3);
+                    \draw[section cache](S3)--(S4)--(S1);
+                    \draw(A)--(B)--(C)--(G)--(F)--(B)(A)--(E)--(F)(E)--(H)--(G);
+                \end{tikzpicture}
+            }
+            &
+            {
+                \textbf{Pavé droit\\(parallèle à une arête)}\\[5mm]
+                \begin{tikzpicture}[scale=0.75]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(1.5,-0.5);
+                    \coordinate(C)at(2.8,-0.2);
+                    \coordinate(D)at(1.3,0.3);
+                    \coordinate(E)at(0,3);
+                    \coordinate(F)at(1.5,2.5);
+                    \coordinate(G)at(2.8,2.8);
+                    \coordinate(H)at(1.3,3.3);
+                    \coordinate(S1)at(0.3,-0.1);
+                    \coordinate(S2)at(2.2,-0.34);
+                    \coordinate(S3)at(2.2,2.66);
+                    \coordinate(S4)at(0.3, 2.9);
+                    \draw[cache](A)--(D)--(C)(D)--(H);
+                    \fill[section](S1)--(S2)--(S3)--(S4)--cycle;
+                    \draw[section bord](S2)--(S3)--(S4)--(S1);
+                    \draw[section cache](S1)--(S2);
+                    \draw(A)--(B)--(C)--(G)--(F)--(B)(A)--(E)--(F)(E)--(H)--(G);
+                \end{tikzpicture}
+            }
+            &
+            {
+                \textbf{Section de pyramide}\\[5mm]
+                \begin{tikzpicture}[scale=0.8]
+                    \coordinate(S)at(0,3.2);
+                    \coordinate(A)at(-1.5,-0.2);
+                    \coordinate(B)at(-0.9,-0.8);
+                    \coordinate(C)at(0.8,-0.7);
+                    \coordinate(D)at(1.6,-0.1);
+                    \coordinate(E)at(0.1,0.4);
+                    \coordinate(A')at($(S)!0.55!(A)$);
+                    \coordinate(B')at($(S)!0.55!(B)$);
+                    \coordinate(C')at($(S)!0.55!(C)$);
+                    \coordinate(D')at($(S)!0.55!(D)$);
+                    \coordinate(E')at($(S)!0.55!(E)$);
+                    \draw[cache](A)--(E)--(D)(S)--(E);
+                    \fill[section](A')--(B')--(C')--(D')--(E')--cycle;
+                    \draw[section bord](A')--(B')--(C')--(D');
+                    \draw[section cache](D')--(E')--(A');
+                    \draw(A)--(B)--(C)--(D)(S)--(A)(S)--(B)(S)--(C)(S)--(D);
+                \end{tikzpicture}
+            }
+            \\
+            {
+                \textbf{Cylindre\\(parallèle à la base)}\\[5mm]
+                \begin{tikzpicture}[scale=0.75]
+                    \draw[cache](1.2,0)arc(0:180:1.2 and 0.35);
+                    \draw(-1.2,0)arc(180:360:1.2 and 0.35);
+                    \fill[section](0,1.8)ellipse(1.2 and 0.35);
+                    \draw[section cache](1.2,1.8)arc(0:180:1.2 and 0.35);
+                    \draw[section bord](-1.2,1.8)arc(180:360:1.2 and 0.35);
+                    \draw(0,2.6)ellipse(1.2 and 0.35);
+                    \draw(-1.2,0)--(-1.2,2.6)(1.2,0)--(1.2,2.6);
+                    \draw[axe](0,-0.5)--(0,3.1);
+                    \fill(0,0)circle(1.2pt)(0,1.8)circle(1.2pt)(0,2.6)circle(1.2pt);
+                \end{tikzpicture}
+            }
+            &
+            {
+                \textbf{Cylindre\\(parallèle à l'axe)}\\[5mm]
+                \begin{tikzpicture}[scale=0.75]
+                    \draw[cache](1.2,0)arc(0:180:1.2 and 0.35);
+                    \draw(-1.2,0)arc (180:360:1.2 and 0.35);
+                    \coordinate(B1)at({1.2*cos(140)},{0.35*sin(140)});
+                    \coordinate(B2)at({1.2*cos(-35)},{0.35*sin(-35)});
+                    \coordinate(T1)at({1.2*cos(140)},{2.6+0.35*sin(140)});
+                    \coordinate(T2)at({1.2*cos(-35)},{2.6+0.35*sin(-35)});
+                    \fill[section](B1)--(B2)--(T2)--(T1)--cycle;
+                    \draw[section bord](T1)--(T2)--(B2);
+                    \draw[section cache](B2)--(B1)--(T1);
+                    \draw(0,2.6)ellipse(1.2 and 0.35);
+                    \draw(-1.2,0)--(-1.2,2.6)(1.2,0)--(1.2,2.6);
+                    \draw[axe](0,-0.5)--(0,3.1);
+                    \fill(0,0)circle(1.2pt)(0,2.6)circle(1.2pt);
+                \end{tikzpicture}
+            }
+            &
+            {
+                \textbf{Section de cône}\\[5mm]
+                \begin{tikzpicture}[scale=0.8]
+                    \begin{scope}[rotate=40]
+                        \draw(-1.6,1.3)arc(90:270:0.45 and 1.3);
+                        \draw[cache](-1.6,-1.3)arc(-90:90:0.45 and 1.3);
+                        \fill[section](-0.3, 0)ellipse(0.27 and 0.78);
+                        \draw[section bord](-0.3,0.78)arc(90:270:0.27 and 0.78);
+                        \draw[section cache](-0.3,-0.78)arc(-90:90:0.27 and 0.78);
+                        \draw(-1.6,1.3)--(1.6,0)--(-1.6,-1.3);
+                        \draw[axe](-2.3,0)--(2.3, 0);
+                        \fill(-1.6,0)circle(1.2pt)(-0.3,0)circle(1.2pt)(1.6,0)circle(1.2pt);
+                    \end{scope}
+                \end{tikzpicture}
+            }\\
+            &
+            {
+                \textbf{Section de sphère}\\[5mm]
+                \begin{tikzpicture}[scale=0.8]
+                    \draw(0,0)circle(1.6);
+                    \begin{scope}[rotate=-45]
+                        \draw(-1.6, 0)arc(180:360:1.6 and 0.35);
+                        \draw[cache](1.6,0)arc(0:180:1.6 and 0.35);
+                        \fill[section](0, 0.95)ellipse(1.287 and 0.25);
+                        \draw[section bord](-1.287,0.95)arc(180:360:1.287 and 0.25);
+                        \draw[section cache](1.287,0.95)arc(0:180:1.287 and 0.25);
+                        \draw[axe](0,-2.2)--(0, 2.2);
+                        \fill(0,0)circle(1.2pt)(0,0.95)circle(1.2pt)(0,1.6)circle(1.2pt);
+                    \end{scope}
+                \end{tikzpicture}
+            }\\
+            \end{tblr}
+        \end{center}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[75mm]{Les volumes}{jaune}
+        \begin{center}
+            \begin{tblr}{colspec={*{5}{Q[c,3cm]}},rowsep=4pt}
+                Prisme droit&Cylindre droit&Pyramide&Cône droit&Boule\\
+                \begin{tikzpicture}[scale=1]
+                    \draw[thick,rouge!80!black,fill=rouge!15](0,0,0)--(1.5,0,0)--(3,0,2.25)--(0,0,2.25)--cycle;
+                    \draw(0,2.25,0)--(1.5,2.25,0)--(3,2.25,2.25)--(0,2.25,2.25)--cycle;
+                    \draw(0,2.25,2.25)--(0,0,2.25);
+                    \draw(3,2.25,2.25)--(3,0,2.25);
+                    \draw[dashed](1.5,0,0)--(1.5,2.25,0);
+                    \draw[dashed](0,2.25,0)--(0,0,0);
+                    \draw[dashed](1.25,0,1.125)--(1.25,2.25,1.125);
+                    \path(1.25,1.125,1.125)node[left]{h};
+                    \path(1,0,1.25)node{B};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=1]
+                    \draw(-1,0)--(-1,2.25)arc(180:360:1cm and 0.45cm)--(1,0);
+                    \draw(-1,2.25)arc(180:0:1cm and 0.45cm);
+                    \draw(-1,0)arc(180:360:1cm and 0.45cm);
+                    \draw[dashed](-1,0)arc(180:0:1cm and 0.45cm);
+                    \draw[dashed](1,0)--node[below]{$r$}(0,0)--node[left]{h}(0,2.25);
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=1]
+                    \draw[thick,rouge!80!black,fill=rouge!15](0,0,0)--(2.25,0,0)--(2.25,0,2.25)--(0,0,2.25)--cycle;
+                    \draw(1.125,2.25,1.125)--(0,0,2.25);
+                    \draw(1.125,2.25,1.125)--(2.25,0,2.25);
+                    \draw(1.125,2.25,1.125)--(2.25,0,0);
+                    \draw[dashed](1.125,2.25,1.125)--(0,0,0);
+                    \draw[dashed](1.125,0,1.125)--(1.125,2.25,1.125);
+                    \path(1.25,1.125,1.25)node[left]{h};
+                    \path(1,0,1.25)node{B};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=1]
+                    \draw(-1,0)arc(180:360:1cm and 0.45cm)--(0,2.25)--cycle;
+                    \draw[dashed](-1,0)arc(180:0:1cm and 0.45cm);
+                    \draw[dashed](1,0)--node[below]{$r$}(0,0)--node[left]{h}(0,2.25);
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=1]
+                    \draw(0,0)circle(1cm);
+                    \draw(-1,0)arc(180:360:1cm and 0.45cm);
+                    \draw[dashed](1,0)arc(0:180:1cm and 0.45cm);
+                    \fill[fill=black](0,0)circle(1pt);
+                    \draw[dashed](0,0)--node[below]{$r$}(1,0);
+                \end{tikzpicture}\\
+                $\mathcal{V}=B\times h$&$\mathcal{V}=\pi\times r^2\times h$&$\mathcal{V}=\frac{1}{3}\times B\times h$&$\mathcal{V}=\frac{1}{3}\times\pi\times r^2\times h$&$\mathcal{V}=\frac{4}{3}\times\pi\times r^3$\\
+            \end{tblr}
+            \vspace*{5mm}\\
+            $B$ désigne l'aire du polygone de base.
+        \end{center}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[40mm]{Les patrons}{orange}
+        Le \textbf{patron d'un solide} est une figure géométrique plane telle que les faces du solide sont en dimension réelle et que le solide peut être reconstitué par pliages sans qu'aucune des parties du patron ne se chevauche.\\[5mm]
+		\textbf{À retenir :}
+        \begin{itemize}
+            \item Le patron d'un solide n'est pas unique.
+            \item La sphère n'a pas de patron.
+        \end{itemize}
+    \end{bloc}
+\end{document}

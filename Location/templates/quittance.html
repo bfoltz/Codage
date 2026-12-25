@@ -1,0 +1,132 @@
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Quittance de loyer</title>
+		<style>
+			@page {
+				size: A4;
+				margin: 20mm;
+			}
+			body {
+				font-family: Arial, sans-serif;
+				margin: 0;
+				padding: 0;
+			}
+			/* Conteneur principal */
+			.container {
+				width: 100%;
+				max-width: 180mm;
+				margin: 0 auto;;
+			}
+			/* En-tête avec fond bleu clair */
+			.header {
+				background-color: lightblue;
+				width: 90%;
+				margin: 0 auto 20px auto;
+				padding: 10px;
+				text-align: center;
+				box-sizing : border-box;
+			}
+			/* Titre de l'en-tête */
+			.header-title {
+				font-size: 20px;
+			}
+			/* Bloc principal borduré */
+			.main-box {
+				width: 100%;
+				border: 3px solid darkblue;
+				padding: 20px;
+				box-sizing: border-box;
+				font-size: 14px;
+				text-align: justify;
+			}
+			.main-title {
+				font-weight: bold;
+				font-size: 24px;
+				text-align: center;
+				margin-bottom: 20px;
+			}
+			/* Bloc de règlement */
+			.payment-details {
+				display: flex;
+				justify-content: center;
+				width: 70%;
+				margin: 0 auto;
+			}
+			/* Signature */
+			.centered-image {
+				margin: 20px auto;
+				display: block;
+				max-width: 200px;
+				height: auto;
+			}
+			/* Texte en taille réduite */
+			.small-text {
+				font-size: 12px;
+				text-align: justify;
+				margin-top: 20px;
+				color: grey;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div class="header">
+				<div class="header-title">
+					Location vide à titre de résidence principale<br />
+					<b>Quittance de loyer</b>
+				</div>
+			</div>
+			<div class="main-box">
+				<div class="main-title">
+					Quittance de loyer du mois<br />{{titre}}
+				</div>
+				<p>Monsieur Jean-Pierre FOLTZ<br />
+				141 route de GAMA<br />
+				54200 TOUL</p>
+				<p>à</p>
+				<p><i>{{locataire}}<br />
+				{{adresse}}<br />
+				54200 TOUL</i></p>
+				<p>Fait à TOUL, le {{date_actuelle}}</p>
+				<br />
+				<p><b>Adresse de la location : {{adresse}}</b></p>
+				<br />
+				<p>Je soussigné, Monsieur Jean-Pierre FOLTZ, propriétaire du logement désigné ci-dessus, 
+					déclare avoir reçu de {{locataire}}, la somme de {{paiement_lettres}} ({{paiement}} €), 
+					au titre du paiement du loyer et des charges pour la période de location <b>{{periode}}</b> et lui en donne quittance, 
+					sous réserve de tous mes droits.
+				</p>
+				<br />
+				<p><b>Détail du règlement :</b></p>
+				<div class="payment-details">
+					<table>
+						<tr>
+							<td style="text-align:left;" width="170px">Loyer</td>
+    						<td style="text-align:center;">.......................</td>
+    						<td style="text-align:right;" width="80px">{{loyer}} euros</td>
+  						</tr>
+						<tr>
+							<td style="text-align:left;">Provision pour charges</td>
+							<td style="text-align:center;">.......................</td>
+							<td style="text-align:right;">{{avances}} euros</td>
+						</tr>
+						<tr>
+							<td style="text-align:left;">Total</td>
+							<td style="text-align:center;">.......................</td>
+							<td style="text-align:right;">{{paiement}} euros</td>
+						</tr>
+					</table>
+				</div>
+				<br />
+				<p><b>Date du paiement : </b>{{date_paiement}}</p>
+				<img src="{{signature}}" alt="signature" width="191px" height="95px" class="centered-image" />
+				<br />
+				<div class="small-text">
+					Cette quittance annule tous les reçus qui auraient pu être établis précédemment en cas de paiement partiel du montant du présent terme.
+					Elle est à conserver pendant trois ans par le locataire (loi n° 89- 462 du 6 juillet 1989 : art. 7-1).
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

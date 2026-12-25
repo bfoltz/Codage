@@ -1,0 +1,420 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+	\input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/enseignement/python.tex}
+	\input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+	\Titre[]{MÉMENTO PYTHON}[]
+	\section{Types de base}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Type} & \textbf{Description} \\
+			\texttt{int} & entiers : \texttt{3}, \texttt{-7} \\
+			\texttt{float} & nombres décimaux : \texttt{3.14} \\
+			\texttt{bool} & booléens : \texttt{True}, \texttt{False} \\
+			\texttt{str} & chaînes : \texttt{"Bonjour"} \\
+		\end{tblr}
+	\end{center}
+	\textbf{Opérations sur les nombres :}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		+             # addition
+		-             # soustraction
+		*             # multiplication
+		/             # division (résultat flottant)
+		//            # quotient de la division euclidienne
+		%             # reste de la division euclidienne
+		**            # puissance
+		abs(x)        # valeur absolue de x
+		round(x, d)   # arrondi x à d décimales
+	\end{lstlisting}
+	\section{Entrées / Sorties}
+	\begin{codepython}
+x = input("Entrer une valeur : ")   # saisie clavier (toujours une str)
+print(x)                            # affiche la valeur de x
+print("Valeur :", x)                # affiche un texte et une variable
+print(f"Valeur : {x}")              # affichage formaté
+    \end{codepython}
+	\begin{piege}
+		\texttt{input()} renvoie toujours une chaîne de caractères.
+		\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+			x = int(input("Entrer un nombre : "))
+		\end{lstlisting}
+	\end{piege}
+	\section{Structures de données}
+	\subsection{Chaînes de caractères (\texttt{str})}
+	Séquence ordonnée et \textbf{immuable} de caractères.
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		s = "Python"
+		s[0]      # premier caractère
+		s[-1]     # dernier caractère
+		s[1:4]    # sous-chaîne : "yth"
+	\end{lstlisting}
+	\textbf{Opérations usuelles :}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		s1 + s2    # concaténation
+		"-" * 10   # répétition
+		len(s)     # longueur de la chaîne
+		"a" in s   # test d'appartenance
+	\end{lstlisting}
+	\textbf{Méthodes usuelles :}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Code} & \textbf{Description} \\
+			\texttt{s.upper()} & met en majuscules \\
+			\texttt{s.lower()} & met en minuscules \\
+			\texttt{s.strip()} & supprime espaces début/fin \\
+			\texttt{s.replace(a,b)} & remplace a par b \\
+			\texttt{s.split(sep)} & découpe en liste \\
+		\end{tblr}
+	\end{center}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		"nsi python".split(" ")  # ["nsi", "python"]
+	\end{lstlisting}
+	\begin{piege}
+		Une chaîne ne peut pas être modifiée caractère par caractère.
+		\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		s[0] = "P"  # ERREUR
+		\end{lstlisting}
+	\end{piege}
+	\subsection{Listes (\texttt{list})}
+	Séquence ordonnée et \textbf{modifiable}.
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		L = [10, 20, 30]
+		L.append(40)  # ajoute 40 à la fin
+		L[0] = 15     # modifie le premier élément
+	\end{lstlisting}
+	\textbf{Fonctions et méthodes usuelles :}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Code} & \textbf{Description} \\
+			\texttt{len(L)} & nombre d'éléments \\
+			\texttt{min(L)} & plus petit élément \\
+			\texttt{max(L)} & plus grand élément \\
+			\texttt{sum(L)} & somme des éléments \\
+			\texttt{sorted(L)} & copie triée \\
+			\texttt{L.append(x)} & ajoute x \\
+			\texttt{L.pop(i)} & supprime l'élément d'indice i \\
+			\texttt{L.copy()} & crée une copie \\
+		\end{tblr}
+	\end{center}
+	\textbf{Liste en compréhension :}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		[i**2 for i in range(10)]  # carrés de 0 à 9
+	\end{lstlisting}
+	\begin{piege}
+		\texttt{L2 = L1} ne crée pas une copie mais une référence.
+	\end{piege}
+	\subsection{Tuples (\texttt{tuple})}
+	Séquence ordonnée \textbf{non modifiable}.
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		T = (3, 5)
+		x, y = T  # déballage du tuple
+	\end{lstlisting}
+	\textbf{Fonctions disponibles :} \texttt{len}, \texttt{min}, \texttt{max}, \texttt{sum}, \texttt{sorted}
+	\subsection{Dictionnaires (\texttt{dict})}
+	Association \textbf{clé → valeur}.
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		D = {"nom":"Alice", "age":17}
+		D["age"] = 18     # modifie une valeur
+	\end{lstlisting}
+	\textbf{Méthodes usuelles :}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Code} & \textbf{Description} \\
+			\texttt{D.keys()} & liste des clés \\
+			\texttt{D.values()} & liste des valeurs \\
+			\texttt{D.items()} & couples (clé, valeur) \\
+			\texttt{D.get(cle)} & valeur ou \texttt{None} \\
+		\end{tblr}
+	\end{center}
+	\begin{piege}
+		Accéder à une clé inexistante avec \texttt{D[cle]} provoque une erreur.
+	\end{piege}
+	\subsection{Ensembles (\texttt{set})}
+	Collection \textbf{non ordonnée} d'éléments uniques.
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		A = {1, 2, 3}
+		B = {3, 4}
+		A | B   # union des ensembles
+		A & B   # intersection
+		A - B   # différence
+	\end{lstlisting}
+	\textbf{Méthodes usuelles :}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Code} & \textbf{Description} \\
+			\texttt{A.add(x)} & ajoute un élément \\
+			\texttt{A.remove(x)} & supprime x (erreur si absent) \\
+			\texttt{A.discard(x)} & supprime x sans erreur \\
+			\texttt{A.pop()} & supprime un élément arbitraire \\
+		\end{tblr}
+	\end{center}
+	\begin{piege}
+		Un ensemble n'est ni ordonné ni indexable.
+	\end{piege}
+	\section{Structures conditionnelles}
+	\begin{codepython}
+if x == 0:
+	print("nul")
+elif x > 0:
+	print("positif")
+else:
+	print("négatif")		
+	\end{codepython}
+	\textbf{Comparateurs :}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		==  # égal
+		!=  # différent
+		>   # strictement supérieur
+		>=  # supérieur ou égal
+		<   # strictement inférieur
+		<=  # inférieur ou égal
+	\end{lstlisting}
+	\section{Boucles}
+	\subsection{Boucle pour \texttt{for}}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		range(5)        # 0 à 4
+		range(3,11,2)   # 3,5,7,9
+	\end{lstlisting}
+	\begin{codepython}
+for i in range(5):
+	print(i)  # affiche les entiers de 0 à 4
+	\end{codepython}
+	\textbf{Parcours de conteneurs :}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		for x in L:
+			print(x)  # parcourt les éléments de la liste
+		
+		for i, val in enumerate(L):
+			print(i, val)  # indice et valeur
+	\end{lstlisting}
+	\subsection{Boucle tant que \texttt{while}}
+	\begin{codepython}
+i = 0
+while i < 5:
+	i += 1   # incrémentation indispensable
+	\end{codepython}
+	\begin{piege}
+		Une boucle \texttt{while} mal contrôlée peut être infinie.
+	\end{piege}
+	\section{Fonctions}
+	Une fonction permet de \textbf{regrouper des instructions}, de \textbf{réutiliser du code} et de rendre les programmes plus lisibles.
+	\subsection{Définition d'une fonction}
+	\begin{codepython}
+def moyenne(a, b):
+	return (a + b) / 2
+	\end{codepython}
+	\begin{itemize}
+		\item \texttt{def} : mot-clé de définition
+		\item \texttt{moyenne} : nom de la fonction
+		\item \texttt{a, b} : paramètres (variables locales)
+		\item \texttt{return} : valeur renvoyée par la fonction
+	\end{itemize}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		m = moyenne(10, 14)   # appelle la fonction
+		print(m)              # affiche 12.0
+	\end{lstlisting}
+	\begin{piege}
+		Une fonction \textbf{sans \texttt{return}} renvoie \texttt{None}.
+		\begin{lstlisting}[language=Python,gobble=6,numbers=none]
+			def f(x):
+				x + 1
+			
+			print(f(3))   # None
+		\end{lstlisting}
+	\end{piege}
+	\textbf{Paramètres et arguments :}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		def carre(x):
+			return x * x
+		
+		carre(5)      # 25
+	\end{lstlisting}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		def somme(a, b, c):
+			return a + b + c
+		
+		somme(1, 2, 3)   # 6
+	\end{lstlisting}
+	Les paramètres sont locaux à la fonction.\\
+
+	\textbf{Fonction avec valeur par défaut :}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		def saluer(nom="élève"):
+			print("Bonjour", nom)
+		
+		saluer()          # Bonjour élève
+		saluer("Alice")   # Bonjour Alice
+	\end{lstlisting}
+	\textbf{Fonction retournant plusieurs valeurs :}\\
+	Python peut renvoyer plusieurs valeurs sous forme de tuple.
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		def min_max(L):
+			return min(L), max(L)
+		
+		a, b = min_max([3, 7, 1])
+	\end{lstlisting}
+	\subsection{Documentation d'une fonction (docstring)}
+	Une \textbf{docstring} décrit le rôle de la fonction.
+	Elle est affichée par \texttt{help()}.
+	\begin{codepython}
+def moyenne(a, b):
+	"""
+	Calcule la moyenne de deux nombres.
+	a, b : nombres (int ou float)
+	renvoie : float
+	"""
+	return (a + b) / 2		
+	\end{codepython}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		help(moyenne)   # affiche la documentation
+	\end{lstlisting}
+	\subsection{Fonction \texttt{help}}
+	\texttt{help} permet d'obtenir l'aide sur une fonction, un type ou un module.
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		help(len)        # aide sur la fonction len
+		help(list)       # aide sur le type list
+		help(math.sqrt)  # aide sur une fonction du module math
+	\end{lstlisting}
+	\begin{piege}
+		\texttt{help} affiche beaucoup d'informations : il faut apprendre à repérer les exemples et la description principale.
+	\end{piege}
+	\section{Modules}
+	Un module est un fichier qui contient des fonctions et des constantes. Il doit être \textbf{importé} avant utilisation.
+	\subsection{Module \texttt{math}}
+	Fonctions mathématiques usuelles (calculs numériques).
+	\begin{codepython}
+import math              # importe tout le module math
+from math import sqrt    # importe uniquement sqrt
+	\end{codepython}
+	\textbf{Fonctions principales :}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Code} & \textbf{Description} \\
+			\texttt{math.sqrt(x)} & racine carrée de x \\
+			\texttt{math.pow(x,y)} & x puissance y \\
+			\texttt{math.floor(x)} & partie entière inférieure \\
+			\texttt{math.ceil(x)} & partie entière supérieure \\
+			\texttt{math.pi} & constante $\pi$ \\
+		\end{tblr}
+	\end{center}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		math.sqrt(9)      # 3.0
+		math.floor(3.7)   # 3
+		math.pi           # 3.141592653589793
+	\end{lstlisting}
+	\begin{piege}
+		Les fonctions de \texttt{math} travaillent sur des nombres (\texttt{int} ou \texttt{float}).
+	\end{piege}
+	\subsection{Module \texttt{random}}
+	Génération de nombres aléatoires (simulations).
+	\begin{codepython}
+import random
+from random import randint	
+	\end{codepython}
+	\textbf{Fonctions principales :}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Code} & \textbf{Description} \\
+			\texttt{randint(a,b)} & entier aléatoire entre a et b \\
+			\texttt{random()} & réel entre 0 et 1 \\
+			\texttt{choice(L)} & élément aléatoire d'une liste \\
+			\texttt{shuffle(L)} & mélange une liste \\
+		\end{tblr}
+	\end{center}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		randint(1, 6)           # simule un lancer de dé
+		random.random()         # nombre réel entre 0 et 1
+		random.choice([1,2,3])  # choisit un élément
+	\end{lstlisting}
+	\begin{piege}
+		Les résultats sont différents à chaque exécution.
+	\end{piege}
+	\subsection{Module \texttt{matplotlib.pyplot}}
+	Création de graphiques (courbes, points).
+	\begin{codepython}
+import matplotlib.pyplot as plt
+	\end{codepython}
+	\textbf{Fonctions essentielles :}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Code} & \textbf{Description} \\
+			\texttt{plt.plot(x,y)} & trace une courbe \\
+			\texttt{plt.scatter(x,y)} & nuage de points \\
+			\texttt{plt.title(t)} & titre du graphique \\
+			\texttt{plt.xlabel(x)} & étiquette axe x \\
+			\texttt{plt.ylabel(y)} & étiquette axe y \\
+			\texttt{plt.show()} & affiche la figure \\
+		\end{tblr}
+	\end{center}
+	\begin{codepython}
+x = [0,1,2,3]
+y = [0,1,4,9]
+plt.plot(x, y)              # trace y = x²
+plt.title("Carrés")
+plt.xlabel("x")
+plt.ylabel("x²")
+plt.show()		
+	\end{codepython}
+	\begin{piege}
+		Sans \texttt{plt.show()}, le graphique ne s'affiche pas.
+	\end{piege}
+	\subsection{Module \texttt{turtle}}
+	Dessins géométriques (algorithmique graphique).
+	\begin{codepython}
+import turtle
+	\end{codepython}
+	\textbf{Commandes principales :}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Code} & \textbf{Description} \\
+			\texttt{forward(d)} & avance de d pixels \\
+			\texttt{left(a)} & tourne à gauche \\
+			\texttt{right(a)} & tourne à droite \\
+			\texttt{penup()} & lève le stylo \\
+			\texttt{pendown()} & baisse le stylo \\
+		\end{tblr}
+	\end{center}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		turtle.forward(100)   # trace un segment
+		turtle.left(90)       # tourne à gauche
+	\end{lstlisting}
+	\begin{piege}
+		Les angles sont exprimés en degrés.
+	\end{piege}
+	\subsection{Module \texttt{numpy}}
+	Calculs numériques et tableaux de données.
+	\begin{codepython}
+import numpy as np
+	\end{codepython}
+	\textbf{Fonctions et objets usuels :}
+	\begin{center}
+		\begin{tblr}{colspec={Q[c,50mm] Q[l,50mm]},hline{2},vline{2}}
+			\textbf{Code} & \textbf{Description} \\
+			\texttt{np.array(L)} & tableau à partir d'une liste \\
+			\texttt{np.arange(a,b)} & valeurs de a à b-1 \\
+			\texttt{np.mean(T)} & moyenne \\
+			\texttt{np.sum(T)} & somme \\
+		\end{tblr}
+	\end{center}
+	\begin{lstlisting}[language=Python,gobble=4,numbers=none]
+		T = np.array([1,2,3,4])
+		np.mean(T)    # moyenne du tableau
+		np.sum(T)     # somme des valeurs
+	\end{lstlisting}
+	\begin{piege}
+		Un tableau \texttt{numpy} n'est pas une liste Python classique.
+	\end{piege}
+	\section{Fichiers}
+	\begin{codepython}
+with open("donnees.txt", "r", encoding="utf8") as f:
+	for ligne in f:
+		print(ligne)  # affiche chaque ligne
+	\end{codepython}
+	\begin{piege}
+		Toujours vérifier le mode d'ouverture du fichier.
+	\end{piege}
+\end{document}

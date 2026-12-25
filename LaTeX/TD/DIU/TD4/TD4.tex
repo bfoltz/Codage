@@ -1,0 +1,127 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \Titre[UE 2]{TD 4 - Comprendre les tâches}[DIU FS50\%]
+    \begin{objectifs}
+        \begin{puce}{43}
+            \item Analyser ce que les élèves ont réellement à faire pour réussir une tâche mathématique.
+            \item Comparer différentes tâches portant sur un même objet mathématique et identifier ce qu'elles peuvent faire varier dans l'activité des élèves.
+        \end{puce}
+    \end{objectifs}
+    \begin{activite*}[Cycle 1]
+        \begin{enumerate}[label=\bf Situation n°\arabic*~:,leftmargin=25mm]
+            \item Observer un motif gestuel présentant une alternance simple \enquote{frapper deux fois dans ses mains puis une fois sur ses cuisses} et le reproduire de mémoire.
+            \item Repérer l'élément qui rompt la régularité du motif  $\blacksquare$ $\blacktriangle$ $\blacksquare$ $\blacktriangle$ $\blacksquare$ $\blacktriangle$ $\blacktriangle$ $\blacktriangle$ $\blacksquare$ et expliquer où se situe l'erreur.
+            \item Décrire le motif et le compléter en y ajoutant l’élément manquant  : $\bigstar$ $\bigcirc$ $\bigcirc$ $\bigstar$ $\bigcirc$ $\bigcirc$ $\bigstar$ ? $\bigcirc$.
+            \item Transcrire la répétition d’un motif sonore en utilisant des gommettes.
+        \end{enumerate}
+    \end{activite*}
+    \begin{activite*}[Cycle 2]
+        \begin{enumerate}[label=\bf Situation n°\arabic*~:,leftmargin=25mm]
+            \item Colorie de la même couleur les mesures qui représentent une même longueur :\\
+            \begin{center}
+                \begin{tikzpicture}[every node/.style={draw,rounded corners=4pt,minimum width=35mm,minimum height=10mm,align=center}]
+                    \node(a)at(1.5,1.5){$680\,\mathrm{mm}$};
+                    \node(b)at(6.5,1.5){$34\,\mathrm{mm}$};
+                    \node(c)at(11.5,1.5){$3\,\mathrm{dm}\,4\,\mathrm{cm}$};
+                    \node(d)at(1.5,0){$68\,\mathrm{cm}$};
+                    \node(e)at(6.5,0){$3\,\mathrm{cm}\,4\,\mathrm{mm}$};
+                    \node(f)at(11.5,0){$34\,\mathrm{cm}$};
+                \end{tikzpicture}
+            \end{center}
+            \item Convertis :
+            \begin{enumerate}
+                \item $2\,\mathrm{m}\text{ en }\mathrm{cm}$ ;
+                \item $\np{5000}\,\mathrm{mm}\text{ en }\mathrm{m}$ ;
+                \item $20\,\mathrm{dm}\text{ en }\mathrm{mm}$ ;
+                \item $230\,\mathrm{cm}\text{ en }\mathrm{dm}$.
+            \end{enumerate} 
+            \item Quelle est la ligne brisée la plus longue ?\\
+            \textbf{Explique comment tu peux le déterminer.}\\
+            \begin{center}
+                \begin{tikzpicture}
+                    % Ligne brisée A
+                    \draw[rounded corners=6pt](0.5,0)rectangle(7.5,3);
+                    \node(a)at(4,2.75){Ligne A};
+                    \draw(1,0.4)--(2.2,1.1)--(4.2,0.2)--(7,2.4);
+                    % Ligne brisée B
+                    \draw[rounded corners=6pt](8,0)rectangle(15,3);
+                    \node(a)at(11.5,2.75){Ligne B};
+                    \draw(8.5,0.6)--(11.6,2.2)--(14.2,1.4);
+                \end{tikzpicture}
+            \end{center}
+            \item Quel est le périmètre du rectangle suivant :\\
+            \begin{center}
+                \begin{tikzpicture}
+                    \draw(1,0)rectangle(6,2);
+                    \node(a)at(3.5,2.25){5 cm};
+                    \node(b)at(6.5,1){2 cm};
+                \end{tikzpicture}
+            \end{center}
+        \end{enumerate}
+    \end{activite*}
+    \begin{activite*}[Cycle 3]
+        \begin{enumerate}[label=\bf Situation n°\arabic*~:,leftmargin=25mm]
+            \item Vrai / Faux :\\
+            \begin{center}
+                \begin{tblr}{hlines,vlines,colspec={Q[l,100mm]Q[c,10mm]Q[c,10mm]}}
+                    &\textbf{Vrai}&\textbf{Faux}\\
+                    Un polygone a toujours au moins 3 côtés.&&\\
+                    Un polygone est composé uniquement de lignes droites.&&\\
+                    Un polygone est une figure fermée&&\\
+                    Un cercle est un polygone à 1 côté&&\\
+                    Tous les quadrilatères ont 4 côtés de même longueur.&&\\
+                    Toute figure fermée composée de quatre segments est un quadrilatère.&&\\
+                \end{tblr}
+            \end{center}
+            \item Complète la légende du polygone suivant :\\
+            \begin{center}
+                \begin{tikzpicture}
+                    \tkzDefPoint(0,0){A}
+                    \tkzDefPoint(3.5,1){B}
+                    \tkzDefPoint(6,-1.5){C}
+                    \tkzDefPoint(3.5,-3.25){D}
+                    \tkzDefPoint(2,-0.75){E}
+                    \tkzDrawPolygon(A,B,C,D,E)
+                    \tkzDrawSegments[dashed](B,D)
+                    \draw[pointeF,ultra thick](1,1)--(3.45,-1.25);\draw[dotted,ultra thick](-1,1)--(0.85,1);
+                    \draw[pointeF,ultra thick](7,1)--(4.8,-0.25);\draw[dotted,ultra thick](7.15,1)--(9.65,1);
+                    \draw[pointeD,ultra thick](6.05,-1.5)--(7,-1.25);\draw[dotted,ultra thick](7.15,-1.25)--(9.65,-1.25);
+                \end{tikzpicture}
+            \end{center}
+            \item Pour chacune des affirmations, indique si elle est toujours vraie, parfois vraie ou jamais vraie.\textbf{Justifie}.
+            \begin{enumerate}
+                \item Un carré est un rectangle.
+                \item Un rectangle est un carré.
+                \item Un losange est un parallélogramme.
+                \item Un triangle a deux côtés de même longueur.
+                \item Un quadrilatère possède trois diagonales.
+                \item Un polygone possède autant de côtés que de sommets.
+            \end{enumerate}
+            \item Complète la figure afin d'en former un carré :\\
+            \vspace*{10mm}
+            \begin{center}
+                \begin{tikzpicture}
+                    \tkzDefPoint(0,0){A}
+                    \tkzDefPoint(4,1){B}
+                    \tkzDefLine[orthogonal=through B,K=0.5](A,B)\tkzGetPoint{C}
+                    \tkzDrawSegments(A,B B,C)
+                \end{tikzpicture}
+            \end{center}
+        \end{enumerate}
+    \end{activite*}
+    \textbf{Questions pour analyser les situations :}
+    \begin{itemize}
+        \item Qu'est-ce que l'élève doit réellement faire pour réussir ?
+        \item Quelle activité mathématique cette situation lui demande-t-elle ?
+        \item Quelles connaissances, procédures ou stratégies peut-il mobiliser ?
+        \item Qu'est-ce qui change dans l'activité mathématique des élèves d'une situation à l'autre ?
+    \end{itemize}
+\end{document}

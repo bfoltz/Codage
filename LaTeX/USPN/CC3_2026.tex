@@ -1,0 +1,250 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath,amssymb}
+
+\begin{document}
+
+\title{Correction détaillée -- Contrôle Continu 3 \\ Licence 1}
+\date{}
+\maketitle
+
+\section*{Barème global}
+\begin{itemize}
+\item Question 1 : 10 points
+\item Question 2 : 10 points
+\end{itemize}
+
+\bigskip
+
+\section*{Question 1 (10 points)}
+
+\subsection*{1. Définition et négation (3 points)}
+
+\textbf{Définition :}
+
+Une application $f : E \to F$ est injective si :
+\[
+\forall x,y \in E, \quad f(x) = f(y) \Rightarrow x = y.
+\]
+
+\textbf{Négation :}
+
+La négation de cette propriété est :
+\[
+\exists x,y \in E, \quad f(x) = f(y) \text{ et } x \neq y.
+\]
+
+\textbf{Barème :}
+\begin{itemize}
+\item Définition correcte : 2 pts
+\item Négation correcte : 1 pt
+\end{itemize}
+
+\bigskip
+
+\subsection*{2. Vrai/Faux (3 points)}
+
+\textbf{Énoncé :} Si $f$ et $g$ sont injectives, alors $g \circ f$ est injective.
+
+\textbf{Réponse : VRAI}
+
+\textbf{Démonstration :}
+
+Soient $x,y \in E$ tels que :
+\[
+(g \circ f)(x) = (g \circ f)(y).
+\]
+
+Alors :
+\[
+g(f(x)) = g(f(y)).
+\]
+
+Comme $g$ est injective :
+\[
+f(x) = f(y).
+\]
+
+Puis comme $f$ est injective :
+\[
+x = y.
+\]
+
+Donc $g \circ f$ est injective.
+
+\textbf{Barème :}
+\begin{itemize}
+\item Réponse correcte : 1 pt
+\item Argument avec injectivité de $g$ : 1 pt
+\item Conclusion avec injectivité de $f$ : 1 pt
+\end{itemize}
+
+\bigskip
+
+\subsection*{3. Bijection (4 points)}
+
+On considère :
+\[
+f : \mathbb{R} \to \{4\} \times \mathbb{R}, \quad x \mapsto (4, x+3).
+\]
+
+\textbf{Injectivité :}
+
+Soient $x,y \in \mathbb{R}$ tels que :
+\[
+f(x) = f(y).
+\]
+
+Alors :
+\[
+(4, x+3) = (4, y+3).
+\]
+
+Donc :
+\[
+x+3 = y+3 \Rightarrow x = y.
+\]
+
+Donc $f$ est injective.
+
+\medskip
+
+\textbf{Surjectivité :}
+
+Soit $(4,t) \in \{4\} \times \mathbb{R}$.
+
+On cherche $x \in \mathbb{R}$ tel que :
+\[
+f(x) = (4,t).
+\]
+
+Cela donne :
+\[
+x+3 = t \Rightarrow x = t-3.
+\]
+
+Donc tout élément admet un antécédent.
+
+\medskip
+
+\textbf{Conclusion :}
+
+$f$ est bijective.
+
+\medskip
+
+\textbf{Inverse :}
+
+\[
+f^{-1} : \{4\} \times \mathbb{R} \to \mathbb{R}, \quad (4,t) \mapsto t-3.
+\]
+
+\textbf{Barème :}
+\begin{itemize}
+\item Injectivité : 1.5 pt
+\item Surjectivité : 1.5 pt
+\item Conclusion : 0.5 pt
+\item Inverse correcte : 0.5 pt
+\end{itemize}
+
+\bigskip
+
+\section*{Question 2 (10 points)}
+
+\subsection*{1. Écriture avec $\sum$ et $\prod$ (4 points)}
+
+\textbf{a)}
+\[
+2^1 + 3^2 + 4^3 + 5^4 + 6^5 + 7^6 + 8^7
+= \sum_{k=1}^{7} (k+1)^k.
+\]
+
+\textbf{b)}
+\[
+(1\cdot2) + (1\cdot2\cdot3) + \cdots + (1\cdot2\cdots7)
+= \sum_{k=2}^{7} \prod_{i=1}^{k} i.
+\]
+
+\textbf{Barème :}
+\begin{itemize}
+\item a) correcte : 2 pts
+\item b) correcte : 2 pts
+\end{itemize}
+
+\bigskip
+
+\subsection*{2. Récurrence (6 points)}
+
+On veut montrer :
+\[
+P(n) : \sum_{k=0}^{n} 4^k = \frac{4^{n+1}-1}{3}.
+\]
+
+\textbf{Initialisation :}
+
+Pour $n=0$ :
+\[
+\sum_{k=0}^{0} 4^k = 1.
+\]
+
+Et :
+\[
+\frac{4^{1}-1}{3} = \frac{4-1}{3} = 1.
+\]
+
+Donc $P(0)$ est vraie.
+
+\medskip
+
+\textbf{Hérédité :}
+
+On suppose $P(n)$ vraie :
+\[
+\sum_{k=0}^{n} 4^k = \frac{4^{n+1}-1}{3}.
+\]
+
+On montre $P(n+1)$ :
+
+\[
+\sum_{k=0}^{n+1} 4^k = \sum_{k=0}^{n} 4^k + 4^{n+1}.
+\]
+
+En utilisant l'hypothèse :
+\[
+= \frac{4^{n+1}-1}{3} + 4^{n+1}.
+\]
+
+\[
+= \frac{4^{n+1}-1 + 3 \cdot 4^{n+1}}{3}
+= \frac{4 \cdot 4^{n+1} -1}{3}
+= \frac{4^{n+2}-1}{3}.
+\]
+
+Donc $P(n+1)$ est vraie.
+
+\medskip
+
+\textbf{Conclusion :}
+
+Par récurrence, $P(n)$ est vraie pour tout $n \in \mathbb{N}$.
+
+\textbf{Barème :}
+\begin{itemize}
+\item Initialisation : 1 pt
+\item Hypothèse de récurrence : 1 pt
+\item Passage $n \to n+1$ : 3 pts
+\item Conclusion : 1 pt
+\end{itemize}
+
+\bigskip
+
+\section*{Note pédagogique}
+
+Une copie de niveau L1 doit :
+\begin{itemize}
+\item expliciter les quantificateurs (Question 1),
+\item justifier les propriétés (injectivité, composition),
+\item structurer la récurrence (initialisation, hérédité, conclusion),
+\item éviter les calculs non justifiés.
+\end{itemize}
+
+\end{document}

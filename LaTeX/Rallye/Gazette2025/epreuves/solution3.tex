@@ -1,0 +1,244 @@
+\epreuve{Labyrinthes numériques}
+\question1
+
+Coloriez un chemin qui permet de sortir de ce labyrinthe :
+\begin{center}
+    \begin{tikzpicture}[scale=1.25]
+        \path(-0.75,4.5)node{Entrée $\longrightarrow$};
+        \path(0.5,0.5)node{\huge\bf 1,5};
+        \path(1.5,0.5)node{\huge\bf 2,9};
+        \path(2.5,0.5)node{\huge\bf 4,1};
+        \fill[red!25](3,0)rectangle(4,1);
+        \path(3.5,0.5)node{\huge\bf 3,4};
+        \fill[red!25](4,0)rectangle(5,1);
+        \path(4.5,0.5)node{\huge\bf 3,5};
+        \path(0.5,1.5)node{\huge\bf 0,7};
+        \path(1.5,1.5)node{\huge\bf 1,3};
+        \path(2.5,1.5)node{\huge\bf 3,1};
+        \fill[red!25](3,1)rectangle(4,2);
+        \path(3.5,1.5)node{\huge\bf 2,9};
+        \path(4.5,1.5)node{\huge\bf 4,1};
+        \fill[red!25](0,2)rectangle(1,3);
+        \path(0.5,2.5)node{\huge\bf 0,5};
+        \fill[red!25](1,2)rectangle(2,3);
+        \path(1.5,2.5)node{\huge\bf 0,8};
+        \fill[red!25](2,2)rectangle(3,3);
+        \path(2.5,2.5)node{\huge\bf 2,2};
+        \fill[red!25](3,2)rectangle(4,3);
+        \path(3.5,2.5)node{\huge\bf 2,8};
+        \path(4.5,2.5)node{\huge\bf 3,9};
+        \fill[red!25](0,3)rectangle(1,4);
+        \path(0.5,3.5)node{\huge\bf 0,3};
+        \path(1.5,3.5)node{\huge\bf 0,9};
+        \path(2.5,3.5)node{\huge\bf 2,3};
+        \path(3.5,3.5)node{\huge\bf 0,3};
+        \path(4.5,3.5)node{\huge\bf 0,5};
+        \fill[red!25](0,4)rectangle(1,5);
+        \path(0.5,4.5)node{\huge\bf 0,2};
+        \path(1.5,4.5)node{\huge\bf 0,4};
+        \path(2.5,4.5)node{\huge\bf 0,6};
+        \path(3.5,4.5)node{\huge\bf 0,7};
+        \path(4.5,4.5)node{\huge\bf 0,9};
+        \path(5.6,0.5)node{$\longrightarrow$ Sortie};
+        \draw(0,0)grid(5,5);
+    \end{tikzpicture}
+\end{center}
+
+\pagebreak
+\question2
+
+Coloriez un chemin qui permet de sortir de ce labyrinthe :
+\begin{center}
+    \begin{tikzpicture}[scale=1.25]
+        \path(-0.75,6.5)node{Entrée $\longrightarrow$};
+        \path(0.5,0.5)node{\Large\bf 0,47};
+        \path(1.5,0.5)node{\Large\bf 0,49};
+        \path(2.5,0.5)node{\Large\bf 0,53};
+        \path(3.5,0.5)node{\Large\bf 0,59};
+        \path(4.5,0.5)node{\Large\bf 0,95};
+        \path(5.5,0.5)node{\Large\bf 0,99};
+        \fill[red!25](6,0)rectangle(7,1);
+        \path(6.5,0.5)node{\Large\bf 0,97};
+        \path(0.5,1.5)node{\Large\bf 0,45};
+        \path(1.5,1.5)node{\Large\bf 0,56};
+        \path(2.5,1.5)node{\Large\bf 0,6};
+        \path(3.5,1.5)node{\Large\bf 0,76};
+        \path(4.5,1.5)node{\Large\bf 0,93};
+        \fill[red!25](5,1)rectangle(6,2);
+        \path(5.5,1.5)node{\Large\bf 0,9};
+        \fill[red!25](6,1)rectangle(7,2);
+        \path(6.5,1.5)node{\Large\bf 0,93};
+        \fill[red!25](0,2)rectangle(1,3);
+        \path(0.5,2.5)node{\Large\bf 0,43};
+        \fill[red!25](1,2)rectangle(2,3);
+        \path(1.5,2.5)node{\Large\bf 0,47};
+        \fill[red!25](2,2)rectangle(3,3);
+        \path(2.5,2.5)node{\Large\bf 0,49};
+        \fill[red!25](3,2)rectangle(4,3);
+        \path(3.5,2.5)node{\Large\bf 0,52};
+        \path(4.5,2.5)node{\Large\bf 0,89};
+        \fill[red!25](5,2)rectangle(6,3);
+        \path(5.5,2.5)node{\Large\bf 0,87};
+        \path(6.5,2.5)node{\Large\bf 0,94};
+        \fill[red!25](0,3)rectangle(1,4);
+        \path(0.5,3.5)node{\Large\bf 0,37};
+        \path(1.5,3.5)node{\Large\bf 0,48};
+        \path(2.5,3.5)node{\Large\bf 0,57};
+        \fill[red!25](3,3)rectangle(4,4);
+        \path(3.5,3.5)node{\Large\bf 0,56};
+        \path(4.5,3.5)node{\Large\bf 0,88};
+        \fill[red!25](5,3)rectangle(6,4);
+        \path(5.5,3.5)node{\Large\bf 0,84};
+        \fill[red!25](6,3)rectangle(7,4);
+        \path(6.5,3.5)node{\Large\bf 0,83};
+        \fill[red!25](0,4)rectangle(1,5);
+        \path(0.5,4.5)node{\Large\bf 0,29};
+        \fill[red!25](1,4)rectangle(2,5);
+        \path(1.5,4.5)node{\Large\bf 0,21};
+        \path(2.5,4.5)node{\Large\bf 0,59};
+        \fill[red!25](3,4)rectangle(4,5);
+        \path(3.5,4.5)node{\Large\bf 0,58};
+        \path(4.5,4.5)node{\Large\bf 0,63};
+        \path(5.5,4.5)node{\Large\bf 0,87};
+        \fill[red!25](6,4)rectangle(7,5);
+        \path(6.5,4.5)node{\Large\bf 0,77};
+        \path(0.5,5.5)node{\Large\bf 0,05};
+        \fill[red!25](1,5)rectangle(2,6);
+        \path(1.5,5.5)node{\Large\bf 0,1};
+        \path(2.5,5.5)node{\Large\bf 0,64};
+        \fill[red!25](3,5)rectangle(4,6);
+        \path(3.5,5.5)node{\Large\bf 0,59};
+        \fill[red!25](4,5)rectangle(5,6);
+        \path(4.5,5.5)node{\Large\bf 0,6};
+        \fill[red!25](5,5)rectangle(6,6);
+        \path(5.5,5.5)node{\Large\bf 0,64};
+        \fill[red!25](6,5)rectangle(7,6);
+        \path(6.5,5.5)node{\Large\bf 0,7};
+        \fill[red!25](0,6)rectangle(1,7);
+        \path(0.5,6.5)node{\Large\bf 0,07};
+        \fill[red!25](1,6)rectangle(2,7);
+        \path(1.5,6.5)node{\Large\bf 0,09};
+        \path(2.5,6.5)node{\Large\bf 0,53};
+        \path(3.5,6.5)node{\Large\bf 0,62};
+        \path(4.5,6.5)node{\Large\bf 0,63};
+        \path(5.5,6.5)node{\Large\bf 0,75};
+        \path(6.5,6.5)node{\Large\bf 0,78};
+        \path(7.6,0.5)node{$\longrightarrow$ Sortie};
+        \draw(0,0)grid(7,7);
+    \end{tikzpicture}
+\end{center}
+
+\question3
+
+Coloriez un chemin qui permet de sortir de ce labyrinthe :
+\begin{center}
+    \begin{tikzpicture}[scale=1.35]
+        \path(-0.75,8.5)node{Entrée $\longrightarrow$};
+        \path(0.5,0.5)node{\Large\bf 0,029};
+        \path(1.5,0.5)node{\Large\bf 0,29};
+        \path(2.5,0.5)node{\Large\bf 0,39};
+        \path(3.5,0.5)node{\Large\bf 0,59};
+        \path(4.5,0.5)node{\Large\bf 0,89};
+        \fill[red!25](5,0)rectangle(6,1);
+        \path(5.5,0.5)node{\Large\bf 0,708};
+        \fill[red!25](6,0)rectangle(7,1);
+        \path(6.5,0.5)node{\Large\bf 0,831};
+        \fill[red!25](7,0)rectangle(8,1);
+        \path(7.5,0.5)node{\Large\bf 0,902};
+        \fill[red!25](8,0)rectangle(9,1);
+        \path(8.5,0.5)node{\Large\bf 0,99};
+        \path(0.5,1.5)node{\Large\bf 0,028};
+        \path(1.5,1.5)node{\Large\bf 0,555};
+        \path(2.5,1.5)node{\Large\bf 0,444};
+        \path(3.5,1.5)node{\Large\bf 0,333};
+        \path(4.5,1.5)node{\Large\bf 0,9};
+        \fill[red!25](5,1)rectangle(6,2);
+        \path(5.5,1.5)node{\Large\bf 0,681};
+        \path(6.5,1.5)node{\Large\bf 0,925};
+        \path(7.5,1.5)node{\Large\bf 0,91};
+        \path(8.5,1.5)node{\Large\bf 0,999};
+        \path(0.5,2.5)node{\Large\bf 0,027};
+        \path(1.5,2.5)node{\Large\bf 0,63};
+        \path(2.5,2.5)node{\Large\bf 0,741};
+        \path(3.5,2.5)node{\Large\bf 0,902};
+        \path(4.5,2.5)node{\Large\bf 0,901};
+        \fill[red!25](5,2)rectangle(6,3);
+        \path(5.5,2.5)node{\Large\bf 0,605};
+        \fill[red!25](6,2)rectangle(7,3);
+        \path(6.5,2.5)node{\Large\bf 0,555};
+        \path(7.5,2.5)node{\Large\bf 0,556};
+        \path(8.5,2.5)node{\Large\bf 0,893};
+        \path(0.5,3.5)node{\Large\bf 0,026};
+        \path(1.5,3.5)node{\Large\bf 0,631};
+        \path(2.5,3.5)node{\Large\bf 0,109};
+        \path(3.5,3.5)node{\Large\bf 0,111};
+        \path(4.5,3.5)node{\Large\bf 0,123};
+        \path(5.5,3.5)node{\Large\bf 0,099};
+        \fill[red!25](6,3)rectangle(7,4);
+        \path(6.5,3.5)node{\Large\bf 0,506};
+        \path(7.5,3.5)node{\Large\bf 0,507};
+        \path(8.5,3.5)node{\Large\bf 0,782};
+        \path(0.5,4.5)node{\Large\bf 0,025};
+        \path(1.5,4.5)node{\Large\bf 0,632};
+        \path(2.5,4.5)node{\Large\bf 0,105};
+        \path(3.5,4.5)node{\Large\bf 0,201};
+        \path(4.5,4.5)node{\Large\bf 0,190};
+        \path(5.5,4.5)node{\Large\bf 0,8};
+        \fill[red!25](6,4)rectangle(7,5);
+        \path(6.5,4.5)node{\Large\bf 0,481};
+        \path(7.5,4.5)node{\Large\bf 0,496};
+        \path(8.5,4.5)node{\Large\bf 0,671};
+        \path(0.5,5.5)node{\Large\bf 0,024};
+        \path(1.5,5.5)node{\Large\bf 0,633};
+        \path(2.5,5.5)node{\Large\bf 0,075};
+        \path(3.5,5.5)node{\Large\bf 0,089};
+        \path(4.5,5.5)node{\Large\bf 0,204};
+        \path(5.5,5.5)node{\Large\bf 0,077};
+        \fill[red!25](6,5)rectangle(7,6);
+        \path(6.5,5.5)node{\Large\bf 0,469};
+        \path(7.5,5.5)node{\Large\bf 0,495};
+        \path(8.5,5.5)node{\Large\bf 0,510};
+        \fill[red!25](0,6)rectangle(1,7);
+        \path(0.5,6.5)node{\Large\bf 0,023};
+        \fill[red!25](1,6)rectangle(2,7);
+        \path(1.5,6.5)node{\Large\bf 0,037};
+        \fill[red!25](2,6)rectangle(3,7);
+        \path(2.5,6.5)node{\Large\bf 0,049};
+        \fill[red!25](3,6)rectangle(4,7);
+        \path(3.5,6.5)node{\Large\bf 0,081};
+        \fill[red!25](4,6)rectangle(5,7);
+        \path(4.5,6.5)node{\Large\bf 0,212};
+        \path(5.5,6.5)node{\Large\bf 0,037};
+        \fill[red!25](6,6)rectangle(7,7);
+        \path(6.5,6.5)node{\Large\bf 0,414};
+        \path(7.5,6.5)node{\Large\bf 0,49};
+        \path(8.5,6.5)node{\Large\bf 0,4};
+        \fill[red!25](0,7)rectangle(1,8);
+        \path(0.5,7.5)node{\Large\bf 0,011};
+        \path(1.5,7.5)node{\Large\bf 0,039};
+        \path(2.5,7.5)node{\Large\bf 0,052};
+        \path(3.5,7.5)node{\Large\bf 0,07};
+        \fill[red!25](4,7)rectangle(5,8);
+        \path(4.5,7.5)node{\Large\bf 0,221};
+        \path(5.5,7.5)node{\Large\bf 0,092};
+        \fill[red!25](6,7)rectangle(7,8);
+        \path(6.5,7.5)node{\Large\bf 0,348};
+        \path(7.5,7.5)node{\Large\bf 0,444};
+        \path(8.5,7.5)node{\Large\bf 0,347};
+        \fill[red!25](0,8)rectangle(1,9);
+        \path(0.5,8.5)node{\Large\bf 0,007};
+        \path(1.5,8.5)node{\Large\bf 0,027};
+        \path(2.5,8.5)node{\Large\bf 0,148};
+        \path(3.5,8.5)node{\Large\bf 0,235};
+        \fill[red!25](4,8)rectangle(5,9);
+        \path(4.5,8.5)node{\Large\bf 0,222};
+        \fill[red!25](5,8)rectangle(6,9);
+        \path(5.5,8.5)node{\Large\bf 0,254};
+        \fill[red!25](6,8)rectangle(7,9);
+        \path(6.5,8.5)node{\Large\bf 0,309};
+        \path(7.5,8.5)node{\Large\bf 0,310};
+        \path(8.5,8.5)node{\Large\bf 0,340};
+        \path(9.6,0.5)node{$\longrightarrow$ Sortie};
+        \draw(0,0)grid(9,9);
+    \end{tikzpicture}
+\end{center}

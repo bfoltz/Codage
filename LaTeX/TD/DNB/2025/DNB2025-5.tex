@@ -1,0 +1,251 @@
+\begin{exercice}[(20 points)]
+	\emph{Dans cet exercice, aucune justification n'est attendue}\\
+	
+	\textbf{Partie 1 : les motifs}
+	\begin{center}
+		\begin{tblr}{
+			colspec={*{3}{Q[50mm,c]}},
+			hlines,vlines,
+		}
+			Script 1&Script 2&Script 3\\
+			\begin{scratch}[scale=0.8]
+				\initmoreblocks{définir \namemoreblocks{Motif 1}}
+				\blockpen{stylo en position d'écriture}
+				\blockrepeat{répéter \ovalnum{3} fois}{
+					\blockmove{avancer de \ovalvariable{30} pas}
+					\blockmove{tourner \turnleft{} de \ovalnum{120} degrés}
+				}
+				\blockpen{relever le stylo}
+			\end{scratch}
+			&
+			\begin{scratch}[scale=0.8]
+				\initmoreblocks{définir \namemoreblocks{Motif 2}}
+				\blockpen{stylo en position d'écriture}
+				\blockrepeat{répéter \ovalnum{6} fois}{
+					\blockmove{avancer de \ovalvariable{30} pas}
+					\blockmove{tourner \turnleft{} de \ovalnum{60} degrés}
+				}
+				\blockpen{relever le stylo}
+			\end{scratch}
+			&
+			\begin{scratch}[scale=0.8]
+				\initmoreblocks{définir \namemoreblocks{Motif 3}}
+				\blockpen{stylo en position d'écriture}
+				\blockrepeat{répéter \ovalnum{2} fois}{
+					\blockmove{avancer de \ovalvariable{30} pas}
+					\blocklook{
+						\begin{minipage}{40mm}
+							\begin{center}
+								\textbf{Partie du script effacée}\\
+								(voir question 2)
+							\end{center}
+						\end{minipage}
+					}
+				}
+				\blockpen{relever le stylo}
+			\end{scratch}\\
+		\end{tblr}
+	\end{center}
+	\begin{enumerate}
+		\item Les scripts 1 et 2 permettent chacun d'obtenir un des dessins ci-dessous. Associer chacun des scripts à son dessin.
+		\begin{center}
+			\begin{tblr}{
+				colspec={*{2}{Q[40mm,c]}},
+				hlines,vlines,
+			}
+				Dessin 1&Dessin 2\\
+				\begin{tikzpicture}
+					\draw(0:1.5)--(60:1.5)--(120:1.5)--(180:1.5)--(240:1.5)--(300:1.5)--cycle;
+				\end{tikzpicture}
+				&
+				\begin{tikzpicture}
+					\draw(-30:1.4)--(90:1.4)--(210:1.4)--cycle;
+				\end{tikzpicture}\\
+			\end{tblr}
+		\end{center}
+		\item Le script 3 permet d'obtenir le losange ci-contre.\\
+		\begin{minipage}{0.55\linewidth}
+			La partie du script effacée contient les 3 instructions A, B et C ci-dessous.\\
+			Sur votre copie, recopier dans le bon ordre les instructions cachées.\\
+			\textbf{Chaque instruction ne doit être utilisée qu'une seule fois.}
+		\end{minipage}\hfill
+		\begin{minipage}{0.40\linewidth}
+			\begin{tikzpicture}
+				\tkzDefPoints{2/0/A,5.2/0/B,3.6/2.77/C,0.4/2.77/D}
+				\tkzDrawPolygon(A,B,C,D)
+				\tkzMarkAngle[arc=l,size=0.75](C,B,A)\tkzLabelAngles(C,B,A){60\degres}
+				\tkzMarkAngle[arc=l,size=0.5](B,A,D)\tkzLabelAngles[dist=0.75](B,A,D){120\degres}
+				\draw[pointeF](0.7,0)node[left]{Départ}--(2,0);
+				\path(3.6,-0.25)node{30 pas};
+				\path(5,1.45)node{30 pas};
+			\end{tikzpicture}
+		\end{minipage}
+		\begin{center}
+			\begin{tblr}{
+				colspec={*{3}{Q[45mm,c]}},
+				hlines,vlines,
+			}
+				Instruction A&Instruction B& Instruction C\\
+				\begin{scratch}
+					\blockmove{tourner \turnleft{} de \ovalnum{60} degrés}
+				\end{scratch}
+				&
+				\begin{scratch}
+					\blockmove{tourner \turnleft{} de \ovalnum{120} degrés}
+				\end{scratch}
+				&
+				\begin{scratch}
+					\blockmove{avancer de \ovalnum{30} pas}
+				\end{scratch}\\
+			\end{tblr}
+		\end{center}
+	\end{enumerate}
+	\textbf{Partie 2 : le script principal}\\
+	\hspace*{20mm}\begin{tblr}{colspec={Q[c,70mm]Q[c,70mm]}}
+		{\begin{scratch}[scale=0.8]
+			\blockinit{Quand \greenflag est cliqué}
+			\blockmove{aller à x: \ovalnum{- 200} y: \ovalnum{0}}
+			\blockpen{effacer tout}
+			\blockmove{s'orienter à \ovalnum{90}}
+			\blockvariable{mettre \ovalvariable{Motif} à nombre aléatoire entre \ovalnum{1} et \ovalnum{3}}
+			\blockifelse{si \booloperator{\ovalmove{Motif} = \ovalnum{3}} alors}{
+				\blockrepeat{répéter \ovalnum{6} fois}{
+					\blocklook{Motif 3}
+					\blockmove{avancer de \ovalnum{60} pas}
+				}
+				\blocklook{dire \ovalnum{Voici le dessin !}}
+			}{\blocklook{sinon}
+				\blocklook{dire \ovalnum{Perdu !}}
+			}
+		\end{scratch}}
+		&
+		{Rappels :\\
+
+			\small
+			\begin{scratch}[scale=1]
+				\blockvariable{mettre \ovalvariable{Motif} à nombre aléatoire entre \ovalnum{1} et \ovalnum{3}}
+			\end{scratch}\\
+			donne un nombre entier au hasard parmi 1 ; 2 et 3.\\
+			\vspace*{10mm}
+			\begin{scratch}[scale=1]
+				\blockmove{s'orienter à \ovalnum{90}}
+			\end{scratch}\\
+			oriente le lutin horizontalement vers la droite.\\
+		}\\
+	\end{tblr}
+	
+	\begin{enumerate}[start=3]
+		\item Quelles sont les coordonnées du point de départ du lutin ?
+		\item Parmi les 5 captures d'écran proposées ci-dessous, seules deux sont possibles. Lesquelles ?
+		\begin{center}
+			\newcommand{\fig}{
+				\draw(0,0)--(1,0)--(0.5,0.866)--(-0.5,0.866)--cycle;
+			}
+			\begin{tblr}{
+				colspec={Q[35mm,c,m]Q[90mm,c,h]},
+				hlines,vlines,
+			}
+				Capture d'écran \no 1
+				&
+				\begin{tikzpicture}
+					\foreach\n in {0,1,...,5}{
+						\begin{scope}[xshift=\n*10mm]
+							\fig
+						\end{scope}
+					}
+					\path(2.5,1.25)node{Voici le dessin !};
+				\end{tikzpicture}\\
+				Capture d'écran \no 2
+				&
+				\begin{tikzpicture}
+					\foreach\n in {0,1,...,5}{
+						\begin{scope}[xshift=\n*15mm]
+							\fig
+						\end{scope}
+					}
+					\path(3.75,1.25)node{Voici le dessin !};
+				\end{tikzpicture}\\
+				Capture d'écran \no 3
+				&
+				\begin{tikzpicture}
+					\path(0,0);
+					\path(0,0.25)node{Perdu !};
+				\end{tikzpicture}\\
+				Capture d'écran \no 4
+				&
+				\begin{tikzpicture}
+					\foreach\n in {0,1,2}{
+						\begin{scope}[xshift=\n*15mm]
+							\fig
+						\end{scope}
+					}
+					\path(1.75,1.25)node{Voici le dessin !};
+				\end{tikzpicture}\\
+				Capture d'écran \no 5
+				&
+				\begin{tikzpicture}
+					\fig
+					\begin{scope}[xshift=20mm,rotate=60]
+						\fig
+					\end{scope}
+					\begin{scope}[xshift=30mm,yshift=17.5mm,rotate=120]
+						\fig
+					\end{scope}
+					\begin{scope}[xshift=20mm,yshift=35mm,rotate=180]
+						\fig
+					\end{scope}
+					\begin{scope}[xshift=5mm,yshift=26.25mm,rotate=60]
+						\fig
+					\end{scope}
+					\begin{scope}[yshift=17.5mm,rotate=120]
+						\fig
+					\end{scope}
+					\path(1.25,4)node{Voici le dessin !};
+				\end{tikzpicture}\\
+			\end{tblr}
+		\end{center}
+		\item On clique sur le drapeau vert, et on observe le message affiché.\\
+		Quelle est la probabilité que le message affiché soit \enquote{Voici le dessin !} ?
+		\item On lance de nouveau le programme 100 fois et on regroupe les résultats obtenus dans le tableau suivant :
+		\begin{center}
+			\begin{tblr}{
+				colspec={*{3}{Q[c]}},
+				hlines,vlines,
+			}
+				Message du lutin&\enquote{Voici le dessin !}&\enquote{Perdu !}\\
+				Effectif&40&60\\
+			\end{tblr}
+		\end{center}
+		\begin{lettre}
+			\item Calculer la fréquence de l'affichage \enquote{Voici le dessin !}.
+			\item Pourquoi ce résultat est-il différent de celui obtenu à la question 5 ?
+		\end{lettre}
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\textbf{Partie 1 : les motifs}
+	\begin{enumerate}
+		\item Le script 1 permet d'obtenir le dessin 2 (triangle équilatéral) et le script 2  permet d'obtenir le dessin 1 (hexagone).
+		\item Il faut mettre dans l'ordre :\\
+		\begin{scratch}
+			\blockmove{tourner \turnleft{} de \ovalnum{120} degrés}
+			\blockmove{avancer de \ovalnum{30} pas}
+			\blockmove{tourner \turnleft{} de \ovalnum{60} degrés}
+		\end{scratch}
+	\end{enumerate}
+	\textbf{Partie 2 : le script principal}
+	\begin{enumerate}[start=3]
+		\item Les coordonnées du point de départ du lutin sont $(-200~;~0)$.
+		\item 
+		\begin{itemize}
+			\item Si le nombre aléatoire est 3 le script dessine 6 losanges espacés de 60 pas soit la capture d'écran \no 2 ;
+			\item Si le nombre aléatoire est 1 ou 2 le programme annonce \enquote{Perdu}, soit la capture d'écran \no 3.
+		\end{itemize}
+		\item Il y a 1 chance sur 3, d'avoir 3 comme nombre aléatoire : la probabilité que le message affiché soit \enquote{Voici le dessin !} est donc égale à $\dfrac{1}{3}$.
+		\item 
+		\begin{lettre}
+			\item L'affichage \enquote{Voici le dessin !} est obtenu dans 40 tirages sur 100, donc avec une fréquence de $\dfrac{40}{100}=0,4$ ou 40\,\%.
+			\item À la question 6.(a) on a effectué 100 tirages alors qu'à la question 5, la fréquence de 33,333\,\% ne serait obtenue que pour une infinité de tirages.
+		\end{lettre}
+	\end{enumerate}
+\end{correction}

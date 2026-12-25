@@ -1,0 +1,55 @@
+\documentclass[10pt]{beamer}
+
+	\input{D:/Codage/LaTeX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/beamer/beamer-base.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+% *********************
+% * ILLUSTRATION TIKZ *
+% *********************
+\tikzset{
+		node distance=3 cm,graph vertex/.style={circle,draw,minimum size=7.5mm},
+		marked/.style={color=white,fill=black},
+		marked on/.style={alt=#1{marked}{}},
+	}
+
+% **********************************
+% * NUMÉROTATION DE LA DIAPOSITIVE *
+% **********************************
+\makeatletter
+	\def\c@slideinframe{\beamer@slideinframe}
+\makeatother
+
+\title{Illustrations animées}
+
+\begin{document}
+	\maketitle
+	\begin{frame}{Test slide \arabic{slideinframe}}
+		\centering
+		\begin{tikzpicture}
+			\node[graph vertex, marked         ](v1)at(0,3){$v_1$};
+			\node[graph vertex,                ](v2)at(0,6){$v_2$};
+			\node[graph vertex,                ](v3)at(3,3){$v_3$};
+			\node[graph vertex, marked on=<1-2>](v4)at(3,6){$v_4$};
+			\node[graph vertex, marked on=<2-3>](v5)at(5,8){$v_5$};
+			\graph{
+				(v1)--(v3)--(v4)--(v2)--[bend left](v5),
+				(v1)--(v2),
+				(v1)--(v4),
+				(v3)--[bend right](v5)
+			};
+		\end{tikzpicture}
+	\end{frame}
+	\begin{frame}
+		\centering
+		\begin{animateinline}[autoplay,loop]{10}
+			\multiframe{180}{rangle=0+30}{
+				\begin{tikzpicture}[scale=1]
+					\draw(0,0)circle(1);
+					\draw[thick,->](0,0)--({cos(90-\rangle)},{sin(90-\rangle)});
+					\draw[thick,->](0,0)--({cos(90-\rangle/60)},{sin(90-\rangle/60)});
+				\end{tikzpicture}
+			}
+		\end{animateinline}
+	\end{frame}
+\end{document}

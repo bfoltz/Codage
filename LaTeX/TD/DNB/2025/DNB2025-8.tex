@@ -1,0 +1,79 @@
+\begin{exercice}[(21 points)]
+	On considère le programme de calcul suivant :
+	\begin{center}
+		\begin{cadre}{70mm}
+			\begin{itemize}
+				\item Choisir un nombre
+				\item Multiplier le nombre choisi par -2
+				\item Ajouter 4 au résultat
+				\item Multiplier le résultat obtenu par 4
+			\end{itemize}
+		\end{cadre}
+	\end{center}
+	\begin{enumerate}
+		\item Montrer que si l'on choisit 1 comme nombre de départ dans le programme, le résultat obtenu est 8.
+		\item Quel est le résultat si le nombre de départ est -2 ?
+		\item Si l'on note $x$ le nombre de départ, montrer que le résultat peut s'écrire $-8x+16$.
+		\item 
+		\begin{lettre}
+			\item Résoudre l'équation $-8x+16=4$.
+			\item En déduire le nombre de départ qu'il faut choisir pour obtenir 4 comme résultat.
+		\end{lettre}
+		\item Parmi les trois représentations graphiques ci-dessous, quelle est celle qui représente la fonction $f$ définie par $f(x)=−8x+16$ ? Expliquer la démarche.
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={*{3}{Q[c,50mm]}},rows={m,5mm}}
+				Représentation graphique 1&Représentation graphique 2&Représentation graphique 3\\	
+				\begin{tikzpicture}[xscale=1.25,yscale=0.4]
+					\def\dx{0.1};
+					\def\dy{0.1};
+					\draw[very thin,gris](-2.5,-2)grid[xstep=0.5,ystep=2](0.5,18.5);
+					\draw[pointeF](-2.5,0)--(0.7,0)node[right]{$x$};
+					\foreach\x in {-2.5,-2,-1.5,-1,-0.5,0.5}\draw(\x,0)node[below]{$\x$}+(0,-\dy)--+(0,\dy);
+					\draw[pointeF](0,-1)--(0,18.75)node[above]{$y$};
+					\foreach\y in {-2,2,4,...,18}\draw(0,\y)node[left]{$\y$}+(-\dx,0)--+(\dx,0);
+					\draw(0,0)node[above right]{\small $0$};
+					\draw[rouge,line width=1pt][domain=-2.25:0.325]plot[samples=100](\x,{(8*\x+16)});
+				\end{tikzpicture}
+				&
+				\begin{tikzpicture}[xscale=1.25,yscale=0.4]
+					\def\dx{0.1};
+					\def\dy{0.1};
+					\draw[very thin,gris](-1.5,-2)grid[xstep=0.5,ystep=2](1.5,18.5);
+					\draw[pointeF](-1.5,0)--(1.2,0)node[right]{$x$};
+					\foreach\x in {-1.5,-1,-0.5,0.5,1,1.5}\draw(\x,0)node[below]{$\x$}+(0,-\dy)--+(0,\dy);
+					\draw[pointeF](0,-1)--(0,18.75)node[above]{$y$};
+					\foreach\y in {-2,2,4,...,18}\draw(0,\y)node[left]{$\y$}+(-\dx,0)--+(\dx,0);
+					\draw(0,0)node[above right]{\small $0$};
+					\draw[rouge,line width=1pt][domain=-1.325:1.25]plot[samples=100](\x,{(-8*\x+8)});
+				\end{tikzpicture}
+				&
+				\begin{tikzpicture}[xscale=1.25,yscale=0.4]
+					\def\dx{0.1};
+					\def\dy{0.1};
+					\draw[very thin,gris](-0.5,-2)grid[xstep=0.5,ystep=2](2.5,18.5);
+					\draw[pointeF](-0.5,0)--(2.7,0)node[right]{$x$};
+					\foreach\x in {-0.5,0.5,1,1.5,2,2.5}\draw(\x,0)node[below]{$\x$}+(0,-\dy)--+(0,\dy);
+					\draw[pointeF](0,-1)--(0,18.75)node[above]{$y$};
+					\foreach\y in {-2,2,4,...,18}\draw(0,\y)node[left]{$\y$}+(-\dx,0)--+(\dx,0);
+					\draw(0,0)node[above right]{\small $0$};
+					\draw[rouge,line width=1pt][domain=-0.325:2.25]plot[samples=100](\x,{(-8*\x+16)});
+				\end{tikzpicture}\\
+			\end{tblr}
+		\end{center}
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\begin{enumerate}
+		\item On obtient $1\longmapsto -2\longmapsto 2\longmapsto 8$.
+		\item $-2\longmapsto 4\longmapsto 8\longmapsto 32$.
+		\item En partant du nombre $x$, $x\longmapsto -2x\longmapsto -2x+4\longmapsto 4(-2x+4)=-8x+16$.
+		\item
+		\begin{lettre}
+			\item De $-8x+16=4$ en ajoutant $8x$ à chaque membre, on obtient $16=4+8x$ puis en ajoutant $-4$ à chaque membre, $12=8x$ ou $4\times 3=4\times 2x$ d'où $3 = 2x$ et en multipliant chaque membre par $\dfrac{1}{2}$, $3\times\dfrac{1}{2}=x$ et enfin $x=\dfrac{3}{2}=1,5$.\\
+			Donc l'équation a une solution $S=\{1,5\}$.
+			\item Le nombre de départ est 1,5.
+		\end{lettre}
+		\item L'ordonnée à l'origine est égale à 16, donc le graphe 2 est disqualifié.\\
+		Le coefficient directeur de la droite est égal à $-8$ ; on doit donc en partant du point sur la droite de coordonnées (0~;~16) se déplacer horizontalement à droite de 1 puis verticalement de 8 vers le bas ou de 2 à droite et 16 vers le bas pour retrouver un point de la représentation : c'est ce que l'on peut faire sur la représentation graphique 3.
+	\end{enumerate}
+\end{correction}

@@ -1,0 +1,469 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 3 : Raisonnement et démonstration}\footnote{Rappel : la première condition pour résoudre un exercice est de lire attentivement son énoncé et de toujours rester dans les limites des règles données.}
+	\end{center}
+	\begin{exercice}
+		Traduire formellement les deux énoncés suivants. \textit{Les virgules peuvent changer la signification d'un énoncé !}\\
+		On notera $R$ l'ensemble des représentants sortants, $\mathcal{I}(s)$ la propriété d'incompétence et $\mathcal{R}(x)$ celle d'être réélu.
+		\begin{questions}
+			\item Les représentants sortants incompétents n'ont pas été réélus.
+			\begin{correction}
+				$\forall x\in R,\mathcal{I}(x)\implies\neg\mathcal{R}(x)$
+			\end{correction}
+			\item Les représentants sortants, incompétents, n'ont pas été réélus.
+			\begin{correction}
+				$\forall x\in R,\mathcal{I}(x)\land\mathcal{R}(x))\implies\neg\mathcal{R}(x)$
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit les deux propositions.
+		\begin{enumerate}[label=$P_\arabic*~:$,leftmargin=12mm]
+		    \item 1 et -1 sont des solutions réelles de l'équation $x^4 - 1 = 0$.
+		    \item 1 et -1 sont \textbf{les} solutions réelles de l'équation $x^4 - 1 = 0$.
+		\end{enumerate}
+		Expliquer la différence entre ces deux propositions.\\
+		Expliquer comment prouver $P_1$ et $P_2$ ?
+	\end{exercice}
+	\begin{correction}
+		$P_{1}$ signifie que 1 et -1 sont des solutions réelles parmi d'autres et $P_{2}$ signifie que 1 et -1 sont les seules solutions réelles.
+		
+		Preuve :
+	    \begin{align*}
+	        x^4-1=0\\
+	        (x^2-1)(x^2+1)&=0\\
+	        (x-1)(x+1)(x^2+1)&=0
+	    \end{align*}
+	    Les solutions réelles sont $x=\pm 1$ et les solutions complexes sont $x=\pm i$.
+	    
+	    Donc $P_1$ est fausse et $P_2$ est vraie.
+	\end{correction}
+	\begin{exercice}
+		En 1737, Lambert (1728-1777) prouve que :$$\forall x\in\R, x\in\Q\implies\tan(x)\notin\Q$$
+		\begin{questions}
+			\item En déduire, sachant que $\tan(\frac{\pi}{4})=1$, l'irrationalité de $\pi$.
+			\begin{correction}
+				$\tan(\dfrac{\pi}{4})=1$ donc, d'après la contraposée de la proposition de Lambert, comme $\tan(\dfrac{\pi}{4})\in\Q$, alors $\dfrac{\pi}{4}$ (i.e. $\pi$) est irrationnel.
+			\end{correction}
+			\item Exprimer :
+		    \begin{lettre}
+				\item La contraposée de la proposition de Lambert.
+				\item La négation de la proposition de Lambert.
+				\item La réciproque de la proposition de Lambert.
+			\end{lettre}
+			\begin{correction}
+				\begin{lettre}
+		            \item Contraposée : $\exists x\in\R, \tan(x)\in\Q\implies x\notin\Q$
+		            \item Négation : $\exists x\in\R,x\in\Q\land\tan(x)\in\Q$
+		            \item Réciproque : $\forall x\in\R, \tan(x)\notin\Q\implies x\notin\Q$, ce qui est faux.
+				\end{lettre}
+			\end{correction}
+	    \end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit $E$ un ensemble non vide de référence et $p(x), q(x)$ deux propriétés sur $E$. Pour chacune des propositions, établir si elles sont des théorèmes ou non ? Si la réponse est négative, peut-on remplacer l'équivalence logique par une implication ou sa réciproque pour obtenir un théorème ?
+		\begin{enumerate}
+    		\item$[\forall x\in E, p(x)\land q(x)]\iff[(\forall x\in E, p(x))\land(\forall x\in E, q(x)]$.
+    		\item$[\forall x\in E, p(x)\lor q(x)]\iff[(\forall x\in E, p(x))\lor(\forall x\in E, q(x)]$.
+    		\item$[\exists x\in E, p(x)\land q(x)]\iff[(\exists x\in E, p(x))\land(\exists x\in E, q(x)]$.
+    		\item$[\exists x\in E, p(x)\lor q(x)]\iff[(\exists x\in E, p(x))\lor(\exists x\in E, q(x)]$.
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+	        \item Vrai (l'équivalence est correcte), car :
+	        \begin{itemize}
+	            \item$\implies$ : Si pour tout $x, p(x)\land q(x)$ est vrai, alors $p(x)$ est vrai pour tout $x$ et $q(x)$ est vrai pour tout $x$.
+	            \item$\Longleftarrow$ : Si pour tout $x, p(x)$ est vrai et pour tout $x, q(x)$ est vrai, alors $p(x)\land q(x)$ est vrai pour tout $x$. 
+	        \end{itemize}
+	        \item Faux, car (contre-exemple) :\\
+	        Soit $E=\{1,2\}$, avec $p(1)\iff\top$, $p(2)\iff\bot$ et $q(1)\iff\bot$, $q(2)\iff\top$.\\
+	        Alors $\forall x, p(x)\lor q(x)$ est vrai, mais ni$\forall x, p(x)$, ni $\forall x, q(x)$ n'est vrai.
+	        
+	        \vspace{2mm}L'implication correcte est $[(\forall x\in E, p(x))\lor(\forall x\in E, q(x)]\implies[\forall x\in E, p(x)\lor q(x)]$\\
+	        Toujours vraie car si l’une des deux propriétés ($p$ ou $q$) est toujours vrai, alors leur disjonction est toujours vraie.
+	        \item Faux, car (contre-exemple) :\\
+	        Soit $E=\{1,2\}$, avec $p(1)\iff\top$, $p(2)\iff\bot$ et $q(1)\iff\bot$, $q(2)\iff\top$.\\
+	        Alors $\exists x, p(x)$ et $\exists x, q(x)$ sont vrais, mais il n'existe aucun $x$ tel que $p(x)\land q(x)$ soit vrai.
+	        
+	        \vspace{2mm}L'implication correcte est
+	        $[\exists x\in E, p(x)\land q(x)]\implies [(\exists x\in E, p(x))\land(\exists x\in E, q(x)]$\\
+	        Toujours vraie car si un même $x$ satisfait $p(x)\land q(x)$, alors il existe bien un $x$ pour $p(x)$ et un $x$ pour $q(x)$.
+	        \item Vrai (l'équivalence est correcte), car :
+	        \begin{itemize}
+	            \item$\implies$ : Si $\exists x, p(x)\lor q(x)$, alors ce $x$ vérifie $p(x)$ ou $q(x)$, donc $\exists x, p(x)$ ou $\exists x, q(x)$.
+	            \item$\Longleftarrow$ : Si $\exists x, p(x)$ ou $\exists x, q(x)$, alors un tel $x$ vérifie $p(x)\lor q(x)$. 
+	        \end{itemize}
+	    \end{enumerate}
+	\end{correction}
+	\begin{exercice}[Histoire de Iel]
+		\vspace*{-5mm}\begin{cadre}{18cm}
+			Soit l'ensemble $E=\{n\in\Z ; \exists k\in\N, n>k+3\}$. Iel affirme (sans le démontrer) que $E=\Z$.
+		\end{cadre}
+		\begin{questions}
+			\item A-t-il bien lu l'énoncé ? Expliquer-lui d'où vient son erreur.
+			\begin{correction}
+				$E=\{n\in\Z|n>3\}$, car $n>k+3$ et $k\pgq 0$, car $k\in\N$. 
+			\end{correction}
+			\item Rédigez une correction complète.
+			\begin{correction}
+				L'étudiant affirme que $E=\Z$, ce qui signifierait que tout entier appartient à $E$.\\
+	        	Or, $E=\{n\in\Z|n>3\}$, ce qui signifie que $E$ ne ne contient pas les entiers inférieurs.\\
+	        	Donc l'affirmation $E=Z$ est fausse.\\
+	        	
+	        	L'erreur de l'étudiant est d'avoir mal interprété la condition existentielle sur $k$ : il a supposé que la condition était satisfaite pour tout $n\in\Z$, alors qu'en réalité elle exclut les entiers strictement inférieurs à 3.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Pour chacune des propositions suivantes, donner sa négation. Quel axiome de logique permet d'affirmer que l'une des deux est vraie et l'autre fausse ?
+		
+		Prouver celle qui est fausse.
+		\begin{enumerate}
+			\begin{minipage}{65mm}
+				\item $\forall a\in\R, a^2>1\implies a>1$.
+		    	\item $\forall a\in\R, a>1\implies a^2>1$.
+		    	\item $\forall a\in\R, \exists b\in\R, a<b$.
+		    	\item $\forall a\in\R, \exists b\in\R, b<a$.
+			\end{minipage}
+		    \begin{minipage}{65mm}
+		    	\item $\exists b\in\R, \forall a\in\R, b<a$.
+		    	\item $\forall a, b\in\R, \exists c\in\R, ac=b$.
+		    	\item $\forall a, b\in\R, \exists c\in\R, ac=b\lor a=bc$.
+			\end{minipage}
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		 \begin{enumerate}
+	        \item Vrai, car $(-2)^2=4>1$ mais $-2<1$.
+	        
+	        Négation : $\exists a\in\R, a^2>1\land a\ppq 1$. Faux, car c'est la négation d'une proposition vraie.
+	        \item Négation : $\exists a\in\R, a>1\land a^2\ppq 1$. Faux, car $a>1\implies a^2>1$, la fonction carré est croissante pour $x>0$.\\
+	        Donc aucun $a>1$ ne vérifie $a^2\ppq 1$.
+	        \item Négation : $\exists a\in\R, \forall b\in\R, a\pgq b$. Faux, aucun nombre n'est plus grand que tous les autres. En effet, il n'existe pas de plus grand élément dans $\R$.
+	        \item Négation : $\exists a\in\R, \forall b\in\R, b\pgq a$. Faux, aucun nombre n'est plus petit que tous les autres. En effet, il n'existe pas de plus petit élément dans $\R$.
+	        \item Négation : $\forall ba\in\R, \exists a\in\R, b\pgq a$. Vrai, car il y a toujours un plus grand que $a$, il suffit de prendre $b=a$.
+	        \item $\forall a,b\in\R, \exists c\in\R, ac=b$. Faux, prenons $a=0$ et $b=1$, il n'existe aucun $c$ tel que $0\times c=1$.
+	        
+	        Négation : $\exists a,b\in\R, \forall c\in\R, ac\neq b$. Vrai, car la négation d'une proposition fausse.
+	        \item Négation : $\exists a,b\in\R, \forall c\in\R, ac\neq b\land a\neq bc$. Faux, prenons $a=0$ et $b=1$, alors $ac=0\neq b$ or pour $c=1$, on a $a=bc=0$.
+	    \end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		Traduire formellement chacun des énoncés suivants, exprimer leur contraposée, les démontrer et conclure quant à la validité de la proposition initiale.
+		\begin{questions}
+			\item Aucun nombre impair n'est la somme de deux nombres impairs.
+			\begin{correction}
+				\textbf{Traduction formelle :} $\forall x,y\in\Z, x\land y\text{ impairs}\implies x+y\text{ est pair}$\\
+	        	\textbf{Contraposée :} $\forall x,y\in\Z, x+y\text{ impair}\implies x\lor y\text{ est pair}$\\
+	        	\textbf{Preuve :} Supposons $x+y$ impair.\\
+	        	Supposons par l'absurde que $x$ et $y$ sont tous deux impairs.\\
+	        	Or la somme de deux impairs est paire. Contradiction, donc si $x+y$ est impair, alors au moins un des deux nombres $x$ ou $y$ est pair.
+			\end{correction}
+    		\item Un entier dont le carré moins un n'est pas divisible par 8 est un nombre pair.\\
+    		\textit{Indication :} montrez que si $n$ est impair, il existe $k\in\N$ avec $n=4k+1$ ou $4k+3$. Utilisez alors une preuve par cas.
+    		\begin{correction}
+				\textbf{Traduction formelle :} $\forall n\in\Z, (n^2-1\not\equiv 0\mod 8)\implies (n\text{ est pair})$\\
+	        	\textbf{Contraposée :} $n\text{ impair}\implies n^2-1\text{ est divisible par 8}$\\
+		        \textbf{Preuve :} Comme $n$ est impair, $n=2k+1$, avec $k\in\Z$, alors $n^2-1=(2k+1)^2-1=4k^2+4k+1-1=4k(k+1)$.\\
+		        Or, $k(k+1)$ est divisible par 2 (qu'on démontre par disjonction des cas), donc $4k(k+1)$ est divisible par 8.
+			\end{correction}
+    	\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit $P, Q, R$ des propositions logiques. Vérifier si le connecteur logique $\implies$ est associatif.
+		\begin{lettre}
+    		\item Dressez une table de vérité dont les colonnes donnent les valeurs de vérité de
+    		$$(P\implies Q),\quad (Q\implies R),\quad (P\implies(Q\implies R))\text{ et }((P\implies Q)\implies R)$$
+    		en fonction des valeurs de vérité de $P$, $Q$, et $R$.
+    		\item À l'aide de cette table, décidez quelles implication $\implies$, $\Longleftarrow$ ou $\iff$ existent entre les propositions
+    		$$(P\implies(Q\implies R))\text{ et }((P\implies Q)\implies R)$$
+    		\item Le connecteur logique $\implies$ est-il associatif.
+		\end{lettre}
+	\end{exercice}
+	\begin{correction}
+	    \begin{lettre}
+	        \item Table de vérité :
+		    \begin{center}
+				\begin{tblr}{colspec={*{3}{c}||*{3}{c}},hline{2},vline{2-Y}}
+			    	$P$&$Q$&$R$&$P\implies Q$&$Q\implies R$&$P\implies(Q\implies R)$&$(P\implies Q)\implies R$\\
+				    V&V&V&V&V&V&V\\
+				    V&V&F&V&F&F&F\\
+				    V&F&V&F&V&V&V\\
+				    V&F&F&F&V&V&F\\
+				    F&V&V&V&V&V&V\\
+				    F&V&F&V&F&F&F\\
+				    F&F&V&V&V&V&V\\
+				    F&F&F&V&V&V&F
+			    \end{tblr}
+		    \end{center}
+		    \item 
+		    \begin{itemize}
+		        \item $(P\implies(Q\implies R))\implies((P\implies Q)\implies R)$
+		        
+		        \item $((P\implies Q)\implies R)\implies(P\implies(Q\implies R))$
+		        
+		        \item $(P\implies(Q\implies R))\iff((P\implies Q)\implies R)$
+		    \end{itemize}
+		    \item On voit que les colonnes de $P\implies(Q\implies R)$ et $(P\implies Q)\implies R$ ne sont pas identiques, donc l'implication n'est pas associatif.
+	    \end{lettre}
+	\end{correction}
+	\begin{exercice}
+		Soit $E$ un ensemble, $A$ et $B$ deux sous-ensemble de $E$ et supposons $A\subset B$.
+		\begin{lettre}
+		    \item Soit $X$ un sous-ensemble de $E$. Sous quelles conditions sur $X$ a-t-on $A\cup X=B$ ?
+		    \item Soit $X$ un sous-ensemble de $E$. Sous quelles conditions sur $X$ a-t-on $B\cap X=A$ ?
+		\end{lettre}
+		Si on suppose que $A\not\subset B$, existe-t-il un tel $X$ dans la question (a) ? Et dans la question (b) ?
+	\end{exercice}
+	\begin{correction}
+	    \begin{questions}
+	        \item $A\subset B$
+	        \begin{lettre}
+	            \item $A\cup X=B$
+	            
+	            $X$ doit contenir tous les éléments de $B$ qui ne sont pas déjà dans $A$, donc $X=B\setminus A$.
+	            \item $B\cap X=A$
+	            
+	            D'une part, comme $A\subset B$, on a $A\cap B=A$ et d'autre part, $X$ doit être tel que $B\cap X$ ne contienne rien d'autre que $A$.\\
+	            Donc, $A\subseteq X\subseteq B$.
+	        \end{lettre}
+	        \item $A\not\subset B$
+	        \begin{lettre}
+	            \item Si $A\not\subset B$, alors $A\cup X\neq B$, pour tout $X$, car $A\not\subset B$ signifie que $A$ contient des éléments qui ne sont pas dans $B$, or l'union $A\cup X$ consiste à prendre tous les éléments de $A$ et de $X$.
+	            \item Si $A\not\subset B$, alors $B\cap X\neq A$, pour tout $X$, car $A\not\subset B$ signifie qu'il existe au moins un élément $x\in A$ tel que $x\not\in B$, or comme $x\not\in B$, il est impossible que $x\in B\cap X$.
+	        \end{lettre}
+	    \end{questions}
+	\end{correction}
+	\begin{exercice}
+		Soit $E$ un ensemble, et soient $A$ et $B$ deux sous-ensemble de $E$. Indiquez quelles inclusions existent entre les ensembles suivants :
+		$$\parties{A\cap B},\quad\parties{A}\cap\parties{B},\quad\parties{A\cup B},\quad\parties{A}\cup\parties{B}$$
+		Certains de ces ensembles sont-ils égaux ? Prouvez chacune de vos réponses.
+	\end{exercice}
+	\begin{correction}
+		 $E$ est un ensemble ; $A$ et $B$ deux sous-ensemble de $E$.
+	    \begin{itemize}
+	        \item $\parties{A\cap B}\subseteq\parties{A}\cap\parties{B}$ : vrai, car une partie de $A\cap B$ est une partie de $A$ et de $B$.
+	        
+	        Comme $X\in\parties{A\cap B}$, alors $X\subseteq A\cap B$, donc $X$ est un sous-ensemble de $A$ et de $B$, c'est-à-dire $X$ est un élément de $\parties{A}\cap\parties{B}$.
+	        \item $\parties{A}\cap\parties{B}\subseteq\parties{A\cap B}$ : faux (en général), sauf si $A\cap B=A$ ou $A\cap B=B$.
+	        
+	        Contre-exemple : Prenons $E=\{1,2,3\}, A=\{1,2\}\text{ et }B=\{2,3\}$, alors $A\cap B=\{2\}$, donc $\parties{A\cap B}=\{\varnothing,\{2\}\}$.\\
+	        Or, $\parties{A}=\{\varnothing,\{1\},\{2\},\{1,2\}\}$ et $\parties{B}=\{\varnothing,\{2\},\{3\},\{2,3\}\}$, donc $\parties{A}\cap\parties{B}=\{\varnothing,\{2\}\}$, ce qui est exactement $\parties{A\cap B}$.
+	        \item $\parties{A}\cup\parties{B}\subseteq\parties{A\cup B}$ : vrai, car toute partie de $A$ ou $B$ est incluse dans $A\cup B$.
+	        
+	        Comme $X\in\parties{A}\cup\parties{B}$, alors $X$ est un sous-ensemble de $A$ ou un sous-ensemble de $B$.\\
+	        Or, tout sous-ensemble de $A$ ou de $B$ est forcément inclus dans $A\cup B$.
+	        \item $\parties{A\cup B}\subseteq\parties{A}\cup\parties{A}$ : faux (en général), une partie de $A\cup B$ peut contenir des éléments de $A$ et $B$.
+	        
+	        Contre-exemple : Prenons $E=\{1,2,3\}, A=\{1,2\}\text{ et }B=\{2,3\}$, alors $A\cup B=\{1,2,3\}$, donc $\parties{A\cup B}=\parties{E}$, qui contient tous les sous-ensembles possibles de $E$.\\
+	        Or, $\parties{A}$ et $\parties{A}$ ne contiennent que les sous-ensembles de $A$ et de $B$ respectivement.\\
+	        Par exemple, $\{1,3\}$ est dans $\parties{A\cup B}$, mais n'est ni dans $\parties{A}$ ni dans $\parties{A}$.
+	   \end{itemize}
+	\end{correction}
+	\begin{exercice}
+		Soit $E$ un ensemble non vide de référence. Les équivalences suivantes sont-elles vraies ?
+		\begin{questions}
+    		\item$\forall A,B\in\parties{E},(A\cup B=A\iff B\subseteq A)$.
+    		\begin{correction}
+    			Cette équivalence est vraie, car :
+		        \vspace*{-2mm}\begin{itemize}
+		            \item Preuve de $B\subseteq A\implies A\cup B=A$, car comme $B\subseteq A$, alors tous les éléments de $B$ sont dans $A$ et leur union est simplement $A$.\\
+		            Cette implication est correcte.
+		            \item Preuve de $A\cup B=A\implies B\subseteq A$, car comme $A\cup B= A$, tous les éléments de $B$ sont dans $A$, sinon $A\cup B\neq A$, donc $B\subseteq A$.\\
+		            Cette implication est correcte.
+		        \end{itemize}
+    		\end{correction}
+    		\item$\forall A,B\in\parties{E},(A\subseteq B\iff\Bar{B}\subseteq\Bar{A})$.
+    		\begin{correction}
+				\begin{itemize}
+					\item Supposons que $A\subseteq B$.\\
+					Soit $x\in\overline{B}$, alors, par définition du complémentaire, $x\in\overline{B}\iff(x\in E\land x\notin B)$.\\
+					Comme $A\subseteq B$, on a $\forall y\in E,\, y\in A\implies y\in B$.\\
+					En raisonnant par contraposée, on obtient $y\notin B\implies y\notin A$.\\
+					Ainsi, comme $x\notin B$, on en déduit $x\notin A$ et comme $x\in E$, on obtient $x\in\Bar{A}$.\\
+					Donc $\Bar{B}\subseteq\Bar{A}$.
+					\item Supposons que $\Bar{B}\subseteq\Bar{A}$.\\
+					Soit $x\in A$, alors, raisonnons par l'absurde en supposant que $x\notin B$, c'est-à-dire $x\in\Bar{B}$.\\
+					Or, comme $\Bar{B}\subseteq\Bar{A}$, on a $x\in\Bar{A}$.\\
+					Ainsi, $x\notin A$, ce qui contredit l'hypothèse $x\in A$.
+					Donc $A\subseteq B$.
+				\end{itemize}
+				\begin{remarque}
+					L'application $A\mapsto\Bar{A}$ est décroissante pour l'ordre d'inclusion, c'est-à-dire $A\subseteq B\iff\Bar{B}\subseteq\Bar{A}$.
+				\end{remarque}
+    		\end{correction}
+    		\item$\forall A,B\in\parties{E},(A\subseteq B\iff\forall C\in\parties{E},A\cup C\subseteq B\cup C$.
+    		\begin{correction}
+    			Cette équivalence est vraie, car :
+		        \vspace*{-2mm}\begin{itemize}
+		            \item Preuve de $A\subseteq B\implies(\forall C, A\cup C\subseteq B\cup C)$, car comme $A\subseteq B$, alors chaque élément de $A$ est dans $B$, donc tout ce qui est dans $A\cup C$ est aussi dans $B\cup C$.\\
+		            Cette implication est correcte.
+		            \item Preuve de $(\forall C, A\cup C\subseteq B\cup C\implies A\subseteq B$, car en prenant $C=\varnothing$, on obtient $A\subseteq B$.\\
+		            Cette implication est correcte.
+		        \end{itemize}
+    		\end{correction}
+    		\item$\forall A,B\in\parties{E},(A\subseteq B\iff\forall C\in\parties{E},A\cap C\subseteq B\cap C$.
+    		\begin{correction}
+    			Cette équivalence est vraie, car :
+		        \vspace*{-2mm}\begin{itemize}
+		            \item Preuve de $A\subseteq B\implies(\forall C, A\cap C\subseteq B\cap C)$, car comme $A\subseteq B$, alors tout élément de $A$ est aussi dans $B$, donc pour tout $C$, les éléments communs à $A$ et $C$ sont aussi communs à $B$ et $C$.\\
+		            Cette implication est correcte.
+		            \item Preuve de $(\forall C, A\cap C\subseteq B\cap C\implies A\subseteq B$, car en prenant $C=A$, on obtient $A\cap A\subseteq B\cap A$, c'est-à-dire $A\subseteq B$.\\
+		            Cette implication est correcte.
+		        \end{itemize}
+    		\end{correction}
+    		\item$\forall A,B\in\parties{E},(A\subseteq B\iff\parties{A}\subseteq\parties{A}$.
+    		\begin{correction}
+    			Cette équivalence est vraie, car :
+		        \vspace*{-2mm}\begin{itemize}
+		            \item Preuve de $A\subseteq B\implies\parties{A}\subseteq\parties{A}$, car comme $A\subseteq B$, alors chaque sous-ensemble de $A$ est aussi un sous-ensemble de $B$, donc toutes les parties de $A$ sont aussi des parties de $B$.\\
+		            Cette implication est correcte.
+		            \item Preuve de $\parties{A}\subseteq\parties{A}\implies A\subseteq B$, car comme toutes les parties de $A$ sont aussi des parties de $B$ et comme, en particulier, $A$ lui-même est une partie de $A$, alors $A\in\parties{A}$.\\
+		            Comme $\parties{A}\subseteq\parties{A}$, alors $A\in\parties{A}$, ce qui signifie que $A\subseteq B$.\\
+		            Cette implication est correcte.
+		        \end{itemize}
+    		\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit $E$ un ensemble, et $A,B\in\parties{E}$ satisfaisant $A\subset B$. Soit $C\in\parties{E}$.\\
+		Posons
+		\begin{enumerate}[label=$P_\arabic*~:$,leftmargin=12mm]
+			\item$(A\cup B\subset A\cup C)\implies(B\subset C)$
+			\item$(A\cap B\subset A\cap C)\implies(B\subset C)$
+		\end{enumerate}
+		\begin{questions}
+		    \item Montrer qu'il existe $U\in\parties{E},(B=A\cup U)\land(A\cap U = \emptyset)$.
+		    \begin{correction}
+				$U$ existe ($U=B\setminus A$) puisque d'une part comme $A\subset B$, on peut écrire $B$ comme la réunion de $A$ et et des éléments restants qui ne sont pas dans $A$, c'est-à-dire $B\setminus A$, d'autre part $A\cap B\setminus A=\varnothing$ puisque $B\setminus A$ ne contient aucun élément de $A$.
+			\end{correction}
+		    \item Montrer que $P_1$ et $P_2$ sont fausses, mais que
+		    $$((A\cup B\subset A\cup C)\land(A\cap B\subset A\cap C))\implies B\subset C$$		
+		    est vraie (on pourra utiliser un raisonnement par cas en utilisant la partition de $B$ trouvée précédemment).
+		    \begin{correction}
+				\begin{itemize}
+		            \item Contre-exemple pour $P_1$ : Supposons que $A\cup B\subset A\cup C$, ce qui signifie que tout élément de $A\cup B$ est aussi dans $A\cup C$.\\
+		            Prenons un élément $x\in B$, alors deux cas se présentent :
+		            \begin{itemize}
+		                \item $x\in A$, alors il est dans $A\cup C$,
+		                \item $x\in B\setminus A$, c'est-à-dire dans $U$, rien ne garantit que $x\in C$. Il pourrait être dans $A\cup C$ uniquement parce qu'il est dans $A$, mais pas nécessairement dans $C$. Ainsi, on peut construire un contre-exemple où $B\not\subset C$.
+		            \end{itemize}
+		            \item Contre-exemple pour $P_2$ : Supposons que $A\cap B\subset A\cap C$, ce qui signifie que tout élément de $A\cap B$ est aussi dans $A\cap C$. Cependant, cette condition ne nous dit rien sur les éléments de $B\setminus A$ (c'est-à-dire $U$). Un élément de $U$ n'est pas forcément dans $C$, donc il est possible que $B\not\subset B$.
+		            \item Preuve de $(A\cup B\subset A\cup C)\land(A\cap B\subset A\cap C)\implies B\subset C$ : Utilisons la décomposition $B=A\cup U$ et examinons ce que les hypothèses impliquent pour $U$ :
+		            \begin{itemize}
+		                \item $A\cup B\subset A\cup C\implies B\subset A\cup C$.
+		                \item $A\cap B\subset A\cap C$ signifie que les éléments communs à $A$ et $B$ sont aussi dans $A\cap C$.
+		            \end{itemize}
+		            Prenons un élément $x\in B$.\\
+		            Deux cas se présentent :
+		            \begin{itemize}
+		                \item Si $x\in A$, alors il est dans $C$, car $A\subset C$.
+		                \item Si $x\in U$, alors, par la première hypothèse, $x\in A\cup C$, et par la deuxième, $x\notin A$, donc il est nécessairement dans C.
+		            \end{itemize}
+		            On conclut que $B\subset C$.
+		        \end{itemize}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		On rappelle que la valeur absolue d'un nombre réel $x$ est définie par
+		$$|x|=\begin{cases}x&\text{si }x\pgq 0,\\-x&\text{si }x<0.\end{cases}$$
+		Montrez la proposition suivante : $\forall x\in\R,|x - 1|\ppq x^2-x+1$.
+	\end{exercice}
+	\begin{correction}
+		Posons $f(x)=x^2-x+1-|x-1|$ et étudions son signe.
+	    \begin{itemize}
+	        \item Pour $x\pgq 1, f(x)=x^2-2x+2$.\\
+	        Le discriminant est $\Delta=(-2)^^2-4\times 1\times 2=-4$, donc $x^2-2x+2>0$.
+	        \item Pour $x>1, f(x)=x^2$, donc $x^2>0$
+	    \end{itemize}
+	    $\forall x\in\R, f(x)\pgq 0$, donc l'inégalité est prouvée.
+	\end{correction}
+	\begin{exercice}
+		Traduire formellement les propositions suivantes et prouvez-les par l'absurde.
+		\begin{lettre}
+		    \item Si $n\in\N$ et $n\pgq 1$, alors $\sqrt{n^2 + 1}$ n'est pas un nombre entier.
+		    \item Il n'existe pas d'entier $n\in\N$ avec  tel que $n\times 0=1$.
+		    \item Soit $n\in\N$ avec $n\pgq 1$. Si on répartit $n+1$ pièces d'un euro entre $n$ personnes, au moins l'une des personnes aura plus d'un euro.
+		\end{lettre}
+	\end{exercice}
+	\begin{correction}
+		\begin{lettre}
+	        \item Si $n\in\N$ et $n\pgq 1$, alors $\sqrt{n^2+1}\not\in\N$
+	        
+	        Supposons qu'il existe $k\in\N$ tel que $k=\sqrt{n^2+1}$.\\
+	        Alors $k^2=n^2+1$, d'où $k^2-n^2=1$.\\
+	        Or $k^2-n^2=(k-n)(k+n)=1$ n'a pas de solution pour $k,n\in\N$. Contradiction
+	        \item Il n'existe pas d'entier $n$ tel que $n\times 0=1$
+	        
+	        Supposons que $n\times 0=1$, d'où $0=1$ par propriété de la multiplication. Contradiction 
+	        \item Si on partage $n+1$ euros entre $n$ personnes, au moins une a plus d’un euro
+	        
+	        Supposons que chacun ait au plus 1 euro.\\
+	        Alors la somme totale est inférieure à $n$, ce qui est contradictoire avec $n+1$.
+	    \end{lettre}
+	\end{correction}
+	\begin{exercice}[Le système MIU – Hofstadter (1979) \textit{Gödel, Escher, Bach : an eternal golden braid}.]
+		Les symboles de base (caractères) : $M, I, U$\\
+		Opérateur : $\vdash$\\
+		Axiome : $MI$\\
+		Règles de production des expressions : soit $x$, $y$deux chaines de caractères, soit vide, soit ne contenant que des symboles de base.
+		\begin{enumerate}[label=R\arabic*.,leftmargin=12mm]
+			\item$xI\vdash xIU$\\
+			\qquad par exemple $UMUIUU\underline{I} \vdash UMUIUU\underline{IU}$, mais $UU$ ne peut se transformer par cette règle.
+			\item$Mx\vdash Mxx$\\
+			\qquad par exemple $\underline{M}UIUU \vdash MUIUU\underline{UIUU}$, mais $UMU$ ne peut se transformer par cette règle.
+		    \item$xIIIy\vdash xUy$\\
+		    \qquad par exemple $U\underline{III}MU \vdash U\underline{U}MU$, mais $UU$ ne peut se transformer par cette règle.
+			\item$xUUy\vdash xy$\\
+			\qquad par exemple $U\underline{III}MU \vdash U\underline{U}MU$, mais $UU$ ne peut se transformer par cette règle.
+		\end{enumerate}
+		$\_\_$ pas d'autres moyen de production des expressions.\\
+		
+		On appelle théorème du système tout axiome ou chaine de caractères obtenu en appliquant, à partir d'un axiome, un nombre de fois les règles.\\
+		On note $u\overset{*}{\vdash}v$ le fait que, soit $v=u$, soit $v$ s'obtient à partir de $u$ par une suite finie de transformations décrites ci-dessous 
+		\begin{questions}
+		    \item Expliquer en langage naturel chacune des 4 règles.
+		    \begin{correction}
+		    	$\vdash$ est un opérateur avec $x, y$ deux chaînes de caractères, soit vide, soit ne contenant que des symboles de base ($M, I, U$).
+		        \begin{itemize}
+		            \item R1 : $xI\vdash xIU$ signifie ajouter $U$ à la fin.
+		            \item R2 : $Mx\vdash Mxx$ signifie doubler la partie après $M$.
+		            \item R3 : $xIIIy\vdash xUy$ signifie remplacer $III$ par $U$.
+		            \item R4 : $xUUy\vdash xy$ signifie supprimer $UU$.
+		        \end{itemize}
+		    \end{correction}
+		    \item Montrer que $MUIU$ est un théorème.
+		    \begin{correction}
+		    	$MUIU$ est un théorème, car l'axiome $MI$ donne $MIU$ avec R1, qui donne $MIUIU$ avec R2.\\
+	        	Or $MIUIU=MUIU$, car l'ordre des transformations importe peu ($MUIU$ est une sous-partie de $MIUIU$).
+		    \end{correction}
+		    \item Montrer que $MUIU\overset{*}{\vdash}MUIIU$.
+		    \begin{correction}
+		    	$\overset{*}{\vdash}$ est un opérateur et $MUIU\overset{*}{\vdash}MUIIU$, car $MUIU$ donne $MUIUUIU$ avec R2, qui donne $MUIIU$ avec R4
+		    \end{correction}
+		    \item $MUIIU$ est-il un théorème ?
+		    \begin{correction}
+		    	$MUIIU$ est un théorème puisqu'il est obtenu via $MUIU$ qui est un théorème.
+		    \end{correction}
+		    \item $U$ est-il un théorème ?
+		    \begin{correction}
+		    	$U$ n'est pas un théorème car tout théorème commence par $M$.
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+\end{document}

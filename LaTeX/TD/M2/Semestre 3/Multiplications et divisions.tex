@@ -1,0 +1,529 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[Cours]{Champ multiplicatif}[Master 2]
+	\section{Multiplication}
+	\subsection{Définitions}
+	\begin{definition}
+		\textbf{Le produit} $a\times b$ (qui se lit \enquote{$a$ multiplié par $b$} ou \enquote{$b$ fois $a$}) de deux nombres entiers naturels $a$ et $b$ peut-être défini de plusieurs manières :
+		\begin{itemize}
+			\item $a\times b=a+a+\ldots+a$ : somme de $b$ termes tous égaux à $a$.
+			\item $a\times b$ est le nombre de couples $(x~;~y)$ qui peuvent être réalisés en choisissant $x$ dans un ensemble ayant $a$ éléments et $y$ dans un ensemble ayant $b$ éléments.
+		\end{itemize}
+	\end{definition}
+	\begin{remarque}
+		Une fois la commutativité acquise, le produit écrit $a\times b$ peut se lire aussi bien \enquote{b fois a} que \enquote{a fois b}.
+	\end{remarque}
+	\begin{definition}
+		La \textbf{multiplication} dans l'ensemble des entiers naturels est l'opération qui à deux nombres entiers naturels associe leur produit.
+	\end{definition}
+	On peut également définir la multiplication dans les ensembles des nombres décimaux, des rationnels et des réels mais il faut définir au préalable ce qu'on entend par produit de deux décimaux, de deux rationnels et de deux réels.\\
+	
+	Le produit de deux rationnels positifs $\dfrac{a}{b}$ et $\dfrac{c}{d}$ ($a$ et $c$ étant des entiers naturels et $b$ et $d$ étant des entiers naturels non nuls), est défini par $\dfrac{a}{b}\times\dfrac{c}{d}=\dfrac{a\times c}{b\times d}$ ce qui permet également de définie le produit de deux décimaux positifs qui sont des rationnels particuliers.
+	\subsection{Propriétés}
+	\begin{theoreme}
+		\begin{itemize}
+			\item\textbf{Associativité de la multiplication}\\
+			Quels que soient les entiers naturels $a$,$b$ et $c$, $(a\times b)\times c=a\times (b\times c)$.
+			\item\textbf{Élément neutre pour la multiplication}\\
+			Quel que soit l'entier naturel $a$, $a\times 1=1\times a=a$
+			\item\textbf{Élément absorbant pour la multiplication}\\
+			Quel que soit l'entier naturel $a$, $a\times 0=0\times a=0$
+			\item\textbf{Commutativité de la multiplication}\\
+			Quels que soient les entiers naturels $a$ et $b$, $a\times b=b\times a$\\
+			Avec les conventions usuelles d'écriture $ab=ba$.
+			\item\textbf{Distributivité de la multiplication sur l'addition}\\
+			Quels que soient les entiers naturels $a$,$b$ et $c$ $a\times (b+c)=(a\times b)+(a\times c)$ et $(b+c)\times a=(b\times a)+(c\times a)$
+		\end{itemize}
+	\end{theoreme}
+	\begin{remarque}
+		Les propriétés de la multiplication sur l'ensemble des entiers naturels peuvent être illustrées dans un quadrillage.
+	\end{remarque}
+	\subsection{Technique opératoire posée de la multiplication sur les entiers naturels ou les décimaux}
+	\begin{methode}[Disposition du calcul de $368\times 207$]
+		\begin{center}
+			\begin{tikzpicture}[every node/.style={anchor=base east}]
+				% nombre du haut
+				\node at (0.6,1.6){3};
+				\node at (0.9,1.6){6};
+				\node at (1.2,1.6){8};
+				% second facteur
+				\node at (0.3,1.2){$\times$};
+				\node at (0.6,1.2){2};
+				\node at (0.9,1.2){0};
+				\node at (1.2,1.2){7};
+				% premier trait horizontal
+				\draw (-0.5,1.1)--(1.25,1.1);
+				% produits partiels
+				\node at (0.3,0.8){2};
+				\node at (0.6,0.8){5};
+				\node at (0.9,0.8){7};
+				\node at (1.2,0.8){6};
+				\node at (0,0.4){7};
+				\node at (0.3,0.4){3};
+				\node at (0.6,0.4){6};
+				\node at (0.9,0.4){0};
+  				\node at (1.2,0.4){0};
+				% second trait horizontal
+				\draw (-0.5,0.3)--(1.25,0.3);
+				% résultat final
+				\node at (0,0){7};
+				\node at (0.3,0){6};
+				\node at (0.6,0){1};
+				\node at (0.9,0){7};
+				\node at (1.2,0){6};
+				% flèches
+				\draw[pointeD,bleu](1.25,0.9)--(1.75,0.9)node[right,bleu]{résultat du calcul de $368\times 7$};
+				\draw[pointeD,bleu](1.25,0.5)--(1.75,0.5)node[right,bleu]{résultat du calcul de $368\times 200$};
+				\draw[pointeD,bleu](1.25,0.1)--(1.75,0.1)node[right,bleu]{résultat du calcul de la somme des 2 résultats précédents};
+			\end{tikzpicture}
+		\end{center}
+		Le calcul s'appuie sur le fait que :
+		\begin{itemize}
+			\item $368\times 7=(300+60+8)\times 7=(300\times 7)+(60\times 7)+(8\times 7)$
+			\item Sur la décomposition de 368 centaines, dizaines, unités :
+			\qquad $8\text{ unités }\times 7=56$ unités, on écrit 6 unités et on garde 5 dizaines en mémoire (retenue).\\
+			\qquad $6\text{ dizaines }\times 7=42$ dizaines, on écrit 7 (2 dizaines de $42+5$ dizaines de retenue) et on garde 4 centaines en mémoire (retenue).\\
+			\qquad $3\text{ centaines }\times 7=21$ centaines, on écrit 25 (21 centaines $+ 4$ centaines de retenue).
+		\end{itemize}
+	\end{methode}
+	\textbf{Connaissances sous-jacentes :}
+	\begin{itemize}
+		\item Tables de multiplications
+		\item Connaissances relative à la numération : décomposition d'un nombre en centaines, dizaines et unités
+		\item Distributivité de la multiplication sur l'addition pour le calcul de $368\times 7$ :
+		$$368\times 7=(300+60+8)\times 7=(300\times 7)+(60\times 7)+(8\times 7)$$
+		\item Associativité de la multiplication et règle de multiplication par 100 :
+		$$368\times 200=368\times (2\times 100)=(368\times 2)\times 100$$
+		\item Distributivité de la multiplication sur l'addition pour l'obtention du résultat final :
+		$$368\times 207=368\times (7+200)=(368\times 7)+(368\times 200)$$
+	\end{itemize}
+	\begin{methode}[Produit de deux décimaux]
+		Le calcul posé du produit de deux décimaux se ramène facilement à celui de deux entiers naturels.\\
+		
+		Ainsi le calcul de $36,8\times 2,07$ correspond à celui de $\dfrac{368}{10}\times\dfrac{207}{100}$ qui est égal à $\dfrac{368\times 207}{1000}$, ce qui explique qu'il suffit de calculer $368\times 207$ comme cela vient d'être fait, puis de positionner la virgule pour obtenir le quotient du résultat obtenu par 1000 (donc en laissant 3 chiffres à droite de la virgule).
+	\end{methode}
+	\begin{remarque}
+		D'autres techniques opératoires de la multiplication ont existé dans l'histoire et peuvent être utilisées dans l'enseignement.
+	\end{remarque}
+	\section{Division}
+	\subsection{Division euclidienne}
+	\begin{definition}
+		La \textbf{division euclidienne} de deux entiers naturels $a$ et $b$ ($b\neq 0$) est l'opération par laquelle on associe à $a$ et $b$ les entiers naturels $q$ et $r$ tels que :\\
+		$$a=b\times q+r\text{ et }0\leq r<b$$
+		$a$ est le \textbf{dividende}, $b$ est le \textbf{diviseur}.\\
+		$q$ est le \textbf{quotient entier} ou euclidien.\\
+		$r$ est le \textbf{reste}.
+	\end{definition}
+	Cela revient aussi à situer $a$ entre deux multiples consécutifs de $b$ : $b\times q$ et $b\times(q+1)$.\\
+	
+	Ainsi, pour la division euclidienne de 430 par 38 : $430=(38\times 11)+12$ et $38\times 11\ppq 430<38\times 12$.\\
+	Le quotient est 11 et le reste est 12.
+	\subsection{Division dans l'ensemble des rationnels et division décimale}
+	\begin{definition}
+		La division, dans l'ensemble des rationnels, de $a$ par $b$ ($b\neq 0$) est liée à la recherche de la solution de l'équation $a=b\times x$, où $x$ est appelé le quotient de $a$ par $b$.\\
+		
+		Dans cet ensemble, cette équation admet toujours une solution unique : \textbf{le nombre rationnel} noté $\dfrac{a}{b}$.
+	\end{definition}
+	\begin{exemple}
+		Le quotient euclidien de 7 par 2 est 3 et le quotient dans l'ensemble des rationnels de 7 par 2 est $\dfrac{7}{2}$ ou 3,5.
+	\end{exemple}
+	\begin{theoreme}[Quotient égaux]
+		\textbf{Le quotient}, dans l'ensemble des rationnels, ne change pas quand on multiplie ou divise les deux termes de la division par un même nombre : $\dfrac{a}{b}=\dfrac{a\times c}{b\times c}$.\\
+		
+		\textbf{Le quotient entier} ne change pas quand on multiplie ou divise le dividende et le diviseur de la division euclidienne par un même nombre. Par contre, le reste est multiplié ou divisé par ce nombre.
+	\end{theoreme}
+	\begin{theoreme}[Division d'une somme]
+		Dans l'ensemble des rationnels, le quotient d'une somme de rationnels par un rationnel non nul est égal à la somme des quotients : $\dfrac{a+b+c}{d}$ avec $a$, $b$, $c$ et $d$ des nombres rationnels.
+	\end{theoreme}
+	\subsection{Techniques opératoires posées de la division euclidienne}
+	Le quotient de la division euclidienne de \np{6656} par 43 est 154 et le reste est 34.\\
+	
+	\begin{minipage}[t]{55mm}
+		\begin{center}
+			Disposition 1\\
+			
+			\begin{tikzpicture}[every node/.style={anchor=base east}]
+				% dividende
+				\node at (0.6,2.4){6};
+				\node at (0.9,2.4){6};
+				\node at (1.2,2.4){5};
+				\node at (1.5,2.4){6};
+				% diviseur
+				\node at (2.1,2.4){4};
+				\node at (2.4,2.4){3};
+				% potence
+				\draw (1.6,2.8)--(1.6,-0.2);
+				\draw (1.6,2.3)--(2.4,2.3);
+				% restes
+				\node at (0.2,2.2){--};
+				\node at (0.6,2){4};
+				\node at (0.9,2){3};
+				\node at (1.2,2){0};
+				\node at (1.5,2){0};
+				\draw(0,1.9)--(1.5,1.9);
+				\node at (0.6,1.6){2};
+				\node at (0.9,1.6){3};
+				\node at (1.2,1.6){5};
+				\node at (1.5,1.6){6};
+				\node at (0.2,1.4){--};
+  				\node at (0.6,1.2){2};
+  				\node at (0.9,1.2){1};
+  				\node at (1.2,1.2){5};
+  				\node at (1.5,1.2){0};
+				\draw(0,1.1)--(1.5,1.1);
+  				\node at (0.9,0.8){2};
+  				\node at (1.2,0.8){0};
+  				\node at (1.5,0.8){6};
+  				\node at (0.2,0.6){--};
+  				\node at (0.9,0.4){1};
+  				\node at (1.2,0.4){7};
+  				\node at (1.5,0.4){2};
+				\draw(0,0.3)--(1.5,0.3);
+				\node at (1.2,0){3};
+				\node at (1.5,0){4};
+				% quotients
+				\node at (2.4,2){1};
+				\node at (2.7,2){0};
+				\node at (3,2){0};
+				\node at (2.1,1.9){+};
+				\node at (2.7,1.6){5};
+				\node at (3,1.6){0};
+				\node at (2.1,1.5){+};
+				\node at (3,1.2){4};
+				\draw(1.7,1.1)--(3,1.1);
+				\node at (2.4,0.8){1};
+				\node at (2.7,0.8){5};
+				\node at (3,0.8){4};
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	\begin{minipage}[t]{55mm}
+		\begin{center}
+			Disposition 2\\
+			
+			\opidiv[displayintermediary=all]{6656}{43}
+		\end{center}
+	\end{minipage}
+	\begin{minipage}[t]{55mm}
+		\begin{center}
+			Disposition 3\\
+			
+			\opidiv{6656}{43}
+		\end{center}
+	\end{minipage}
+	
+	\medskip
+	On note : $\np{6656}=43\times 154+34$.\\
+	
+	\textbf{Vérification :}
+	Il s'agit de trouver le plus grand nombre de fois que l'on a 43 dans \np{6656}, c'est-à-dire à rechercher le plus grand multiple du diviseur contenu dans le dividende.\\
+	On cherche donc à encadrer le dividende par deux multiples consécutifs du diviseur.\\
+	 
+	\begin{enumerate}[label=Disposition~\arabic*~:,leftmargin=25mm]
+		\item On cherche les multiples successifs du diviseur pour trouver ces encadrements mentalement.\\
+		
+		On effectue les multiples de 43 et on les écrit :
+		\begin{center}
+			\begin{tblr}{columns={l}}
+				$1\times 43=43$  & $10\times 43=430$	   & $100\times 43=\np{4300}$ \\
+				$2\times 43=86$  & $20\times 43=860$	   & $200\times 43=\np{8600}$\\
+				$3\times 43=129$ & $30\times 43=\np{1290}$ & $300\times 43=\np{12900}$\\
+				$4\times 43=172$ & $40\times 43=\np{1720}$ & $400\times 43=\np{17200}$\\
+				$5\times 43=215$ & $50\times 43=\np{2150}$ & $500\times 43=\np{21500}$\\
+				$6\times 43=258$ & $60\times 43=\np{2580}$ & $600\times 43=\np{25800}$\\
+				$7\times 43=301$ & $70\times 43=\np{3010}$ & $700\times 43=\np{30100}$\\
+				$8\times 43=344$ & $80\times 43=\np{3440}$ & $800\times 43=\np{34400}$\\
+				$9\times 43=387$ & $90\times 43=\np{3870}$ & $900\times 43=\np{38700}$\\
+			\end{tblr}
+		\end{center}
+		Le principe consiste à trouver le plus grand nombre de centaines de fois 43 que l'on a dans \np{6656}. On utilise le répertoire des multiples de 43 pour effectuer les encadrements.\\
+		
+		On constate que $100\times  43<\np{6656}<200\times 43$, d'où que $\np{4300}<\np{6656}<\np{8600}$.\\
+		Le quotient est un nombre compris entre 100 et \np{1000}, il comporte trois chiffres.\\
+		Donc $\np{6656}-\np{4300}=\np{2356}$ : il y a une centaine de fois 43 contenue dans \np{6656} et il reste \np{2356}.\\
+		
+		On cherche maintenant le plus grand nombre de dizaines de fois 43 que l'on a dans 2356.\\
+		On a $50\times 43<\np{2356}<60\times 43$, d'où $\np{2150}<\np{2356}<\np{2580}$.\\
+		Donc $\np{2356}-\np{2150}=206$ : il y a 50 fois 43 contenus dans \np{2356} et il reste 206.\\
+		
+		On cherche maintenant le nombre de fois 43 que l'on a dans 206.\\
+		On a $4\times 43<206<5\times 43$, d'où $172<206<215$.
+		Donc $206-172=34$ : il y a 4 fois 43 contenus dans 206 et il reste 34.\\
+		
+		En conclusion, on a $\np{6656}=(100+50+4)\times 43+34$, le quotient est 154 et le reste est 34, car $34<43$.\\
+		\textit{Les différentes soustractions sont posées pour libérer la mémoire de travail.}
+		\item Cette démarche s'appuie sur la numération décimale et prend appui sur les centaines, dizaines et unités.\\
+		On partage les centaines, puis dizaines et enfin les unités en 43 parts. On conserve les soustractions intermédiaires.\\
+		On cherche combien il y a de fois 43 dans 6 milliers (pas possible on convertit les milliers en 60 centaines) donc dans 66 centaines (partage de 66 centaines en 43 parts).\\
+		Cela fait une centaine et il reste 23 centaines que l'on convertit en 230 dizaines auxquelles on ajoute 5 dizaines soit 235 dizaines à partager.\\
+		Cela fait 5 dizaines et il reste 20 dizaines auxquelles on ajoute 6 unités soit 206 unités à partager en 43 parts.\\
+		Cela fait 4 unités et il reste 34 unités.\\
+		
+		En conclusion, on a $\np{6656}=154\times 43+34$, le quotient est 154 et le reste est 34, car $34<43$.\\
+		
+		\textbf{La comptine pour faire l'opération peut être la suivante :}
+		\enquote{Le quotient est un nombre à trois chiffres, car on peut diviser 66 par 43.\\
+		66 (centaines) divisé par 43, 1 (centaine). 1 fois 43, 43. 66 moins 43, 23.\\
+		235 (dizaines) divisé par 43, 5 (dizaines). 5 fois 43, 215. 235 moins 215, 20.\\
+		206 divisé par 43, 4 (unités). 4 fois 43, 172. 206 moins 172, 34.}.\\
+		Au lieu de dire 66 moins 43, on peut dire aussi 43 ôté de 66,\dots.
+		\item C'est la même démarche que la précédente mais on ne pose pas les soustractions intermédiaires.\\
+		L'exécution de l'algorithme selon la disposition 3 est la plus experte au sens de l'économie mentale.
+	\end{enumerate}
+	\section{Les problèmes de type multiplicatif}
+	Comme pour l'addition et la soustraction, nous choisissons de classer les problèmes selon la classification de Vergnaud.\\
+	Cette dernière est très féconde pour aider l'enseignant dans le choix des activités qu'il doit proposer à ses élèves pour travailler sur une notion déterminée.\\
+	
+	Voici quatre problèmes qui relèvent tous d'une situation d'achat d'objets de même prix :
+	\begin{enumerate}[label=Problème~\arabic*~:,leftmargin=25mm]
+		\item Quel est le prix de 15 objets valant 7 € l'un ?
+		\item Quel est le prix d'un objet si 15 de ces objets valent 105 € ?
+		\item Combien d'objets à 7 € l'un peut-on acquérir avec 105 € ?
+		\item Quel est le prix de 15 objets valant 35 € les 5 ?\\
+	\end{enumerate}
+	
+	Le problème 1 est reconnu comme relevant de la multiplication, les problèmes 2 et 3 comme relevant de la division et le problème 4 comme relevant de la proportionnalité (voir chapitre proportionnalité).\\
+	
+	Tous ces problèmes peuvent être schématisés par un même type de tableau qui permet de mettre en évidence que, dans cette situation d'achat, deux grandeurs (la quantité et le prix) sont mises en relation.
+	\begin{center}
+		\begin{minipage}{40mm}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,18mm]Q[c,12mm]},row{2}={font=\bfseries},cell{1}{1}={c=2}{fg=bleu,font=\bfseries},cell{4}{2}={fg=rouge,font=\bfseries}}
+				Problème 1&\\
+				Quantité & Prix\\
+				1 & 7\\
+				15 & ?\\
+			\end{tblr}
+		\end{minipage}
+		\begin{minipage}{40mm}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,18mm]Q[c,12mm]},row{2}={font=\bfseries},cell{1}{1}={c=2}{fg=bleu,font=\bfseries},cell{3}{2}={fg=rouge,font=\bfseries}}
+				Problème 2&\\
+				Quantité & Prix\\
+				1 & ?\\
+				15 & 105\\
+			\end{tblr}
+		\end{minipage}
+		\begin{minipage}{40mm}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,18mm]Q[c,12mm]},row{2}={font=\bfseries},cell{1}{1}={c=2}{fg=bleu,font=\bfseries},cell{4}{1}={fg=rouge,font=\bfseries}}
+				Problème 3&\\
+				Quantité & Prix\\
+				1 & ?\\
+				? & 105\\
+			\end{tblr}
+		\end{minipage}
+		\begin{minipage}{40mm}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,18mm]Q[c,12mm]},row{2}={font=\bfseries},cell{1}{1}={c=2}{fg=bleu,font=\bfseries},cell{4}{2}={fg=rouge,font=\bfseries}}
+				Problème 4&\\
+				Quantité & Prix\\
+				5 & 35\\
+				15 & ?\\
+			\end{tblr}
+		\end{minipage}
+	\end{center}
+	\subsection{La classification des problèmes multiplicatifs}
+	\subsubsection{Les problèmes de proportion simple avec présence de l'unité}
+	\begin{minipage}[t]{14.9cm}
+		Ces situations sont représentables par un schéma fonctionnel du type :
+	\end{minipage}
+	\begin{minipage}[t]{3cm}
+		\begin{tblr}{c@{ $\longrightarrow$ }c}
+			1 & c\\
+			b & d\\
+		\end{tblr}
+	\end{minipage}
+	
+	Les différents problèmes sont générés en plaçant l'inconnue en d, en c ou en b.
+	\begin{itemize}
+		\item
+		\begin{minipage}{14cm}
+			Problèmes de multiplication
+		\end{minipage}
+		\begin{minipage}[t]{3cm}
+			\begin{tblr}{c@{ $\longrightarrow$ }c}
+				1 & c\\
+				b & ?\\
+			\end{tblr}
+		\end{minipage}
+		\begin{tblr}{hlines,vlines,colspec={Q[l,11cm]Q[c,5cm]},row{1}={c,font=\bfseries}}
+			Exemple de problème & Remarques\\
+			{Je déplace un pion sur une piste graduée, par bonds réguliers de longueur 16.\\
+			En partant de 0, j'ai avancé de 12 bonds.\\
+			Quelle est la position d'arrivée ?}
+			&
+			{\textbf{Schéma}\\
+			\begin{tblr}{colspec={Q[c,15mm]Q[c,15mm]},vline{2}={text=$\longrightarrow$},row{1}={m}}
+				Nombre de bonds & Position d'arrivée\\
+				1 & 16\\
+				12 & d\\
+			\end{tblr}
+			\textbf{Modélisation}\\
+			$d$ est l'inconnue.\\
+			$d=b\times c$}
+		\end{tblr}
+		\item
+		\begin{minipage}{14cm}
+			Problèmes de division-partition ou partage (recherche de la \enquote{valeur d'une part}
+		\end{minipage}
+		\begin{minipage}[t]{3cm}
+			\begin{tblr}{c@{ $\longrightarrow$ }c}
+				1 & ?\\
+				b & d\\
+			\end{tblr}
+		\end{minipage}
+		\begin{tblr}{hlines,vlines,colspec={Q[l,11cm]Q[c,5cm]},row{1}={c,font=\bfseries}}
+			Exemple de problème & Remarques\\
+			{Avec 354 bonbons, je veux faire 12 paquets identiques.\\
+			Combien y aura-t-il de bonbons dans chaque paquet ?}
+			&
+			{\textbf{Schéma}\\
+			\begin{tblr}{colspec={Q[c,18mm]Q[c,18mm]},vline{2}={text=$\longrightarrow$},row{1}={m}}
+				Nombre de paquets & Nombre de bonbons\\
+				1 & c\\
+				12 & (354)\\
+			\end{tblr}
+			\textit{354 est mis entre parenthèses car on n'est pas certain que tous les bonbons seront utilisés.}
+			\textbf{Modélisation}\\
+			$c$ est l'inconnue.\\
+			$d=b\times c+r$ avec $0\ppq r<b$ et tous les nombres sont entiers.\\
+			$d=b\times c$ et $c$ peut être un nombre décimal ou rationnel.}
+		\end{tblr}
+		\item
+\begin{minipage}{14cm}
+			Problèmes de division-quotition ou groupement (recherche du \enquote{nombre de parts}
+		\end{minipage}
+		\begin{minipage}[t]{3cm}
+			\begin{tblr}{c@{ $\longrightarrow$ }c}
+				1 & c\\
+				? & d\\
+			\end{tblr}
+		\end{minipage}
+		\begin{tblr}{hlines,vlines,colspec={Q[l,11cm]Q[c,5cm]},row{1}={c,font=\bfseries}}
+			Exemple de problème & Remarques\\
+			{Avec 354 bonbons, je veux faire des paquets identiques de 12 bonbons.\\
+			Combien y aura-t-il de paquets remplis ?}
+			&
+			{\textbf{Schéma}\\
+			\begin{tblr}{colspec={Q[c,18mm]Q[c,18mm]},vline{2}={text=$\longrightarrow$},row{1}={m}}
+				Nombre de paquets & Nombre de bonbons\\
+				1 & 12\\
+				b & (354)\\
+			\end{tblr}
+			\textit{354 est mis entre parenthèses car on n'est pas certain que tous les bonbons seront utilisés.}
+			\textbf{Modélisation}\\
+			$b$ est l'inconnue.\\
+			$d=b\times c+r$ avec $0\ppq r<b$ et tous les nombres sont entiers.\\
+			$d=b\times c$ et $c$ peut être un nombre décimal ou rationnel.}
+		\end{tblr}
+	\end{itemize}
+	\subsubsection{Les problèmes de proportion simple sans présence de l'unité}
+	Ils ne peuvent pas être résolus à l'aide d'une seule multiplication ou une seule division (voir \enquote{Proportionnalité}.\\
+	
+	\begin{minipage}[t]{13cm}
+		Ces situations sont représentables par un schéma fonctionnel du type :
+	\end{minipage}
+	\begin{minipage}[t]{4cm}
+		\begin{tblr}{c@{ $\longrightarrow$ }c}
+			a & c\\
+			b & d\\
+		\end{tblr}\\
+		avec $a$ et $b$ différents de 1.\\
+	\end{minipage}
+	
+	\medskip
+	Les problèmes générés sont obtenus en plaçant l'inconnue en a, en b, en c ou en d : recherche de la \enquote{quatrième proportionnelle} étant donnés les trois autres nombres.
+	\subsubsection{Les problèmes de comparaison}
+	Ils font intervenir des expressions du type \enquote{fois plus} ou \enquote{fois moins}.\\
+
+	\begin{minipage}[t]{13cm}
+		Ces situations sont représentables par un schéma fonctionnel du type :
+	\end{minipage}
+	\begin{minipage}[t]{4cm}
+		$a$\\
+		$\downarrow$ $c$ fois plus ou fois moins\\
+		$b$\\
+	\end{minipage}\\
+	\hspace*{9mm}\begin{tblr}{hlines,vlines,colspec={Q[l,11cm]Q[c,5cm]},row{1}={c,font=\bfseries}}
+		Exemple de problème & Remarques\\
+		{Pierre a 7 ans.\\
+		Son père est quatre fois plus âgé.\\
+		Quel est son âge ?}
+		&
+		{\textbf{Schéma}\\
+		
+		Pierre 7 ans\\
+		\hspace*{20mm}$\downarrow$ 4 fois plus âgé\\
+		Père de Pierre}
+		\\
+		{Jean a fait un parcours en voiture de 360 km.\\
+		André a parcouru 90 km.\\
+		Combien de fois plus qu'André, Jean a-t-il parcouru de km ?}
+		&
+		{\textbf{Schéma}\\
+		
+		Jean 360 km\\
+		\hspace{20mm}$\uparrow$ ? fois plus de km\\
+		André 90 km}\\
+	\end{tblr}\\
+	
+	\medskip
+	Les problèmes sont générés en plaçant l'inconnue en a, en b ou en c.
+	\subsubsection{Les problèmes de produit de mesures}
+	Il s'agit de situations qui peuvent être représentées par un tableau à double entrée, par un quadrillage, par un arbre ou par l'aire d'un rectangle.
+	\begin{exemple}
+		\begin{enumerate}
+			\item
+			\begin{minipage}[t]{8cm}
+				\textbf{Problème de multiplication}\\
+				Avec 3 sortes de figures (carré, triangle, rond) et 5 couleurs, combien peut-on réaliser de pièces différentes ?\\
+				
+				\textbf{Problème de division}
+				Avec 3 sortes de figures (carré, triangle, rond), combien faut-il de couleurs pour pouvoir réaliser 15 pièces différentes ?
+			\end{minipage}
+			\hspace*{5mm}
+			\begin{minipage}[t]{6cm}
+				\begin{center}
+					\begin{tblr}{hline{1}={2-Z}{},hline{2-Z},vline{1}={2-6}{},vline{2-Z},columns={c,15mm},rows={m,8mm},cell{1}{1}={l=0pt,r=0pt,t=0pt,b=0pt}}
+						 & Carré & Rond & Triangle\\
+						Jaune & & & \\
+						Rouge & & & \\
+						Bleu  & & & \\
+						Vert  &	& & \\
+						Rose  & & & \\
+					\end{tblr}
+				\end{center}
+			\end{minipage}
+			\item\textbf{Problème de multiplication}\\
+			Quelle est l'aire d'un champ rectangulaire de 84 m sur 105 m ?\\
+			
+			\textbf{Problème de division}\\
+			Quelle est la longueur d'un champ rectangulaire d'aire \np[m^2]{256} et de largeur 13 m ?
+		\end{enumerate}
+	\end{exemple}
+	\subsection{Les principales variables didactiques}
+	\subsubsection{Pour tout problème}
+	\begin{itemize}
+		\item La familiarité avec le contexte.
+		\item La manière dont l'énoncé est formulé.
+	\end{itemize}
+	\subsubsection{Pour les problèmes de multiplication et de division}
+	\begin{itemize}
+		\item Le type de problème : les problèmes de proportion simple sont souvent mieux réussis que les problèmes de type produit de mesures.
+		\item Les types de nombres utilisés.
+		\item La taille des nombres en jeu.
+		\item Les outils de calcul disponibles ou non.
+	\end{itemize}
+	\subsubsection{Pour les problèmes de division}
+	\begin{itemize}
+		\item La valeur du quotient.
+		\item L'existence ou non d'un reste nul.
+	\end{itemize}
+\end{document}

@@ -1,0 +1,134 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/python.tex}
+
+% *************************
+% * Définition des macros *
+% *************************
+	% Macro 1
+	\newcommand{\retourne}[1]{\py{"#1"[::-1]}}
+	% Macro 2
+\begin{pycode}
+from sympy import symbols, expand, latex
+from random import randint
+x = symbols('x')
+# coefficients aléatoires entre -10 et 10
+a = randint(-10, 10)
+b = randint(-10, 10)
+c = randint(-10, 10)
+# équation quadratique
+eq_expanded = expand(a*x**2 + b*x + c)
+\end{pycode}
+	\newcommand{\monequation}{$\py{latex(eq_expanded)}$}
+% *************************
+
+\begin{document}
+	\Titre{Exemples \LaTeX\,et Python}
+    \section{Affichage du code Python}
+\begin{codepython}
+def f(x):
+   	return x**2
+\end{codepython}
+    \section{Affichage de la console Python}
+\begin{consolepython}
+>>> 1+1
+2
+>>> 5+7
+12
+\end{consolepython}
+	\section{Exécution de Python}
+	\subsection{En ligne de commandes}
+	La puissance $2^{10} = \py{2**10}$.
+	\subsection{Avec un programme}
+\begin{pycode}
+import math
+def racine(a):
+    return math.sqrt(a)
+\end{pycode}
+	Une valeur approchée de \(\sqrt{2}\approx\py{racine(2)}\).
+	\section{Création de macros}
+	\subsection{En ligne de commande}
+	\retourne{'Bonjour tout le monde !'} % Macro 1
+	\subsection{Avec un programme}
+	\monequation % Macro 2
+	\medskip
+	\section{Exemple de calcul approché - SciPy}
+\begin{pycode}
+from math import exp,inf
+from scipy.integrate import quad
+def calc_integrale():
+    val = quad(lambda x: exp(-x**2/2), 0, inf)[0]
+    return str(val)
+\end{pycode}
+	$$\int_0^\infty e^{-x^2/2}\,dx=\py{calc_integrale()}$$
+	\section{Exemple de calcul formel - SymPy}
+	\subsection{Exemple simple}
+\begin{pycode}
+from sympy import symbols, expand, factor
+
+x = symbols('x')
+exp1 = (2*x-1)*(4-3*x)
+exp2 = -6*x**2 + 11*x - 4
+\end{pycode}
+	Un développement : $$(2x-1)(-3x+4)=\py{expand(exp1)}$$
+	Une factorisation : $$-6x^2+11x-4=\py{factor(exp2)}$$
+	\subsection{Exemple avec variables aléatoire}
+	10 développements :
+	\vspace*{-5mm}
+\begin{pycode}
+import random
+from sympy import Symbol, expand
+x = Symbol('x')
+print("\\begin{align*}")
+for n in range(10):
+    a = random.choice([1, -1]) * random.randint(2, 9)
+    b = random.choice([1, -1]) * random.randint(2, 9)
+    c = random.choice([1, -1]) * random.randint(2, 9)
+    d = random.choice([1, -1]) * random.randint(2, 9)
+    e = (a * x + b) * (c * x + d)
+    ligne = (
+        "\\StrSubstitute{" + str(e) + "}{*}{}"
+        + " & = "
+        + "\\StrSubstitute{" + str(expand(e)) + "}{**}{^}[\\result]"
+        + "\\StrSubstitute{\\result}{*}{}"
+        + " \\\\"
+    )
+    print(ligne)
+print("\\end{align*}")
+\end{pycode}
+	\section{Exemple de graphique - MatPlotLib}
+	\subsection{Liste de points}
+\begin{pycode}
+from matplotlib.pylab import *
+x=linspace(5,6,100)
+# Les listes des abscisses et ordonnées :
+xx=[5.13, 5.7, 5.48, 5.7, 5.66, 5.84, 5.5, 5.69, 5.44, 5.84, 5.82, 5.88, 5.61, 5.65, 5.21, 5.37, 5.46, 5.33, 5.15, 5.74]
+yy=[19.47, 21.67, 20.98, 21.46, 21.6, 22.29, 20.84, 21.46, 20.8, 21.56, 22.02 , 22.54, 21.2, 21.39, 20.49, 20.46, 20.72, 20.07, 20.24, 21.6]
+figure(figsize=(4,4),dpi=100)
+a,b=polyfit(xx,yy,1)
+plot(xx,yy,"o")
+plot(x,a*x+b)
+savefig('images/graphique1.png',bbox_inches='tight')
+close()
+\end{pycode}
+	\begin{center}
+			\IfFileExists{images/graphique1.png}{\includegraphics{graphique1.png}}{}
+	\end{center}
+	\subsection{Courbe}
+\begin{pycode}
+from math import *
+import matplotlib.pyplot as plt
+import numpy as np
+X=np.linspace(0,5)
+plt.plot(X,np.cos(X))
+plt.plot(X,np.sin(X))
+plt.savefig('images/graphique2.png',bbox_inches='tight')
+plt.close()
+\end{pycode}
+	\begin{center}
+		\IfFileExists{images/graphique2.png}{\includegraphics{graphique2.png}}{}
+	\end{center}
+\end{document}

@@ -1,0 +1,164 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LE REPÉRAGE}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{bloc}[75mm]{Repèrage de la droite}{bleu}
+        Une \textbf{droite graduée} $(OI)$ est définie par une \textbf{origine} $O$, un sens et une unité de longueur.\\
+        \begin{center}
+            \begin{tikzpicture}
+                \draw[pointeF](-3.2,0)--(3.5,0);
+                \foreach\x in {-2,-1,0,1,2,3}
+                    \draw(\x,0.08)--(\x,-0.08);
+                \node[below]at(0,-0.08){\small $0$};
+                \node[below]at(1,-0.08){\small $1$};
+                \node[below]at(-2,-0.08){\small $-2$};
+                \node[below]at(3,-0.08){\small $3$};
+                \node[above]at(0,0.08){$O$};
+                \node[above]at(1,0.08){$I$};
+                \node[above,bleu]at(-2,0.08){$A$};
+                \node[above,rouge]at(3,0.08){$B$};
+                \fill[bleu](-2,0)circle(1.5pt);
+                \fill[rouge](3,0)circle(1.5pt);
+            \end{tikzpicture}
+        \end{center}
+        \vspace*{5mm}
+        Tout point est repéré par un unique nombre : son \textbf{abscisse} $x$.\\[2mm]
+        \textbf{Exemple : }\\
+        $A(-2)$ et $B(3)$.\\[5mm]
+        La distance d'un point $M(x)$ à l'origine $O$ est égale à sa valeur absolue $OM=|x|$.\\[2mm]
+        La distance entre deux points $A(a)$ et $B(b)$ est égale à $AB=|x_B-x_A|$.\\[2mm]
+        \textbf{Exemple :}\\
+        $AB=|3-(-2)|=3-(-2)=5$.
+    \end{bloc}
+    \vspace{5mm}
+    \begin{bloc}[65mm]{Repérage du plan}{rose}
+        Un \textbf{repère du plan} est formé d'une origine $O$ et de deux axes gradués.
+        \begin{center}
+            \tikzset{every picture/.style={baseline=(current bounding box.center)}}
+            \begin{tblr}{colspec={*3{Q[c,50mm]}},row{1}={font=\bfseries}}
+                Quelconque & Orthogonal & Orthonormé\\
+                \begin{tikzpicture}[scale=0.75]
+                    \draw[pointeF](-1.5,0)--(2.0,0)node[below right]{$x$};
+                    \draw[pointeF](-0.5,-0.75)--(1,1.5)node[left]{$y$};
+                    \node[below left]at(-0.25,0){$O$};
+                    \draw(1,0.06)--(1,-0.06)node[below]{\small $1$}node[above=2pt]{$I$};
+                    \draw(0.393,0.5)--(0.273,0.5)node[left]{\small $1$}node[right=2pt]{$J$};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.75]
+                    \draw[pointeF](-1.5,0)--(2.0,0)node[below right]{$x$};
+                    \draw[pointeF](0,-1.1)--(0,1.8)node[left]{$y$};
+                    \node[below left]at(0,0){$O$};
+                    \draw(0.17,0)--(0.17,0.17)--(0,0.17);                        
+                    \draw(1.5,0.06)--(1.5,-0.06)node[below]{\small $1$}node[above=2pt]{$I$};
+                    \draw(0.06,1)--(-0.06,1)node[left]{\small $1$}node[right=2pt]{$J$};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.7]
+                    \draw[pointeF](-1.5,0)--(2.0,0)node[below right]{$x$};
+                    \draw[pointeF](0,-1.5)--(0,2.0)node[left]{$y$};
+                    \node[below left]at(0,0){$O$};
+                    \draw(0.17,0)--(0.17,0.17)--(0,0.17);
+                    \draw(1,0.06)--(1,-0.06)node[below]{\small $1$}node[above=2pt]{$I$};
+                    \draw(0.06,1)--(-0.06,1)node[left]{\small $1$}node[right=2pt]{$J$};
+                    \draw(0.46,0.07)--(0.50,-0.07)(0.52,0.07)--(0.56,-0.07);
+                    \draw(-0.07,0.46)--(0.07,0.50)(-0.07,0.52)--(0.07,0.56);
+                \end{tikzpicture}\\
+            \end{tblr}
+        \end{center}
+        \vspace*{2mm}
+        Tout point $M$ est repéré par un couple de coordonnées noté $(x\,;\,y)$ :
+        \begin{itemize}
+            \item $x$ est l'\textbf{abscisse} (lue sur l'axe horizontal).
+            \item $y$ est l'\textbf{ordonnée} (lue sur l'axe vertical).
+        \end{itemize}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[95mm]{Repérage dans l'espace}{vert}
+            Dans un pavé droit, on choisit un sommet comme origine et trois arêtes perpendiculaires pour former un repère.\\
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(3.2,0);
+                    \coordinate(C)at(4.2,0.9);
+                    \coordinate(D)at(1.0,0.9);
+                    \coordinate(E)at(0,2.0);
+                    \coordinate(F)at(3.2,2.0);
+                    \coordinate(G)at(4.2,2.9);
+                    \coordinate(H)at(1.0,2.9);
+                    \draw (A)--(B)--(C)--(G)--(F)--(E)--cycle;
+                    \draw (E)--(H)--(G) (B)--(F);
+                    \draw[dashed] (A)--(D)--(C) (D)--(H);
+                    \draw[pointeF,thick,bleu](A)--(3.8,0)node[below]{$x$};
+                    \draw[pointeF,thick,rouge](A)--(1.4,1.26)node[right]{$y$};
+                    \draw[pointeF,thick,vert](A)--(0,2.6)node[left]{$z$};
+                    \node[below left]at(A){$O$};
+                    \node[below]at(B){\small $1$};
+                    \node[left]at(D){\small $1$};
+                    \node[above right]at(G){$G(x;y;z)$};
+                    \node[left]at(E){\small $1$};
+                    \fill(G)circle(2pt);
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{2mm}
+            Chaque point $M$ est repéré par un triplet \textbf{$(x\,;\,y\,;\,z)$} :
+            \begin{itemize}
+                \item $x$ est l'\textbf{abscisse} ;
+                \item $y$ est l'\textbf{ordonnée} ;
+                \item $z$ est la \textbf{cote} (ou l'\textbf{altitude}).
+            \end{itemize}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[95mm]{Repérage sur la Terre}{jaune}
+            \begin{center}
+                \begin{minipage}[t]{0.485\textwidth}
+                    \begin{tikzpicture}[scale=0.75]
+                        \draw(0,0)circle(1.8cm);
+                        \draw[dashed](0,-2.1)--(0,2.1);
+                        \node[above]at(0,2.05){\small Pôle Nord};
+                        \node[below]at(0,-2.05){\small Pôle Sud};
+                        \draw[thick,rouge](-1.8,0)arc(180:360:1.8 and 0.45);
+                        \draw[dashed,rouge](1.8,0)arc(0:180:1.8 and 0.45);
+                        \node[right,rouge]at(1.8,0){\small Équateur};
+                        \draw[thick,bleu](0,1.8)arc(90:270:0.65 and 1.8);
+                        \node[below left,bleu]at(-0.5,-1.1){\small Greenwich};
+                        \coordinate(M) at (0.65,0.75);
+                        \fill(M)circle(2pt)node[above right]{\small $M$};
+                        \draw(-1.45,1.05)arc(180:360:1.45 and 0.35);
+                        \draw(0,1.8)arc(90:-90:0.715 and 1.8);
+                    \end{tikzpicture}
+                \end{minipage}
+                \hfill
+                \begin{minipage}[t]{0.485\textwidth}
+                    Paris$\approx(48,8^\circ\text{ N}\,;\,2,3^\circ\text{ E})$
+                \end{minipage}
+            \end{center}
+            \vspace*{2mm}
+            Tout point $M$, à la surface de la Terre, est repéré par deux angles (en degrés) :
+            \begin{itemize}
+                \item La \textbf{latitude}, angle mesuré par rapport à l'équateur de $0^\circ$ à $90^\circ$ Nord ou Sud.\\
+                Un \textbf{parallèle} est l'ensemble des points de même latitude.
+                \item La \textbf{longitude}, angle mesuré par rapport au méridien de Greenwich de $0^\circ$ à $180^\circ$ Est ou Ouest.\\
+                Un \textbf{méridien} est l'ensemble des points de même longitude.
+            \end{itemize}
+        \end{bloc}
+    \end{minipage}
+\end{document}

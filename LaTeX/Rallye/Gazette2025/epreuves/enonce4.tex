@@ -1,0 +1,30 @@
+\epreuve{Quatre mots}
+
+On dispose de quatre mots :
+\begin{center}
+    \begin{tikzpicture}
+        \draw(0,0)rectangle(3,1)node[midway]{\LARGE sept};
+        \draw(4,0)rectangle(7,1)node[midway]{\LARGE vingt(s)};
+        \draw(8,0)rectangle(11,1)node[midway]{\LARGE quatre};
+        \draw(12,0)rectangle(15,1)node[midway]{\LARGE mille};
+    \end{tikzpicture}
+\end{center}
+Il faut créer tous les nombres possibles avec ces quatre mots, en les écrivant en mots et en chiffres.\\
+
+\textbf{Attention, pour chaque nombre créé, vous ne pouvez utiliser qu'une seule fois chaque mot.}\\
+
+Par exemple :
+
+\begin{center}
+    \begin{tikzpicture}
+        \draw(0,0)rectangle(2,1)node[midway]{\large sept};
+        \draw[fill=gray!25](2,0)rectangle(3.5,1)node[midway]{\large 7};
+        \draw(4.5,0)rectangle(6.5,1)node[midway]{\large vingt};
+        \draw[fill=gray!25](6.5,0)rectangle(8,1)node[midway]{\large 20};
+        \draw(9,0)rectangle(11,1)node[midway]{\large quatre};
+        \draw[fill=gray!25](11,0)rectangle(12.5,1)node[midway]{\large 4};
+        \draw(13.5,0)rectangle(15.5,1)node[midway]{\large mille};
+        \draw[fill=gray!25](15.5,0)rectangle(17,1)node[midway]{\large 1000};
+    \end{tikzpicture}
+\end{center}
+Ce sont tous les nombres créés avec un seul mot.

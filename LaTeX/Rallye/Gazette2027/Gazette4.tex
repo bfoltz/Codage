@@ -1,0 +1,62 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+    \input{D:/Codage/LateX/commun/personnalisation/IREM.tex}
+    \input{2026.tex}
+
+    \renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+    \pagestyle{empty}
+    % *****************
+    % * PAGE DE GARDE *
+    % *****************
+    \fancyhead{}
+    \fancyfoot[C]{}
+    % *****************
+    \entetegazette{4}{\datelimite~\annee}
+    \begin{center}
+        \begin{Large}
+            \couleur{blue}{LES SOLUTIONS DES ÉPREUVES}
+        \end{Large}
+    \end{center}
+    Nous espérons que vous avez pris plaisir à participer au rallye cette année!
+    
+    Voici des solutions pour chaque épreuve.\\
+    Ce ne sont pas toujours les seules. Des commentaires seront donnés dans la gazette \no 5 qui paraîtra dans le courant du mois de mai avec le palmarès du rallye.\\
+    \medskip
+    % ************
+    % * ÉPREUVES *
+    % ************
+    \setcounter{numepreuve}{0}
+    \input{epreuves/commandes.tex}
+    \echelle{0.325}
+    \input{epreuves/solution1.tex}
+    \newpage
+    % ************
+    \pagestyle{fancy}
+    \fancyhf{}
+    \fancyhead{%
+        \small\couleur{gris}{Rallye cycle 3 - SOLUTIONS~\hrulefill~Épreuve~\arabic{numepreuve}}
+    }
+    \fancyfoot[C]{\thepage}
+    % ***********
+    \input{epreuves/solution2.tex}
+    \pagebreak
+    \input{epreuves/solution3.tex}
+    \pagebreak
+    \echelle{1}
+    \input{epreuves/solution4.tex}
+    \vspace*{10mm}
+    \input{epreuves/solution5.tex}
+    \pagebreak
+    \input{epreuves/solution6.tex}
+    \pagebreak
+    \input{epreuves/solution7.tex}
+    \vspace*{10mm}
+    \input{epreuves/solution8.tex}
+\end{document}

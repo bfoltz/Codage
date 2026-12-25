@@ -1,0 +1,166 @@
+% =====================================================
+% Environnements pédagogiques
+% =====================================================
+
+% -----------------------------------------------------
+% Activités
+% -----------------------------------------------------
+
+\newcounter{actcount}
+\newtcolorbox[use counter=actcount]{activite}[1][]{
+	barrestyle={Activité~\theactcount\ifx&#1&\else~(#1)\fi~:}{orange}
+}
+
+\newtcolorbox{activite*}[1][]{
+	barrestyle={Activité\ifx&#1&\else~(#1)\fi~:}{orange}
+}
+
+% -----------------------------------------------------
+% Définitions
+% -----------------------------------------------------
+
+\newcounter{defcount}
+\newtcolorbox[use counter=defcount]{definition}[1][]{
+	barrestyle={Définition~\thedefcount\ifx&#1&\else~(#1)\fi~:}{vert}
+}
+
+\newtcolorbox{definition*}[1][]{
+	barrestyle={Définition\ifx&#1&\else~(#1)\fi~:}{vert}
+}
+
+% -----------------------------------------------------
+% Méthodes
+% -----------------------------------------------------
+
+\newcounter{metcount}
+\newtcolorbox[use counter=metcount]{methode}[1][]{
+	barrestyle={Méthode~\themetcount\ifx&#1&\else~(#1)\fi~:}{violet}
+}
+
+\newtcolorbox{methode*}[1][]{
+	barrestyle={Méthode\ifx&#1&\else~(#1)\fi~:}{violet}
+}
+
+% -----------------------------------------------------
+% Théorèmes
+% -----------------------------------------------------
+
+\newcounter{thmcount}
+\newtcolorbox[use counter=thmcount]{theoreme}[1][]{
+	barrestyle={Théorème~\thethmcount\ifx&#1&\else~(#1)\fi~:}{rouge}
+}
+
+\newtcolorbox{theoreme*}[1][]{
+	barrestyle={Théorème\ifx&#1&\else~(#1)\fi~:}{rouge}
+}
+
+% -----------------------------------------------------
+% À faire noter
+% -----------------------------------------------------
+
+\newcounter{notecount}
+\newtcolorbox[use counter=notecount]{noter}[1][]{
+	barrestyle={Noter~\thenotecount\ifx&#1&\else~(#1)\fi~:}{rouge}
+}
+
+\newtcolorbox{noter*}[1][]{
+	barrestyle={Noter\ifx&#1&\else~(#1)\fi~:}{rouge}
+}
+
+% -----------------------------------------------------
+% Démonstrations
+% -----------------------------------------------------
+
+\newtcolorbox{demonstration}[1][]{
+	zigzagstyle={Démonstration\ifx&#1&\else~(#1)\fi~:}{rouge}
+}
+
+% -----------------------------------------------------
+% Exemples
+% -----------------------------------------------------
+
+\newtcolorbox{exemple}[1][]{
+	zigzagstyle={Exemple\ifx&#1&\else~(#1)\fi~:}{gris}
+}
+
+% -----------------------------------------------------
+% Notations
+% -----------------------------------------------------
+
+\newtcolorbox{notation}[1][]{
+	zigzagstyle={Notation\ifx&#1&\else~(#1)\fi~:}{vert}
+}
+
+% -----------------------------------------------------
+% Remarques
+% -----------------------------------------------------
+
+\newtcolorbox{remarque}[1][]{
+	zigzagstyle={Remarque\ifx&#1&\else~(#1)\fi~:}{bleu}
+}
+
+% -----------------------------------------------------
+% Gestes professionnels
+% -----------------------------------------------------
+
+\newtcolorbox{consigne}[1][]{
+    zigzagstyle={Consigne\ifx&#1&\else~(#1)\fi~:}{orange}
+}
+
+% -----------------------------------------------------
+% Gestes professionnels
+% -----------------------------------------------------
+
+\newtcolorbox{geste}[1][]{
+    zigzagstyle={Geste professionnel\ifx&#1&\else~(#1)\fi~:}{violet}
+}
+
+% -----------------------------------------------------
+% Questions
+% -----------------------------------------------------
+
+\newtcolorbox{question}[1][]{
+    zigzagstyle={Question professionnelle\ifx&#1&\else~(#1)\fi~:}{violet}
+}
+
+% -----------------------------------------------------
+% Vigilance
+% -----------------------------------------------------
+
+\newtcolorbox{vigilance}[1][]{
+    zigzagstyle={Attention\ifx&#1&\else~(#1)\fi~:}{rouge}
+}
+
+% ------------------------------------------------------
+% Objectifs
+% ------------------------------------------------------
+
+\newtcolorbox{objectifs}[1][]{%
+	enhanced,colback=white,colframe=rouge,boxrule=1pt,before upper=\vspace{1mm},
+	title=Objectifs,
+	boxed title style={empty,size=small},
+	attach boxed title to top left={yshift=-\tcboxedtitleheight/2,xshift=2mm},
+	overlay unbroken={
+		\fill[white](title.north west) rectangle(title.south east);
+		\node[anchor=west,font=\bfseries\color{rouge}] at (title.west){Objectifs};
+	},
+	#1
+}
+
+% -----------------------------------------------------
+% Commentaires pour les formateurs
+% -----------------------------------------------------
+
+\newif\ifformation
+\formationfalse
+
+\newcommand{\aideformateur}{\formationtrue}
+\newcommand{\noaideformateur}{\formationfalse}
+
+\NewEnviron{formateur}{%
+	\ifformation
+    	\begin{tcolorbox}[colback=brown!10,colframe=brown,title=Pour les formateurs,fonttitle=\bfseries,breakable]
+    		\BODY
+    	\end{tcolorbox}
+	\fi
+}

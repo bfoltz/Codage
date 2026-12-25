@@ -1,0 +1,1358 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[TD]{Théorèmes de Pythagore et Thalès}[Master 2]
+	\begin{objectifs}
+		\begin{puce}{43}
+			\item Calculer la longueur d'un côté d'un triangle rectangle
+			\item Déterminer si un triangle est rectangle ou non
+			\item Calculer la longueur d'un segment dans la configuration de deux droites sécantes et deux droites parallèles.
+			\item Déterminer si deux droites sont parallèles ou non
+		\end{puce}
+	\end{objectifs}
+	\bandeau{L'ÉGALITÉ DE PYTHAGORE}
+	\begin{exercice}
+		Calculer $BC$ en complétant les zones manquantes.\\
+		\begin{minipage}{145mm}
+			\begin{cadre}{14cm}
+				\medskip
+				On sait que \pointilles[10mm] est un triangle \pointilles\\[3mm]
+				\pointilles[10mm] est l'hypoténuse.\\[3mm]
+				Or, d'après le théorème de \pointilles[50mm], on a :
+				\begin{align*}
+					BC^2 &=\hspace*{15mm}+\\[3mm]		
+					BC^2 &=\hspace*{15mm}+\\[3mm]
+					BC^2 &=\\[3mm]
+					BC &=\hspace*{15mm}\approx\hspace*{10mm}cm
+				\end{align*}
+				On en conclut donc que BC mesure \pointilles[15mm] cm soit environ \pointilles[15mm] cm.
+			\end{cadre}
+		\end{minipage}
+		\begin{minipage}{35mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(1.5,-1){B}
+					\tkzDefLine[orthogonal=through A](A,B)\tkzGetPoint{C}
+					\tkzDrawPolygon(A,B,C)
+					\tkzLabelPoints[left](A)
+					\tkzLabelPoints(B)
+					\tkzLabelPoints[above](C)
+					\tkzMarkRightAngle[size=0.25,fill=gris!20](B,A,C)
+					\node[below,rotate=-32] at ($(A)!0.5!(B)$){6 cm};
+					\node[above,rotate=60] at ($(A)!0.5!(C)$){7 cm};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		On sait que $ABC$ est un triangle rectangle en $A$.\\
+		$[BC]$ est l'hypoténuse.\\
+		Or, d'après le théorème de Pythagore on a :
+		\begin{align*}
+			𝐵𝐶^2 &= 𝐴𝐵^2 + 𝐴𝐶^2\\
+			𝐵𝐶^2 &= 6^2 + 7^2\\
+			𝐵𝐶^2 &= 36 + 49 = 85\\
+			𝐵𝐶 &= \sqrt{85}\approx\np[cm]{9,2}
+		\end{align*}
+		On en conclut donc que $BC$ mesure $\sqrt{85}$ cm soit environ 9,2 cm.
+	\end{correction}
+	\begin{exercice}
+		Déterminer les mesures manquantes (aire ou longueur).\\
+		\begin{minipage}{9cm}
+			\begin{center}
+				SITUATION A\\
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(2,0){B}
+					\tkzDefPoint(0,3){C}
+					\tkzMarkRightAngle[size=0.25,fill=gris!20](B,A,C)
+					\tkzLabelPoints[below left](A)
+					\tkzLabelPoints[below right](B)
+					\tkzLabelPoints[above](C)
+					\tkzDefSquare(B,A)\tkzGetPoints{E}{D}\tkzDrawPolygon[fill=bleu!10](A,B,D,E)
+					\node at ($(A)!0.5!(D)$){\dots\,$cm^2$};
+					\tkzLabelPoints[below right](D)
+					\tkzLabelPoints[below left](E)
+					\tkzDefSquare(A,C)\tkzGetPoints{F}{G}\tkzDrawPolygon[fill=bleu!10](A,C,F,G)
+					\node at ($(A)!0.5!(F)$){\np[cm^2]{14}};
+					\tkzLabelPoints[above left](F)
+					\tkzLabelPoints[below left](G)
+					\tkzDefSquare(C,B)\tkzGetPoints{I}{H}\tkzDrawPolygon[fill=bleu!10](B,C,H,I)
+					\tkzLabelPoints[above](H)
+					\tkzLabelPoints[right](I)
+					\node at ($(B)!0.5!(H)$){\np[cm^2]{25}};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+		\begin{minipage}{9cm}
+			\begin{center}
+				SITUATION B\\
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(2,0){B}
+					\tkzDefPoint(0,3){C}
+					\tkzMarkRightAngle[size=0.25,fill=gris!20](B,A,C)
+					\tkzLabelPoints[below left](A)
+					\tkzLabelPoints[below right](B)
+					\tkzLabelPoints[above](C)
+					\node[rotate=-90] at (0.2,1.5){\np[cm]{4}};
+					\tkzDefSquare(B,A)\tkzGetPoints{E}{D}\tkzDrawPolygon[fill=bleu!10](A,B,D,E)
+					\node at ($(A)!0.5!(D)$){\np[cm^2]{9}};
+					\tkzLabelPoints[below right](D)
+					\tkzLabelPoints[below left](E)
+					\tkzDefSquare(A,C)\tkzGetPoints{F}{G}\tkzDrawPolygon[fill=bleu!10](A,C,F,G)
+					\tkzLabelPoints[above left](F)
+					\tkzLabelPoints[below left](G)
+					\tkzDefSquare(C,B)\tkzGetPoints{I}{H}\tkzDrawPolygon[fill=bleu!10](B,C,H,I)
+					\tkzLabelPoints[above](H)
+					\tkzLabelPoints[right](I)
+					\node[rotate=-56] at (1.25,1.5){$BC=$\dots\,cm};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}[label=\bf Situation \Alph*~:~,leftmargin=25mm]
+			\item Dans le triangle $ABC$ rectangle en $A$, le théorème de Pythagore donne :
+			\begin{align*}
+				BC^2&=AB^2+AC^2\\
+				25&=AB^2+14\\
+				AB^2&=25-14\\
+				&=11
+			\end{align*}
+			L'aire du carré de côté $[AB]$ est donc égale à \np[cm^2]{11}.
+			\item Dans le triangle $ABC$ rectangle en $A$, le théorème de Pythagore donne :
+			\begin{align*}
+				BC^2&=AB^2+AC^2\\
+				&=9+4^2\\
+				&=9+16\\
+				&=25\\
+				BC=\sqrt{25}=5
+			\end{align*}
+			La longueur du côté $[BC]$ est donc égale à 5 cm.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		\begin{arabe}
+			\item Quelle est la longueur de la diagonale d'un carré de côté 1 cm ?
+			\item Quelle est la longueur de la diagonale d'un carré de côté a ?
+			\item Quelle est la longueur de la hauteur d'un triangle équilatéral de côté 2 cm ?
+			\item Quelle est la longueur de la hauteur d'un triangle équilatéral de côté a ? 
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{minipage}{12cm}
+			Dans le triangle rectangle isocèle de côté $a$ et de diagonale notée $d$, on peut appliquer le théorème de Pythagore :
+			\begin{align*}
+				d^2&=a^2+a^2\\
+				&=2a^2\\
+				&=\sqrt{2a^2}\\
+				&=\sqrt{2}\times\sqrt{a^2}\\
+				&=\sqrt{2}\times a=a\sqrt{2}
+			\end{align*}
+		\end{minipage}
+		\begin{minipage}{5cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)rectangle(3,3);
+					\draw(0,0)--(3,3)node[midway,above]{$d$};
+					\node at (-0.25,1.5){$a$};
+					\node at (1.5,3.25){$a$};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}\\
+		Pour $a=1$, on obtient donc que la diagonale d'un carré de côté 1 cm est égale à $\sqrt{2}$ cm.\\
+		
+		\medskip
+		\begin{minipage}{12cm}
+			Dans un triangle équilatéral, les droites remarquables sont confondues donc la hauteur notée est une médiatrice.\\
+			On peut donc appliquer le théorème de Pythagore dans un des deux triangles rectangles ainsi définis :
+			\begin{align*}
+				a^2&=h^2+(\frac{a}{2})^2\\
+				a^2-(\frac{a}{2})^2&=h^2\\
+				a^2-\frac{a^2}{4}&=h^2\\
+				\dfrac{3a^2}{4}&=h^2\\
+				h&=\sqrt{\dfrac{3a^2}{4}}=\dfrac{\sqrt{3a^2}}{\sqrt{4}}=\dfrac{\sqrt{3}\times\sqrt{a^2}}{2}=a\dfrac{\sqrt{3}}{2}
+			\end{align*}
+		\end{minipage}
+		\begin{minipage}{5cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)--(3,0)--(1.5,2.598)--cycle;
+					\draw(1.5,0)--(1.5,2.598)node[midway,left]{$h$};
+					\draw[fill=gris](1.5,0)rectangle(1.75,0.25);
+					\node[left] at (0.75,1.299){$a$};
+					\node[right] at (2.25,1.299){$a$};
+					\node at (0.75,-0.5){$\frac{a}{2}$};
+					\node at (2.25,-0.5){$\frac{a}{2}$};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}\\
+		Pour $a=2$, on obtient donc que la hauteur d'un triangle équilatéral de côté 2 cm est égale à $\sqrt{3}$ cm.	
+	\end{correction}
+	\begin{exercice}
+		Le triangle $ABC$ rectangle en $B$ ci-contre est tel que $AB=\np[m]{5}$ et $AC=\np[m]{5,25}$.\\
+		\begin{arabe}
+			\begin{minipage}{11cm}
+				\vspace*{-25mm}
+				\item Calculer, en m, la longueur $BC$. Arrondir au dixième.
+			\end{minipage}
+			\begin{minipage}{7cm}
+				\begin{center}
+					\begin{tikzpicture}
+						\tkzDefPoint(0,0){A}
+						\tkzDefPoint(3,0){B}
+						\tkzDefPoint(3,1.75){C}
+						\tkzDrawPolygon(A,B,C)
+						\tkzLabelPoints[left](A)
+						\tkzLabelPoints[right](B)
+						\tkzLabelPoints[above](C)
+						\tkzMarkRightAngle[size=0.25,fill=gris!20](A,B,C)
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}\\
+			\begin{minipage}{11cm}
+				\vspace*{-25mm}
+				\item Une corde non élastique de 10,5 m de long est fixée au sol par ses deux extrémités entre deux poteaux distants de 10 m.\\
+				Melvin qui mesure 1,55 m pourrait-il passer sous cette corde sans se baisser en la soulevant par le milieu ?
+			\end{minipage}
+			\hspace*{-5mm}\begin{minipage}{7cm}
+				\begin{center}
+					\begin{tikzpicture}
+						\tkzDefPoint(0,0){A}
+						\tkzDefPoint(5,0){B}
+						\tkzDrawPoint[size=5](A)
+						\tkzDrawPoint[size=5](B)
+						\node[anchor=south,inner sep=0](body)at(2.5,0){\includegraphics[width=1.5cm]{homme.png}};
+						\tkzDrawSegment[dim={$\np[m]{10}$,5mm,below=2pt}](B,A)
+						\draw[thick,line cap=round](A)..controls(1.8,2.5) and (3.2,2.5)..(B);
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Dans le triangle $ABC$ rectangle en $B$, le théorème de Pythagore donne :
+			\begin{align*}
+				AC^2&=AB^2+BC^2\\
+				(5,25)^2&=5^2+BC^2\\
+				BC^2&=(5,25)^2-5^2\\
+				&=2,5625\\
+				BC&=\sqrt{2,5625}\approx\np[m]{1,6}
+			\end{align*}
+			\item Les poteaux sont distants de 10 m. Melvin se place au milieu, donc à 5 m des extrémités.\\
+			Melvin se tient debout, donc son corps est perpendiculaire (vertical) au sol (horizontal).\\
+			La corde non élastique mesure 10,5 m de long, sa moitié mesure donc $\np[m]{10,5}\div 2=\np[m]{5,25}$.\\
+			La situation peut se modéliser de la manière suivante :
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)--(8,0)--(4,2)--cycle;
+					\draw(4,0)--(4,2);
+					\draw[fill=gris](4,0)rectangle(4.25,0.25);
+					\node[above,rotate=27] at (2,1){5,25 m};
+					\node[above,rotate=-27] at (6,1){5,25 m};
+					\node at (2,-0.25){5 m};
+					\node at (6,-0.25){5 m};
+				\end{tikzpicture}
+			\end{center}
+			On constate qu'il s'agit de la situation géométrique de la question précédente.\\
+			Nous avons vu que $BC\approx 1,60$ m.\\
+			Comme Melvin mesure 1,55 m, un peu moins que 1,60 m, il peut passer sous la corde sans se 	baisser.
+		\end{arabe}
+	\end{correction}
+	\bandeau{LA RÉCIPROQUE ET LA CONTRAPOSÉE DU THÉORÈME DE PYTHAGORE}
+	\begin{exercice}
+		\begin{arabe}
+			\item Construire un triangle $MAI$ tel que $MA=\np[cm]{6}$ ; $AI=\np[cm]{6,5}$ et $MI=\np[cm]{2,5}$.
+			\item Si ce triangle est rectangle, en quel point peut-il l'être ? Pourquoi ?
+			\item Calculer $𝐴𝐼^2$.
+			\item Calculer $𝑀𝐴^2+𝑀𝐼^2$.
+			\item Que peut-on dire du triangle $MAI$ ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}[scale=1]
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(6,0){M}
+					\tkzDefCircle[R](A,6.5)\tkzGetPoint{a}
+					\tkzDefCircle[R](M,2.5)\tkzGetPoint{m}
+					\tkzInterCC(A,a)(M,m)\tkzGetPoint{I,i}
+					\tkzDrawPolygon(A,I,M)
+					\tkzCompass[dashed,delta=10](A,I)
+					\tkzCompass[dashed,delta=20](M,I)
+					\tkzLabelPoints[above](I)
+					\tkzLabelPoints[below](A,M)
+				\end{tikzpicture}
+			\end{center}
+			\item Si le triangle $MAI$ est rectangle, il ne peut l'être qu'en $M$ car le plus grand côté est $AI=\np[cm]{6,5}$ et ce serait donc l'hypoténuse s'il s'avère que le triangle est rectangle.
+			\item $AI^2=(6,5)^2=42,25$
+			\item $MA^2+MI^2=6^2+(2,5)^2=42,25$
+			\item Comme $AI^2=MA^2+MI^2$ le triangle $MAI$ est rectangle en $M$ d'après la réciproque du théorème de Pythagore.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		$MNP$ est un triangle tel que $MN=\np[cm]{3,4}$ ; $MP=\np[cm]{1,6}$ et $NP=\np[cm]{3}$.\\
+		Déterminer si ce triangle est rectangle en complétant les zones manquantes.\\
+		\begin{cadre}{17cm}
+			\medskip
+			On sait que le plus grand côté du triangle $MNP$ est \pointilles[10mm]\\[3mm]
+			Si le triangle $MNP$ est rectangle, ce côté sera \pointilles[50mm]\\[3mm]
+			On calcule d'une part \pointilles[10mm]$^2=$ \pointilles[10mm] $^2=11,56$.\\[3mm]
+			D'autre part, on a $𝑀𝑃^2+$ \pointilles[10mm] $=$ \pointilles[10mm]$^2+$ \pointilles[10mm]$^2=$ \pointilles[10mm] $+9=$ \pointilles[10mm].\\[3mm]
+			Comme $𝑀𝑁^2=$ \pointilles[10mm] $+$ \pointilles[10mm], on en déduit, d'après \pointilles\\[3mm]
+			que le triangle $MNP$ est \pointilles[50mm] en \pointilles[10mm].
+		\end{cadre}
+	\end{exercice}
+	\begin{correction}
+		On sait que le plus grand côté du triangle $MNP$ est $[MN]$.\\
+		Si le triangle $MNP$ est rectangle, ce côté sera l'hypoténuse.\\
+		On calcule d'une part $MN^2=(3,4)^2=11,56$.\\
+		D'autre part, on a $MP^2+NP^2=3^2+(1,4)^2=9+2,56=11,56$.\\
+		Comme $MN^2=MP^2+NP^2$, on en déduit, d'après la réciproque du théorème de Pythagore que le triangle $MNP$ est rectangle en $P$.
+	\end{correction}
+	\begin{exercice}
+		$LEJ$ est un triangle avec $𝐿𝐸=\sqrt{3}$ cm ; $𝐸𝐽=\sqrt{10}$ cm et $𝐿𝐽=\sqrt{7}$ cm.\\
+		Le triangle $LEJ$ est-il rectangle ?
+	\end{exercice}
+	\begin{correction}
+		Le plus grand côté est $EJ=\sqrt{10}$ cm.\\
+		Si le triangle $LEJ$ est rectangle ce côté sera l'hypoténuse.\\
+		D'une part, on a $EJ^2=(\sqrt{10})^2=10$\\
+		D'autre part, $LE^2+LJ^2=(\sqrt{3})^2+(\sqrt{7})^2=3+7=10$\\
+		Comme $EJ^2=LE^2+LJ^2$, le triangle $LEJ$ est rectangle en $L$, d'après la réciproque du théorème de Pythagore.
+	\end{correction}
+	\begin{exercice}
+		\begin{minipage}[t]{12cm}
+			\vspace*{-45mm}En Mésopotamie, pendant l'antiquité, on utilisait des cordes à n\oe{}uds (avec une même longueur entre chaque n\oe{}ud) pour obtenir des angles droits dans les constructions d'autels religieux.\\
+			
+			Expliquer pourquoi cette corde à noe{}uds bien tendue donne un angle droit.
+		\end{minipage}
+		\begin{minipage}[t]{6cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){N}
+					\tkzDefPoint(3,0){O}
+					\tkzDefPoint(3,4){E}
+					\tkzDrawPolygon[thick](N,O,E)
+					\tkzDrawPoint[size=5,bleu](N)
+					\tkzDrawPoint[size=5,bleu](1,0)
+					\tkzDrawPoint[size=5,bleu](2,0)
+					\tkzDrawPoint[size=5,bleu](O)
+					\tkzDrawPoint[size=5,bleu](3,1)
+					\tkzDrawPoint[size=5,bleu](3,2)
+					\tkzDrawPoint[size=5,bleu](3,3)
+					\tkzDrawPoint[size=5,bleu](E)
+					\tkzLabelPoints[above](E)
+					\tkzLabelPoints[left](N)
+					\tkzLabelPoints[right](O)
+					\tkzDefBarycentricPoint(N=1,E=4)\tkzGetPoint{N1}\tkzDrawPoint[size=5,bleu](N1)
+					\tkzDefBarycentricPoint(N=1,N1=3)\tkzGetPoint{N2}\tkzDrawPoint[size=5,bleu](N2)
+					\tkzDefBarycentricPoint(N=1,N2=2)\tkzGetPoint{N3}\tkzDrawPoint[size=5,bleu](N3)
+					\tkzDefMidPoint(N,N3)\tkzGetPoint{N4}\tkzDrawPoint[size=5,bleu](N4)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		Si la distance entre deux n\oe{}uds consécutifs définit une unité de longueur, le triangle $NOE$ a pour longueur $NO=3 ; OE=4\text{ et }NE=5$.\\
+		On a alors d'une part $NE^2=5^2=25$ et d'autre part $NO^2+OE^2=3^2+4^2=9+16=25$.\\
+		Comme $NE^2=NO^2+OE^2$, le triangle $NOE$ est rectangle en $O$, d'après la réciproque du théorème de Pythagore.\\
+		La corde à 13 n\oe{}uds permet donc bien de fabriquer des angles droits.
+	\end{correction}
+	\begin{exercice}
+		Le triangle $BCE$ est-il rectangle ? Justifier.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,0){A}
+				\tkzDefPoint(2,0){B}
+				\tkzDefPoint(0,2){C}
+				\tkzDefPoint(5,0){D}
+				\tkzDefPoint(5,3){E}
+				\tkzDrawSegments(A,C A,D B,C B,E C,E D,E)
+				\tkzMarkRightAngle[size=0.25,fill=gris!20](B,A,C)
+				\tkzMarkRightAngle[size=0.25,fill=gris!20](A,D,E)
+				\tkzLabelPoints[left](A,C)
+				\tkzLabelPoints[right](D,E)
+				\tkzLabelPoints[below](B)
+				\node[below] at ($(A)!0.5!(B)$){\np[cm]{14}};
+				\node[below] at ($(B)!0.5!(D)$){\np[cm]{20}};
+				\node[rotate=90] at (-0.25,1){\np[cm]{13}};
+				\node[above,rotate=10] at ($(C)!0.5!(E)$){\np[cm]{32}};
+				\node[rotate=-90] at (5.25,1.5){\np[cm]{18}};
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		Dans le triangle $ABC$ rectangle en $A$, on applique le théorème de Pythagore :
+		\begin{align*}
+			BC^2&=AB^2+AC^2\\
+			&=14^2+13^2\\
+			&=365\\
+			BC&=\sqrt{365}
+		\end{align*}
+		De même dans le triangle $BED$ rectangle en $D$, on applique le théorème de Pythagore :
+		\begin{align*}
+			BE^2&=BD^2+ED^2\\
+			&=20^2+18^2\\
+			&=724\\
+			BE&=\sqrt{734}
+		\end{align*}
+		Dans le triangle $BCE$, on a d'une part $CE^2=32^2=1024$ et d'autre part, on a $BE^2+BC^2=724+365=1089\neq 1024$.\\
+		On constate que $CE^2\neq BC^2+BE^2$, donc d'après la contraposée du théorème de Pythagore, le triangle $BCE$ n'est pas rectangle.
+	\end{correction}
+	\begin{exercice}
+		$ABCD$ est un rectangle et $M$ est un point du côté $[CD]$.
+		\begin{arabe}
+			\item Calculer la longueur $DM$.
+			\item En déduire la longueur $CM$.
+			\item Donner la valeur exacte de la longueur $BM$, puis en donner l'arrondi au dixième près.
+			\item Le triangle $AMB$ est-il rectangle ? Expliquer.
+		\end{arabe}
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,3){A}
+				\tkzDefPoint(5,3){B}
+				\tkzDefPoint(5,0){C}
+				\tkzDefPoint(0,0){D}
+				\tkzDefPoint(3.5,0){M}
+				\tkzDrawPolygon(A,B,C,D)
+				\tkzDrawSegments(A,M B,M)
+				\tkzLabelPoints[left](A,D)
+				\tkzLabelPoints[right](B,C)
+				\tkzLabelPoints[below](M)
+				\node[above] at ($(A)!0.5!(B)$){\np[cm]{15,5}};
+				\node[above,rotate=-40] at ($(A)!0.5!(M)$){\np[cm]{12,5}};
+				\node[rotate=90] at (-0.25,1.5){\np[cm]{7,5}};
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Comme $ABCD$ est un rectangle, le triangle $ADM$ est rectangle en $D$ et on peut appliquer le théorème de Pythagore :
+			\begin{align*}
+				AM^2&=AD^2+DM^2\\
+				(12,5)^2&=(7,5)^2+DM^2\\
+				DM^2&=(12,5)^2-(7,5)^2\\
+				&=156,25-56,25=100\\
+				DM&=\sqrt{100}=10
+			\end{align*}
+			\item Comme $ABCD$ est un rectangle, ses côtés opposés sont de la même longueur donc $AB=DC=\np[cm]15,5$ or $DM=10$ cm donc $CM=DC-DM=15,5-10=5,5$ cm.
+			\item Dans le triangle $BMC$ rectangle en $C$ (car $ABCD$ est un rectangle) on applique le théorème de Pythagore :
+			\begin{align*}
+				BM^2&=BC^2+CM^2\\
+				&=(7,5)^2+(5,5)^2\\
+				&=56,25+30.25=86,5\\
+				BM&=\sqrt{86,5}\text{ (valeur exacte)}\\
+				&\approx 9,3\text{ (valeur approchée au dixième)}
+			\end{align*}
+			\item On a d'une part $AB^2=(15,5)^2=240,25$ et d'autre part $AM^2+MB^2=(12,5)^2+86,5=242,75$.\\
+			Comme $AB^2\neq AM^2+MB^2$ ,on en déduit que le triangle $AMB$ n'est pas rectangle d'après la contraposée du théorème de Pythagore.
+		\end{arabe}
+	\end{correction}
+	\bandeau{ÉGALITÉ DE THALÈS}
+	\begin{exercice}
+		\begin{minipage}[t]{11cm}
+			Les droites $(IL)$ et $(KJ)$ se coupent en $O$.\\
+			Les droites $(IJ)$ et $(KL)$ sont parallèles.
+		\end{minipage}
+		\begin{minipage}[t]{7cm}
+			\begin{center}
+				\vspace*{-5mm}\begin{tikzpicture}
+					\tkzDefPoint(0,0){O}
+					\tkzDefPoint(-2,1){I}
+					\tkzDefPoint(-2.5,-1){J}
+					\tkzDefPoint(2.5,1){K}
+					\tkzDefLine[parallel=through K](I,J)\tkzGetPoint{k}
+					\tkzInterLL(I,O)(K,k)\tkzGetPoint{L}
+					\tkzDrawLines(I,J J,K K,L I,L)
+					\tkzLabelPoints[below left](I)
+					\tkzLabelPoints[above left](J)
+					\tkzLabelPoints[below right](K)
+					\tkzLabelPoints[above right](L)
+					\tkzLabelPoints[above](O)
+					\node[above,rotate=-25] at ($(I)!0.5!(O)$){\np[cm]{6}};
+					\node[below,rotate=23] at ($(J)!0.5!(O)$){\np[cm]{9}};
+					\node[below,rotate=-25] at ($(L)!0.5!(O)$){\np[cm]{5}};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}\\
+		Calculer la longueur $OK$ en complétant les zones manquantes ci-dessous :
+		\begin{cadre}{17cm}
+			\medskip
+			On sait que \pointilles[10mm] et \pointilles[10mm] sont sécantes en \pointilles[10mm] et que les droites \pointilles[10mm] et \pointilles[10mm] sont\\[3mm]
+			\pointilles[50mm]\\[3mm]
+			D'après le théorème de \pointilles[50mm], on a $\dfrac{\dots\dots}{\dots\dots}=\dfrac{\dots\dots}{\dots\dots}=\dfrac{\dots\dots}{\dots\dots}$.\\[3mm]
+			On remplace par les valeurs $\dfrac{\dots\dots}{\dots\dots}=\dfrac{\dots\dots}{\dots\dots}=\dfrac{\dots\dots}{\dots\dots}$.\\[3mm]
+			On en déduit que $𝑂𝐾\times$ \pointilles[10mm] $=9\times 5=45$.\\[3mm]
+			Donc, on obtient que $𝑂𝐾=\dfrac{45}{\dots\dots}=$ \pointilles[10mm] cm.
+		\end{cadre}
+	\end{exercice}
+	\begin{correction}
+		On sait que $(IL)$ et $(JK)$ sont sécantes en $O$ et que les droites $(IJ)$ et $(KL)$ sont parallèles.\\
+		D'après le théorème de Thalès, on a $\dfrac{OI}{OL}=\dfrac{OJ}{OK}=\dfrac{IJ}{KL}$.\\
+		On remplace par les valeurs $\dfrac{6}{5}=\dfrac{9}{OK}=\dfrac{IJ}{KL}$.\\
+		On en déduit que $OK\times 6=9\times 5=45$.\\
+		Donc, on obtient que $OK=\dfrac{45}{6}=7,5$ cm.
+	\end{correction}
+	\begin{exercice}
+		Les droites $(BC)$ et $(DE)$ sont parallèles et les droites $(BE)$ et $(DC)$ sont sécantes en $A$.\\
+		Calculer la longueur $AD$.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,0){A}
+				\tkzDefPoint(2,0.5){B}
+				\tkzDefPoint(1,-1.5){C}
+				\tkzDefPoint(2,-3){D}
+				\tkzDefLine[parallel=through D](B,C)\tkzGetPoint{d}
+				\tkzInterLL(A,B)(D,d)\tkzGetPoint{E}
+				\tkzDrawSegments(A,E A,D B,C D,E)
+				\tkzLabelPoints[left](A,C)
+				\tkzLabelPoints[below](D)
+				\tkzLabelPoints[above](B)
+				\tkzLabelPoints[right](E)
+				\node[above,rotate=15] at ($(A)!0.5!(B)$){\np[cm]{2}};
+				\node[below,rotate=-57] at ($(A)!0.5!(C)$){\np[cm]{1,4}};
+				\tkzDrawSegment[dim={$\np[m]{6,5}$,5mm,above=2pt,rotate=15}](A,E)
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		On sait que les droites $(BE)$ et $(CD)$ sont sécantes en $A$ et que les droites $(BC)$ et $(DE)$ sont parallèles.\\
+		D'après le théorème de Thalès, on a $\dfrac{AB}{AE}=\dfrac{AC}{AD}=\dfrac{BC}{DE}$.\\
+		D'où $\dfrac{2}{6}=\dfrac{1,4}{AD}=\dfrac{BC}{DE}$.\\
+		On en déduit que $AD\times 2=6,5\times 1,4$ et $AD=(6,5\times 1,4)/2=4,55$.\\
+		La longueur $AD$ mesure 4,55 cm.
+	\end{correction}
+	\begin{exercice}
+		Les droites $(AD)$ et $(UC)$ sont parallèles et les points $U$, $B$, $D$ et $C$, $B$, $A$ sont alignés dans cet ordre.\\
+		Calculer les longueurs $AD$ et $DB$.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(2,-1){A}
+				\tkzDefPoint(1,0){B}
+				\tkzDefPoint(-1,2){C}
+				\tkzDefPoint(-1.5,-0.5){U}
+				\tkzDefLine[parallel=through A](C,U)\tkzGetPoint{a}
+				\tkzInterLL(B,U)(A,a)\tkzGetPoint{D}
+				\tkzDrawSegments(A,C A,D C,U D,U)
+				\tkzLabelPoints[right](A,D)
+				\tkzLabelPoints[above](B)
+				\tkzLabelPoints[left](C,U)
+				\node[below,rotate=-45] at ($(A)!0.5!(B)$){\np[mm]{3,7}};
+				\node[above,rotate=-45] at ($(B)!0.5!(C)$){\np[mm]{5,6}};
+				\node[below,rotate=18] at ($(B)!0.5!(U)$){\np[mm]{6,3}};
+				\node[rotate=80] at (-1.5,0.875){\np[mm]{4,8}};
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		On sait que les droites $(UD)$ et $(AC)$ sont sécantes en $B$ et que les droites $(UC)$ et $(AD)$ sont parallèles.\\
+		D'après le théorème de Thalès, on a $\dfrac{BU}{BD}=\dfrac{BC}{BA}=\dfrac{UC}{AD}$.\\
+		D'où $\dfrac{6,3}{BD}=\dfrac{5,6}{3,7}=\dfrac{4,8}{AD}$.\\
+		On en déduit que $BD\times 5,6=6,3\times 3,7$ et que $5,6\times AD=3,7\times 4,8$.\\
+		Donc $BD=(6,3\times 3,7)/5,6\approx 4,2$ et $AD=(3,7\times 4,8)/5,6\approx 3,2$.\\
+		Les longueurs $BD$ et $AD$ mesurent respectivement 4,2 cm et 3,2 cm au mm près.
+	\end{correction}
+	\bandeau{LA RÉCIPROQUE ET LA CONTRAPOSÉE DU THÉORÈME DE THALÈS}
+	\begin{exercice}
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,0){I}
+				\tkzDefPoint(1.5,0.35){E}
+				\tkzDefPoint(2,-0.5){F}
+				\tkzDefPoint(3,0.7){M}
+				\tkzDefLine[parallel=through M](E,F)\tkzGetPoint{m}
+				\tkzInterLL(I,F)(M,m)\tkzGetPoint{N}
+				\tkzDrawLines(I,M I,N E,F M,N)
+				\tkzLabelPoints[above](I)
+				\tkzLabelPoints[above right](E,M)
+				\tkzLabelPoints[below left](F,N)
+			\end{tikzpicture}
+		\end{center}
+		On donne $IM=\np[cm]{8}, IE=\np[cm]{2}, IN=\np[cm]{6}\text{ et }IF=\np[cm]{1,5}$.\\
+		Déterminer si les droites $(MN)$ et $(EF)$ sont parallèles en complétant les zones manquantes.\\
+		\begin{cadre}{17cm}
+			\bigskip
+			On calcule d'une part $\dfrac{\dots\dots}{\dots\dots}=\dfrac{\dots\dots}{\dots\dots}=$\pointilles[10mm].\\[3mm]
+			D'autre part, on a $\dfrac{\dots\dots}{\dots\dots}=\dfrac{\dots\dots}{\dots\dots}=$\pointilles[10mm].\\
+			\begin{attention}
+				Pas de valeur approchée
+			\end{attention}\\[3mm]
+			Donc, comme $\dfrac{\dots\dots}{\dots\dots}=\dfrac{\dots\dots}{\dots\dots}$ et comme les points \pointilles[30mm] et les points \pointilles[30mm] sont alignés dans\\[3mm]
+			le même ordre, d'après \pointilles[70mm], les droites \pointilles[10mm] et \pointilles[10mm] sont parallèles.
+		\end{cadre}
+	\end{exercice}
+	\begin{correction}
+		On calcule d'une part $\dfrac{IE}{IM}=\dfrac{2}{8}=\frac{1}{4}=0,25$.\\
+		D'autre part, on a $\dfrac{IF}{IN}=\dfrac{1,5}{6}=\frac{0.5}{2}=0,25$.\\
+		Donc, comme $\dfrac{IE}{IM}=\dfrac{IF}{IN}$ et comme les points I, E et M et les points I, F et N sont alignés dans le même ordre, d'après la réciproque du théorème de Thalès, les droites (EF) et (MN) sont parallèles.
+	\end{correction}
+	\begin{exercice}
+		Les droites $(DE)$ et $(BC)$ sont-elles parallèles dans chacune des situations suivantes ?
+		\begin{arabe}
+			\begin{minipage}{6cm}
+				\item $AB=\np[m]{11}\text{ et }AD=\np[m]{21}$\\
+				$AC=\np[m]{8}\text{ et }AE=\np[m]{15}$\\
+				\begin{tikzpicture}
+					\tkzDefPoint(1,2){A}
+					\tkzDefPoint(0.5,1){B}
+					\tkzDefPoint(2,0.5){C}
+					\tkzDefPoint(0,0){D}
+					\tkzDefLine[parallel=through D](B,C)\tkzGetPoint{d}
+					\tkzInterLL(A,C)(D,d)\tkzGetPoint{E}
+					\tkzDrawLines[add=0 and 0.25](A,D A,E)
+					\tkzDrawSegments(B,C D,E)
+					\tkzLabelPoints[above](A)
+					\tkzLabelPoints[left](B,D)
+					\tkzLabelPoints[right](C,E)
+				\end{tikzpicture}
+			\end{minipage}
+			\begin{minipage}{6cm}
+				\item $AB=\np[dm]{2,1}\text{ et }AC=\np[dm]{0,6}$\\
+				$AD=\np[dm]{4.9}\text{ et }AE=\np[dm]{1,4}$\\
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(-1,-1.5){B}
+					\tkzDefPoint(1.5,-1){C}
+					\tkzDefPoint(1,1.5){D}
+					\tkzDefLine[parallel=through D](B,C)\tkzGetPoint{d}
+					\tkzInterLL(A,C)(D,d)\tkzGetPoint{E}
+					\tkzDrawLines(B,D C,E)
+					\tkzDrawSegments(B,C D,E)
+					\tkzLabelPoints[above](A,C,E)
+					\tkzLabelPoints[left](B)
+					\tkzLabelPoints[above left](D)
+				\end{tikzpicture}
+			\end{minipage}
+			\begin{minipage}{6cm}
+				\item $AC=\np[cm]{5}\text{ et }AD=\np[cm]{9}$\\
+				$AE=\np[cm]{5,4}\text{ et }BE=\np[mm]{2,4}$\\
+				\begin{tikzpicture}
+					\tkzDefPoint(0.75,3){A}
+					\tkzDefPoint(0.25,1){B}
+					\tkzDefPoint(2,1){C}
+					\tkzDefPoint(0,0){E}
+					\tkzDefLine[parallel=through E](B,C)\tkzGetPoint{e}
+					\tkzInterLL(A,C)(E,e)\tkzGetPoint{D}
+					\tkzDrawLines(D,E)
+					\tkzDrawSegments(A,E A,D B,C)
+					\tkzLabelPoints[above](A)
+					\tkzLabelPoints[left](B)
+					\tkzLabelPoints[right](C)
+					\tkzLabelPoints[below](D,E)
+				\end{tikzpicture}
+			\end{minipage}
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Comme les points $A$, $B$, $D$ et $A$, $C$, $E$ sont alignés dans le même ordre et qu'on a d'une part  $\dfrac{AB}{AD}=\dfrac{11}{21}$ et d'autre part $\dfrac{AC}{AE}=\dfrac{8}{15}$, les droites $(BC)$ et $(DE)$ ne sont pas parallèles, d'après la contraposée du théorème de Thalès, car $AB\times AE=11\times 15=165\neq AD\times AC=21\times 8=168$.
+			\item Comme les points $A$, $B$, $D$ et $A$, $C$, $E$ sont alignés dans le même ordre et qu'on a d'une part  $\dfrac{AB}{AD}=\dfrac{2,1}{4,9}$ et d'autre part $\dfrac{AC}{AE}=\dfrac{0,6}{1,4}$, les droites $(BC)$ et $(DE)$ sont parallèles, d'après la réciproque du théorème de Thalès, car $AB\times AE=2,1\times 1,4=2,94=AD\times AC=4,9\times 0,6$.
+			\item Comme les points $A$, $B$, $E$ et $A$, $C$, $D$ sont alignés dans le même ordre et qu'on a d'une part  $\dfrac{AB}{AE}~=~\dfrac{5,4-2,4}{5,4}$ et d'autre part $\dfrac{AC}{AD}=\dfrac{5}{9}$, les droites $(BC)$ et $(DE)$ sont parallèles d'après la réciproque du théorème de Thalès, car $AB\times AD=3\times 9=27=AE\times AC=5,4\times 5$.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[CRPE 2020 - Groupement 5]
+		On donne un triangle $RTS$ où $[RS]$ mesure 10 cm et $[RT]$ mesure 10,5 cm.\\
+		Le point $S’$ est le point de la droite $(RS)$ tel que $[SS’]$ mesure 4 cm et les points $R$, $S$ et $S’$ sont alignés dans cet ordre.\\
+		Le point $T’$ est le point de la droite $(RT)$ tel que $[TT’]$ mesure 4 cm et les points $R$, $T$ et $T’$ sont alignés dans cet ordre.\\
+		
+		Les droites $(ST)$ et $(S’T’)$ sont-elles parallèles ? Justifier.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(1,4){R}
+				\tkzDefPoint(0.25,1){S}
+				\tkzDefPoint(0,0){S'}
+				\tkzDefPoint(3.35,1.65){T}
+				\tkzDefPoint(4,1){T'}
+				\tkzDrawSegments(R,S' R,T' S,T S',T')
+				\tkzLabelPoints[above](R)
+				\tkzLabelPoints[left](S,S')
+				\tkzLabelPoints[right](T,T')
+				\node[left] at ($(R)!0.5!(S)$){\np[cm]{10}};
+				\node[left] at ($(S)!0.5!(S')$){\np[cm]{4}};
+				\node[right] at ($(R)!0.5!(T)$){\np[cm]{10,5}};
+				\node[right] at ($(T)!0.5!(T')$){\np[cm]{4}};
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		Les points $R$, $S$, $S’$ et $R$, $T$ et $T’$ sont alignés dans le même ordre.\\
+		D'une part $\dfrac{RS}{RS'}=\dfrac{RS}{RS+SS'}=\dfrac{10}{10+4}=\dfrac{10}{14}=\dfrac{5}{7}$ et d'autre part $\dfrac{RT}{RT'}=\dfrac{RT}{RT+TT'}=\dfrac{10,5}{10,5+4}=\dfrac{10,5}{14,5}$.\\
+		Comme $RS\times RT'=5\times 14,5=72,5\neq RS'\times RT=7\times 10,5=42$, on en déduit que $\dfrac{RS}{RS'}\neq\dfrac{RT}{RT'}$ et que les droites $(ST)$ et $(S’T’)$ ne sont pas parallèles d'après la contraposée du théorème de Thalès.
+		\begin{remarque}
+			Il y a parallélisme si et seulement si $\dfrac{RS}{RS'}=\dfrac{RT}{RT'}$, c'est-à-dire si et seulement si $\dfrac{5}{7}=\dfrac{10,5}{10,5+TT'}$.
+			Donc si
+			\begin{align*}
+				5(10,5+TT')&=7×10,5\\
+				10,5+TT'&=(7\times 10,5)/5\\
+				TT'&=(7\times 10,5)/5-10,5=4,2
+			\end{align*}
+			$(ST)$ et $(S’T’)$ seront parallèles si et seulement si $TT’=4,2$ cm.
+		\end{remarque}
+	\end{correction}
+	\bandeau{POUR ALLER PLUS LOIN}
+	\begin{exercice}
+		\begin{minipage}{12cm}
+			Pierre vient d'acheter un terrain dont on peut assimiler la forme à la figure ci-contre.\\
+			Il souhaite mettre du gazon sur tout le terrain.\\
+			Pour cela, il veut acheter un produit qui se présente en sac de 15 kg où il est écrit \enquote{\textbf{1 kg pour \np[m^2]{35}}}.
+			\begin{arabe}
+				\item Combien de sac de gazon doit-il acheter ?
+				\item De plus, il voudrait grillager le contour de son terrain.\\
+				Il dispose de 150 m de grillage, est-ce suffisant ? Justifier.
+			\end{arabe}
+		\end{minipage}
+		\begin{minipage}{6cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,4){A}
+					\tkzDefPoint(1.5,4){B}
+					\tkzDefPoint(4.5,0){C}
+					\tkzDefPoint(1.5,0){D}
+					\tkzDefPoint(0,0){E}
+					\tkzDrawPolygon(A,B,C,D,E)
+					\tkzDrawSegment[dashed](B,D)
+					\tkzMarkRightAngle[size=0.25,fill=gris!20](A,B,D)
+					\tkzMarkRightAngle[size=0.25,fill=gris!20](A,E,D)
+					\tkzMarkRightAngle[size=0.25,fill=gris!20](B,A,E)
+					\tkzMarkRightAngle[size=0.25,fill=gris!20](B,D,E)
+					\tkzLabelPoints[above](A,B)
+					\tkzLabelPoints[below right](C)
+					\tkzLabelPoints[below](D)
+					\tkzLabelPoints[below left](E)
+					\node[above] at ($(A)!0.5!(B)$){\np[m]{20}};
+					\node[left] at ($(A)!0.5!(E)$){\np[m]{40}};
+					\tkzDrawSegment[dim={$\np[m]{50}$,5mm,below=2pt}](C,E)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item L'aire du terrain se décompose comme la somme de l'aire du rectangle $ABDE$ de longueur $AE=\np[m]{40}$ et de largeur $AB=\np[m]{20}$ et comme l'aire du triangle rectangle $BDC$ de hauteur $BD=AE=\np[m]{40}$ et de base $DC=50-20=\np[m]{30}$.\\
+			Donc l'aire du terrain est de $40\times 20+40\times 30/2=\np[m^2]{1400}$.
+			Comme $\np{1400}/35=40$, il faut 40 kg de gazon donc 3 sacs de 15 kg.
+			\item Il faut déterminer le périmètre du terrain donc en particulier la longueur $BC$.\\
+			Dans le triangle $BCD$ rectangle en $D$, on applique le théorème de Pythagore :
+			\begin{align*}
+				BC^2&=BD^2+DC^2\\
+				&=40^2+30^2=\np{1600}+900=\np{2500}\\
+				BC&=\sqrt{\np{2500}}=50
+			\end{align*}
+			On en déduit que le périmètre du terrain est $AB+BC+CE+EA=20+50+50+40=\np[m]{160}$.\\
+			Pierre ne pourra donc pas grillager totalement son terrain avec ces 150 m de grillage.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		\begin{minipage}{85mm}
+			Mme Dubois vient de faire construire un appentis dont voici la photographie sur laquelle elle a indiqué certaines dimensions. Elle souhaite maintenant recouvrir le toit de shingles (couverture en bitume pour abri) vendu 9,30 € le mètre carré.\\
+			
+			Quelle somme Mme Dubois devra- t-elle dépenser pour recouvrir son appentis ?
+		\end{minipage}
+		\begin{minipage}{80mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\node[anchor=south,inner sep=0](body)at(0,0){\includegraphics[scale=0.7]{appenti.png}};
+					\draw[pointeDF](-4,1.4)--(-4,6.1)node[midway,left]{\np[m]{5,70}};
+					\draw[pointeDF](-1,0.4)--(-1,4.75)node[midway,left]{\np[m]{2,80}};
+					\draw[pointeDF](-3.8,1)--(-0.95,-0.1)node[midway,left]{\np[m]{4,50}};
+					\draw[pointeDF](-0.5,-0.1)--(3.5,1)node[midway,below]{\np[m]{6}};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		Le toit s'apparente à un rectangle de longueur 6 m et de largeur à déterminer.\\
+		Pour trouver cette largeur, il faut appliquer le théorème de Pythagore dans le triangle $ABC$ rectangle en $B$.
+		\begin{center}
+			\begin{tikzpicture}
+				\node[anchor=south,inner sep=0](appenti)at(0,0){\includegraphics[scale=0.7]{appenti.png}};
+				\draw(-3.9,6)--(-3.9,4.26)--(-0.9,4.75)--cycle;
+				\fill(-3.9,6)circle(2pt)node[left]{$A$};
+				\fill(-3.9,4.26)circle(2pt)node[left]{$B$};
+				\fill(-0.9,4.75)circle(2pt)node[right]{$C$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{align*}
+			AC^2&=AB^2+BC^2\\
+			&=(5,70-2,80)^2+(4,50)^2\\
+			&=(2,90)^2+(4,50)^2=8,41+20,25=28,66\\
+			AC&=\sqrt{28,66}\approx\np[m]{5,35}
+		\end{align*}
+		On en déduit l'aire de la toiture rectangulaire, en mètres carrés est $6\times\sqrt{28,66}$.\\
+		Mme Dubois va donc dépenser $9,30\times 6\times\sqrt{28,66}=55,8\sqrt{28,66}\approx 299$ €.
+	\end{correction}
+	\begin{exercice}
+		Calculer la longueur AN du parcours du combattant, sachant que $AB=BC, LK=LN$, $(DE)//(AC)$ et $BD=\np[m]{5}, KM=\np[m]{6}, LM=\np[m]{8}$.
+		\begin{center}
+			\emph{Le dessin n'est pas à l'échelle.}\\
+			\includegraphics[scale=0.8]{TD7exo19.png}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		On applique le théorème de Thalès sur la première partie du parcours pour déterminer $AB$ et $BC$ :
+		$$\dfrac{BD}{AB}=\dfrac{DE}{AC}=\dfrac{BE}{BC}$$
+		$$\dfrac{5}{AB}=\dfrac{4}{6}=\dfrac{BE}{BC}$$
+		On en déduit donc que $AB=(5\times 6)/4=7,5=BC$.\\
+		Puis dans le triangle $KLM$ rectangle en $M$, on applique le théorème de Pythagore pour trouver $KL=KN$ :
+		\begin{align*}
+			KL^2&=KM^2+LM^2\\
+			&=6^2+8^2=36+64=100\\
+			KL&=\sqrt{100}=10
+		\end{align*}
+		Finalement on en déduit la longueur du parcours du combattant :
+		\begin{align*}
+			AN&=AB+BC+CF+FG+GH+HI+IK+KL+LM\\
+			&=7,5+7,5+2+5,5+3+5,5+249+10+10=\np[m]{300}
+		\end{align*}
+	\end{correction}
+	\begin{exercice}[CRPE 2021 - Groupement 2]
+		\begin{minipage}{12cm}
+			Aya souhaiterait connaître la hauteur des poteaux de but représentés ci-contre.\\
+			
+			Pour ce faire, elle se place en un point $T$, de telle sorte que l'extrémité $S$ de son ombre $[TS]$ coïncide avec celle de l'ombre $[PS]$ d'un des poteaux.\\
+		\end{minipage}
+		\begin{minipage}{6cm}
+			\begin{center}
+				\includegraphics[scale=0.6]{TD7exo20.png}
+			\end{center}
+		\end{minipage}\\
+		\begin{minipage}{11cm}
+			Elle trace le schéma ci-dessous à main levée.
+			\begin{itemize}
+				\item Aya, représentée par le segment $[AT]$ mesure 1,74 m et on a $AT=\np[m]{1,74}$.
+				\item Aya est placée à 9,51 m du poteau représenté par le segment $[PH]$. On a $PT=\np[m]{9,51}$.
+				\item L'ombre d'Aya mesure 2,78 m. On a $TS=\np[m]{2,78}$.
+				\item L'ombre du poteau est représentée par le segment $[PS]$.
+				\item On considère que les poteaux et Aya sont orthogonaux au sol.
+			\end{itemize}
+		\end{minipage}
+		\begin{minipage}{7cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,3.5){H}
+					\tkzDefPoint(0,0){P}
+					\tkzDefPoint(6,0){S}
+					\tkzDefPoint(4.5,0){T}
+					\tkzDrawPolygon(H,P,S)
+					\tkzDefLine[parallel=through T](H,P)\tkzGetPoint{t}
+					\tkzInterLL(H,S)(T,t)\tkzGetPoint{A}
+					\tkzDrawSegment(A,T)
+					\tkzLabelPoints[above](A,H)
+					\tkzLabelPoints[below](P,S,T)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}\\
+		
+		Déterminer la hauteur $HP$ du poteau. Arrondir le résultat au dixième de mètre.
+	\end{exercice}
+	\begin{correction}
+		Comme les poteaux et Aya sont orthogonaux au sol, si deux droites sont perpendiculaires à la même troisième droite alors elles sont parallèles entre elles, on en déduit que $(PH)//(AT)$.\\
+		De plus, les droites $(HA)$ et $(PT)$ sont sécantes en $S$.\\
+		D'après le théorème de Thalès, on a :
+		$$\dfrac{ST}{SP}=\dfrac{AT}{PH}=\dfrac{SA}{SH}$$
+		$$\dfrac{2,78}{2,78+9,51}=\dfrac{1,74}{PH}=\dfrac{SA}{SH}$$
+		$$\dfrac{2,78}{12,29}=\dfrac{1,74}{PH}=\dfrac{SA}{SH}$$
+		On en déduit que $HP=(12,29\times 1,74)/2,78≈\np[m]{7,7}$ au dixième de mètre près.\\
+		Le poteau mesure donc environ 7,7 m à 0,1 m près.
+	\end{correction}
+	\begin{exercice}[CRPE 2021 – Groupement 3]
+		Afin de masquer la vue du château d'eau, un des habitants décide de planter une haie. Afin de choisir l'essence d'arbres à planter, il souhaite connaître la hauteur que devront atteindre ces arbres pour masquer la vue du château d'eau depuis sa terrasse.\\
+		La figure ci-après, qui n'est pas à l'échelle, représente la situation.\\
+		Cet habitant est au point $G$ sur sa terrasse, le château d'eau est implanté au point $K$ et on a noté $H$ le point où il souhaite planter une haie pour masquer le château d'eau.\\
+		
+		On connait les dimensions suivantes $KG=\np[m]{510}, GI=\np[m]{1,80}\text{ et }HG=\np[m]{20}$.\\
+		La hauteur $KB$ est de 45 mètres.\\
+		Le point $I$ correspond à l'\oe{}il de l'homme et le point $J$ correspond à la hauteur que doivent atteindre les arbres pour masquer la vue du château d'eau.\\
+		Les points $M$ et $N$ sont situés à 1,80 m du sol.\\
+		On a ainsi $MI=KG=\np[m]{510}\text{ et }NI=HG=\np[m]{20}$.
+		\begin{center}
+			\includegraphics[scale=0.7]{TD7exo21.png}
+		\end{center}
+		Calculer la hauteur minimale $HJ$ des arbres pour que cet habitant ne voit plus le château d'eau lorsqu'il se
+tient debout sur sa terrasse. On arrondira le résultat au centimètre.
+	\end{exercice}
+	\begin{correction}
+		Comme le château d'eau et l'arbre sont supposés perpendiculaires au sol, les droites $(NJ)$ et $(MB)$ sont parallèles entre elles.\\
+		De plus, les droites $(BJ)$ et $(MN)$ sont sécantes en $I$.\\
+		On peut appliquer le théorème de Thalès :
+		$$\dfrac{IN}{IM}=\dfrac{NJ}{MB}=\dfrac{IJ}{IB}$$
+		$$\dfrac{IN}{IM}=\dfrac{NJ}{KB-KM}=\dfrac{IJ}{IB}$$
+		$$\dfrac{20}{510}=\dfrac{NJ}{45-1,80}=\dfrac{IJ}{IB}$$
+		On obtient donc que :
+		\begin{align*}
+			NJ\times 510&=20\times(45-1,80)\\
+			NJ&=(20\times(45-1,80))/510\\
+			&=144/85
+		\end{align*}
+		On en déduit que la hauteur de l'arbre est $HJ=HN+NJ=1,80+144/85\approx\np[m]{3,49}$.
+	\end{correction}
+	\begin{exercice}[CRPE 2020 – Groupement 1]
+		\begin{minipage}{12cm}
+			Un couple souhaite aménager les combles de sa maison, représentés par la partie grisée du schéma ci-contre.\\
+			$KBHL$ est un rectangle et le point $A$ est le milieu de $[BK]$.\\
+			
+			Le triangle $ABC$ ci-dessous représente une coupe de profil d'une partie des combles.
+		\end{minipage}
+		\begin{minipage}{6cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(1.5,2){A}
+					\tkzDefPoint(3,2){B}
+					\tkzDefPoint(1.5,3){C}
+					\tkzDefPoint(5.5,5){H}
+					\tkzDefPoint(0,2){K}
+					\tkzDefPoint(2.5,5){L}
+					\draw[fill=gris!40](C)--(K)--(L)--(4,6)--cycle;
+					\draw[fill=gris!40](B)--(C)--(4,6)--(H)--cycle;
+					\tkzDrawPolygon(K,B,C)
+					\tkzDrawSegment(A,C)
+					\draw(0,0)rectangle(3,2);
+					\draw(3,0)--(5.5,3)--(H)--(B)--cycle;
+					\draw[dashed](0,0)--(2.5,3)--(L)--(H);
+					\draw[dashed](2.5,3)--(5.5,3);
+					\draw[dashed](4,5)--(4,6);
+					\tkzLabelPoints[above](C,H,L)
+					\tkzLabelPoints[below](A)
+					\tkzLabelPoints[below left](B)
+					\tkzLabelPoints[below right](K)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}\\
+		\begin{minipage}{7cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(0,3.5){C}
+					\tkzDefPoint(4.5,0){D}
+					\tkzDefPoint(6,0){S}
+					\tkzDrawPolygon(A,C,S)
+					\tkzDefLine[parallel=through D](A,C)\tkzGetPoint{d}
+					\tkzInterLL(C,S)(D,d)\tkzGetPoint{E}
+					\tkzDrawSegment[dashed](D,E)
+					\tkzLabelPoints[above](C,E)
+					\tkzLabelPoints[below](A,D,S)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+		\begin{minipage}{10cm}
+			On donne les informations suivantes :
+			\begin{itemize}
+				\item La droite $(AC)$ est perpendiculaire à la droite $(AB)$ ;
+				\item $AB=\np[cm]{432}\text{ et }AC=\np[cm]{390}$ ;
+				\item Les points $D$ et $E$ sont tels que $D$ appartient au segment $[AB]$, $E$ appartient au segment $[BC]$, la droite $(DE)$ est perpendiculaire à la droite $(AB)$ et $DE=\np[m]{1,80}$.
+			\end{itemize}
+		\end{minipage}
+		\begin{arabe}
+			\item Démontrer que $BC=\np[m]{5,82}$.
+			\item Le couple cherche à connaître la superficie Carrez des combles, c'est à dire la surface pour laquelle la hauteur sous plafond est supérieure ou égale à 1,80 m.
+			\begin{lettre}
+				\item Le segment $[DE]$, perpendiculaire au sol, représente une hauteur sous plafond de 1,80 m.\\
+				À quelle distance du point $A$, arrondie au centimètre, se trouve le point $D$.
+				\item La longueur $[BH]$ de la maison mesure 20 m.\\
+				En déduire la superficie Carrez des combles, arrondie au mètre carré.
+			\end{lettre}
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Dans le triangle $ABC$ rectangle en $A$, on applique le théorème de Pythagore :
+			\begin{align*}
+				BC^2&=AB^2+AC^2\\
+				&=432^2+390^2=\np{186624}+\np{152100}=\np[cm^2]{338724}\\
+				BC&=\sqrt{\np{338724}}=\np[cm]{582}
+			\end{align*}
+			On en déduit que $BC$ mesure 582 cm soit 5,82 m.
+			\item
+			\begin{lettre}
+				\item Comme les points $C$, $E$, $B$ et $A$, $D$, $B$ sont alignés dans le même ordre et comme $(DE)\perp(AB)$ et $(AC)\perp(AB)$, on en déduit que $(AC)//(DE)$.\\
+				D'après le théorème de Thalès, on a :
+				$$\dfrac{BE}{BD}=\dfrac{BD}{BA}=\dfrac{DE}{AC}$$
+				$$\dfrac{BE}{BD}=\dfrac{BD}{432}=\dfrac{1,80}{390}$$
+				On en déduit que :
+				\begin{align*}
+					BD\times 390&=432\times 180\\
+					BD&=(432\times 180)/390\approx 199,4
+				\end{align*}
+				Or $AD=AB-BD\approx 432-199,4\approx\np[cm]{233}=\np[m]{2,33}$.\\
+				Le point $A$ est à environ 2,33 m du point $D$.
+				\item
+				\begin{center}
+					\begin{tikzpicture}
+						\tkzDefPoint(1.5,2){A}
+						\tkzDefPoint(3,2){B}
+						\tkzDefPoint(1.5,3){C}
+						\tkzDefPoint(2.25,2){D}
+						\tkzDefPoint(5.5,5){H}
+						\tkzDefPoint(0,2){K}
+						\tkzDefPoint(2.5,5){L}
+						\draw[fill=gris!40](C)--(K)--(L)--(4,6)--cycle;
+						\draw[fill=gris!40](B)--(C)--(4,6)--(H)--cycle;
+						\fill[vert!40](D)--(4.75,5)--(3.25,5)--(0.75,2)--cycle;
+						\tkzDrawPolygon(K,B,C)
+						\tkzDrawSegment(A,C)
+						\draw(0,0)rectangle(3,2);
+						\draw(3,0)--(5.5,3)--(H)--(B)--cycle;
+						\draw[dashed](0,0)--(2.5,3)--(L)--(H);
+						\draw[dashed](2.5,3)--(5.5,3);
+						\draw[dashed](4,5)--(4,6);
+						\tkzLabelPoints[above](C,H,L)
+						\tkzLabelPoints[below](A,D)
+						\tkzLabelPoints[below left](B)
+						\tkzLabelPoints[below right](K)
+					\end{tikzpicture}
+				\end{center}
+				La surface au sol pour laquelle la hauteur sous plafond est supérieure ou égale à 1,80 m est un rectangle de $2AD=2\times 2,33=\np[m]{4,66}$ de large et de 20 m de long.\\
+				Donc la surface correspondant à la loi Carrez est de $4,66\times 20=\np[m^2]{93,2}$.
+			\end{lettre}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Guy transporte une caisse sur une remorque (supposée plane).\\
+		La remorque mesure 2,69 m de large et 4,80 m de long.\\
+		La caisse est un cube de 1,65 m de côté.
+		\begin{center}
+			\includegraphics[scale=1]{TD7exo23a.png}
+		\end{center}
+		\begin{arabe}
+			\item Il a utilisé deux sangles tendues pour arrimer la caisse au centre de la remorque.\\
+			Calculer la longueur d'une des sangles.
+			\item Si Guy décidait d'arrimer la caisse sur la remorque en l'alignant à gauche, peut-il utiliser la même sangle que précédemment ? Justifier votre réponse par le calcul.
+		\end{arabe}
+		 \begin{center}
+			\includegraphics[scale=0.8]{TD7exo23b.png}\hspace*{5mm}\includegraphics[scale=0.8]{TD7exo23c.png}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\begin{minipage}{10cm}
+				\item La caisse étant un cube, sa représentation $BCKH$ est un carré donc $HK=KC=CB=BH=\np[m]{1,65}$.\\
+				De plus $ABH$ est un triangle rectangle en $H$ et $KCD$ est un triangle rectangle en $K$.\\
+				Comme la caisse est centrée sur la remorque $AB=CD$ et $AH=KD=(AD-HK)/2=(2,69-1,65)/2=\np[m]{0,52}$.\\
+				La longueur de la sangle est alors $AB+BC+CD$.\\
+				Dans $AHB$ rectangle en $H$, d'après le théorème de Pythagore :
+				\begin{align*}
+					AB^2&=AH^2+HB^2\\
+					&=(0,52)^2+(1,6)^2=\np{2,99291}\\
+					AB&=\sqrt{2,99291}=\np[m]{1,73}
+				\end{align*}
+				D'où $AB+BC+CD=1,73+1,65+1,73=\np[m]{5,11}$.\\
+				La sangle mesure 5,11 m.
+			\end{minipage}
+			\begin{minipage}{7cm}
+				\begin{center}
+					\begin{tikzpicture}
+						\tkzDefPoint(0,0){A}
+						\tkzDefPoint(1,3){B}
+						\tkzDefPoint(4,3){C}
+						\tkzDefPoint(5,0){D}
+						\tkzDefPoint(1,0){H}
+						\tkzDefPoint(4,0){K}
+						\tkzDrawPolygon(A,B,C,D)
+						\tkzDrawPolygon[fill=gris!40](H,B,C,K)
+						\tkzMarkSegments[mark=|](B,C B,H C,K H,K)
+						\draw[fill=gris!20](0.75,0)rectangle(1,0.25);
+						\draw[fill=gris!20](4,0)rectangle(4.25,0.25);
+						\tkzLabelPoints[below](A,D,H,K)
+						\tkzLabelPoints[above](B,C)
+						\draw[pointeDF](0,-0.5)--(1,-0.5)node[midway,below]{0,52 m};
+						\draw[pointeDF](1,-0.5)--(4,-0.5)node[midway,below]{1,65 m};
+						\draw[pointeDF](4,-0.5)--(5,-0.5)node[midway,below]{0,52 m};
+						\draw[pointeDF](0,-1)--(5,-1)node[midway,below]{2,69 m};
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}\\
+			\begin{minipage}{10cm}
+				\item La caisse étant un cube, sa représentation $FGLM$ est un carré donc $FG=GL=LM=MF=\np[m]{1,65}$.\\
+				De plus $FME$ est un triangle rectangle en $M$.\\
+				Comme la caisse est alignée à gauche sur la remorque $EM=EL–ML=2,69–1,65EM=\np[m]{1,04}$.\\
+				La longueur de la sangle est alors $EF+FG+GL$.\\
+				Dans $EFM$ rectangle en $M$, d'après le théorème de Pythagore :
+				\begin{align*}
+					EF^2&=EM^2+MF^2\\
+					&=(1,04)^2+(1,65)^2=\np{3,8041}\\
+					EF&=\sqrt{3,8041}\approx\np[m]{1,95}\text{ à 1 cm près}
+				\end{align*}
+				D'où $EF+FG+GL=1,95+1,65+1,65=\np[m]{5,25}$ à 1 cm près.\\
+				Dans ce cas, la sangle doit mesurer 5,25 m (environ) et la sangle de la question précédente est donc trop courte.
+			\end{minipage}
+			\begin{minipage}{7cm}
+				\begin{center}
+					\begin{tikzpicture}
+						\tkzDefPoint(4.5,0){E}
+						\tkzDefPoint(3,3){F}
+						\tkzDefPoint(0,3){G}
+						\tkzDefPoint(0,0){L}
+						\tkzDefPoint(3,0){M}
+						\tkzDrawPolygon(E,F,G,L)
+						\tkzDrawPolygon[fill=gris!40](F,G,L,M)
+						\tkzMarkSegments[mark=|](F,G F,M G,L L,M)
+						\draw[fill=gris!20](3,0)rectangle(3.25,0.25);
+						\tkzLabelPoints[below](E,L,M)
+						\tkzLabelPoints[above](F,G)
+						\draw[pointeDF](0,-0.5)--(3,-0.5)node[midway,below]{1,65 m};
+						\draw[pointeDF](3,-0.5)--(4.5,-0.5)node[midway,below]{1,04 m};
+						\draw[pointeDF](0,-1)--(4.5,-1)node[midway,below]{2,69 m};
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Pour consolider un bâtiment, on a construit un contrefort en bois.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,0){A}
+				\tkzDefPoint(2.5,0){B}
+				\tkzDefPoint(2.5,1.8){N}
+				\tkzDefPoint(2.5,4){S}
+				\tkzDrawPolygon(A,B,S)
+				\tkzDefLine[parallel=through N](A,B)\tkzGetPoint{n}
+				\tkzInterLL(A,S)(N,n)\tkzGetPoint{M}
+				\tkzDrawSegment(M,N)
+				\tkzLabelPoints[below](A,B)
+				\tkzLabelPoints[left](M,S)
+				\tkzLabelPoints[above left](N)
+				\draw[fill=gris!20](2.5,0)rectangle(4,4.5);
+				\draw[ultra thick](-1,0)node[left]{SOL}--(4,0);
+				\node[below] at ($(A)!0.5!(B)$){\np[m]{2,5}};
+				\node[above,rotate=57] at ($(A)!0.5!(M)$){\np[m]{1,95}};
+				\draw[pointeDF](3,0)--(3,1.8)node[midway,above,rotate=90]{\np[m]{1,8}};
+				\draw[pointeDF](3.5,0)--(3.5,4)node[midway,above,rotate=90]{\np[m]{6}};
+			\end{tikzpicture}
+		\end{center}
+		Démontrer que la traverse $[MN]$ est bien parallèle au sol $[AB]$.
+	\end{exercice}
+	\begin{correction}
+		En considérant que le montant $[BS]$ est perpendiculaire au sol, calculer la longueur $AS$.\\
+		$ABS$ est un triangle rectangle donc, d'après le théorème de Pythagore, on a :
+		\begin{align*}
+			AS^2&=AB^2+BS^2\\
+			&=(2,5)^2+6^2=42,25\\
+			AS&=\sqrt{42,25}=\np[cm]{6,5}
+		\end{align*}
+		On a $SM=6,5−1,95=\np[cm]{4,55}$ et $SN=6−1,8=\np[cm]{4,2}$.\\
+		Les points $S, M, A$ et $S, N, B$ sont alignés dans le même ordre et on a $\dfrac{SN}{SB}=\dfrac{4,2}{6}=0,7$ et $\dfrac{SM}{SA}=\dfrac{4,55}{6,5}=0,7$.\\
+		Donc $\dfrac{SN}{SB}=\dfrac{SM}{SA}$ et, d'après la réciproque du théorème de Thalès, les droites $(MN)$ et $(AB)$ sont parallèles : la traverse est bien parallèle au sol.
+	\end{correction}
+	\begin{exercice}
+		\begin{minipage}{11cm}
+			Pour gravir de fortes pentes, un funiculaire utilise une traction par câbles.\\
+			
+			Ci-contre, un schéma d'une telle voie.\\
+			La longueur de la voie $DA$ est de 125 m.
+			\begin{arabe}
+				\item Lorsque le funiculaire a parcouru 1 m, de quelle hauteur s'est-il élevé ?
+				\item Quelle distance a parcourue le funiculaire lorsqu'il s'est élevé de 50 m ? Arrondir au centimètre.
+			\end{arabe}
+		\end{minipage}
+		\begin{minipage}{7cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\begin{scope}[xshift=3.5cm,yshift=2.05cm]
+						\draw[fill=gris](0,0)--(1,0.6)--(1,0.65)--(0,0.65)--cycle;
+						\draw[fill=bleu,rounded corners](-0.1,0.65)rectangle(1.1,1.45);
+						\draw[fill=yellow](0,1.15)rectangle(0.6,1.4);
+						\draw[fill=white](0.65,0.7)rectangle(0.975,1.4);
+						\draw[fill=yellow](0.7,1.15)rectangle(0.925,1.35);
+					\end{scope}
+					\tkzDefPoint(6,3.5){A}
+					\tkzDefPoint(0,0){D}
+					\tkzDefPoint(6,0){H}
+					\tkzDefPoint(2,0){P}
+					\tkzDrawPolygon(A,D,H)
+					\tkzDefLine[parallel=through P](A,H)\tkzGetPoint{p}
+					\tkzInterLL(A,D)(P,p)\tkzGetPoint{M}
+					\tkzDrawSegment(M,P)
+					\tkzMarkRightAngle[size=0.25,fill=gris!20](D,P,M)
+					\tkzMarkRightAngle[size=0.25,fill=gris!20](D,H,A)
+					\tkzLabelPoints[above](M,A)
+					\tkzLabelPoints[below](D,H,P)
+					\node[left] at ($(A)!0.5!(H)$){\np[m]{75}};
+					\node[above,rotate=27] at ($(D)!0.5!(M)$){\np[m]{42}};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Comme les droites $(MP)$ et $(AH)$ sont perpendiculaires à la même droite $(DH)$ alors elles sont parallèles entre elles.\\
+			On peut donc appliquer le théorème de Thalès avec les triangles $DMP$ et $DAH$ :
+			$$\dfrac{DM}{DA}=\dfrac{DP}{DH}=\dfrac{MP}{AH}$$
+			$$\dfrac{1}{125}=\dfrac{DP}{DH}=\dfrac{MP}{75}$$
+			$MP=(75\times 1)/125=\np[m]{0,6}=\np[cm]{60}$
+			Lorsque le funiculaire parcourt 1 m, il s'élève de 60 cm.
+			\item Si le funiculaire s'est élevé de 50 m alors $MP=50$ m.\\
+			En reprenant l'égalité de Thalès précédente, on cherche la valeur $DM=(125\times 50)/75\approx\np[m]{83,3}$.
+			\begin{remarque}
+				La distance parcourue est proportionnelle à la hauteur de laquelle le funiculaire s'élève.\\
+				Donc on peut obtenir le résultat en faisant $50/0,6\approx\np[m]{83,3}$.
+			\end{remarque}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		\begin{minipage}{8cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(1.5,3){B}
+					\tkzDefPoint(6.5,3){C}
+					\tkzDefPoint(5,0){D}
+					\tkzDefPoint(0.5,1){J}
+					\tkzDefPoint(5.5,1){K}
+					\tkzInterLL(J,K)(A,C)\tkzGetPoint{I}
+					\tkzDrawPolygon(A,B,C,D)
+					\tkzDrawSegments(A,C J,K)
+					\tkzLabelPoints[above](B,C,I)
+					\tkzLabelPoints[below](A,D)
+					\tkzLabelPoints[left](J)
+					\tkzLabelPoints[right](K)
+					\node[above,rotate=27] at ($(A)!0.5!(C)$){\np[cm]{9}};
+					\node[below] at ($(A)!0.5!(D)$){\np[cm]{6}};
+					\node[left] at ($(A)!0.5!(J)$){\np[cm]{1}};
+					\tkzDrawSegment[dim={$\np[cm]{4}$,5mm,below=3pt,rotate=65}](C,D)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+		\begin{minipage}{9cm}
+			On considère un parallélogramme $ABCD$ tel que $AD=\np[cm]{6}$ ; $CD=\np[cm]{4}\text{ et }AC=\np[cm]{9}$.\\
+			Soit $J$ le point de $[AB]$ tel que $AJ=\np[cm]{1}$.\\
+			La droite parallèle à la droite $(AD)$ passant par $J$ intercepte la droite $(AC)$ et la droite $(CD)$ respectivement en $I$ et en $K$.
+		\end{minipage}
+		\begin{arabe}
+			\item
+			\begin{lettre}
+				\item Justifier que les droites $(IJ)$ et $(BC)$ sont parallèles.
+				\item Déterminer la longueur du segment $[AI]$.
+			\end{lettre}
+			\item
+			\begin{lettre}
+				\item Déterminer la longueur du segment $[KC]$.
+				\item En déduire la longueur du segment $[IJ]$.
+			\end{lettre}
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item
+			\begin{lettre}
+				\item Comme $(AD)//(BC)$ car $ABCD$ est un parallélogramme et que $(AD)//(IJ)$ par construction, on en déduit que $(IJ)//(BC)$.
+				\item Les triangles $AIJ$ et $ABC$ sont en configuration de Thalès et les droites $(IJ)$ et $(BC)$ sont parallèles donc on peut appliquer le théorème de Thalès :
+				$$\dfrac{AJ}{AB}=\dfrac{AI}{AC}=\dfrac{IJ}{BC}$$
+				$$\dfrac{1}{4}=\dfrac{AI}{9}=\dfrac{IJ}{6}$$
+				On a donc $AI=\frac{9}{4}=\np[cm]{2,25}$.
+			\end{lettre}
+			\item
+			\begin{lettre}
+				\item $KC=JB=AB-AJ=4-1=\np[cm]{3}$.
+				\item D'après la question \textbf{1.}(b), on en déduit que $IJ=\frac{6}{4}=\np[cm]{1,5}$.
+				\begin{remarque}
+					On peut aussi utiliser le théorème de Pythagore dans la configuration des triangles $AIJ$ et $JKC$ pour utiliser la question \textbf{2.}(a).
+				\end{remarque}
+			\end{lettre}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		$ABCD$ est un rectangle et $M$ un point du cercle circonscrit au rectangle, dont les distances à $A,B,C\text{ et }D$ sont $a,b,c\text{ et }d$.\\
+		Montrer que $a^2+c^2=b^2+d^2$, quelle que soit la position du point $M$.
+	\end{exercice}
+	\begin{correction}
+		$ABCD$ est un rectangle inscrit dans le cercle de diamètre $[AC]$.\\
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,1.5){A}
+				\tkzDefPoint(4,1.5){B}
+				\tkzDefPoint(4,0){C}
+				\tkzDefPoint(0,0){D}
+				\tkzDefMidPoint(A,C)\tkzGetPoint{O}
+				\tkzDefPoint(1,3){m}
+				\tkzInterLC(C,m)(O,A)\tkzGetPoints{M'}{M}
+				\tkzDrawPoint(M)
+				\tkzDrawPolygon[fill=gris!40](A,B,C,D)
+				\tkzDrawCircle(O,A)
+				\draw[rouge](A)--(M)node[midway,right]{a};
+				\draw[rouge](B)--(M)node[midway,left]{b};
+				\draw[rouge](C)--(M)node[midway,left]{c};
+				\draw[rouge](D)--(M)node[midway,right]{d};
+				\tkzLabelPoints[above](M)
+				\tkzLabelPoints[left](A,D)
+				\tkzLabelPoints[right](B,C)
+			\end{tikzpicture}
+		\end{center}
+		Comme $M$ est un point du cercle circonscrit au rectangle $ABCD$ alors le triangle $AMC$ est rectangle en $M$ et on peut appliquer le théorème de Pythagore au triangle $AMC$, pour obtenir $AM^2+CM^2=AC^2$ et, comme $AM=a$ et $CM=c$, on en déduit que $a^2+c^2=AC^2$.
+		De même, comme $M$ est un point du cercle circonscrit au rectangle $ABCD$ alors le triangle $BMD$ est rectangle en $M$ et on peut appliquer le théorème de Pythagore au triangle $BMD$, pour obtenir $BM^2+DM^2=BD^2$ et, comme $BM=b$ et $DM=d$, on en déduit que $b^2+d^2=BD^2$.\\
+		Or, dans un rectangle les diagonales ont même longueur, donc $AC=BD$ et on en déduit que $a^2+c^2=b^2+d^2$, quelle que soit la position du point $M$ sur le cercle circonscrit au rectangle.
+	\end{correction}
+	\begin{exercice}
+		Tracer un segment $[AB]$.\\
+		À l'aide de la règle non graduée et du compas, partagez le segment $[𝐴𝐵]$ en 5 parties égales. Justifiez la construction.
+	\end{exercice}
+	\begin{correction}
+		\textbf{Construction :}\\
+		\begin{itemize}
+			\item Tracer une demi-droite $[Ax)$
+			\item Choisir, arbitrairement un point $C$ de $[Ax)$ et reporter, depuis le point $C$, quatre fois la longueur pour obtenir successivement les points $D$, $E$, $F$ et $G$ de $[Ax)$ tels que $AC=CD=DE=EF=FG$.\\
+			En particulier $\dfrac{AC}{AG}=\frac{1}{5}$.
+			\item Construire les droites parallèles à $(GB)$ passant par $C$ (resp. $D, E, F$), qui coupent $(AB)$ aux points $C’$ (resp. $D', E',F'$). 
+		\end{itemize}
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,0){A}
+				\tkzDefPoint(7,0){B}
+				\tkzDefPoint(1,1){C}
+				\tkzDrawSegment(A,B)
+				\tkzDrawLines[add=0 and 5](A,C)\node at (6,6.25){$x$};
+				\tkzDrawPoint(C)
+				\tkzDrawCircle[gris!40](C,A)
+				\tkzInterLC(A,C)(C,A)\tkzGetPoints{D'}{D}
+				\tkzDrawPoint(D)
+				\tkzDrawCircle[gris!40](D,C)
+				\tkzInterLC(A,C)(D,C)\tkzGetPoints{E'}{E}
+				\tkzDrawPoint(E)
+				\tkzDrawCircle[gris!40](E,D)
+				\tkzInterLC(A,C)(E,D)\tkzGetPoints{F'}{F}
+				\tkzDrawPoint(F)
+				\tkzDrawCircle[gris!40](F,E)
+				\tkzInterLC(A,C)(F,E)\tkzGetPoints{G'}{G}
+				\tkzDrawPoint(G)
+				\tkzDrawSegment[rouge](B,G)
+				\tkzDefLine[parallel=through C](B,G)\tkzGetPoint{c}
+				\tkzInterLL(A,B)(C,c)\tkzGetPoint{C'}
+				\tkzDrawPoint(C')
+				\tkzDrawLines[add=0.25 and 0.25,dashed](C,C')
+				\tkzDefLine[parallel=through D](B,G)\tkzGetPoint{d}
+				\tkzInterLL(A,B)(D,d)\tkzGetPoint{D'}
+				\tkzDrawPoint(D')
+				\tkzDrawLines[add=0.125 and 0.125,dashed](D,D')
+				\tkzDefLine[parallel=through E](B,G)\tkzGetPoint{e}
+				\tkzInterLL(A,B)(E,e)\tkzGetPoint{E'}
+				\tkzDrawPoint(E')
+				\tkzDrawLines[add=0.0625 and 0.0625,dashed](E,E')
+				\tkzDefLine[parallel=through F](B,G)\tkzGetPoint{f}
+				\tkzInterLL(A,B)(F,f)\tkzGetPoint{F'}
+				\tkzDrawPoint(F')
+				\tkzDrawLines[add=0.0625 and 0.0625,dashed](F,F')
+				\tkzLabelPoints[left](C,D,E,F,G)
+				\tkzLabelPoints[below](A,B)
+				\tkzLabelPoints[below left](C',D',E',F')
+			\end{tikzpicture}
+		\end{center}
+		\textbf{Preuve :}\\
+		Les droites $(CN)$ et $(GB)$ sont parallèles.\\
+		D'après le théorème de Thalès, elles définissent sur les droites sécantes $(Ax)$ et $(AB)$ des segments proportionnels. Par exemple, $\dfrac{AC}{AG}=\dfrac{AC}{AG}$, or $\dfrac{AC}{AG}=\frac{1}{5}$, donc $\dfrac{AC'}{AB}=\frac{1}{5}$.
+	\end{correction}
+\end{document}

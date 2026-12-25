@@ -1,0 +1,71 @@
+% =====================================================
+% Graphiques mathématiques
+% =====================================================
+
+% -----------------------------------------------------
+% Dessin à main levée
+% -----------------------------------------------------
+
+\tikzset{
+    mainlevee/.style={
+        decorate,
+        decoration={random steps, segment length=5mm, amplitude=0.6pt}
+    }
+}
+
+% -----------------------------------------------------
+% Échelle des figures TikZ
+% -----------------------------------------------------
+
+\newcommand{\scale}{1}
+\newcommand{\echelle}[1]{\renewcommand{\scale}{#1}}
+
+% -----------------------------------------------------
+% Repérage
+% -----------------------------------------------------
+
+% Origine du repère
+\newcommand{\Origine}{\draw(0,0)node[below left]{\small $0$};}
+% Axes du repère
+\newcommand{\axeX}[2]{\draw[pointeF](#1,0)--(#2,0)node[right]{$x$};}
+\newcommand{\axeY}[2]{\draw[pointeF](0,#1)--(0,#2)node[above]{$y$};}
+% Graduations sur l'axe des abscisses et des ordonnées
+\newcommand{\gX}[1]{\draw(#1,2pt)--(#1,-4pt)node[below]{\small #1};}
+\newcommand{\gY}[1]{\draw(2pt,#1)--(-4pt,#1)node[left]{\small #1};}
+
+% -----------------------------------------------------
+% Style des flèches
+% -----------------------------------------------------
+
+\tikzset{pointeF/.style={->,-stealth}}
+\tikzset{pointeD/.style={<-,stealth-}}
+\tikzset{pointeDF/.style={<->,stealth-stealth}}
+
+% -----------------------------------------------------
+% Tableur Excel
+% -----------------------------------------------------
+
+\definecolor{excelGreen}{RGB}{33, 115, 70}
+\definecolor{excelHeaderBg}{RGB}{242, 242, 242}
+\definecolor{excelBorder}{RGB}{212, 212, 212}
+\definecolor{excelRibbonBg}{RGB}{248, 248, 248}
+\definecolor{excelIconGray}{RGB}{190, 190, 190}
+% Triangle pour la cellule A1
+\newcommand{\Excel}{%
+    \begin{tikzpicture}[scale=0.8]
+        \fill[black!50](0,0)--(0.3,0)--(0.3,0.3)--cycle;
+    \end{tikzpicture}%
+}
+
+% -----------------------------------------------------
+% Encadrement sous forme de carte
+% -----------------------------------------------------
+
+\NewDocumentEnvironment{carte}{O{bleu} O{13.25cm} m}{
+    % #1 (option) : Couleur du cadre (bleu par défaut)
+    % #2 (option) : Hauteur du cadre (13,25 cm par défaut)
+    % #3 : Titre
+    \begin{tcolorbox}[enhanced,colback=white,colframe=#1,arc=10pt,fonttitle=\sffamily\Large,height=#2,adjusted title={#3}]
+}{
+    \end{tcolorbox}
+}

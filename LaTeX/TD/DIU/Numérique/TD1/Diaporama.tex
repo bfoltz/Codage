@@ -1,0 +1,184 @@
+\documentclass[10pt]{beamer}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/beamer/beamer-base.tex}
+    \input{D:/Codage/LaTeX/commun/beamer/beamer-special.tex}
+    \input{D:/Codage/LaTeX/commun/beamer/beamer-metadata.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+
+\title[UE 2 -- Numérique]{TD numérique 1 -- Robotique : programmer, tester, corriger}
+
+\begin{document}
+
+    \maketitle
+
+    \begin{frame}{Objectifs du TD}
+        \begin{itemize}[<*>]
+            \item Expérimenter une activité de programmation avec Bee-Bot.
+            \item Analyser les apprentissages mathématiques possibles du cycle 1 au cycle 3.
+            \item Interroger la place des essais, des erreurs, de la correction et de la validation.
+            \item Identifier le rôle de l'enseignant pendant la recherche.
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Fil conducteur}
+        \centering
+        \Large
+        \textbf{Je programme}\\[0.25cm]
+        $\downarrow$\\[0.25cm]
+        \textbf{Je teste}\\[0.25cm]
+        $\downarrow$\\[0.25cm]
+        \textbf{J'observe et je corrige}\\[0.25cm]
+        $\downarrow$\\[0.25cm]
+        \textbf{Je recommence}
+    \end{frame}
+
+    \section{Expérimenter avec Bee-Bot}
+
+    \begin{frame}{Défi de programmation -- 20 min}
+        \begin{consigne}
+            En binôme, programmez Bee-Bot pour qu'il atteigne la destination indiquée.
+        \end{consigne}
+        \medskip
+        \begin{itemize}[<*>]
+            \item Anticipez le trajet avant de programmer.
+            \item Décomposez-le en instructions.
+            \item Saisissez le programme, puis lancez le robot.
+            \item Observez le trajet réalisé et comparez-le au trajet prévu.
+        \end{itemize}
+        \medskip
+        \begin{vigilance}
+            Avant de lancer le robot, mettez-vous d'accord sur les instructions à saisir.
+        \end{vigilance}
+    \end{frame}
+
+    \begin{frame}{Tester, observer, corriger -- 15 min}
+        Si le robot ne réalise pas le trajet attendu :
+        \begin{enumerate}[<*>]
+            \item repérez à quel moment les trajets divergent ;
+            \item formulez une hypothèse sur l'origine de l'écart ;
+            \item modifiez le programme ;
+            \item testez à nouveau ;
+            \item vérifiez si la correction produit l'effet attendu.
+        \end{enumerate}
+        \vfill
+        \begin{question}
+            Qu'est-ce que le résultat du test vous apprend sur votre programme ?
+        \end{question}
+    \end{frame}
+
+    \begin{frame}{Retour sur l'expérience -- 10 min}
+        \begin{itemize}[<*>]
+            \item Qu'avez-vous dû anticiper ?
+            \item Comment avez-vous décomposé le déplacement ?
+            \item Comment avez-vous repéré une erreur ?
+            \item Qu'est-ce qui vous a permis de choisir une correction ?
+            \item Comment avez-vous validé le programme ?
+        \end{itemize}
+    \end{frame}
+
+    \section{Analyser l'activité des élèves}
+
+    \begin{frame}{Travail en groupe de 3 ou 4 PES -- 20 min}
+        À partir de votre expérience, discutez des questions suivantes.
+        \medskip
+        \begin{enumerate}[<*>]
+            \item Qu'est-ce que l'élève apprend réellement ?
+            \item Qu'est-ce que le robot lui permet de faire ou de comprendre ?
+            \item Comment sait-il que son programme fonctionne ?
+            \item Où se situe l'autoévaluation ?
+            \item Que fait l'enseignant pendant les essais ?
+            \item Quels apprentissages mathématiques peuvent être travaillés du cycle 1 au cycle 3 ?
+        \end{enumerate}
+    \end{frame}
+
+    \begin{frame}{Des apprentissages à plusieurs niveaux}
+        \begin{itemize}[<*>]
+            \item \textbf{Espace et déplacements :} se repérer, anticiper un trajet, prendre en compte l'orientation.
+            \item \textbf{Décomposition :} traduire une action en une suite d'instructions.
+            \item \textbf{Langage :} décrire le trajet, expliciter les choix, argumenter une correction.
+            \item \textbf{Programmation :} ordonner les instructions et observer leurs effets.
+            \item \textbf{Contrôle :} comparer le résultat obtenu au résultat attendu et valider.
+        \end{itemize}
+        \medskip
+        \begin{vigilance}
+            L'activité technique ne suffit pas à garantir un apprentissage mathématique : celui-ci dépend notamment de la tâche, des échanges et de l'institutionnalisation.
+        \end{vigilance}
+    \end{frame}
+
+    \section{L'erreur comme information pour apprendre}
+
+    \begin{frame}{Que faire d'un programme qui échoue ? -- 15 min}
+        \begin{question}
+            Lorsqu'un programme ne produit pas le déplacement attendu, comment transformer cet écart en information utile pour la recherche ?
+        \end{question}
+        \medskip
+        \begin{itemize}[<*>]
+            \item Que révèle le test ?
+            \item Comment localiser l'instruction à modifier ?
+            \item Comment l'élève peut-il décider de la correction ?
+            \item Quelle aide de l'enseignant permet de poursuivre sans donner la solution ?
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Quel geste professionnel ?}
+        \begin{geste}
+            Pendant les essais, l'enseignant peut :
+            \begin{itemize}[<*>]
+                \item demander à l'élève ce qu'il avait prévu ;
+                \item l'inviter à comparer le trajet prévu et le trajet réalisé ;
+                \item l'aider à localiser l'écart ;
+                \item lui demander quelle instruction pourrait être en cause ;
+                \item lui laisser tester et valider sa correction.
+            \end{itemize}
+        \end{geste}
+    \end{frame}
+
+    \section{Transposer en classe}
+
+    \begin{frame}{Préparer une situation pour un cycle -- 25 min}
+        En groupe, choisissez un cycle (1, 2 ou 3) et imaginez une courte activité avec Bee-Bot.
+        \medskip
+        \begin{itemize}[<*>]
+            \item Quel objectif mathématique visez-vous ?
+            \item Quelle consigne donnerez-vous ?
+            \item Que devront anticiper et programmer les élèves ?
+            \item Comment pourront-ils tester et contrôler leur programme ?
+            \item Quelles erreurs anticipez-vous ?
+            \item Quelle aide apporterez-vous sans faire à leur place ?
+            \item Quelle mise en commun permettra de tirer des enseignements des essais ?
+        \end{itemize}
+        \medskip
+        Utilisez la dernière partie de la fiche PES pour préparer votre proposition.
+    \end{frame}
+
+    \begin{frame}{Mise en commun -- 10 min}
+        \begin{itemize}[<*>]
+            \item Quel apprentissage mathématique est visé ?
+            \item Quelle place est laissée aux essais et aux corrections ?
+            \item Comment les élèves peuvent-ils valider ?
+            \item Quelle intervention de l'enseignant soutient la recherche sans la remplacer ?
+        \end{itemize}
+    \end{frame}
+
+    \section{Institutionnalisation}
+
+    \begin{frame}{À retenir}
+        \begin{noter*}[Trace-outil]
+            Programmer, ce n'est pas seulement donner des instructions : c'est anticiper un résultat, le tester, observer ce qui se passe et ajuster le programme.
+
+            \medskip
+            \textbf{L'erreur devient une ressource lorsque l'élève peut l'analyser pour décider de la suite.}
+        \end{noter*}
+    \end{frame}
+
+    \begin{frame}
+        \centering
+        \LARGE
+        \textbf{Programmer}\\[0.2cm]
+        \textbf{Tester}\\[0.2cm]
+        \textbf{Comprendre}\\[0.2cm]
+        \textbf{Corriger}
+    \end{frame}
+
+\end{document}

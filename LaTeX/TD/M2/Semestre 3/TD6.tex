@@ -1,0 +1,748 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+% -----------------------------------------------------
+% Couleur des post-it et représentation d'une boule de pâte à modeler
+% -----------------------------------------------------
+
+\definecolor{postit}{HTML}{cfe080}
+\tikzset{point/.style={circle,draw,fill,minimum size=4pt,inner sep=0pt}}
+
+\begin{document}
+	\Titre[TD]{Exploration des formes en maternelle}[Master 2]
+	\begin{correction}
+		\couleur{rouge}{Les réponses proposées ne sont probablement pas exhaustives.\\Les temps d'échange prévus sont l'occasion de discuter d'éventuels autres éléments de réponse.}
+	\end{correction}
+	\bandeau{ANALYSE DES PROGRAMMES}
+	\begin{exercice}
+		\begin{arabe}
+			\item Quelles sont les formes rencontrées au cycle 1 ?
+			\item À travers quels types de problèmes géométriques les formes sont-elles travaillées au cycle 1 ?
+			\item Quelles indications de progressivité trouve-t-on dans les programmes ?
+			\item Sur quels points de vigilance les programmes insistent-ils ?
+			\item Quels sont les instruments utilisés ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item
+			\begin{itemize}
+				\item Carré
+				\item Triangle
+				\item Rectangle
+				\item Cercle / disque
+			\end{itemize}
+			\item 
+			\begin{itemize}
+				\item Classer / trier
+				\item Reconnaître
+				\item Nommer
+				\item Décrire
+				\item Reproduire mais pas construire
+			\end{itemize}
+			\item Ils apprennent progressivement à reconnaître, distinguer, décrire des solides puis des formes planes.
+			\item 
+			\begin{itemize}
+				\item L'appréhension des formes planes est plus abstraite que celle des solides.
+				\item Confusion des termes \enquote{carré /cube}.
+				\item Vocabulaire précis à faire comprendre puis à faire utiliser (par exemple cercle ou disque au lieu de rond).
+			\end{itemize}
+			\item Rien de visible dans les programmes mais il y en a pochoirs, crayon, etc.
+		\end{arabe}
+	\end{correction}
+	\newpage
+	\bandeau{ANALYSE DE DOCUMENTS}
+	\begin{exercice}[Extrait de Maths à Grands pas PS-MS, page 135]
+		\begin{cadre}{16cm}
+			\begin{center}
+				\begin{Large}
+					\textbf{La même forme}\\
+				\end{Large}
+			\end{center}
+			\vspace*{5mm}
+			\begin{tblr}{colspec={Q[r,30mm]Q[l,120mm]},column{1}={font=\bf}}
+				Niveau de classe & PS ou MS\\
+				Période			 & À partir de la période 3 en PS; dès la période 1 en MS.\\
+				Organisation	 & En atelier de 4 à 6 élèves, mais la présentation du jeu peut se faire en groupe plus grand, voire en classe entière.\\
+				Matériel		 & 
+				{\vspace*{-7mm}\begin{itemize}[leftmargin=*,font=\color{orange}]
+					\item 8 récipients.
+					\item 2 jeux identiques de 8 étiquettes sur lesquelles sont représentées 8 formes différentes (CD). \emph{Il est proposé sur le CD 8 jeux de 8 formes (jeux 4, 5, 6, 8 plutôt réservées aux MS).} La situation est présentée ici avec le jeu d'étiquettes numéro 1.
+					\item 1 peluche ou un autre petit objet à cacher sous les récipients.
+				\end{itemize}}\\
+			\end{tblr}
+			\partie{Présentation de l'activité aux élèves}
+			\begin{questions}
+				\begin{minipage}{65mm}
+					\item Voici un petit ours.\\
+					Je vais le cacher sous un bol et vous devrez le retrouver.\\
+					Fermez les yeux...\\
+					\includegraphics[scale=0.7]{TD6exo2a.png}
+				\end{minipage}
+				\hspace*{10mm}\begin{minipage}{65mm}
+					\item Pendant que les élèves ont les yeux fermés, l'enseignant place l'ours sous un bol et prend l'étiquette qui s'y trouvait.\\
+					Elle comporte une forme identique à celle collée sur le bol.\\
+					\includegraphics[scale=0.7]{TD6exo2b.png}
+				\end{minipage}\\
+				\begin{minipage}{65mm}
+					\item Qui veut chercher le petit ours ? Rachid ?\\ Le petit ours est sous le bol qui a ce dessin, essaie de le trouver.\\
+					\includegraphics[scale=0.7]{TD6exo2c.png}
+				\end{minipage}
+				\hspace*{10mm}\begin{minipage}{65mm}
+					\item Pas mal du tout, tu as choisi un bol avec un dessin ressemblant, mais ce n'est pas celui-là... essaie un autre bol.\\
+					\includegraphics[scale=0.7]{TD6exo2d.png}
+				\end{minipage}
+				\item Bravo tu as trouvé le petit ours ! Je vais le cacher à nouveau. Attention ! cette fois il faudra le trouver du premier coup. Vous pourrez regarder sous un seul bol. Fermez les yeux...\\
+				\centering\includegraphics[scale=0.7]{TD6exo2e.png}
+			\end{questions}
+		\end{cadre}
+		\begin{cadre}{16cm}
+			\partie{Précision sur le matériel}
+			\begin{itemize}[font=\color{orange}]
+				\item Les étiquettes avec les formes sont découpées de façon irrégulière car on ne s'intéresser pas au bord des étiquettes.
+				\item Les étiquettes placées sur les bols sont collées.
+				\item Il est essentiel que l'étiquette placée sous chaque bol soit identique à celle placée dessus, mais cela peut être passé sous silence lors des premières parties pour simplifier la règle.\\
+				Dès que le jeu est compris, on associe les élèves à la préparation : il doivent apparier les formes pour placer sous chaque bol une forme identique à celle qui est collée dessus.
+			\end{itemize}
+			\partie{Exemples de formulation des savoirs par l'enseignant}
+			Ces formulations ne sont pas toutes adaptées aux formes figurant sur les photos, certaines s'appliquent à d'autres ensembles de formes proposés sur le CD.\\
+			\begin{itemize}[font=\color{orange}]
+				\begin{minipage}{100mm}
+					\item Ces deux formes se ressemblent, mais ici les sommets sont bien pointus, là ils sont un peu arrondis.
+				\end{minipage}
+				\hspace*{5mm}\begin{minipage}{50mm}
+					\begin{center}
+						\begin{tikzpicture}
+							\draw[ultra thick](0,-0.5)--(1,0)--(0,0.5)--cycle;
+							\draw[rounded corners=8pt,ultra thick](2,-0.5)--(3,0)--(2,0.5)--cycle;
+						\end{tikzpicture}
+					\end{center}
+				\end{minipage}\\
+				
+				\begin{minipage}{100mm}
+					\item Cette forme est presque un disque, mais pas tout à fait parce qu'il a un trou. Les disques sont fermés.
+				\end{minipage}
+				\hspace*{5mm}\begin{minipage}{50mm}
+					\begin{center}
+						\begin{tikzpicture}
+							\draw[ultra thick](0,0)arc(10:355:0.5);
+						\end{tikzpicture}
+					\end{center}
+				\end{minipage}\\
+				
+				\begin{minipage}{100mm}
+					\item Sur cette forme les côtés sont bien droits, sur celle-ci les côtés ne sont pas vraiment droits.
+				\end{minipage}
+				\hspace*{5mm}\begin{minipage}{50mm}
+					\begin{center}
+						\begin{tikzpicture}
+							\draw[ultra thick](0,0)rectangle(1,1);
+							\draw[ultra thick](2,0)..controls($(2,0)!0.5!(3,0)+(0,0.1)$)and($(2,0)!0.5!(3,0)+(0,0.1)$)..(3,0)..controls($(3,0)!0.5!(3,1)+(-0.1,0)$)and($(3,0)!0.5!(3,1)+(-0.1,0)$)..(3,1)..controls($(3,1)!0.5!(2,1)+(0,-0.1)$)and($(3,1)!0.5!(2,1)+(0,-0.1)$)..(2,1)..controls($(2,1)!0.5!(2,0)+(0.1,0)$)and($(2,1)!0.5!(2,0)+(0.1,0)$)..cycle;
+						\end{tikzpicture}
+					\end{center}
+				\end{minipage}\\
+				
+				\begin{minipage}{100mm}
+					\item Cette forme ressemble à un carré, mais un des côtés n'est pas droit, ce n'est pas un carré.
+				\end{minipage}
+				\hspace*{5mm}\begin{minipage}{50mm}
+					\begin{center}
+						\begin{tikzpicture}
+							\draw[ultra thick](0,0)--(1,0)--(1,1)--(0,1)..controls($(0,1)!0.5!(0,0)+(0.1,0)$)and($(0,1)!0.5!(0,0)+(0.1,0)$)..cycle;
+						\end{tikzpicture}
+					\end{center}
+				\end{minipage}
+				\item Le rectangle, il est différent quand on le met debout ou couché. Le carré, debout ou couché, il est toujours pareil.
+			\end{itemize}
+			\partie{Ce que nous avons appris en maths}
+			Nous avons appris à retrouver une forme parmi plusieurs autres.
+			\begin{itemize}
+				\begin{minipage}{65mm}
+					\item Quand les formes sont très différentes, c'est facile.
+					\begin{center}
+						\begin{tikzpicture}
+							\draw(0,0)rectangle(6,6.75);
+							\draw(1,5.25)rectangle(2,6.25);
+							\draw(4.5,5.75)circle(0.5cm);
+							\draw(1,3.5)--(2,3.5)--(1.5,4.75)--cycle;
+							\draw[rounded corners=8pt](3.875,3.5)rectangle(5.125,4.75);
+							\draw(0.5,2)--(2.5,2)--(1.5,3)--cycle;
+							\draw(4.5,2)--(5.5,2.5)--(4.5,3)--(3.5,2.5)--cycle;
+							\draw(0.5,0.5)rectangle(2.5,1.5);
+							\draw(4.5,1)ellipse(1cm and 0.5cm);
+						\end{tikzpicture}
+					\end{center}
+				\end{minipage}
+				\hspace*{10mm}\begin{minipage}{65mm}
+					\item Quand les formes se ressemblent toutes, c'est plus difficile.
+					\begin{center}
+						\begin{tikzpicture}
+							\draw(0,0)rectangle(6,6.75);
+							\draw(1.75,5.75)circle(0.5cm);
+							\draw[rounded corners=8pt](4,5.25)rectangle(5,6.25);
+							\node[draw,regular polygon,regular polygon sides=12,minimum size=1cm] at (1.75,4.25){};
+							\node[draw,regular polygon,regular polygon sides=8,minimum size=1cm,shape border rotate=22.5] at (4.5,4.25){};
+							\draw(1.75,2.5)ellipse(0.65cm and 0.5cm);
+							\draw(4.375,2)arc[start angle=270,end angle=90,radius=0.5]arc[start angle=90,end angle=-90,x radius=0.8,y radius=0.5];
+							\draw(2,1.25)arc[start angle=50,end angle=365,radius=0.5]--cycle;
+							\draw(5,1)arc(10:355:0.5);
+						\end{tikzpicture}
+					\end{center}
+				\end{minipage}
+			\end{itemize}
+		\end{cadre}
+		\begin{arabe}
+			\item De quel type de problème géométrique relève cette situation ?
+			\item Matériel :
+			\begin{lettre}
+				\item La couleur des récipients a-t-elle une importance ? Justifier.
+				\item Pourquoi les étiquettes sont-elles découpées de \enquote{façon irrégulière} ? Que serait une \enquote{façon régulière}, pourquoi n'est-ce pas pertinent ?
+			\end{lettre}
+			\item Comment se déroule la validation ?
+			\item Formulation des savoirs :
+			\begin{lettre}
+				\item Quel vocabulaire géométrique est introduit ?
+				\item Quelles propriétés géométriques sont introduites ?
+			\end{lettre}
+			\item Choix des formes : rubrique \enquote{ce que nous avons appris en maths}
+			\begin{lettre}
+				\item Analyser les deux ensembles de choix des formes. Permettent-elles de travailler les mêmes propriétés géométriques ?
+				\item À l'aide de la formulation des savoirs, proposer au moins un autre ensemble de formes et justifier.
+			\end{lettre}
+			\item Envisager deux prolongements.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Il s'agit du problème \enquote{Reconnaître une figure géométrique}.\\
+			 Au cycle 1, la reconnaissance est essentiellement visuelle (perceptive). Les élèves valident par ce qu'ils voient. Cette reconnaissance s'appuie sur des propriétés des figures qui sont peu à peu introduites.
+			 \item
+			 \begin{lettre}
+			 	\item Les auteurs ne se prononcent pas sur la couleur des récipients. Pourtant elle a une importance. Il serait préférable que tous les récipients soient identiques (couleur et forme) afin que la reconnaissance de la forme ne soit pas biaisée par une reconnaissance sur les caractéristiques du récipient, notamment la couleur.\\
+			 	Même si ce n'est pas le choix qui est fait dans l'ouvrage, les auteurs ont certainement porté une attention à l'appariement forme-couleur. En effet, les deux triangles sont associés à des couleurs différentes, de même pour les autres formes. Cela oblige donc les élèves à raisonner sur les propriétés des figures et non sur celles des récipients.\\
+			 	La caractéristique des récipients est une variable didactique qui peut prendre différentes valeurs : être tous identiques, avoir la même forme ou non, avoir la même couleur ou non, etc. Ici c'est identique avec même forme et même couleur qui est le plus pertinent.
+			 	\item L'irrégularité de l'étiquette permet d'éviter que les élèves raisonnent sur la forme de l'étiquette au lieu de raisonner sur la forme dessinée.\\
+			 	Une étiquette régulière serait une étiquette découpée selon une forme reconnue (un carré, un rectangle, un disque). Cela ne serait pas pertinent pour deux raisons :
+			 	\begin{itemize}
+			 		\item Il pourrait y avoir un malentendu sur ce qui est attendu des élèves qui pourrait raisonner sur la forme de l'étiquette.
+			 		\item Les figures pourraient être dans des positions prototypiques.
+			 	\end{itemize}
+			 	La régularité des étiquettes est une variable didactique qui peut prendre deux valeurs (oui / non). C'est l'irrégularité qui la plus pertinente.\\
+			 	De plus, le fait de travailler sur des récipients déplaçables (autre variable didactique) évite les positions prototypiques
+			 \end{lettre}
+			 \item L'élève choisit le récipient qui correspond selon lui à la forme. La présence ou non de l'ours sous le récipient permet de valider.\\
+			 C'est une situation auto-validante : l'élève peut valider seul sa réponse. La validation n'est pas à la responsabilité de l'enseignant.\\
+			 Mais pour une appropriation des savoirs en jeu, c'est à l'enseignant, à partir des propositions des élèves, de faire formuler ce qui a permis de trouver la bonne forme et donc de formuler les savoirs en jeu.
+			 \item
+			 \begin{lettre}
+			 	\item Du vocabulaire géométrique est introduit mais avec des formulations adaptées au type de géométrique travaillé : la géométrie perceptive.
+			 	\begin{itemize}
+			 		\item Sommet : c'est la dichotomie pointu/arrondi qui permet de définir le sommet. Elle permet une reconnaissance perceptive (visuelle mais aussi tactile). Proposer des figures avec des côtés rectilignes et des \enquote{sommets presque des sommets} (arrondis) est indispensable pour rencontrer la notion de sommet. Il y a là une variable didactique.
+			 		\item Côtés : droit / pas droit. Idem que pour le sommet.\\
+			 		Notez qu'un travail sur des objets (3D) permet de donner un critère de validation (perceptif à nouveau) : quand on pose la forme sur la table, si on peut passer une ficelle dessous, c'est que le côté n'est pas droit.
+			 		\item Figure : fermée / pas fermée.
+			 		\item Disque (et pas rond).
+			 	\end{itemize}
+			 	\item Propriétés du carré (4 côtés égaux) et du rectangle (2 côtés opposés de même longueur) : debout/couché permet d'avoir un critère de validation (toujours perceptif) pour distinguer le carré du rectangle. C'est la longueur des côtés qui est en jeu ici.
+			 \end{lettre}
+			 \item
+			 \begin{lettre}
+			 	\item Le premier ensemble de formes permet de travailler certaines propriétés (côtés, sommets) des polygones usuels (carré, triangle, rectangle) et la différence disque / ovale. La forme \enquote{presque carré} avec les sommets arrondis, permet de travailler la notion de sommet. On peut d'ailleurs s'attendre à ce que certains élèves ne les distinguent pas.\\
+			 	Le deuxième ensemble permet de travailler la notion de côté d'un polygone et de la distinguer de formes \enquote{rondes}. Le fait de proposer des formes inhabituelles est essentielle pour faire ce travail. Le premier polygone de la deuxième ligne qui se rapproche du disque est particulièrement propice à cette distinction.
+			 	\item D'autres ensembles sont possibles :
+			 	\begin{itemize}
+			 		\item des formes aux sommets arrondis et non arrondis pour travailler la notion de sommets et de polygone.
+			 		\item des polygones aux côtés droits et forme avec au moins un côté \enquote{non droit} pour travailler la notion de côté et de polygone.
+			 	\end{itemize}
+			 	À nouveau le choix de forme est une variable didactique qui conditionne les objets et propriétés géométriques travaillés.
+			 \end{lettre}
+			 \item Après observation de la forme, demander aux élèves de fermer les yeux, puis cacher la forme montrée et déplacer les bols. Les élèves doivent trouver le bol contenant l'ours. Cette variante suppose que tous les bols soient identiques.\\
+			 \textbf{Pour les MS en fin d'année :}
+			 \begin{itemize}
+			 	\item Utiliser seulement des formes simples (carré, triangle, disque, rectangle) et demander aux élèves de nommer la forme avant de soulever le bol.
+			 	\item Placer deux élèves face à face avec un cache entre les deux. Chacun a le même échantillon de 4 à 8 formes simples (des triangles, des disques, des carrés, des rectangles) et une corbeille. L'un des deux choisit une forme et la nomme : l'autre doit la retrouver. Quand les élèves pensent être d'accord, ils mettent les formes choisies dans la corbeille et se les montrent.  
+			 \end{itemize}
+			 \textbf{Exercices de recherches d'intrus :} qui permettent de travailler les propriétés introduites sur les sommets, les côtés.\\
+			 Exemple :
+			 \begin{center}
+			 	\begin{tikzpicture}
+			 		\coordinate(A) at (1,1);
+			 		\coordinate(B) at (3,1);
+			 		\coordinate(C) at (1.5,3);
+			 		\fill[bleu!40](A)--(B)to[bend right=15](C)--cycle;
+			 		\begin{scope}[xshift=5cm,rotate=45]
+			 			\coordinate(A) at (0,1);
+			 			\coordinate(B) at (2,1);
+			 			\coordinate(C) at (0.5,3);
+			 			\fill[fill=bleu!40](A)--(B)to[bend left=15](C)--cycle;
+			 		\end{scope}
+			 		\node[right] at (0,0){Un \enquote{presque triangle} parmi des triangles};
+			 		\fill[bleu!40](10,2)ellipse(1.5cm and 0.5cm);
+			 		\node[right] at (8,0){Un ovale parmi des disques};
+			 	\end{tikzpicture}
+			 \end{center}
+			 \textbf{Exercice de reconnaissance tactile avec les formes des situations découpées placées dans une boite ou sac opaque.}
+			 \begin{itemize}
+			 	\item L'élève doit décrire la forme qu'il a prise en la touchant uniquement.
+			 	\item L'enseignant montre une forme et l'élève doit la retrouver sans regarder.
+			 \end{itemize}
+		\end{arabe}
+	\end{correction}
+	\newpage
+	\begin{exercice}[Extrait de Maths à Grands pas GS, page 142]
+		\setcounter{exopart}{0}
+		\begin{cadre}{16cm}
+			\begin{center}
+				\begin{Large}
+					\textbf{La même forme}\\
+				\end{Large}
+			\end{center}
+			\vspace*{5mm}
+			\begin{tblr}{colspec={Q[r,50mm]Q[l,100mm]},column{1}={font=\bf}}
+				Niveau de classe 			& GS\\
+				Période			 			& À partir de la période 4.\\
+				Organisation				& En atelier de 8 à 12 élèves.\\
+				Matériel pour chaque élève	& 1 jeu de cartes à formes (CD)\\
+				Matériel pour l'enseignant	&
+				{\vspace*{-7mm}\begin{itemize}[leftmargin=*,font=\color{orange}]
+					\item Le même jeu de cartes.
+					\item 1 carré et 1 triangle réalisés en fil de fer, brochettes, baguettes fines ou autre matériel évoquant des lignes.
+					\item 1 jeu d'étiquettes-phrases (CD).
+				\end{itemize}}\\
+			\end{tblr}
+			\partie{Présentation de l'activité aux élèves}
+			\vspace*{-2mm}\begin{questions}
+				\begin{minipage}[t]{65mm}
+					\item Nous avons chacun 12 cartes avec des dessins géométriques. Sur chaque carte, il y a un carré et un triangle.\\
+					\includegraphics[scale=0.7]{TD6exo3.png}
+				\end{minipage}
+				\hspace*{10mm}\begin{minipage}[t]{65mm}
+					\item Nous avons tous les mêmes dessins.\\
+					
+					Vérifiez que vous avez bien celui-ci \tikz[baseline=-0.5ex]{\node[circle,fill=orange,inner sep=2pt]{\textcolor{white}{\textbf{a}}};} et celui-là \tikz[baseline=-0.5ex]{\node[circle,fill=orange,inner sep=1pt]{\textcolor{white}{\textbf{b}}};}.\\
+					\begin{center}
+						\begin{tikzpicture}
+							\fill[postit](0,0)rectangle(3,3);
+							\node[circle,fill=orange,inner sep=2pt] at (0.5,2.5){\textcolor{white}{\textbf{a}}};
+							\draw[ultra thick](1,0.5)rectangle(2.5,2);
+							\draw[ultra thick](1.25,2)--(1.75,2)--(2.25,2.5)--cycle;
+							\begin{scope}[xshift=3.5cm]
+								\fill[postit](0,0)rectangle(3,3);
+								\node[circle,fill=orange,inner sep=1pt] at (0.5,2.5){\textcolor{white}{\textbf{b}}};
+								\draw[ultra thick](1,0.5)rectangle(2.5,2);
+								\draw[ultra thick](1.25,0.5)--(1.75,0.5)--(2.25,1)--cycle;
+							\end{scope}
+						\end{tikzpicture}
+					\end{center}
+					\vspace*{10mm}
+				\end{minipage}\\
+				\vspace*{2mm}\begin{minipage}[t]{65mm}
+					\item Je choisis une de mes cartes, je la retourne pour ne pas vous la montrer.\\
+					
+					Votre travail est de trouver la même carte que moi.\\
+					
+					Je vais vous aider en vous donnant des indications.\\
+					
+					Sur la carte que j'ai choisie, le triangle est à l'extérieur du carré, il est en dehors du carré, peut-être comme ça \tikz[baseline=-0.5ex]{\node[circle,fill=orange,inner sep=2pt]{\textcolor{white}{\textbf{a}}};}, ou comme ça \tikz[baseline=-0.5ex]{\node[circle,fill=orange,inner sep=1pt]{\textcolor{white}{\textbf{b}}};} ou encore comme ça \tikz[baseline=-0.5ex]{\node[circle,fill=orange,inner sep=2pt]{\textcolor{white}{\textbf{c}}};}.
+				\end{minipage}
+				\hspace*{10mm}\begin{minipage}[t]{65mm}
+					\vspace*{1mm}\begin{center}
+						\begin{tikzpicture}
+							\draw[orange](0,3.5)rectangle(5,6);
+							\draw[orange](0,0)rectangle(2.5,3.5);
+							\draw[orange](2.5,0)rectangle(5,3.5);
+							\begin{scope}[yshift=3.25cm]
+								\node[circle,fill=orange,inner sep=2pt] at (0.5,2.25){\textcolor{white}{\textbf{a}}};
+								% Rectangle
+								\coordinate(A) at (1,0.5);
+								\coordinate(B) at (3,0.5);
+								\coordinate(C) at (3,2.5);
+								\coordinate(D) at (1,2.5);
+								\draw[ultra thick](A)--(B)--(C)--(D)--cycle;
+								\foreach\s in {A,B,C,D}{\node[point] at (\s){};}
+								% Triangle
+								\coordinate(A) at (3.25,1.5);
+								\coordinate(B) at (4,1);
+								\coordinate(C) at (4.5,2);
+								\draw[ultra thick](A)--(B)--(C)--cycle;
+								\foreach\s in {A,B,C}{\node[point] at (\s){};}
+							\end{scope}
+							\begin{scope}[xshift=2.5cm,yshift=-0.25cm]
+								\node[circle,fill=orange,inner sep=2pt] at (0.5,3){\textcolor{white}{\textbf{c}}};
+								% Rectangle
+								\coordinate(A) at (0.25,0.5);
+								\coordinate(B) at (2.25,0.5);
+								\coordinate(C) at (2.25,2.5);
+								\coordinate(D) at (0.25,2.5);
+								\draw[ultra thick](A)--(B)--(C)--(D)--cycle;
+								\foreach\s in {A,B,C,D}{\node[point] at (\s){};}
+								% Triangle
+								\coordinate(A) at (0.75,2.55);
+								\coordinate(B) at (1,3.5);
+								\coordinate(C) at (1.75,2.55);
+								\draw[ultra thick](A)--(B)--(C)--cycle;
+								\foreach\s in {A,B,C}{\node[point] at (\s){};}
+							\end{scope}
+							\begin{scope}[yshift=-0.25cm]
+								\node[circle,fill=orange,inner sep=1pt] at (0.5,3){\textcolor{white}{\textbf{b}}};
+								% Rectangle
+								\coordinate(A) at (0.25,0.5);
+								\coordinate(B) at (2.25,0.5);
+								\coordinate(C) at (2.25,2.5);
+								\coordinate(D) at (0.25,2.5);
+								\draw[ultra thick](A)--(B)--(C)--(D)--cycle;
+								\foreach\s in {A,B,C,D}{\node[point] at (\s){};}
+								% Triangle
+								\coordinate(A) at (1,3.5);
+								\coordinate(B) at (1.25,2.55);
+								\coordinate(C) at (2,3.5);
+								\draw[ultra thick](A)--(B)--(C)--cycle;
+								\foreach\s in {A,B,C}{\node[point] at (\s){};}
+							\end{scope}
+						\end{tikzpicture}
+					\end{center}
+				\end{minipage}\\
+				\begin{minipage}[t]{60mm}
+					\item Sur cette étiquette, il est écrit \enquote{Le triangle est à l'extérieur du carré}.\\
+					
+					Je la place ici pour ne pas oublier les indications que j'ai données.
+				\end{minipage}
+				\hspace*{5mm}\begin{minipage}[t]{80mm}
+					\begin{center}
+						\begin{tikzpicture}
+							\fill[postit,rotate=20](0,0)rectangle(2,2);
+							\draw(2,1)rectangle(7.5,2)node[midway]{\small Le triangle est à l'extérieur du carré};
+						\end{tikzpicture}
+					\end{center}
+				\end{minipage}\\
+				\begin{minipage}[t]{60mm}
+					\item Je pense que vous avez plusieurs cartes où le triangle est à l'extérieur du carré.\\
+					Vous les voyez ?\\
+					Je vais vous donner une autre indication pour trouver le bon dessin: sur le dessin que j'ai choisi, le triangle et le carré ne se touchent pas. Je sors l'étiquette-phrase sur laquelle c'est écrit.
+				\end{minipage}
+				\hspace*{5mm}\begin{minipage}[t]{80mm}
+					\begin{center}
+						\begin{tikzpicture}
+							\fill[postit,rotate=20](0,0)rectangle(2,2);
+							\draw(1.75,2.25)rectangle(7.75,3.25)node[midway]{\small Le triangle et le carré ne se touchent pas};
+							\draw(2,1)rectangle(7.5,2)node[midway]{\small Le triangle est à l'extérieur du carré};
+						\end{tikzpicture}
+					\end{center}
+				\end{minipage}
+			\end{questions}
+		\end{cadre}
+		\newpage
+		\begin{cadre}{16cm}
+			\begin{minipage}[t]{70mm}
+				\begin{questions}[start=6]
+					\item Si vous voyez une carte où le triangle est en dehors du carré et ne touche pas le carré, retournez-la pendant que les autres continuent à chercher.\\
+					
+					Ludovic n'a pas la même carte que moi, peut-être a-t-il raison quand même.\\
+					\item Reprenons les étiquettes-phrases.\\
+					
+					Sur cette étiquette, il est écrit : \enquote{Le triangle et le carré ne se touchent pas.}\\
+					Sur ta carte, Ludovic, le triangle et le carré se touchent ou pas ?\\
+					
+					Je sais pas.\\
+					
+					Les autres, qu'en pensez-vous ?
+				\end{questions}
+			\end{minipage}
+			\hspace*{10mm}\begin{minipage}[t]{65mm}
+				\begin{center}
+					\begin{tikzpicture}
+						\fill[postit](0,0)rectangle(3,3);
+						\draw[ultra thick](0.75,0.5)rectangle(2.25,2);
+						\draw[ultra thick](1,2.25)--(1.4,2.65)--(1.7,2.6)--cycle;
+						\begin{scope}[xshift=4cm]
+							\fill[vert](0,0)rectangle(3,3);
+							\draw[ultra thick](0.75,0.5)rectangle(2.25,2);
+							\draw[ultra thick](0.35,1.75)--(1.15,2.25)--(0.85,2.3)--cycle;
+						\end{scope}
+					\end{tikzpicture}
+				\end{center}
+				\begin{center}
+					\begin{tikzpicture}
+						\fill[postit](0,0)rectangle(3,3);
+						\draw[ultra thick](0.75,0.5)rectangle(2.25,2);
+						\draw[ultra thick](1,2.25)--(1.4,2.65)--(1.7,2.6)--cycle;
+						\begin{scope}[xshift=4cm]
+							\fill[vert](0,0)rectangle(3,3);
+							\draw[ultra thick](0.75,0.5)rectangle(2.25,2);
+							\draw[ultra thick](0.35,1.75)--(1.15,2.25)--(0.85,2.3)--cycle;
+						\end{scope}
+						\draw(0,-1.25)rectangle(7,-0.25)node[midway]{\small Le triangle et le carré se touchent ou pas};
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}\\
+			\partie{Précisions sur le déroulement}
+			\vspace*{-5mm}\begin{itemize}[font=\color{orange}]
+				\item La carte qui a été décrite est remise dans le jeu pour la recherche suivante.
+				\item Même quand la situation est devenue familière il reste important de laisser aux élèves un temps suffisant de réflexion après chaque nouvelle indication.
+				\item À chaque fois que l'enseignant utilise une nouvelle formulation, il l'illustre à l'aide du triangle et du carré fabriqués comme indiqué dans la présentation de l'activité :
+				\begin{itemize}[font=\color{orange}]
+					\item\enquote{Un sommet du triangle et un commet du carré se touchent, comme ça ou comme ça.}
+					\begin{center}
+						 \begin{tikzpicture}
+						 	% Rectangle
+							\coordinate(A) at (1,0.5);
+							\coordinate(B) at (3,0.5);
+							\coordinate(C) at (3,2.5);
+							\coordinate(D) at (1,2.5);
+							\draw[ultra thick](A)--(B)--(C)--(D)--cycle;
+							\foreach\s in {A,B,C,D}{\node[point] at (\s){};}
+							% Triangle
+							\coordinate(A) at (1.75,1.75);
+							\coordinate(B) at (2.5,1.5);
+							\coordinate(C) at (3,2.5);
+							\draw[ultra thick](A)--(B)--(C)--cycle;
+							\foreach\s in {A,B,C}{\node[point] at (\s){};}
+						 	\begin{scope}[xshift=4cm]
+								% Rectangle
+								\coordinate(A) at (1,0.5);
+								\coordinate(B) at (3,0.5);
+								\coordinate(C) at (3,2.5);
+								\coordinate(D) at (1,2.5);
+								\draw[ultra thick](A)--(B)--(C)--(D)--cycle;
+								\foreach\s in {A,B,C,D}{\node[point] at (\s){};}
+								% Triangle
+								\coordinate(A) at (0,0.35);
+								\coordinate(B) at (1,0.5);
+								\coordinate(C) at (1.75,0);
+								\draw[ultra thick](A)--(B)--(C)--cycle;
+								\foreach\s in {A,B,C}{\node[point] at (\s){};}
+							\end{scope}
+							\begin{scope}[xshift=8cm]
+								% Rectangle
+								\coordinate(A) at (1,0.5);
+								\coordinate(B) at (3,0.5);
+								\coordinate(C) at (3,2.5);
+								\coordinate(D) at (1,2.5);
+								\draw[ultra thick](A)--(B)--(C)--(D)--cycle;
+								\foreach\s in {A,B,C,D}{\node[point] at (\s){};}
+								% Triangle
+								\coordinate(A) at (3,0.5);
+								\coordinate(B) at (4,1.75);
+								\coordinate(C) at (3,1.5);
+								\draw[ultra thick](A)--(B)--(C)--cycle;
+								\foreach\s in {A,B,C}{\node[point] at (\s){};}
+							\end{scope}
+						 \end{tikzpicture}
+					\end{center}
+					\item\enquote{Un côté du carré coupe deux côtés du triangle.}
+					\begin{center}
+						 \begin{tikzpicture}
+						 	% Rectangle
+							\coordinate(A) at (1,0.5);
+							\coordinate(B) at (3,0.5);
+							\coordinate(C) at (3,2.5);
+							\coordinate(D) at (1,2.5);
+							\draw[ultra thick](A)--(B)--(C)--(D)--cycle;
+							\foreach\s in {A,B,C,D}{\node[point] at (\s){};}
+							% Triangle
+							\coordinate(A) at (2.5,1.75);
+							\coordinate(B) at (3.5,1.5);
+							\coordinate(C) at (3.75,1);
+							\draw[ultra thick](A)--(B)--(C)--cycle;
+							\foreach\s in {A,B,C}{\node[point] at (\s){};}
+						 	\begin{scope}[xshift=4cm]
+								% Rectangle
+								\coordinate(A) at (1,0.5);
+								\coordinate(B) at (3,0.5);
+								\coordinate(C) at (3,2.5);
+								\coordinate(D) at (1,2.5);
+								\draw[ultra thick](A)--(B)--(C)--(D)--cycle;
+								\foreach\s in {A,B,C,D}{\node[point] at (\s){};}
+								% Triangle
+								\coordinate(A) at (2,2.25);
+								\coordinate(B) at (1.25,2.75);
+								\coordinate(C) at (2.75,2.75);
+								\draw[ultra thick](A)--(B)--(C)--cycle;
+								\foreach\s in {A,B,C}{\node[point] at (\s){};}
+							\end{scope}
+						 \end{tikzpicture}
+					\end{center}
+				\end{itemize}
+				\item Dans cette situation, il n'y a pas au sens strict de validation. On vérifie seulement que l'enseignant et les élèves sont d'accord. Il peut arriver que, par erreur, l'enseignant donne une description incomplète pour laquelle deux figures conviennent. Un élève peut alors avoir une figure différente de celle du maitre sans avoir commis d'erreur. C'est pourquoi il est important de garder une trace écrite des critères énoncés afin de vérifier collectivement si les figures proposées respectent ou non ces critères.
+			\end{itemize}
+			\partie{Exemples de formulation des savoirs par l'enseignant}
+			\vspace*{-5mm}\begin{itemize}[font=\color{orange}]
+				\item Le triangle est à l'intérieur du carré.
+				\item Un sommet du triangle est à l'intérieur du carré.
+				\item Un côté du carré coupe deux côtés du triangle.
+				\item Un sommet du carré est sur un côté du triangle.
+				\item Un sommet du triangle est sur un côté du carré, juste au milieu du côté.
+				\item Un sommet du triangle est sur un côté du carré, mais pas au milieu.
+				\item Un sommet du triangle et un sommet du carré se touchent.
+				\item Pour trouver facilement la bonne carte après chaque indication, on peut mettre de côté toutes les cartes qui conviennent.
+			\end{itemize}
+		\end{cadre}
+		\begin{arabe}
+			\item De quel type de problème géométrique relève cette situation ?
+			\item Choix des figures : Analyser les positions relatives du carré et du triangle dans les différentes figures. Pourquoi cet ensemble de positions est-il pertinent ?
+			\item Lister les pré-requis ?
+			\item Matériel :
+			\begin{lettre}
+				\item Pourquoi le carré et le triangle utilisés par l'enseignant sont-ils fabriqués avec des baguettes ?
+				\item Quel est le rôle des étiquettes-phrases apportées par l'enseignant ?
+				\item À l'étape 1 : analyser la disposition des étiquettes sur la table.
+			\end{lettre}
+			\item Validation : comment se déroule la validation ?
+			\item Variante : l'élève qui décrit une carte pour que ses camarades retrouvent la forme :
+			\begin{lettre}
+				\item Quel est le type de problème pour cet élève ?
+				\item À quelles formulations incorrectes peut-on s'attendre ?
+			\end{lettre}
+			\item Envisager un autre prolongement qui utilise les étiquettes-phrases.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Il s'agit d'un problème de reconnaissance de figure à partir d'une description.
+			\item Les positions relatives du carré et du triangle sont suffisamment nombreuses pour avoir des formulations variées (cf. exemples de formulations).\\
+			Les positions relatives du carré et du triangle sont suffisamment nombreuses pour qu'il soit souvent nécessaire de donner plusieurs indications pour retrouver la figure. Autrement dit, à une indication peut correspondre plusieurs figures.\\
+			Par exemple,
+			\begin{itemize}
+				\item Le triangle est à l'intérieur du carré : 2 figures
+				\item Le côté du carré coupe deux côtés du triangle : 2 figures
+				\item Etc.
+			\end{itemize}
+			\item
+			\begin{itemize}
+				\item Savoir reconnaître un carré, un triangle.
+				\item Connaitre le vocabulaire : sommet, côté.
+				\item Notion de position relative de deux objets : intérieur, extérieur, milieu
+			\end{itemize}
+			\item
+			\begin{lettre}
+				\item C'est en lien avec la déconstruction dimensionnelle. On favorise ainsi une vision sur l'aspect \enquote{ligne} plus que l'aspect \enquote{surface}.\\
+				Voici les compléments donnés l'ouvrage (page 144) :
+				\begin{center}
+					\begin{cadre}{14cm}
+						Il est important que le triangle et le carré utilisés par l'enseignant pour illustrer les étiquettes-phrases soient fabriqués avec un matériau évoquant des lignes et non des surfaces.\\
+						En effet,les mots \enquote{carré} et \enquote{triangle} peuvent désigner des lignes fermées ou les surfaces limitées par ces lignes. Nous avons choisi dans cette situation de privilégier l'aspect \enquote{ligne}.\\
+						Nous disons, par exemple, à propos de cette figure que le triangle est à l'intérieur du carré :
+						\begin{center}
+							\begin{tikzpicture}
+								% Rectangle
+								\coordinate(A) at (0.25,0.5);
+								\coordinate(B) at (2.25,0.5);
+								\coordinate(C) at (2.25,2.5);
+								\coordinate(D) at (0.25,2.5);
+								\draw[ultra thick](A)--(B)--(C)--(D)--cycle;
+								\foreach\s in {A,B,C,D}{\node[point] at (\s){};}
+								% Triangle
+								\coordinate(A) at (0.5,1);
+								\coordinate(B) at (1.25,0.75);
+								\coordinate(C) at (2,2);
+								\draw[ultra thick](A)--(B)--(C)--cycle;
+								\foreach\s in {A,B,C}{\node[point] at (\s){};}
+								\begin{scope}[xshift=3.5cm]
+									\fill[postit](0,0)rectangle(3,3);
+									\draw[ultra thick](0.75,0.75)rectangle(2.25,2.25);
+									\draw[ultra thick](0.75,1.25)--(1.25,1.1)--(1.85,1.85)--cycle;
+								\end{scope}
+							\end{tikzpicture}
+						\end{center}
+						Pour décrire la même disposition d'un triangle et d'un carré réalisés dans un matériau plein, on dirait plutôt que le triangle est posé sur le carré.
+						\begin{center}
+							\begin{tikzpicture}
+								 \fill[rouge](0,0)rectangle(2,2);
+								 \fill[postit](0,0.5)--(1,0.25)--(1.5,1.5)--cycle;
+							\end{tikzpicture}
+						\end{center}
+						Par ailleurs, l'aspect change sensiblement selon la surface qui est placée dessous et celle qui est placée dessus.
+						\begin{center}
+							\begin{tikzpicture}
+								\fill[rouge](0,0)rectangle(2,2);
+								\fill[postit](0.25,-0.5)--(1.25,-0.75)--(1.75,0.5)--cycle;
+								\begin{scope}[xshift=3cm]
+									\fill[postit](0.25,-0.5)--(1.25,-0.75)--(1.75,0.5)--cycle;
+									\fill[rouge](0,0)rectangle(2,2);
+								\end{scope}
+							\end{tikzpicture}
+						\end{center}								 
+					\end{cadre}
+				\end{center}
+				\item Même si les élèves ne savent pas lire, le fait de donner une étiquette phrase par indication permet de garder la mémoire des indications données mais aussi de renforcer le fait que plusieurs indications sont parfois nécessaires.\\
+				Cela permet également d'organiser la validation et la formulation des savoirs. De plus cela permet d'éviter des indications non attendues lorsque c'est l'élève qui décrit dans la variante.
+				\item Les étiquettes sont toutes carrées et les figures sont dessinées en positions prototypiques sur les feuilles (côtés parallèles aux bords de la feuille). Mais comme les étiquettes sont disposées aléatoirement sur la table (non alignées ou disposition en tableau), cela permet d'éviter les positions prototypiques sur la table.
+			\end{lettre}
+			\item C'est à nouveau une situation auto-validante : l'élève compare sa figure avec celle de l'enseignant.\\
+			Mais la rencontre des savoirs se fait par les formulations apportées par l'enseignant (cf. précisions sur le déroulement). Notons que ces formulations (se touchent, intérieur, extérieur, etc.) sont appropriées pour une géométrie perceptive.\\
+			Les étiquettes-phrases permettent de revenir sur le raisonnement attendu.
+			\item 
+			\begin{lettre}
+				\item Pour cet élève, le type de problème géométrique rencontré est décrire une figure.
+				\item On peut s'attendre à des formulations qui s'attachent à la position de la figure par rapport à la feuille : le triangle est au-dessus, en-dessous, à droite, à gauche du carré.\\
+				Mais ces formulations peuvent facilement être découragée par le fait de laisser l'enseignant apporter des indications.\\
+				La disposition aléatoire des étiquettes pour les autres élèves ne permettra pas de trouver la bonne figure (pour tous). Si chaque élève n'a pas un jeu d'étiquettes, mettre les élèves en cercle autour des étiquettes-figures.
+			\end{lettre}
+			\item Prendre au hasard deux étiquettes-phrases et chercher collectivement s'il existe des figures répondant à ces deux critères. On découvrira ainsi que certains critères sont incompatibles.\\
+			Prendre au hasard deux étiquettes-phrases et dessiner à main levée une figure qui respecte ces deux critères.
+		\end{arabe}
+	\end{correction}
+	\newpage
+	\begin{exercice}[Extrait de Vers les maths de PS, page 70]
+		\begin{cadre}{16cm}
+			\begin{center}
+				\begin{Large}
+					\textbf{Les boîtes à formes}\\
+					\medskip
+				\end{Large}
+			\end{center}
+			\textbf{Déroulement}
+			\begin{enumerate}[label=\bf Étape~\arabic*~:~,leftmargin=25mm]
+				\item\textbf{Jouer avec les boites passe-formes}
+				\begin{itemize}
+					\item Chaque élève reçoit une boîte passe-formes différente avec un panier contenant les formes correspondantes. L'enseignant donne un exemple si les élèves ne connaissent pas ce jeu.
+					\item Chercher par quel trou passe une pièce du jeu. Chercher quelle pièce passe par un trou de la boîte passe-formes.
+				\end{itemize}
+				L'enseignant observe les procédures des élèves et les pièces facilement associées aux orifices de la boîte. Il repère si les élèves trouvent la solution par tâtonnement ou par anticipation.\\
+				\includegraphics[scale=0.725]{TD6exo4a.png}
+				\item\textbf{Réaliser des empreintes de solides}
+				\begin{itemize}
+					\item Prendre les empreintes des faces des solides dans de la pâte à modeler.
+					\item Retrouver les pièces qui ont permis de réaliser des empreintes dans la pâte à modeler.
+				\end{itemize}
+				\includegraphics[scale=0.625]{TD6exo4b.png}
+				\item\textbf{Anticiper par quel trou passe une pièce de la boîte passe-formes}
+				\begin{itemize}
+					\item Jouer avec les boîtes passe-formes. Observer les faces de la pièce et chercher le trou qui correspond. Faire tourner la pièce pour trouver la bonne orientation.
+				\end{itemize}
+				Le groupe est ensuite rassemblé autour d'une seule boîte passe-formes.
+				\begin{itemize}
+					\item Chercher le trou qui permet de faire passer la pièce montrée par l'enseignant. Observer les faces de la pièce. Réaliser si besoin l'empreinte des faces de cette pièce dans différentes orientations.
+					\item Chercher la pièce qui peut passer dans le trou montré par l'enseignant.
+				\end{itemize}
+			\end{enumerate}
+		\end{cadre}
+		\begin{arabe}
+			\item Quel est l'enjeu de ces activités autour des boîtes à formes ? Les situer par rapport aux programmes.
+			\item Quelle condition doit-y avoir sur le choix de boîtes à formes pour que l'activité soit pertinente ?
+			\item Quelles sont les procédures des élèves pour associer une forme à son trou ?
+			\item Quelles difficultés peuvent rencontrer les élèves ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item L'enjeu est d'amener les élèves à appréhender les formes à partir des propriétés des solides, notamment les faces des polyèdres.\\
+			L'appréhension des formes planes est plus abstraite que celle des solides. Cela participe à la déconstruction dimensionnelle.
+			\item Il est nécessaire que chaque solide rentre dans son trou uniquement. Si un solide rentre dans le trou d'un autre, l'identification de ses propriétés n'est alors plus nécessaire.
+			\item
+			\begin{itemize}
+				\item Tâtonnement : l'élève essaie de faire rentrer un solide est essayant tous les trous et en le tournant dans tous les sens
+				\item Reconnaissance d'une des faces du polyèdre et de la forme du trou associée. Faire pivoter la pièce pour trouver la bonne orientation. Cette reconnaissance peut être un support pour amener les élèves à formuler des propriétés des solides.
+			\end{itemize}
+			\item L'élève peut ne pas faire pivoter le solide et ainsi ne pas l'orienter correctement pour qu'il rentre dans le trou. Cela peut conduire à un échec.
+		\end{arabe}
+	\end{correction}
+\end{document}

@@ -1,0 +1,82 @@
+\documentclass[a4paper,10pt]{article}
+	
+	\input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+	\input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\usepackage{PixelArtTikz}
+
+% * Chargement de la grille
+\begin{filecontents*}[overwrite]{grille.csv}
+	K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K
+	K,K,K,K,K,K,K,K,K,A,A,A,K,K,K,K,K,K,K,K,K
+	K,K,K,K,K,K,K,A,B,B,B,B,B,A,K,K,K,K,K,K,K
+	K,K,K,K,K,K,A,B,B,B,C,A,C,C,A,K,K,K,K,K,K
+	K,K,K,K,K,A,B,B,B,C,C,C,A,C,C,A,K,K,K,K,K
+	K,K,K,K,A,B,B,B,B,C,C,C,A,C,C,C,A,K,K,K,K
+	K,K,K,A,B,B,B,B,C,C,C,C,C,B,A,K,K,A,K,K,K
+	K,K,K,A,B,B,B,B,C,C,C,C,C,A,K,K,K,K,A,K,K
+	K,K,A,B,B,B,B,C,C,C,C,C,C,C,A,K,K,A,K,K,K
+	K,A,K,K,K,K,K,K,K,K,K,K,K,K,K,A,K,A,K,K,K
+	K,A,K,K,K,K,K,K,K,K,K,K,K,K,K,K,A,K,K,K,K
+	K,K,A,A,A,A,A,A,A,A,A,A,A,A,A,A,K,K,K,K,K
+	K,K,D,K,E,E,A,E,E,E,A,E,E,K,D,K,K,K,K,K,K
+	K,K,D,K,E,E,A,E,E,E,A,E,E,K,D,K,K,K,K,K,K
+	K,K,D,K,E,E,E,K,K,K,E,E,E,K,D,K,K,K,K,K,K
+	K,K,D,K,E,E,K,A,A,A,K,E,E,K,D,A,A,A,K,K,K
+	K,K,D,K,K,K,K,E,E,E,K,K,K,K,D,F,F,F,F,A,K
+	K,K,K,D,K,K,K,K,K,K,K,K,K,D,F,F,F,F,F,F,K
+	K,K,A,B,C,K,K,K,K,K,K,K,D,F,F,F,F,F,F,F,K
+	K,K,A,B,B,C,K,K,K,K,K,K,D,F,F,A,F,F,F,F,K
+	K,K,B,B,B,C,C,K,K,K,K,C,F,F,A,C,A,F,F,F,K
+	K,A,G,A,B,B,C,C,C,C,C,C,F,G,G,G,A,F,A,A,K
+	K,A,G,A,B,B,B,H,H,H,C,C,A,G,G,I,A,A,K,K,K
+	K,A,G,A,J,J,J,H,K,H,K,K,A,G,G,I,A,K,K,K,K
+	K,K,A,A,J,J,J,H,K,H,K,K,F,A,A,K,K,K,K,K,K
+	K,K,K,A,B,B,B,B,A,B,B,B,B,A,K,K,K,K,K,K,K
+	K,K,K,A,B,B,C,A,K,A,C,C,C,A,K,K,K,K,K,K,K
+	K,K,K,A,F,F,F,A,K,A,F,F,F,A,K,K,K,K,K,K,K
+	K,K,K,K,A,A,A,K,K,K,A,A,A,K,K,K,K,K,K,K,K
+	K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K,K
+\end{filecontents*}
+
+\begin{document}
+	\Titre[]{Pixel art de Noël}
+	Donne le résultat de ces opérations :
+	\begin{center}
+		\begin{tblr}{colspec={*{3}{Q[60mm,l,m]}},rows={m,8mm}}
+			$A=62\times 45=\reponse{20mm}$ & $E=$ & $I=$\\
+			$B=$ & $F=$ & $J=$\\
+			$C=$ & $G=$ & $K=$\\
+			$D=$ & $H=$\\
+		\end{tblr}
+	\end{center}
+	Associe, à chaque couleur, la bonne lettre puis colorie la grille :
+	\begin{center}
+		\begin{tblr}{colspec={*{4}{Q[40mm,l,m]}},rows={m,8mm}}
+			Blanc :  $\rightarrow$ & Bleu :  $\rightarrow$ & Brun :  $\rightarrow$ & Gris :  $\rightarrow$\\
+			Jaune :  $\rightarrow$ & Noir : \np{2790} $\rightarrow$ & Rose :  $\rightarrow$ & Rouge :  $\rightarrow$\\
+			Vert :  $\rightarrow$ & Vert foncé :  $\rightarrow$ & Violet :  $\rightarrow$\\
+		\end{tblr}
+	\end{center}
+	\begin{center}
+		\hspace*{-5mm}\PixelArtTikz[Codes=ABCDEFGHIJK,style=\large,Unite=0.5]{grille.csv}
+	\end{center}
+	\newpage
+	\begin{Large}
+		\textbf{Correction :}
+	\end{Large}
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={*{11}{Q[10mm,c,m]}}}
+			\SetCell[c=10]{c}Notice & & &\\
+			A & B & C & D & E & F & G & H & I & J & K\\
+			Noir & Violet & Rouge & Gris & Rose & Brun & Vert & Jaune & Vert foncé & Bleu & Blanc\\
+		\end{tblr}
+	\end{center}
+	\begin{center}
+		\hspace*{-5mm}\PixelArtTikz[
+			Codes=ABCDEFGHIJK,
+			Couleurs={black,magenta,rouge,gris,pink,marron,green,yellow,vert,bleu,white},Correction,Unite=0.5
+		]{grille.csv}
+	\end{center}
+\end{document}

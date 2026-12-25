@@ -1,0 +1,141 @@
+% -----------------------------------------------------
+% Packages spécifiques
+% -----------------------------------------------------
+
+\usepackage{tikz}
+  \usetikzlibrary{babel,arrows, arrows.meta,calc,fit,patterns,plotmarks,shapes.geometric,shapes.misc,shapes.symbols,shapes.arrows,shapes.callouts, shapes.multipart, shapes.gates.logic.US,shapes.gates.logic.IEC, er, automata,backgrounds,chains,topaths,trees,petri,mindmap,matrix, calendar, folding,fadings,through,positioning,scopes,decorations.fractals,decorations.shapes,decorations.text,decorations.pathmorphing,decorations.pathreplacing,decorations.footprints,decorations.markings,shadows}
+\usepackage{eso-pic}
+\usepackage{multicol}
+  \setlength{\columnsep}{0pt}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{tablvar}
+\usepackage{pst-tree}
+\newcommand{\e}{\mathrm{e}}
+
+
+% -----------------------------------------------------
+% Mise en page spécifique Coopmaths
+% -----------------------------------------------------
+
+\setlength{\parindent}{0mm}
+\renewcommand{\arraystretch}{1.5}
+\renewcommand{\labelenumi}{\textbf{\theenumi{}.}}
+\renewcommand{\labelenumii}{\textbf{\theenumii{}.}}
+\setlength{\fboxsep}{3mm}
+\setlength{\headheight}{14.5pt}
+
+% -----------------------------------------------------
+% Exercices Coopmaths (EXO)
+% -----------------------------------------------------
+
+\newcounter{ExoCoop}
+\NewDocumentEnvironment{EXO}{m m}{%
+  \begin{tcolorbox}[%
+      enhanced,
+      breakable,
+      colback=white,
+      colframe=white,
+      coltitle=black,
+      title=\IfNoValueTF{#1}{}{\textmd{#1}},%
+      overlay unbroken and first={%
+        \IfNoValueTF{#2}{}{%
+          \node[fill=white,anchor=east,xshift=10pt,text=black] at (frame.north east){\scriptsize #2};
+        }
+        \node[anchor=west,xshift=-20pt,yshift=-15pt] 
+        at (frame.north west) {\stepcounter{ExoCoop}\numb{\arabic{ExoCoop}}};
+      }
+    ]
+}{%
+  \end{tcolorbox}
+}
+
+% --- Logo de l'exercice ---
+\spaceskip=2\fontdimen2\font plus 3\fontdimen3\font minus3\fontdimen4\font\relax
+\newcommand\numb[1]{
+  \begin{tikzpicture}[overlay,scale=.8]%,yshift=-.3cm
+    \draw[fill=orange,draw=orange](-.4,-0.1)rectangle($(-0.4,.8)+(2em,0)$);
+    \draw (-.4,.8) node[white,anchor=north west,inner sep=0.5pt]{\bfseries EX}; 
+    \draw[line width=.05cm,orange,fill=white] (0,0)--(.5,.5)--(1,0)--(.5,-.5)--cycle;
+    \node[anchor=center,orange,font=\large\bfseries] at (0.5,0) {#1};
+  \end{tikzpicture}
+}
+
+% -----------------------------------------------------
+% Correction Coopmaths (Correction)
+% -----------------------------------------------------
+
+\newcommand{\CadreCorrection}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[
+      vert,
+      line width=4pt,
+      dashed,
+      dash pattern=on 10pt off 10pt
+    ]
+    ($(current page.north west)+(5mm,-1.25cm)$)
+    rectangle
+    ($(current page.south east)+(-5mm,12mm)$);
+  \end{tikzpicture}%
+}
+
+\newenvironment{Correction}
+{%
+  \setcounter{ExoCoop}{0}
+  \AddToShipoutPictureFG{\CadreCorrection}
+}
+{%
+  \ClearShipoutPictureFG
+}
+
+% -----------------------------------------------------
+% QCM Coopmaths (qcmprop)
+% -----------------------------------------------------
+
+\usepackage{tasks}
+\usepackage{expkv-def}
+
+% --- Moteur logique pour détecter les bonnes réponses ---
+\ExplSyntaxOn
+  \clist_new:N \l_qcm_corrige_clist
+  \newcommand{\SetQcmCorrige}[1]{\clist_set:Nn \l_qcm_corrige_clist {#1}}
+  \newcommand{\IfCorrectTask}[2]{\exp_args:NNx \clist_if_in:NnTF \l_qcm_corrige_clist {\arabic{task}}{#1}{#2}}
+\ExplSyntaxOff
+
+% --- Définition des clés avec expkv-def ---
+\ekvdefinekeys{qcmkeys}{
+  store   cols    = \qcmcols,
+  initial cols    = 4,
+  noval   case    = \qcmiscasetrue,
+  code    correct = \SetQcmCorrige{#1}
+}
+\newif\ifqcmiscase
+\NewDocumentEnvironment{qcmprop}{ O{} +b }{%
+  \qcmiscasefalse
+  \SetQcmCorrige{}
+  \ekvset{qcmkeys}{#1}%
+  \ifqcmiscase
+    \begin{tasks}[
+      label = \IfCorrectTask{\faCheckSquare[regular]}{\faSquare[regular]},
+      label-width = 1.8em,
+      label-offset = 0.5em
+    ](\qcmcols)
+      #2
+    \end{tasks}
+  \else
+    \begin{tasks}[
+      label = \begingroup\setlength{\fboxsep}{2pt}%
+              \IfCorrectTask{%
+                \fcolorbox{black}{white}{\makebox[0.8em]{\textbf{\Alph*}}}%
+              }{%
+                \colorbox{black}{\makebox[0.8em]{\textcolor{white}{\textbf{\Alph*}}}}%
+              }%
+              \endgroup,
+      label-format = \color{black},
+      label-width = 1.2em,
+      label-offset = 0.5em
+    ](\qcmcols)
+      #2
+    \end{tasks}
+  \fi
+}{}

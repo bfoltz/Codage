@@ -1,0 +1,582 @@
+\documentclass[10pt]{beamer}
+
+	\input{D:/Codage/LaTeX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/beamer/beamer-base.tex}
+	\input{D:/Codage/LaTeX/commun/beamer/beamer-special.tex}
+	\input{D:/Codage/LaTeX/commun/beamer/beamer-metadata.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/compteurs.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+% ************************
+% * Hexagone des schémas *
+% ************************
+
+\def\noeuda(#1)(#2)#3{\node(#1)at(#2)[regular polygon,regular polygon sides=6,scale=0.5,draw,fill=gris!30,text width=20mm,align=center]{#3};}
+\def\noeudb(#1)(#2)#3{\node(#1)at(#2)[regular polygon,regular polygon sides=6,scale=0.5,draw,fill=gris!30,text width=15mm,align=center]{#3};}
+
+\title{La préparation de son enseignement}
+
+\begin{document}
+	\maketitle
+	\begin{frame}{Plan}
+		\tableofcontents
+	\end{frame}
+	\section{Différentes théories de l'apprentissage}
+	\begin{frame}{Théories de l'apprentissage}
+		\bigskip
+		Les théories de l'apprentissage désignent un ensemble de principes qui décrivent la manière dont l'apprentissage se déroule.\\\pause
+		\bigskip
+		Chaque modèle :\\
+		\medskip
+		\begin{itemize}
+			\item Apporte des contributions spécifiques pour rendre compte des apprentissages.\pause
+			\medskip
+			\item Met en œuvre des méthodes d'investigations différentes.\pause
+			\medskip
+			\item A des limites.\\
+			Un seul modèle ne permet pas nécessairement de rendre compte de tous les types d'apprentissage.
+		\end{itemize}		 
+	\end{frame}
+	\subsection{Le modèle transmissif}
+	\begin{frame}{Modèle transmissif}
+		\medskip
+		On part du principe que l'apprenant a la tête vide et que le savoir s'imprime dans sa tête dès qu'il lui a été communiqué.\\
+		\medskip
+		\begin{center}
+			\includegraphics[scale=0.5]{modele1.png}\pause
+		\end{center}
+		\medskip
+		Ce modèle repose sur le modèle de la transmission télégraphique :\\
+		\hspace*{-5mm}\begin{tikzpicture}
+			\noeuda(a)(0,0){\textbf{ÉMETTEUR}}
+			\noeudb(b)(2,0){Message + bruit}
+			\noeudb(c)(4,0){Codage}
+			\noeudb(d)(6,0){Décodage}
+			\noeudb(e)(8,0){Message}
+			\noeuda(f)(10,0){\textbf{RÉCEPTEUR}}
+			\draw[pointeF](a.east)--(b.west);
+			\draw[pointeF](b.east)--(c.west);
+			\draw[pointeF](c.east)--(d.west);
+			\draw[pointeF](d.east)--(e.west);
+			\draw[pointeF](e.east)--(f.west);
+		\end{tikzpicture}
+	\end{frame}
+	\begin{frame}<1>[label=A]{Modèle transmissif}
+		\medskip
+		\begin{itemize}
+			\item\textbf{Rôle de l'enseignant}\pause
+			\medskip
+			\item\textbf{Rôle de l'apprenant}\pause
+			\medskip
+			\item\textbf{Avantages du modèle}\pause
+			\medskip
+			\item\textbf{Limites du modèle}\pause
+		\end{itemize}
+	\end{frame}
+	\begin{frame}<-5>{Rôle de l'enseignant}
+		\bigskip
+		\begin{itemize}
+			\item L'enseignant présente clairement le savoir.\pause
+			\bigskip
+			\item Il choisit les bons exemples et les explications appropriées.\pause
+			\bigskip
+			\item Le programme est abordé séquentiellement.\pause
+			\bigskip
+			\item La logique de la progression suit la logique du savoir.\pause
+			\bigskip
+			\item L'exposé est progressif et ordonné en fonction des difficultés censées être croissantes.\pause
+		\end{itemize}
+	\end{frame}
+	\againframe<2>{A}
+	\begin{frame}<-4>{Rôle de l'apprenant}
+		\bigskip
+		\begin{itemize}
+			\item L'apprenant est attentif, écoute.\pause
+			\bigskip
+			\item Il doit être régulier dans le travail et dans l'effort.\pause
+			\bigskip
+			\item Il doit faire preuve de bonne volonté.\pause
+			\bigskip
+			\item Il doit accepter de différer son besoin de compréhension globale.\pause
+		\end{itemize}
+	\end{frame}
+	\againframe<3>{A}
+	\begin{frame}<-3>{Avantages du modèle}
+		\bigskip
+		\begin{itemize}
+			\item Le enseignant enseigne à un grand nombre d'apprenants.\pause
+			\bigskip
+			\item Un gain de temps (à court terme).\pause
+			\bigskip
+			\item Un enseignement efficace pour faciliter une structuration de connaissances correctes par les apprenants mais disparates et lacunaires.\pause
+		\end{itemize}
+	\end{frame}
+	\againframe<4>{A}
+	\begin{frame}<-3>{Limites du modèle}
+		\bigskip
+		\begin{itemize}
+			\item Il n'est pas tenu compte du déjà connu.\pause
+			\bigskip
+			\item Le savoir transmis par le maître est interprété par les apprenants à travers leurs propres représentations.\pause
+			\bigskip
+			\item Les connaissances sont en pièces détachées : il n'y a pas  d'appropriation véritable.
+		\end{itemize}
+	\end{frame}
+	\subsection{Le modèle béhavioriste}
+	\begin{frame}{Modèle béhavioriste}
+		\medskip
+		Ce modèle repose sur la loi d'effet Thorndike :
+		\begin{center}
+			\begin{minipage}{85mm}
+				\enquote{Tout comportement qui conduit à un état satisfaisant de l'organisme a tendance à se reproduire}.
+			\end{minipage}
+		\end{center}\pause
+		\medskip
+		L'apprentissage respecte les principes :\\
+		\begin{itemize}
+			\item\textbf{de l'activité}\\
+			\only<3>{
+				Il s'agit de susciter un comportement observable en réponse à une question (stimulus).
+			}\pause
+			\item\textbf{de la loi d'effet Thorndike}\\
+			\only<5>{
+				Si la connexion situation - réponse est suivie d'un état de satisfaction du sujet (récompense) elle aura tendance à se reproduire.
+			}\pause
+			\item\textbf{de la contiguïté temporelle}\\
+			\only<7>{
+				Le délai entre le comportement et la présentation de l'agent de renforcement doit être aussi bref que possible : c'est le principe de la connaissance immédiate des résultats (le renforcement).
+			}\pause
+			\only<8>{
+				\begin{tikzpicture}
+					\noeuda(a)(0,0){Stimulus}
+					\noeuda(b)(2,0){Réponse}
+					\noeuda(c)(4,0){Renforcement}
+					\draw[pointeF](a.east)--(b.west);
+					\draw[pointeF](b.east)--(c.west);
+				\end{tikzpicture}
+			}\pause
+			\item\textbf{du découpage en petites étapes devant mener au comportement attendu}\\
+			\vspace*{-7mm}\hspace*{20mm}\includegraphics[scale=0.55]{modele2.png}
+		\end{itemize}
+	\end{frame}
+	\begin{frame}{Modèle béhavioriste}
+		\medskip
+		On concevra des apprentissages en :
+		\begin{itemize}
+			\item posant des questions visant à rendre l'apprenant actif ;\pause
+			\medskip
+			\item divisant la tâche en actions élémentaires, aussi réduites que nécessaire, logiquement ou chronologiquement ordonnées (petites marches) ;\pause
+			\medskip
+			\item proposant à chaque étape peu d'informations à la fois ;\pause
+			\medskip
+			\item renforçant positivement chaque acquisition partielle ;\pause
+			\medskip
+			\item faisant produire la bonne réponse afin que l'élève soit toujours renforcé positivement.
+		\end{itemize}
+	\end{frame}
+	\begin{frame}<1>[label=B]{Modèle béhavioriste}
+		\medskip
+		\begin{itemize}
+			\item\textbf{Rôle de l'enseignant}\pause
+			\medskip
+			\item\textbf{Rôle de l'apprenant}\pause
+			\medskip
+			\item\textbf{Avantages du modèle}\pause
+			\medskip
+			\item\textbf{Limites du modèle}\pause
+		\end{itemize}
+	\end{frame}
+	\begin{frame}<-4>{Rôle de l'enseignant}
+		\medskip
+		\begin{itemize}
+			\item L'enseignant fixe un objectif (pédagogie par objectifs), qu'il décompose en sous-objectifs si l'objectif est trop complexe.\pause
+			\medskip
+			\item L'enseignant aide les élèves à résoudre les tâches proposées en évitant qu'ils ne se trouvent en difficulté.\\
+			Fort guidage pour éviter l'erreur.\pause
+			\medskip
+			\item Les nouveaux comportements sont récompensés.\pause
+			\medskip
+			Il institutionnalise les connaissances.
+		\end{itemize}
+	\end{frame}
+	\begin{frame}<-1>{Rôle de l'apprenant}
+		\bigskip
+		L'apprenant doit effectuer une succession de tâches, guidés par l'enseignant, oralement ou à travers une suite de questions.\pause
+	\end{frame}
+	\againframe<3>{B}
+	\begin{frame}<-5>{Avantages du modèle}
+		\medskip
+		\begin{itemize}
+			\item L'enseignant centré sur l'apprenant pour favoriser son action.\pause
+			\medskip
+			\item Ce modèle rationalise la construction de séquences d'enseignement ainsi que l'élaboration d'évaluations\pause
+			\medskip
+			\item Il favorise la mise en place d'une individualisation de l'enseignement\pause
+			\medskip
+			\item Les tâches sont prévues pour que l'apprenant soit en situation de réussite.\pause
+			\medskip
+			\item Le modèle est efficace pour l'acquisition d'automatismes.\pause
+		\end{itemize}
+	\end{frame}
+	\againframe<4>{B}
+	\begin{frame}<-3>{Limites du modèle}
+		\medskip
+		\begin{itemize}
+			\item Il y a un	manque de sens pour les apprenants.\\
+			Le fort guidage les empêche de prendre du recul par rapport aux connaissances : ils voient chaque marche mais ne voient pas l'escalier.\pause
+			\medskip
+			\item Mauvais transfert des connaissances dû à l'absence d'obstacle.\\
+			Quand on lâche la main de l'apprenant, il ne sait pas où se rendre et comment y aller.\pause
+			\medskip
+			\item Une somme de micro-objectifs ne garantit pas l'objectif général.\\
+			Je peux savoir freiner, débrayer, tenir le volant \dots et ne pas savoir conduire.
+		\end{itemize}
+	\end{frame}
+	\subsection{Le modèle constructiviste}
+	\begin{frame}{Modèle constructiviste}
+		\medskip
+		Ce modèle repose sur la théorie de Piaget :\\
+		\medskip
+		\begin{center}
+			\begin{minipage}{85mm}
+				\enquote{Le sujet apprend en s'adaptant à un milieu et c'est en agissant sur le monde qu'il apprend}.
+			\end{minipage}
+		\end{center}\pause
+		\medskip
+		\begin{itemize}
+			\item L'enfant est un individu ayant son propre rythme d'évolution, ce qui est en contradiction avec les pédagogies attachées à des programmes précis et valables pour tous.\pause
+			\medskip
+			\item L'apprentissage est lié à l'action de l'apprenant.
+		\end{itemize}
+	
+	\end{frame}
+	\begin{frame}{Mécanisme de l'apprentissage}
+		\medskip
+		Le développement se caractérise par le passage d'une structure à une autre par le processus d'équilibration.\\
+		\medskip
+		L'adaptation est la recherche d'un équilibre entre l'organisme et le milieu :\\
+		\medskip
+		\includegraphics[scale=0.5]{modele3a.png}
+	\end{frame}
+	\begin{frame}{Mécanisme de l'apprentissage}
+		\medskip
+		L'adaptation se fait par assimilation et accommodation :
+		\medskip
+		\begin{itemize}
+			\item\textbf{L'assimilation}\\
+			\bigskip
+			\only<1>{
+				\hspace*{-10mm}\includegraphics[scale=0.5]{modele3b.png}
+			}\pause
+			\item\textbf{L'accomodation}\\
+			\bigskip
+			\only<2>{
+				\hspace*{-8mm}\includegraphics[scale=0.55]{modele3c.png}
+			}
+		\end{itemize}
+	\end{frame}
+	\begin{frame}{Modèle constructiviste}
+		\medskip
+		\begin{itemize}
+			\item\textbf{Rôle de l'enseignant}\\\pause
+			\medskip
+			\only<2>{
+				Il enrichit des situations à soumettre à l'activité de l'apprenant.\pause
+			}
+			\item\textbf{Rôle de l'apprenant}\\\pause
+			\medskip
+			\only<3>{
+				Il construit ses structures à partir de l'activité déployée sur l'environnement.\pause
+			}
+			\item\textbf{Avantages du modèle}\\\pause
+			\medskip
+			\only<4>{
+				Le rapport de l'individu à l'environnement est pris en compte.\pause
+			}
+			\item\textbf{Limites du modèle}\\\pause
+			\medskip
+			\only<5->{
+				Il n'y a pas de prise en compte :
+				\begin{itemize}
+					\item Du rôle du langage.\pause
+					\item De l'affectif.\pause
+					\item Du rôle de l'enseignant.\pause
+					\item Du rôle des pairs.
+				\end{itemize}
+			}
+		\end{itemize}
+	\end{frame}
+	\subsection{Le modèle socio-constructiviste}
+	\begin{frame}{Modèle socio-constructiviste}
+		\medskip
+		Le modèle repose sur la définition de l'apprentissage suivante :\\
+		\medskip
+		\begin{center}
+			\begin{minipage}{90mm}
+				\enquote{Apprendre, c'est passer d'une conception ancienne à une conception nouvelle plus performante après une phase de remise en cause de la conception ancienne, qui est donc tout à la fois un point d'appui et un obstacle à la connaissance nouvelle.}
+			\end{minipage}
+		\end{center}\pause
+		\bigskip
+		La stratégie consiste à créer un conflit cognitif interne en plaçant l'élève face à un problème.\\
+		Ce conflit est provoqué par une contradiction entre une anticipation, élaborée à partir de la conception ancienne, et un démenti.\\
+		Ce démenti peut être apporté par le problème lui-même (contradiction apportée par le milieu) ou par les autres (conflit socio-cognitif).
+	\end{frame}
+	\begin{frame}{Mécanisme de l'apprentissage}
+		\medskip
+		\begin{itemize}
+			\item L'acquisition de connaissances passe par une interaction entre le sujet (l'apprenant) et l'objet d'étude par le biais de la résolution de problèmes.\\\pause
+			\medskip
+			\only<2>{
+				\bigskip
+				\textbf{Zone proximale de développement}:\\
+				\medskip
+				C'est l'écart existant entre le niveau actuel de l'apprenant (ce qu'il est capable de produire seul) et son niveau potentiel (ce qu'il est capable de réaliser avec l'aide de l'enseignant).\pause
+			}
+			\item<3-> L'apprenant n'a pas la tête vide de connaissances, il a des conceptions.\pause
+			\medskip
+			\item<4-> Les interactions sociales entre élèves (travaux de groupe) peuvent aider à l'apprentissage.\pause
+			\medskip
+			\item<5-> L'apprentissage ne se fait pas par empilement de connaissances, ni de manière linéaire.\pause
+			\medskip
+			\item<6> L'apprenant ne donne un sens à une connaissance que si elle apparaît comme un outil indispensable pour résoudre un problème.
+		\end{itemize}
+	\end{frame}
+	\begin{frame}<1>[label=C]{Modèle socio-constructiviste}
+		\medskip
+		\begin{itemize}
+			\item Rôle de l'enseignant\pause
+			\medskip
+			\item Rôle de l'apprenant\pause
+			\medskip
+			\item Avantages du modèle\pause
+			\medskip
+			\item Limites du modèle\pause
+		\end{itemize}
+	\end{frame}
+	\begin{frame}<-4>{Rôle de l'enseignant}
+		\medskip
+		\begin{itemize}
+			\item L'enseignant connaît les erreurs liées à des conceptions erronées des élèves et il construit un problème dont la résolution va provoquer ces erreurs et en permettre la prise de conscience.\pause
+			\medskip
+			\item Il fait en sorte que le problème devienne celui de la classe.\pause
+			\medskip
+			\item Il anime la phase de confrontation des résultats.\pause
+			\medskip
+			\item Il institutionnalise les connaissances.\pause
+		\end{itemize}
+	\end{frame}
+	\againframe<2>{C}
+	\begin{frame}<-2>{Rôle de l'apprenant}
+		\medskip
+		\begin{itemize}
+			\item Il doit résoudre une situation-problème.\pause
+			\medskip
+			\item Il doit prendre en charge la responsabilité de la résolution du problème et la validation de sa production.\pause
+		\end{itemize}
+	\end{frame}
+	\againframe<3>{C}
+	\begin{frame}<-3>{Avantages du modèle}
+		\medskip
+		\begin{itemize}
+			\item Le savoir est construit par l'apprenant.\pause
+			\medskip
+			\item Ce modèle donne un véritable statut à l'erreur.\\
+			C'est le dépassement de l'erreur qui est source d'acquisition du concept.\pause
+			\medskip
+			\item Il est le seul à prendre véritablement en considération les conceptions des élèves.\\
+			Ce sont ces conceptions qui donnent du sens à l'apprentissage.\pause
+		\end{itemize}
+	\end{frame}
+	\againframe<4>{C}
+	\begin{frame}<-3>{Limites du modèle}
+		\medskip
+		\begin{itemize}
+			\item Ce modèle a été développé dans les disciplines dont le critère de validité est le vrai et ne s'applique qu'à certains concepts d'une discipline donnée.\pause
+			\medskip
+			\item Il demande du temps et est difficile à gérer avec un gros effectif.\pause
+			\medskip
+			\item Il ne prend pas en compte compte le facteur affectif, qui intervient fortement au moment de la phase de déstabilisation.\pause
+		\end{itemize}
+	\end{frame}
+	\begin{frame}{La pyramide d'apprentissage de Dale}
+		\includegraphics[scale=0.45]{pyramide.png}
+	\end{frame}
+	\section{Les objectifs pédagogiques}
+	\begin{frame}{Les objectifs pédagogiques}
+		Un objectif pédagogique décrit ce que l'apprenant est censé réaliser concrètement à l'issue de son apprentissage au cours d'une séquence pédagogique.\\\pause
+		\medskip
+		Ils sont déterminés par le formateur pour construire, conduire et évaluer les séquences de formation.\\\pause
+		\medskip
+		Ils se caractérisent par une forte exigence dans leur formulation.\\\pause
+		\medskip
+		\only<3-7>{
+			\begin{itemize}
+				\item Décrire de façon univoque le contenu de l'intention pédagogique.\pause
+				\medskip
+				\item Décrire une activité de l'apprenant identifiable par un comportement observable.\pause
+				\medskip
+				\item Mentionner les conditions dans lesquelles le comportement souhaité doit se manifester.\pause
+				\medskip
+				\item Indiquer à quel niveau doit se situer l'activité terminale de l'apprenant et quels sont les critères d'évaluation du résultat (norme de performance).\pause
+			\end{itemize}
+		}
+		On distingue :
+		\medskip
+		\begin{itemize}
+			\item<8-> des objectifs cognitifs (connaissance et savoir-faire intellectuels).\pause
+			\medskip
+			\item<9-> des objectifs psychomoteurs (habileté, savoir-faire gestuels).\pause
+			\medskip
+			\item<10> des objectifs affectifs (attitudes et savoir-faire sociaux, l'état d'esprit).
+		\end{itemize}
+	\end{frame}
+	\begin{frame}<-3>[label=D]{La taxonomie des objectifs}
+		\bigskip
+		\only<1-2>{
+			La taxonomie est la classification des objectifs pédagogiques permettant, parmi d'autres, d'adapter la méthode de formation.\\\pause
+			\bigskip
+			Elle classe l'acte mental en plusieurs niveaux de complexité, du plus simple au plus complexe sur des critères génériques (applicables à n'importe quelle discipline et n'importe quel niveau des apprenants).\pause
+		}
+		\bigskip
+		\begin{itemize}
+			\item La \textbf{taxonomie de BLOOM} est utilisée pour les \textbf{objectifs cognitifs}.\pause
+			\bigskip
+			\item<4-> La \textbf{taxonomie de SIMPSON} est utilisée pour les \textbf{objectifs psychomoteurs}.\pause
+			\bigskip
+			\item<5-> La \textbf{taxonomie de KRATHWOHL} est utilisée pour les \textbf{objectifs affectifs}.\pause
+		\end{itemize}
+	\end{frame}
+	\begin{frame}<-2>[label=E]{La taxonomie de Bloom}
+		\medskip
+		La taxonomie de Bloom est composée de six niveaux :\\\pause
+		\medskip
+		\begin{enumerate}
+			\item Mémoriser\pause
+			\medskip
+			\item Comprendre\pause
+			\medskip
+			\item Appliquer\pause
+			\medskip
+			\item Analyser\pause
+			\medskip
+			\item Évaluer\pause
+			\medskip
+			\item Créer\pause
+		\end{enumerate}
+	\end{frame}
+	\begin{frame}<-1>{Mémoriser}
+		\bigskip
+		L'apprenant est capable de restituer ce qu'il a appris précédemment.\\
+		\bigskip
+		Cette activation de la mémoire à long terme correspond à des tâches du type réciter, décrire, définir, nommer, sélectionner, épeler, choisir une réponse correcte parmi plusieurs choix.\pause
+	\end{frame}
+	\againframe<3>{E}
+	\begin{frame}<-1>{Comprendre}
+		\bigskip
+		L'apprenant est capable de tisser des liens explicites entre ce qu'il a appris et un nouvel apprentissage ou un exercice déjà pratiqué.\\
+		\bigskip
+		Quand ce niveau est maîtrisé, l'apprenant est capable de résumer avec ses propres mots, de classer des éléments dans des catégories, de démontrer, d'expliquer, de préciser.\pause
+	\end{frame}
+	\againframe<4>{E}
+	\begin{frame}<-1>{Appliquer}
+		\bigskip
+		L'apprenant utilise ses connaissances dans le cadre d'un exercice pratique.\\
+		\medskip
+		Il peut par exemple trouver la longueur de l'hypoténuse d'un triangle rectangle en utilisant le théorème de Pythagore.\\
+		\bigskip
+		La maîtrise de ce niveau implique de savoir résoudre des problèmes, calculer, mettre en \oe uvre des théories, refaire des expériences en autonomie.\pause
+	\end{frame}
+	\againframe<5>{E}
+	\begin{frame}<-1>{Analyser}
+		\bigskip
+		L'apprenant est capable de décomposer un ensemble de connaissances et de tisser des liens entre des éléments de connaissance de natures différentes.\\
+		\bigskip
+		Les compétences maîtrisées à ce niveau sont la comparaison, l'inférence, l'extraction d'informations clés d'un texte, la discrimination ou encore le choix d'éléments pertinents en vue de répondre à un problème.\pause
+	\end{frame}
+	\againframe<6>{E}
+	\begin{frame}<-1>{Évaluer}
+		\bigskip
+		L'apprenant est capable de prendre de la distance par rapport aux informations fournies en exerçant son jugement critique.\\
+		\medskip
+		Il est capable d'utiliser des critères pour fonder un jugement ou une estimation. Il sait construire un raisonnement et tirer des conclusions.\\
+		\bigskip
+		Ce niveau maîtrisé permet de répondre aux demandes du type classer des arguments du plus ou moins convaincants, de mettre en rapport des informations pour en tirer une conclusion la plus objective possible, de justifier, de défendre une thèse/ une idée, d'organiser des éléments en fonction d'une logique argumentée, de critiquer.\pause
+	\end{frame}
+	\againframe<7>{E}
+	\begin{frame}<-1>{Créer}
+		\bigskip
+		L'apprenant est capable d'élaborer un projet, d'imaginer une solution, un objet ou une \oe uvre. Il est capable de concevoir un protocole rigoureux pour résoudre un problème complexe.\\
+		\bigskip
+		Ce niveau repose sur des compétences de planification, d'élaboration, d'invention, d'imagination, de conception et de réalisation, d'expérimentation et de correction.
+	\end{frame}
+	\begin{frame}{La taxonomie de Bloom}
+		\only<1>{
+			\includegraphics[scale=0.64]{taxonomie1.png}
+		}
+		\only<2>{
+			\bigskip
+			\hspace*{-3mm}\includegraphics[scale=0.4]{taxonomie2.png}
+		}
+	\end{frame}
+	\againframe<9>{D}
+	\begin{frame}{Taxonomie de Simpson}
+		
+	\end{frame}
+	\againframe<10>{D}
+	\begin{frame}{Taxonomie de Krathwohl}
+		
+	\end{frame}
+	\begin{frame}{À faire maintenant \dots}
+		\setcounter{actcount}{0}
+		\bigskip
+		\begin{activite}
+			À quelle taxonomie et à quel niveau de cette taxonomie appartient l'objectif pédagogique de la séquence que vous avez apportée ?
+		\end{activite}
+	\end{frame}
+	\begin{frame}{Méthode S.M.A.R.T.}
+	
+	\end{frame}
+	\begin{frame}{À faire maintenant \dots}
+		\setcounter{actcount}{1}
+		\bigskip
+		\begin{activite}
+			L'objectif pédagogique de la séquence que vous avez apportée respecte t-il la méthode S.M.A.R.T. ?
+		\end{activite}
+	\end{frame}
+	\begin{frame}{Pour la prochaine séance \dots}
+		\setcounter{actcount}{2}
+		\bigskip
+		\begin{activite}
+			Rédiger, en tenant compte des conseils, l'objectif pédagogique de la prochaine séquence de mathématiques que vous allez construire.
+		\end{activite}
+	\end{frame}
+	\section{Les pré-requis}
+	\begin{frame}{Les pré-requis}
+		
+	\end{frame}
+	\begin{frame}{L'évaluation diagnostique}
+		
+	\end{frame}
+	\section{La séquence}
+	\begin{frame}{La séquence}
+		
+	\end{frame}
+	\begin{frame}{La fiche \enquote{Séquence}}
+		
+	\end{frame}
+	\section{La séance}
+	\begin{frame}{La séance}
+		
+	\end{frame}
+	\begin{frame}{La fiche \enquote{Séance}}
+		
+	\end{frame}
+	\section{Les traces écrites}
+	\begin{frame}{La trace écrite affichée}
+		
+	\end{frame}
+	\begin{frame}{La trace écrite des élèves}
+		
+	\end{frame}
+\end{document}

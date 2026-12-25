@@ -1,0 +1,100 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/article/exercices.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            CRPE BAC + 3\\
+        \end{Large}
+        \bigskip
+        Sujet 6 / Première épreuve d’admission\\
+        \bigskip
+        \begin{large}
+            \textbf{Notion : Grandeurs et mesures}
+        \end{large}
+    \end{center}
+    \textbf{Questions :}
+    \begin{questions}
+        \item Un enseignant a proposé le problème ci-dessous (Document A) à des élèves de cours moyen.\\
+        Analyser la réponse de l'élève (Document B) en termes de réussites et d'erreurs.
+        \item Résoudre le problème présenté dans le document A à l'aide d'une mise en équation.\\
+        On pourra noter $L$, la longueur, $L$, la largeur, $P$, le périmètre et $A$, l'aire avec la zone concernée en indice.
+        \item Un enseignant souhaite travailler la notion \enquote{résoudre des problèmes en mettant en jeu les longueurs des côtés d'un polygone, son périmètre et son aire} avec des élèves de cours moyen.\\
+        À cette fin, il propose les deux problèmes présentés dans le document C.\\
+        Résoudre ces problèmes et identifier, pour chacun d'eux, l'intérêt qu'ils présentent pour travailler cette notion.
+    \end{questions}
+    \textbf{Documents :}
+    \begin{enumerate}[label=Document~\Alph*~:,leftmargin=25mm]
+        \item Le terrain de \enquote{Balle aux prisonniers}
+        \begin{cadre}{14 cm}
+            Voici le plan d’un terrain utilisé pour jouer à la balle aux prisonniers.\\
+            Toutes les zones du terrain sont des rectangles. Les deux zones \enquote{Prison} ont les mêmes dimensions et les deux zones des équipes ont, elles aussi, les mêmes dimensions.
+            \begin{center}
+                \begin{tikzpicture}
+                    \tkzDefPoints{0/0/A,2/0/B,5/0/C,8/0/D,10/0/E,10/4/F,8/4/G,5/4/H,2/4/I,0/4/J}
+                    \tkzDrawPolygon(A,E,F,J)
+                    \tkzDrawSegments(B,I C,H D,G)
+                    \tkzMarkSegments[mark=|](A,J B,I C,H D,G E,F)
+                    \tkzMarkSegments[mark=||](B,C C,D G,H H,I)
+                    \tkzMarkSegments[mark=o](A,B D,E F,G I,J)
+                    \draw[dashed,pointeDF](0,4.25)--(10,4.25)node[above,midway]{30 m};
+                    \draw[dashed,pointeDF](-0.25,0)--(-0.25,4)node[left,midway]{18 m};
+                    \draw[dashed,pointeDF](0,-0.25)--(2,-0.25)node[below,midway]{5 m};
+                    \node at (1,2)[rotate=90]{Prison};\node at (9,2)[rotate=-90]{Prison};
+                    \node at (3.5,2)[rotate=90]{Équipe A};\node at (6.5,2)[rotate=-90]{Équipe B};
+                \end{tikzpicture}
+            \end{center}
+            \begin{questions}
+                \item Quelle est l'aire de la zone de l'équipe A et quelles sont ses dimensions ?
+                \item La cour d'école est trop petite pour contenir un tel terrain. Elle mesure 28 mètres sur 28 mètres.\\
+                \item L'enseignant demande donc à ses élèves s’il est possible de tracer un terrain de \enquote{balle aux prisonniers} de même aire que celui du schéma dans leur cour d'école ?
+            \end{questions}
+        \end{cadre}
+        \pagebreak
+        \item Réponse d'un élève
+        \begin{cadre}{14 cm}
+            \begin{questions}
+                \item D'abord, je calcule l’aire du terrain complet : $30\times 18=540$.\\
+                Ensuite, je calcule l’aire de la prison : $5\times 18=90$ et des 2 prisons : $90\times 2=180$.\\
+                L'aire restante des 2 équipes fait donc $540-180=440$.\\
+                Comme les 2 aires sont pareilles, on prend la moitié pour l’équipe A : $440\div 2=220$.\\
+                L'aire de l’équipe A est de 220 m$^2$.
+                \item Comme le terrain est trop grand en longueur, il fait 30 mètres au lieu de 28 mètres, on enlève 2 mètres.\\
+                Mais, pour ne pas les perdre, on les rajoute en largeur pour compenser. Ça va faire 18 mètres plus 2 mètres.\\
+                Le nouveau terrain fera donc 28 mètres de long et 20 mètres de large et là, on peut le tracer dans la cour de notre école.\\
+                En plus, l'aire est bien la même car $28\times 20=540$, c’est tout juste !
+            \end{questions}
+        \end{cadre}
+        \item ~
+        \begin{cadre}{14 cm}
+            \begin{enumerate}[label=Problème~\arabic*~:,leftmargin=25mm]
+                \item Tous les mêmes ?\\
+                \medskip
+                La surface C est un rectangle dont les côtés mesurent 4 cm et 9 cm.\\
+                Trouve les trois rectangles D, E et F qui ont la même aire, des dimensions entières mais des périmètres plus grands.
+                \item Le bassin\\
+                \medskip
+                On a installé un bassin carré au centre d’une pelouse carrée de 10 mètres de côté.
+                \begin{center}
+                    \begin{tikzpicture}
+                        \draw[ultra thick](0,0)rectangle(5,5);
+                        \draw[fill=gris!20](1,1)rectangle(4,4);
+                        \draw[pointeDF](0,5.25)--(5,5.25)node[above,midway]{10 m};
+                        \draw[pointeDF](0,2.5)--(1,2.5)node[above,midway]{\small 1,5 m};
+                        \draw[pointeDF](4,2.5)--(5,2.5)node[above,midway]{\small 1,5 m};
+                        \draw[pointeDF](2.5,0)--(2.5,1)node[right,midway]{\small 1,5 m};
+                        \draw[pointeDF](2.5,4)--(2.5,5)node[right,midway]{\small 1,5 m};
+                    \end{tikzpicture}
+                \end{center}
+                Calcule le périmètre du bassin.
+            \end{enumerate}
+        \end{cadre}
+    \end{enumerate}
+\end{document}

@@ -1,0 +1,347 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES DROITES}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{bloc}[70mm]{Vocabulaire}{bleu}
+        Deux points sont \textbf{distincts} lorsqu'ils ne désignent pas le même point et \textbf{confondus}, dans le cas contraire.\\[5mm]
+        Des points sont \textbf{alignés} lorsqu'ils appartiennent à une même droite.\\
+        \begin{minipage}[t]{0.685\textwidth}
+            \begin{itemize}
+                \item $A\in(d)$ signifie que le point $A$ appartient à la droite $(d)$.
+                \item $B\notin(d)$ signifie que $B$ n'appartient pas à la droite $(d)$.
+            \end{itemize}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.285\textwidth}
+            \vspace*{-5mm}\begin{center}
+                \begin{tikzpicture}
+                    \draw[thick](-2,0)--(2,0)node[right]{$(d)$};
+                    \fill(-1,0)circle(1.5pt)node[above]{$A$};
+                    \fill(1.5,0.5)circle(1.5pt)node[right]{$B$};
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \vspace*{5mm}\\
+        \begin{minipage}[t]{0.685\textwidth}
+            $(AB)$ est la \textbf{droite} qui passe par les points $A$ et $B$.\\
+            Elle se prolonge indéfiniment dans les deux sens.\\[5mm]
+            $[AB)$ est la \textbf{demi-droite} qui a pour origine $A$ et passe par $B$.\\[5mm]
+            $[AB]$ est le \textbf{segment}  est la partie de la droite comprise entre $A$ et $B$.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.285\textwidth}
+            \begin{center}
+                \begin{tikzpicture}
+                    \draw[thick](-2,0)--(2,0);
+                    \fill(-1,0)circle(1.5pt)node[above]{$A$};
+                    \fill(1,0)circle(1.5pt)node[above]{$B$};
+                \end{tikzpicture}
+                \vspace*{5mm}\\
+                \begin{tikzpicture}
+                    \draw(-2,0)--(2,0);
+                    \fill(-1,0)circle(1.5pt)node[above]{$A$};
+                    \fill(1,0)circle(1.5pt)node[above]{$B$};
+                    \draw[rouge,ultra thick](-1,0)--(2,0);
+                \end{tikzpicture}
+                \vspace*{5mm}\\
+                \begin{tikzpicture}
+                    \draw(-2,0)--(2,0);
+                    \fill(-1,0)circle(1.5pt)node[above]{$A$};
+                    \fill(1,0)circle(1.5pt)node[above]{$B$};
+                    \draw[rouge,ultra thick](-1,0)--(1,0);
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[105mm]{Positions relatives des droites}{rose}
+            Deux droites $(d)$ et $(d')$ sont \textbf{sécantes} en $O$ lorsqu'elles ont un unique point commun $O$, appelé \textbf{point d'intersection}.
+            \begin{center}
+                \begin{tikzpicture}
+                    \draw[thick](-1,-0.5)--(1,0.5)node[right]{$(d)$};
+                    \draw[thick](-1,0.5)--(1,-0.5)node[right]{$(d')$};
+                    \fill(0,0)circle(1.5pt)node[above]{$O$};
+                \end{tikzpicture}
+            \end{center}
+            Elles sont \textbf{perpendiculaires} lorsqu'elles sont sécantes en formant un angle droit.\\[5mm]
+            Deux droites $(d)$ et $(d')$ sont \textbf{parallèles} lorsqu'elles n'ont aucun point commun.
+            \begin{center}
+                \begin{tikzpicture}
+                    \draw[thick](-1,-1)--(2,0)node[left=5mm]{$(d)$};
+                    \draw[thick](0,-1)--(3,0)node[right]{$(d')$};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            Elles sont \textbf{confondues} lorsqu'elles ont tous leurs points en commun.\\[5mm]
+            Plusieurs droites sont \textbf{concourantes} lorsqu'elles passent toutes par un même point, appelé \textbf{point de concours}.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[105mm]{Segments}{vert}
+            Le segment $[AB]$ a une longueur notée $AB$.\\[10mm]
+            Le \textbf{milieu} $M$ du segment $[AB]$ est le point du segment équidistant de $A$ et de $B$.
+            \begin{center}
+                \begin{tikzpicture}[scale=.78, every node/.style={font=\small}]
+                    \draw[thick](-2,0)--(2,0);
+                    \fill(-2,0)circle(1.5pt)node[above]{$A$};
+                    \fill(2,0)circle(1.5pt)node[above]{$B$};
+                    \fill(0,0)circle(1.5pt)node[above]{$M$};
+                    \draw(-1.05,-0.12)--(-0.95,0.12)(-0.95,-0.12)--(-0.85,0.12);
+                    \draw(0.95,-0.12)--(1.05,0.12)(1.05,-0.12)--(1.15,0.12);
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{10mm}
+            La \textbf{médiatrice} d'un segment est l'ensemble des points équidistants des extrémités du segment.
+            \begin{center}
+                \begin{tikzpicture}
+                    \draw[thick](-2,0)--(2,0);
+                    \fill(-2,0)circle(1.5pt)node[above]{$A$};
+                    \fill(2,0)circle(1.5pt)node[above]{$B$};
+                    \draw[gris,thin](-2,0)++(22:2.5)arc(22:52:2.5);
+                    \draw[gris,thin](-2,0)++(-52:2.5)arc(-52:-22:2.5);
+                    \draw[gris,thin](2,0)++(128:2.5)arc(128:158:2.5);
+                    \draw[gris,thin](2,0)++(-158:2.5)arc(-158:-128:2.5);
+                    \draw[very thick,bleu](0,-2)--(0,2);
+                    \draw(0,0.25)--(0.25,0.25)--(0.25,0);
+                    \draw(-1.05,-0.1)--(-0.95,0.1)(-0.95,-0.1)--(-0.85,0.1);
+                    \draw(0.95,-0.1)--(1.05,0.1)(1.05,-0.1)--(1.15,0.1);
+                \end{tikzpicture}
+            \end{center}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}
+    \begin{bloc}[55mm]{Propriétés des droites}{violet}
+        \begin{minipage}[t]{0.315\textwidth}
+            Si deux droites sont parallèles à une même troisième droite, alors elles sont parallèles entre elles.\\[5mm]
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \draw[thick](-1.6,0)--(1.6,0)node[right]{$(d)$};
+                    \draw[thick](-1.6,1)--(1.6,1)node[right]{$(d')$};
+                    \draw[very thick,bleu](-1.6,2)--(1.6,2)node[right]{$(\Delta)$};
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.315\textwidth}
+            Si une droite est perpendiculaire à l'une de deux droites parallèles, alors elle est perpendiculaire à l'autre.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \draw[thick](-1.6,0.4)--(1.6,0.4)node[right]{$(d)$};
+                    \draw[thick](-1.6,1.6)--(1.6,1.6)node[right]{$(d')$};
+                    \draw[very thick,bleu](0,-0.3)--(0,2.3)node[above]{$(\Delta)$};
+                    \draw(0,0.4)rectangle(0.25,0.65);
+                    \draw[bleu](0,1.6)rectangle(0.25,1.85);
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.315\linewidth}
+            Si deux droites sont perpendiculaires à une même troisième droite, alors elles sont parallèles entre elles.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \draw[very thick,bleu](-1.6,0.3)--(1.6,0.3)node[right]{$(\Delta)$};
+                    \draw[thick](-0.7,-0.3)--(-0.7,2.2)node[above]{$(d)$};
+                    \draw[thick](0.7,-0.3)--(0.7,2.2)node[above]{$(d')$};
+                    \draw(-0.7,0.3)rectangle(-0.45,0.55);
+                    \draw(0.7,0.3)rectangle(0.45,0.55);
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+    \end{bloc}
+    \newpage
+    \begin{bloc}[95mm]{Constructions à la règle et au compas de perpendicualires et de parallèles}{jaune}
+        \begin{minipage}[t]{0.485\textwidth}        
+            \textbf{Construire la perpendiculaire à $(d)$ passant par un point $A$ extérieur à $(d)$.}\\[5mm]
+            \begin{enumerate}[leftmargin=*,nosep]
+                \item Tracer le cercle de centre $A$ qui coupe $(d)$ en $B$ et $C$.
+                \item Tracer deux cercles de centre $B$ et de centre $C$ passant par $A$.
+                \item Placer $A$ et $A'$ à l'intersection de ces deux cercles.
+                \item Tracer la droite $(AA')$.
+            \end{enumerate}
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \coordinate(A)at(0,2.1);
+                    \coordinate(B)at(-1.7,0);
+                    \coordinate(C)at(1.7,0);
+                    \coordinate(Ap)at(0,-2.1);
+                    \draw[thick](-2.4,0)--(2.4,0)node[right]{$(d)$};
+                    \draw[dashed,gris](A)++(-140:2.7)arc(-140:-115:2.7);
+                    \draw[dashed,gris](A)++(-65:2.7)arc(-65:-40:2.7);
+                    \draw[dashed,gris](B)++(-65:2.7)arc(-65:-38:2.7);
+                    \draw[dashed,gris](C)++(-142:2.7)arc(-142:-115:2.7);
+                    \draw[very thick,bleu](0,-2.35)--(0,2.5);
+                    \fill(A)circle(1.5pt)node[left]{$A$};
+                    \fill(Ap)circle(1.5pt)node[left]{$A'$};
+                    \fill(B)circle(1.5pt)node[below left]{$B$};
+                    \fill(C)circle(1.5pt)node[below right]{$C$};
+                    \draw(0,0)rectangle(0.25,0.25);
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\linewidth}
+            \textbf{Construire la parallèle à $(d)$ passant par un point $A$ extérieur à $(d)$ : construction d'un parallélogramme.}\\
+            \begin{enumerate}[leftmargin=*,nosep]
+                \item Choisir deux points distincts $B$ et $C$ sur $(d)$.
+                \item Tracer le cercle de centre $A$ et de rayon $BC$ puis le cercle de centre $C$ et de rayon $AB$.
+                \item Placer $D$ leur point d'intersection, situé de façon à former le quadrilatère $ABCD$.
+            \end{enumerate}
+            \vspace*{5mm}
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \coordinate(A)at(-.7,1.8);
+                    \coordinate(B)at(-1.6,0);
+                    \coordinate(C)at(1.2,0); 
+                    \coordinate(D)at(2.1,1.8);
+                    \draw[thick](-2,0)--(2.8,0)node[right]{$(d)$};
+                    \draw[thick](A)--(B)--(C)--(D)--cycle;
+                    \draw[dashed,gris](A)++(-18:2.8)arc(-18:18:2.8);
+                    \draw[dashed,gris](C)++(45:2.012)arc(45:82:2.012);
+                    \draw[very thick,bleu](-2,1.8)--(2.8,1.8);
+                    \foreach\P/\L in {A/above,B/below,C/below,D/above right}{
+                        \fill(\P)circle(1.6pt)node[\L]{$\P$};}
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[120mm]{Les droites remarquables du triangle}{orange}
+        \begin{minipage}[t]{0.24\linewidth}
+            La \textbf{médiane} est la droite passant par un sommet et le milieu du côté opposé.
+            \vspace*{12mm}
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \coordinate(A)at(-0.8,2.6);
+                    \coordinate(B)at(-2.1,0);
+                    \coordinate(C)at(2.3,0);
+                    \coordinate(M)at($(B)!0.5!(C)$);
+                    \coordinate(N)at($(A)!0.5!(C)$);
+                    \coordinate(P)at($(A)!0.5!(B)$);
+                    \draw[thick](A)node[above]{$A$}--(B)node[below left]{$B$}--(C)node[below right]{$C$}--cycle;
+                    \draw[bleu]($(A)!-0.15!(M)$)--($(A)!1.2!(M)$);
+                    \draw[bleu]($(B)!-0.15!(N)$)--($(B)!1.15!(N)$);
+                    \draw[bleu]($(C)!-0.12!(P)$)--($(C)!1.2!(P)$);
+                    \draw ($(B)!0.25!(C)+(0,-0.08)$)--($(B)!0.25!(C)+(0,0.08)$);
+                    \draw ($(B)!0.75!(C)+(0,-0.08)$)--($(B)!0.75!(C)+(0,0.08)$);
+                    \draw ($(A)!0.23!(C)+(-0.06,-0.06)$)--($(A)!0.23!(C)+(0.06,0.06)$);
+                    \draw ($(A)!0.27!(C)+(-0.06,-0.06)$)--($(A)!0.27!(C)+(0.06,0.06)$);
+                    \draw ($(A)!0.73!(C)+(-0.06,-0.06)$)--($(A)!0.73!(C)+(0.06,0.06)$);
+                    \draw ($(A)!0.77!(C)+(-0.06,-0.06)$)--($(A)!0.77!(C)+(0.06,0.06)$);
+                    \draw ($(A)!0.22!(B)+(-0.08,0.04)$)--($(A)!0.22!(B)+(0.08,-0.04)$);
+                    \draw ($(A)!0.25!(B)+(-0.08,0.04)$)--($(A)!0.25!(B)+(0.08,-0.04)$);
+                    \draw ($(A)!0.28!(B)+(-0.08,0.04)$)--($(A)!0.28!(B)+(0.08,-0.04)$);
+                    \draw ($(A)!0.72!(B)+(-0.08,0.04)$)--($(A)!0.72!(B)+(0.08,-0.04)$);
+                    \draw ($(A)!0.75!(B)+(-0.08,0.04)$)--($(A)!0.75!(B)+(0.08,-0.04)$);
+                    \draw ($(A)!0.78!(B)+(-0.08,0.04)$)--($(A)!0.78!(B)+(0.08,-0.04)$);
+                    \fill($(A)!2/3!(M)$)circle(1.5pt)node[above right=1mm]{$G$};
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.24\linewidth}
+            La \textbf{médiatrice} est la droite perpendiculaire à un côté en son milieu.\\
+            Tout point de la médiatrice est équidistant des extrémités de ce côté.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \coordinate(A)at(-0.8,2.6);
+                    \coordinate(B)at(-2.1,0);
+                    \coordinate(C)at(2.3,0);
+                    \coordinate(M)at($(B)!0.5!(C)$);
+                    \coordinate(N)at($(A)!0.5!(C)$);
+                    \coordinate(P)at($(A)!0.5!(B)$);
+                    \coordinate(O)at(0.1,0.802);
+                    \draw[thick](A)node[above]{$A$}--(B)node[below left]{$B$}--(C)node[below right]{$C$}--cycle;
+                    \draw[bleu]($(M)!-0.3!(O)$)--($(M)!2.8!(O)$);
+                    \draw[bleu]($(N)!-1.1!(O)$)--($(N)!2.6!(O)$);
+                    \draw[bleu]($(P)!-0.4!(O)$)--($(P)!1.8!(O)$);
+                    \draw (M) rectangle ++(0.18,0.18);
+                    \draw ($(N)!0.18cm!(A)$)--($($(N)!0.18cm!(A)$)!0.18cm!90:(A)$)--($(N)!0.18cm!90:(A)$);
+                    \draw ($(P)!0.18cm!(B)$)--($($(P)!0.18cm!(B)$)!0.18cm!90:(B)$)--($(P)!0.18cm!90:(B)$);
+                    \draw ($(B)!0.25!(C)+(0,-0.08)$)--($(B)!0.25!(C)+(0,0.08)$);
+                    \draw ($(B)!0.75!(C)+(0,-0.08)$)--($(B)!0.75!(C)+(0,0.08)$);
+                    \draw ($(A)!0.25!(C)+(-0.06,-0.06)$)--($(A)!0.25!(C)+(0.06,0.06)$);
+                    \draw ($(A)!0.75!(C)+(-0.06,-0.06)$)--($(A)!0.75!(C)+(0.06,0.06)$);
+                    \draw ($(A)!0.25!(B)+(-0.08,0.04)$)--($(A)!0.25!(B)+(0.08,-0.04)$);
+                    \draw ($(A)!0.75!(B)+(-0.08,0.04)$)--($(A)!0.75!(B)+(0.08,-0.04)$);
+                    \fill(O)circle(1.5pt)node[right=1.5mm]{$O$};
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.24\linewidth}
+            La \textbf{hauteur} est la droite passant par un sommet et perpendiculaire au côté opposé.
+            \vspace*{9mm}
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \coordinate(A)at(-0.8,2.6);
+                    \coordinate(B)at(-2.1,0);
+                    \coordinate(C)at(2.3,0);
+                    \coordinate(HA)at(-0.8,0);
+                    \coordinate(HB)at($(A)!(B)!(C)$);
+                    \coordinate(HC)at($(A)!(C)!(B)$);
+                    \coordinate(H)at(-0.8,1.55);
+                    \draw[thick](A)node[above]{$A$}--(B)node[below left]{$B$}--(C)node[below right]{$C$}--cycle;
+                    \draw[bleu]($(A)!-0.15!(HA)$)--($(A)!1.2!(HA)$);
+                    \draw[bleu]($(B)!-0.15!(HB)$)--($(B)!1.15!(HB)$);
+                    \draw[bleu]($(C)!-0.12!(HC)$)--($(C)!1.15!(HC)$);
+                    \draw(HA) rectangle ++(0.18,0.18);
+                    \draw($(HB)!0.18cm!(A)$)--($($(HB)!0.18cm!(A)$)!0.18cm!90:(A)$)--($(HB)!0.18cm!90:(A)$);
+                    \draw($(HC)!0.18cm!(B)$)--($($(HC)!0.18cm!(B)$)!0.18cm!90:(B)$)--($(HC)!0.18cm!90:(B)$);
+                    \fill(H)circle(1.5pt)node[above right=1mm]{$H$};
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.24\linewidth}
+            La \textbf{bissectrice} est la droite qui partage un angle en deux angles de même mesure.
+            \vspace*{8mm}
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \coordinate(A)at(-0.8,2.6);
+                    \coordinate(B)at(-2.1,0);
+                    \coordinate(C)at(2.3,0);
+                    \coordinate(I)at(-0.43,1.007);
+                    \draw[thick](A)node[above]{$A$}--(B)node[below left]{$B$}--(C)node[below right]{$C$}--cycle;
+                    \draw[bleu]($(A)!-0.2!(I)$)--($(A)!1.8!(I)$);
+                    \draw[bleu]($(B)!-0.2!(I)$)--($(B)!2.1!(I)$);
+                    \draw[bleu]($(C)!-0.15!(I)$)--($(C)!1.55!(I)$);
+                    \pic[draw,angle radius=4.5mm]{angle = B--A--I};
+                    \pic[draw,angle radius=5.2mm]{angle = I--A--C};
+                    \pic[draw,angle radius=5mm]{angle = I--B--A};
+                    \pic[draw,double, angle radius=5.6mm]{angle = C--B--I};
+                    \pic[draw,angle radius=6.5mm]{angle = A--C--I};
+                    \pic[draw,angle radius=7.2mm]{angle = I--C--B};
+                    \fill(I)circle(1.5pt)node[above=1.5mm]{$I$};
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \vspace*{5mm}
+        Les trois droites de même nature sont concourantes :\\
+        \begin{center}
+            \begin{tblr}{hlines,vlines,colspec={*2{Q[c,50mm]}},row{1}={font=\bfseries}}
+                Droites remarquables              & Point de concours\\
+                Les trois médianes                & Centre de gravité\\
+                Les trois médiatrices des côtés   & Centre du cercle circonscrit\\
+                Les trois hauteurs                & Orthocentre\\
+                Les trois bissectrices des angles & Centre du cercle inscrit\\
+            \end{tblr}
+        \end{center}
+    \end{bloc}
+\end{document}

@@ -1,0 +1,293 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LE CODAGE ET LA PROGRAMMATION}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{bloc}[100mm]{Vocabulaire}{bleu}
+        \begin{minipage}[t]{0.485\textwidth}
+            \textbf{Coder} consiste à écrire une suite d'instructions permettant de réaliser une tâche.\\
+
+            \textbf{Un algorithme} décrit, dans un ordre précis, les étapes nécessaires pour résoudre un problème.\\
+
+            \textbf{Un programme} traduit cet algorithme dans un langage compréhensible par une machine.\\
+    
+            \textbf{Une instruction} demande à la machine d'effectuer une action.\\
+
+            \textbf{Une séquence} est un enchaînement d'instructions exécutées dans un ordre déterminé.\\
+
+            \textbf{Un événement} déclenche l'exécution d'un programme.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \textbf{Dans Scratch :}\\
+            Un programme est constitué de blocs assemblés.
+            \begin{center}
+                \begin{scratch}
+                    \blockinit{quand \greenflag est cliqué}
+                    \blockmove{instruction 1}
+                    \blockmove{instruction 2}
+                \end{scratch}
+            \end{center}
+            \vspace*{5mm}
+            Les blocs d'événements suivants permettent de démarrer un script.
+            \begin{center}
+                \begin{scratch}
+                    \blockinit{quand \greenflag est cliqué}
+                \end{scratch}
+                \begin{scratch}
+                    \blockinitclone{Quand la touche \selectmenu{espace} est pressée}
+                \end{scratch}
+            \end{center}
+        \end{minipage}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[95mm]{Les variables}{rose}
+        \begin{minipage}[t]{0.485\textwidth}
+            Une \textbf{variable} est un espace mémoire identifié par un nom, qui permet de stocker une information.\\
+
+            Sa valeur peut être :
+            \begin{itemize}
+                \item initialisée au début du programme ;
+                \item consultée pendant son exécution ;
+                \item modifiée au cours du programme.\\
+            \end{itemize}
+            Une variable permet notamment de mémoriser une valeur ou une réponse.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \textbf{Dans Scratch :}\\
+            Créer une variable et lui donner un nom :\\
+            \begin{center}
+                $\boxed{\text{Créer une variable}}$\qquad\ovalvariable{total}
+            \end{center}
+            \vspace*{5mm}
+            \begin{enumerate}
+                \item Initialiser la valeur.\\
+                \begin{center}
+                    \begin{scratch}
+                        \blockvariable{mettre \selectmenu{total} à \ovalnum{0}}
+                    \end{scratch}
+                \end{center}
+                \item Afficher la variable.\\
+                \begin{center}
+                    \begin{scratch}
+                        \blockvariable{montrer la variable \selectmenu{total}}
+                    \end{scratch}
+                \end{center}
+                \item Modifier sa valeur.\\
+                \begin{center}
+                    \begin{scratch}
+                        \blockvariable{ajouter \ovalnum{10} à \selectmenu{total}}
+                    \end{scratch}
+                \end{center}
+            \end{enumerate}
+        \end{minipage}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[70mm]{Les opérateurs}{vert}
+        \begin{minipage}[t]{0.485\textwidth}
+            Les \textbf{opérateurs} permettent de réaliser des calculs, de comparer des valeurs ou de combiner des conditions.\\
+
+            \textbf{Opérateurs numériques :}\\
+            Effectuer des opérations (addition, soustraction, multiplication, division).\\
+
+            \textbf{Opérateurs de comparaison :}\\
+            Comparer deux valeurs et retourne un VRAI ou un FAUX.\\
+
+            \textbf{Opérateurs logiques :}\\
+            Combiner ou inverser des conditions (ET, OU, NON).
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \textbf{Dans Scratch :}\\[18mm]
+            \ovaloperator{\ovalnum{\;}\;+\;\ovalnum{\;}}\qquad\ovaloperator{\ovalnum{\;}\;-\;\ovalnum{\;}}\qquad\ovaloperator{\ovalnum{\;}\;*\;\ovalnum{\;}}\qquad\ovaloperator{\ovalnum{\;}\;/\;\ovalnum{\;}}\\[10mm]
+            \booloperator{\ovalnum{\;}\;>\;\ovalnum{50}}\qquad\booloperator{\ovalnum{\;}\;<\;\ovalnum{50}}\qquad\booloperator{\ovalnum{\;}\;=\;\ovalnum{50}}\\[10mm]
+            \booloperator{\;\booloperator{\;}\;et\;\booloperator{\;}\;}\qquad\booloperator{\;\booloperator{\;}\;ou\;\booloperator{\;}\;}\qquad\booloperator{\;non\;\booloperator{\;}\;}
+        \end{minipage}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[57mm]{Les boucles}{violet}
+        \begin{minipage}[t]{0.485\textwidth}
+            Une boucle permet de répéter une ou plusieurs instructions.\\[5mm]
+            Elle évite de réécrire plusieurs fois les mêmes instructions et rend le programme plus court.\\[5mm]
+            On distingue plusieurs types de répétitions :
+            \begin{itemize}
+                \item un nombre déterminé de fois ;
+                \item jusqu'à ce qu'une condition soit vérifiée.
+            \end{itemize}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \textbf{Dans Scratch :}\\[12mm]
+            \begin{scratch}
+                \blockrepeat{répéter \ovalnum{10} fois}
+                {
+                    \blockspace
+                }
+            \end{scratch}
+            \hfill
+            \begin{scratch}
+                \blockrepeat{répéter jusqu'à ce que \boolempty[10pt]}
+                {
+                    \blockspace
+                }
+            \end{scratch}
+        \end{minipage}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[110mm]{Les conditions}{jaune}
+        \begin{minipage}[t]{0.485\textwidth}
+            Une condition permet au programme de prendre une décision.\\[5mm]
+            Le programme teste une situation et exécute des instructions en fonction du résultat.\\[5mm]
+            \textbf{Condition simple :}\\
+            Les instructions sont exécutées uniquement si la condition est vraie.\\[5mm]
+            \textbf{Condition avec alternative :}\\
+            Le programme choisit entre deux possibilités selon que la condition est vraie ou fausse.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \textbf{Dans Scratch :}\\[5mm]
+            \textbf{Condition simple :}\\[2mm]
+            \begin{scratch}
+                \blockif{si \boolempty[10pt] alors}
+                {
+                    \blockspace
+                }
+            \end{scratch}\\[5mm]
+            \textbf{Condition avec alternative :}\\[2mm]
+            \begin{scratch}
+                \blockifelse{si \boolempty[10pt] alors}
+                {
+                    \blockspace
+                }
+                {
+                    \blockspace
+                }
+            \end{scratch}
+        \end{minipage}
+    \end{bloc}
+    \newpage
+    \begin{bloc}[90mm]{Les blocs}{orange}
+        \begin{minipage}[t]{0.485\textwidth}
+            Un bloc permet de regrouper plusieurs instructions dans un sous-programme identifié par un nom.\\[5mm]
+            \textbf{Créer un bloc :}\\
+            Définir une suite d'instructions et lui donner un nom.\\[5mm]
+            \textbf{Appeler un bloc :}\\
+            Exécuter les instructions du bloc en utilisant son nom.\\[5mm]
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \textbf{Dans Scratch :}\\
+            \[\boxed{\text{Créer un bloc}}\]
+            \begin{scratch}
+                \initmoreblocks{définir \namemoreblocks{Bloc}}
+                    \blockmove{instructions}
+            \end{scratch}
+            \hfill
+            \begin{scratch}
+                \blockinit{Quand \greenflag est cliqué}
+                {
+                    \blockmoreblocks{Bloc}
+                }
+            \end{scratch}
+        \end{minipage}
+        \textbf{Paramètres du bloc :}\\
+        Les paramètres permettent de transmettre des valeurs au bloc lors de son appel. Le bloc peut ainsi réaliser des actions différentes selon les valeurs reçues.\\[5mm]
+        \textbf{Intérêt :}\\
+        Réutiliser des instructions, éviter les répétitions et simplifier le programme.
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[172mm]{Coder pour faire de la géométrie}{marron}
+        \textbf{Ajouter l'extension Stylo :}\\
+        Cliquer sur \enquote{Ajouter une extension} en bas à gauche de l'interface Scratch, puis sélectionner \enquote{Stylo}.\\
+        Les blocs de la catégorie Stylo permettent de tracer des figures en déplaçant le lutin.\\[5mm]
+        \textbf{Les blocs essentiels :}
+        \vspace*{-3mm}\begin{itemize}
+            \item Supprimer les tracés.\hspace*{10mm}
+            \begin{scratch}
+                \blockpen{effacer tout}
+            \end{scratch}
+            \item Tracer.\hspace*{34mm} 
+            \begin{scratch}
+                \blockpen{stylo en position d’écriture}
+            \end{scratch}
+            \item Se déplacer sans tracer.\qquad
+            \begin{scratch}
+                \blockpen{relever le stylo}
+            \end{scratch}
+        \end{itemize}
+        \vspace*{5mm}
+        \begin{minipage}[t]{0.315\textwidth}
+            \begin{bloc}[100mm]{Coordonnées}{bleu}
+                Un point est repéré par deux coordonnées dans la scène :
+                \begin{itemize}
+                    \item $x$ : abscisse, position horizontale ;
+                    \item $y$ : ordonnée, position verticale.
+                \end{itemize}
+                L'origine du repère est le point $(0\,;\,0)$, situé au centre de la scène.\\[5mm]
+                \textbf{Limites de la scène :}\\
+                \hspace*{-5mm}\begin{tikzpicture}[scale=0.01]
+                    \draw[gray!60](-240,-180)rectangle(240,180);
+                    \draw[pointeF](-240,0)--(240,0)node[right]{$x$};
+                    \draw[pointeF](0,-180)--(0,180)node[above]{$y$};
+                    \node[below left]at(0,0){O};
+                    \node[below]at(-240,0){-\small$240$};
+                    \node[below]at(240,0){\small$240$};
+                    \node[left]at(0,-180){-\small$180$};
+                    \node[left]at(0,180){\small$180$};
+                \end{tikzpicture}
+            \end{bloc}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.315\textwidth}
+            \begin{bloc}[100mm]{Orientation}{rose}
+                L'orientation indique la direction vers laquelle le lutin est tourné.\\[5mm]
+                \textbf{Orientation initiale :}\\
+                Le lutin regarde vers la droite : il est orienté à $90^\circ$.\\[12mm]
+                \textbf{Orientations :}
+                \begin{center}
+                    \begin{tikzpicture}[scale=0.8]
+                        \draw[pointeDF,thick](0,-2)--(0,2)node[above]{$0^\circ$};
+                        \draw[pointeDF,thick](-2,0)--(2,0)node[right]{$90^\circ$};
+                        \node[below]at(0,-2){$180^\circ$};
+                        \node[left]at(-2,0){$-90^\circ$};
+                        \draw(0,0)circle(2);
+                    \end{tikzpicture}
+                \end{center}
+            \end{bloc}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.315\textwidth}
+            \begin{bloc}[100mm]{Angles}{vert}
+                \textbf{Angle de rotation du lutin :}\\
+                Lorsqu'il arrive à un point, le lutin change de direction pour poursuivre son déplacement.\\
+                L'angle de rotation mesure le changement entre sa direction initiale et sa direction finale.
+                \vspace*{-5mm}\begin{center}
+                    \begin{tikzpicture}[scale=0.85]
+                        \draw[pointeF,thick,bleu](0,0)--(1.9,0)node[above]{\small Direction initiale};
+                        \draw[pointeF,thick,bleu](0,0)--(-1,-1.6)node[below]{\small Direction finale};
+                        \draw[pointeF,thick,rouge](1,0)arc[start angle=0,end angle=-120,radius=1];
+                        \node[rouge]at(1.75,-1.2){\small angle de rotation};
+                    \end{tikzpicture}
+                \end{center}
+                \vspace*{5mm}
+                \textbf{Exemple : tracer un triangle équilatéral}\\
+                À chaque sommet, le lutin tourne de $120^\circ$ pour prendre la direction du côté suivant.
+            \end{bloc}
+        \end{minipage}
+    \end{bloc}
+\end{document}

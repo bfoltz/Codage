@@ -1,0 +1,35 @@
+\begin{exercice}[(20 points)]
+	L'association sportive d'un collège propose aux élèves une activité escalade. La feuille de calcul ci-dessous obtenue à l'aide d'un tableur indique la répartition par âge des élèves inscrits à l'escalade.
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={Q[c,5mm]Q[c,35mm]*{7}{Q[c,10mm]}},column{1}={bg=gris!40, font=\bfseries},row{1}={bg=gris!40, font=\bfseries},row{2-Z}={valign=m}}
+			\raggedleft\Excel & A & B & C & D & E & F & G & H\\
+			1&Âge&10&11&12&13&14&15&Total\\
+	    	2&Effectif&1&3&8&12&4&2&\\
+		\end{tblr}
+	\end{center}
+	\begin{enumerate}
+		\item Quel est le nombre d'élèves âgés de 12 ans inscrits à l'escalade ?
+		\item Calculer le nombre total d'élèves inscrits à l'escalade.
+		\item Quelle formule peut-on saisir dans la cellule \textsf{H2} pour obtenir le nombre total d'élèves inscrits à l'escalade ?
+		\item Le professeur affirme \enquote{$\frac{1}{5}$ des élèves inscrits à l'escalade ont 14 ans ou plus}. A-t-il raison ?
+		\item L'année dernière, la moyenne des âges des élèves inscrits à l'escalade était de 13 ans.\\
+		La moyenne des âges des élèves inscrits à l'escalade cette année a-t-elle augmenté par rapport à l'année dernière ?
+		\item L'association prévoit une hausse de 10\,\% des inscriptions à l'escalade l'année prochaine.\\
+		Déterminer le nombre d'élèves qui seront inscrits à l'escalade l'année prochaine.
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\begin{enumerate}
+		\item On peut lire dans la cellule \textsf{D2} que l'effectif correspondant aux élèves de 12 ans est 8. Il y a donc 8 élèves de 12 ans inscrits à l'activité d'escalade.
+		\item Le nombre total, c'est l'effectif total, c'est donc la somme des différents effectifs.\\
+		On a $N=1+3+8+12+4+2=30$.\\
+		Il y a en tout 30 élèves inscrits à l'escalade.
+		\item Dans la cellule \textsf{H2}, on peut inscrire la formule \textsf{=SOMME(B2:G2)}, ou bien, si on ne connaît pas la fonction somme \textsf{= B2+C2+D2+E2+F2+G2}.
+		\item Les élèves qui ont 14 ans ou plus sont au nombre de $4+2=6$ (les 4 qui ont 14 ans et les 2 qui ont 15 ans).\\
+		Cela représente $\dfrac{6}{30}=\dfrac{1\times 6}{5\times 6}=\dfrac{1}{5}$.\\
+		Le professeur a donc raison.
+		\item Calculons l'âge moyen des élèves inscrits $$\overline{a}=\dfrac{10\times 1+110\times 3+12\times 8+13\times 12+14\times 4+15\times 2}{30}=\dfrac{381}{30}=12,7$$
+		Comme $12,7<13$, on peut dire que la moyenne d'âge n'a pas augmenté, au contraire, elle a baissé légèrement. (de 0,3 ans, soit entre 3 et 4 mois).
+		\item S'il y a une hausse de 10~\% du nombre  d'inscrits, alors, l'année prochaine, il y aura $30\times\left(1+\dfrac{10}{100}\right)=30\times 1,1=33$ inscrits.
+	\end{enumerate}
+\end{correction}

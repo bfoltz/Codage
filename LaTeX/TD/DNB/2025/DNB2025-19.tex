@@ -1,0 +1,78 @@
+\begin{exercice}[(20 points)]
+	Au club \enquote{Mathsetmagie}, on s'amuse à créer des programmes de calcul plus ou moins magiques.\\
+	
+	\textbf{Partie A : Le programme de Zoé}\\
+	
+	Voici le programme de calcul de Zoé :\\
+	\begin{cadre}{5cm}
+		\textbf{Programme de Zoé :}
+		\begin{itemize}
+			\item Choisir un nombre
+			\item Soustraire 4
+			\item Multiplier par 2
+			\item Ajouter 8
+		\end{itemize}
+	\end{cadre}
+	\begin{enumerate}
+		\item Vérifier que si on choisit 10 comme nombre de départ, on obtient 20 avec ce programme.
+		\item Quel résultat obtient-t-on avec ce programme si on choisit $-7$ comme nombre de départ ?
+		\item Zoé prétend que son programme est \enquote{magique}, car, quel que soit le nombre choisi, le résultat est toujours le double du nombre de départ. A-t-elle raison ?\\
+	\end{enumerate}
+
+	\textbf{Partie B : Le programme de Fred}\\
+	
+	Fred décide de faire son programme de calcul sur Scratch :
+	\begin{center}
+		\begin{scratch}
+			\blockinit{quand \greenflag est cliqué}
+			\blocksensing{demander \ovalnum{Choisir un nombre} et attendre}
+			\blockvariable{mettre \selectmenu{résultat} à \ovaloperator{\ovalsensing{réponse} * \ovalnum{4}}}
+			\blockvariable{mettre \selectmenu{résultat} à
+			\ovaloperator{\ovalvariable{résultat} + \ovalnum{10}}}
+			\blockvariable{mettre \selectmenu{résultat} à
+			\ovaloperator{\ovalvariable{résultat} * \ovalnum{5}}}
+			\blocklook{dire \ovalvariable{résultat}}
+		\end{scratch}
+	\end{center}
+	\begin{enumerate}
+		\item Démontrer que si le nombre de départ est $x$, le résultat obtenu avec le programme de Fred est $20x+50$.
+		\item Quel nombre faut-il choisir au départ pour obtenir 75 avec le programme de Fred ?
+		\item Constatant que son programme n'a rien de magique, Fred souhaite le modifier afin que le résultat soit toujours 20 fois plus grand que le nombre de départ. Recopier et compléter sur la copie la sixième ligne du programme pour que ce soit le cas.
+		\begin{center}
+			\begin{scratch}[num blocks]
+				\blockinit{quand \greenflag est cliqué}
+				\blocksensing{demander \ovalnum{Choisir un nombre} et attendre}
+				\blockvariable{mettre \selectmenu{résultat} à \ovaloperator{\ovalsensing{réponse} * \ovalnum{4}}}
+				\blockvariable{mettre \selectmenu{résultat} à
+				\ovaloperator{\ovalvariable{résultat} + \ovalnum{10}}}
+				\blockvariable{mettre \selectmenu{résultat} à
+				\ovaloperator{\ovalvariable{résultat} * \ovalnum{5}}}
+				\blockvariable{mettre \selectmenu{résultat} à
+				\ovaloperator{\ovalnum{~\quad~} - \ovalnum{~\quad~}}}
+				\blocklook{dire \ovalvariable{résultat}}
+			\end{scratch}
+		\end{center}
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\textbf{Partie A : Le programme de Zoé}\\
+	
+	\begin{enumerate}
+		\item $10\longmapsto 6\longmapsto 12\longmapsto 20$.
+		\item De même en partant de $-7$ : $-7\longmapsto -11\longmapsto -22\longmapsto -14$.
+		\item En partant du nombre $a$ : $a\longmapsto a-4\longmapsto 2(a-4)=2a-8\longmapsto 2a$. On obtient effectivement le double du nombre de départ.\\
+	\end{enumerate}
+	
+	\textbf{Partie B : Le programme de Fred}\\
+	
+	\begin{enumerate}
+		\item On obtient $x\longmapsto 4x\longmapsto 4x+10\longmapsto 5(4x+10)=5\times 4x+5\times 10=20x+50$.
+		\item Il faut trouver $x$ tel que $20x+50=75$, soit en ajoutant $-50$ à chaque membre : $20x=25$ et en multipliant chaque membre par $\dfrac{1}{20}$, d'où $x=25\times\dfrac{1}{20}=\dfrac{25}{20}=\dfrac{5}{4}=1,25$.
+		\item Il faut écrire
+		\begin{center}
+			\begin{scratch}
+				\blockvariable{mettre \selectmenu{résultat} à \ovaloperator{\ovalvariable{résultat} - \ovalnum{50}}}
+			\end{scratch}
+		\end{center}
+	\end{enumerate}
+\end{correction}

@@ -1,0 +1,220 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES STATISTIQUES}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[140mm]{Vocabulaire}{bleu}
+            La \textbf{population} est l'ensemble de référence sur lequel porte l'étude statistique.\\[5mm]
+            L'\textbf{individu} est un élément qui appartient à la population étudiée.\\[5mm]
+            Le \textbf{caractère} est la propriété ou l'aspect précis que l'on observe chez chaque individu.\\
+            Deux types de caractères :
+            \begin{itemize}
+                \item Un caractère est \textbf{qualitatif} lorsqu'il décrit une catégorie ou une qualité non mesurable par un nombre.
+                \item Un caractère est \textbf{quantitatif} lorsqu'il prend une valeur numérique mesurable. Un caractère quantitatif peut être :
+                \begin{itemize}
+                    \item Il est \textbf{discret} lorsqu'il ne peut prendre que des valeurs isolées.
+                    \item Il est \textbf{continu} lorsqu'il peut prendre n'importe quelle valeur à l'intérieur d'un intervalle.
+                \end{itemize}
+            \end{itemize}
+            \textbf{Regroupement en classes :}\\
+            Une \textbf{classe} est un intervalle de la forme $[a\,;\,b[$ qui permet de regrouper les valeurs d'un caractère quantitatif comprises entre $a$ (inclus) et $b$ (exclu).\\
+            Son \textbf{amplitude} correspond à la largeur de cet intervalle, calculée par la différence entre ses bornes : $b-a$.\\[5mm]
+            La \textbf{modalité} est l'une des valeurs ou catégories que peut prendre le caractère..
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[140mm]{Effectifs et fréquences}{rose}
+            L'\textbf{effectif} d'une modalité est le nombre d'individus correspondant à cette modalité.\\[5mm]
+            L'\textbf{effectif total} est le nombre total d'individus, noté $N$.\\[5mm]
+            La \textbf{fréquence} est la proportion d'individus correspondant à une modalité.\\
+            Pour une modalité d'effectif $n_i$,
+            \[\boxed{f_i=\frac{n_i}{N}}\]
+            \textbf{Effectifs et fréquences cumulés :}\\
+            Pour une série statistique dont les valeurs $x_1 < x_2 < \dots < x_k$ sont rangées dans l'ordre croissant :
+            \begin{itemize}
+                \item L'\textbf{effectif cumulé croissant}, associé à une valeur $x_i$, est la somme des effectifs de toutes les valeurs inférieures ou égales à $x_i : N_i=\sum_{j=1}^{i}n_j$.
+                \item La \textbf{fréquence cumulée croissante}, associée à une valeur $x_i$, est la somme des fréquences de toutes les valeurs inférieures ou égales à $x_i : F_i=\sum_{j=1}^{i}f_j$.
+            \end{itemize}
+            Pour la dernière valeur $x_k$, on a :\\
+            \[N_k=\sum_{j=1}^{k}n_j=N\text{ et }F_k=\sum_{j=1}^{k}f_j= 1\]
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}
+    \begin{bloc}[97mm]{Représentations graphiques}{vert}
+        Le choix du graphique dépend de la nature des données.\\[2mm]
+        \begin{minipage}[t]{0.315\textwidth}
+            \begin{center}
+                \textbf{Diagramme en bâtons}
+            \end{center}
+            Pour un caractère qualitatif ou quantitatif discret.\\[2mm]
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \foreach\x/\h/\lab in {0.7/1.5/A,1.8/2.5/B,2.9/1/C}{
+                        \draw[fill=bleu!35](\x,0)rectangle++(0.5,\h);
+                        \node[below]at(\x+0.275,-0.05){\small\lab};
+                    }
+                    \draw[pointeF,thick](0,0)--(4.5,0);
+                    \draw[pointeF,thick](0,0)--(0,3.5);
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.315\textwidth}
+            \begin{center}
+                \textbf{Diagramme en barres}
+            \end{center}
+            Pour un caractère quantitatif regroupé en classes..\\[2mm]
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \fill[bleu!35,draw=bleu!35](0.5,0)rectangle(1.5,1.5);
+                    \fill[bleu!35,draw=bleu!35](1.5,0)rectangle(3,2.5);
+                    \fill[bleu!35,draw=bleu!35](3,0)rectangle(4,1);
+                    \node[below]at(0.5,0){\small 0};
+                    \node[below]at(1.5,0){\small 10};
+                    \node[below]at(3,0){\small 25};
+                    \node[below]at(4,0){\small 35};
+                    \draw[pointeF,thick](0,0)--(4.5,0);
+                    \draw[pointeF,thick](0,0)--(0,3.5);
+                \end{tikzpicture}
+            \end{center}
+        \hfill
+        \end{minipage}
+        \begin{minipage}[t]{0.315\textwidth}
+            \begin{center}
+                \textbf{Diagramme circulaire}
+            \end{center}
+            Pour représenter la répartition d'une population entre plusieurs catégories.\\[2mm]
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \fill[bleu!35](0,0)--(0:1.5)arc(0:140:1.5)--cycle;
+                    \fill[rouge!35](0,0)--(140:1.5)arc(140:270:1.5)--cycle;
+                    \fill[orange!35](0,0)--(270:1.5)arc(270:360:1.5)--cycle;
+                    \draw[thick](0,0)circle(1.5);
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{bloc}[30mm]{Construire un diagramme en bâtons ou en barres}{vert}
+                Dans un diagramme en bâtons (rep. en barres), la longueur des bâtons (resp. l'aire des barres) est proportionnelle aux effectifs.
+            \end{bloc}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{bloc}[30mm]{Construire un diagramme circulaire}{vert}
+                Dans un diagramme circulaire, la mesure de l'angle de chaque secteur est proportionnelle à la fréquence de la catégorie.
+                \[\text{Angle (en degrés) = fréquence}\times 360^\circ\]
+            \end{bloc}
+        \end{minipage}
+    \end{bloc}
+    \newpage
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[110mm]{Étendue}{violet}
+            L'étendue mesure l'écart entre la plus grande et la plus petite valeur d'une série.
+            \[\boxed{e=x_{\max}-x_{\min}}\]
+            \textbf{Exemple :}\\
+            Pour la série $4\,;\,6\,;\,8\,;\,10\,;\,10\,;\,13$, on obtient :
+            \[e=13-4=\boxed{9}\]
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \draw[pointeDF,thick,rouge](0,0.65)--(4.5,0.65);
+                    \draw[thick](0,0.45)--(0,0.85);
+                    \draw[thick](4.5,0.45)--(4.5,0.85);
+                    \node[below]at(0,0.4){\small 4};
+                    \node[below]at(4.5,0.4){\small 13};
+                    \node[above]at(2.25,0.7){\small Étendue : 9};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            \textbf{À retenir :}\\
+            L'étendue donne une première indication de la dispersion des valeurs.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[110mm]{Médiane}{jaune}
+            La médiane partage une série ordonnée en deux groupes contenant chacun au moins 50\,\% des valeurs.\\[5mm]
+            \textbf{Méthode :}
+            \begin{itemize}
+                \item Si $N$ est impair, c'st la valeur de rang $\dfrac{N+1}{2}$.
+                \item Si $N$ est pair, c'est moyenne des valeurs de rang $\dfrac{N}{2}$ et $\dfrac{N}{2}+1$.
+            \end{itemize}
+            \vspace*{5mm}
+            \textbf{Exemple :}\\
+            Pour la série $4\,;\,6\,;\,8\,;\,10\,;\,10\,;\,13$, on obtient :
+            \[\text{médiane}:\frac{8+10}{2}=9\]
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \draw[thick](0,0)--(5,0);
+                    \foreach\x/\v in {0/4,1/6,2/8,3/10,4/10,5/13}{
+                        \fill[bleu!45](\x,0)circle(3pt);
+                        \node[below]at(\x,-0.1){\small\v};
+                    }
+                    \draw[rouge,very thick](2.5,-0.35)--(2.5,0.5);
+                    \node[above,rouge]at(2.5,0.5){\small 9};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            \textbf{Données regroupées en classes :}\\
+            On détermine la classe médiane, pas la valeur exacte de la médiane.
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}
+    \begin{bloc}[130mm]{Moyennes}{orange}
+        La moyenne est obtenue en partageant équitablement la somme des valeurs entre les individus.\\[5mm]
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{center}
+                \textbf{Moyenne simple}
+            \end{center}
+            \vspace*{2mm}
+            Pour une série de $N$ valeurs :
+            \[\boxed{\overline{x}=\frac{x_1+x_2+\cdots+x_N}{N}}\]
+            \vspace*{5mm}\\
+            \textbf{Exemple :}
+            Pour la série $8\,;\,10\,;\,12\,;\,14$, on obtient :
+            \[\overline{x}=\frac{8+10+12+14}{4}=11\]
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{center}
+                \textbf{Moyenne pondérée}
+            \end{center}
+            \vspace*{2mm}
+            Lorsque les valeurs ont des effectifs différents :
+            \[\boxed{\overline{x}=\frac{\sum n_i x_i}{N}}\]
+            \vspace*{3mm}\\
+            \textbf{Exemple :}
+            Pour la série
+            \begin{center}
+                \begin{tblr}{hline{2},vline{2},colspec={Q[l,20mm]*3{Q[c,10mm]}}}
+                    Valeur   & 10 & 12 & 14\\
+                    Effectif & 2  & 3  & 1
+                \end{tblr}
+            \end{center}
+            \vspace*{2mm}
+            \[\overline{x}=\frac{2\times10+3\times12+1\times14}{6}=11,67\]
+        \end{minipage}
+        \vspace*{5mm}\\
+        \textbf{Moyenne d'une série regroupée en classes :}\\
+        On utilise le centre de chaque classe comme valeur représentative :
+        \[c_i=\frac{\text{borne inférieure}+\text{borne supérieure}}{2}\]
+        \[\overline{x}\approx\frac{\sum n_i c_i}{N}\]
+        \vspace*{2mm}\\
+        \couleur{rouge}{La moyenne calculée à partir des centres de classes est une estimation, pas la moyenne exacte de la série.}
+    \end{bloc}
+\end{document}

@@ -1,0 +1,18 @@
+\usetikzlibrary{3d}
+\def\cx{.85}
+\newcommand{\cube}[4][black]{
+	\fill[#1!20](#2,#3,#4)--(#2+\cx,#3,#4)--(#2+\cx,#3+\cx,#4)--(#2,#3+\cx,#4)--cycle;
+	\fill[#1!10](#2,#3+\cx,#4)--(#2,#3+\cx,#4-\cx)--(#2+\cx,#3+\cx,#4-\cx)--(#2+\cx,#3+\cx,#4)--cycle;
+	\fill[#1!30](#2+\cx,#3,#4)--(#2+\cx,#3+\cx,#4)--(#2+\cx,#3+\cx,#4-\cx)--(#2+\cx,#3,#4-\cx)--cycle;
+}
+\begin{center}
+	\begin{tikzpicture}
+		\foreach \ix in {1,...,4}{
+	    	\foreach \iy in {1,...,4}{
+	 			\foreach \iz in {1,...,4}{
+ 					\cube[draw=blue,fill=blue]{\ix}{\iy}{\iz}
+	        	}
+	        }
+	    }
+	\end{tikzpicture}
+\end{center}

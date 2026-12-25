@@ -1,0 +1,285 @@
+\epreuve{Rubans bicolores}
+\echelle{0.75}
+\question{1}
+Donnez le code des tortillages suivants :\\
+\begin{minipage}{45mm}
+	\begin{center}
+		1\\
+		\medskip
+		\begin{tikzpicture}[scale=\scale]
+			\ruban{F}{0,0}{1,0}{2,1.35}{2,2.35}{fill=gris!10}
+			\ruban{G}{0,3.5}{0,2.5}{2,3.65}{2,4.65}{fill=gris!10}
+			\ruban{G}{2,1.35}{2,2.35}{0,3.5}{0,2.5}{fill=gris!80}
+			\ruban{D}{0,5.8}{0,4.8}{2,7.2}{1,7.2}{fill=gris!10}
+			\ruban{G}{2,3.65}{2,4.65}{0,5.8}{0,4.8}{fill=gris!80}
+			\draw(-1,-1.5)rectangle(2,-0.5);\foreach\i in{-0.25,0.5,1.25}\draw(\i,-1.5)--(\i,-0.5);
+			\node at (-0.625,-1){\couleur{rouge}{V}};
+			\node at (0.125,-1){\couleur{rouge}{V}};
+			\node at (0.875,-1){\couleur{rouge}{V}};
+			\node at (1.625,-1){\couleur{rouge}{V}};
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{45mm}
+	\begin{center}
+		2\\
+		\medskip
+		\begin{tikzpicture}[scale=\scale]
+			\ruban{F}{0,0}{1,0}{2,1.35}{2,2.35}{fill=gris!10}
+			\ruban{G}{2,1.35}{2,2.35}{0,3.5}{0,2.5}{fill=gris!80}
+			\ruban{G}{0,3.5}{0,2.5}{2,3.65}{2,4.65}{fill=gris!10}
+			\ruban{G}{2,3.65}{2,4.65}{0,5.8}{0,4.8}{fill=gris!80}
+			\ruban{D}{0,5.8}{0,4.8}{2,7.2}{1,7.2}{fill=gris!10}
+			\draw(-1,-1.5)rectangle(2,-0.5);\foreach\i in{-0.25,0.5,1.25}\draw(\i,-1.5)--(\i,-0.5);
+			\node at (-0.625,-1){\couleur{rouge}{D}};
+			\node at (0.125,-1){\couleur{rouge}{V}};
+			\node at (0.875,-1){\couleur{rouge}{D}};
+			\node at (1.625,-1){\couleur{rouge}{V}};
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{45mm}
+	\begin{center}
+		3\\
+		\medskip
+		\begin{tikzpicture}[scale=\scale]
+			\ruban{G}{0,3.5}{0,2.5}{2,3.65}{2,4.65}{fill=gris!10}
+			\ruban{G}{2,1.35}{2,2.35}{0,3.5}{0,2.5}{fill=gris!80}
+			\ruban{F}{0,0}{1,0}{2,1.35}{2,2.35}{fill=gris!10}
+			\ruban{G}{2,3.65}{2,4.65}{0,5.8}{0,4.8}{fill=gris!80}
+			\ruban{D}{0,5.8}{0,4.8}{2,7.2}{1,7.2}{fill=gris!10}
+			\draw(-1,-1.5)rectangle(2,-0.5);\foreach\i in{-0.25,0.5,1.25}\draw(\i,-1.5)--(\i,-0.5);
+			\node at (-0.625,-1){\couleur{rouge}{D}};
+			\node at (0.125,-1){\couleur{rouge}{V}};
+			\node at (0.875,-1){\couleur{rouge}{V}};
+			\node at (1.625,-1){\couleur{rouge}{D}};
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{45mm}
+	\begin{center}
+		4\\
+		\medskip
+		\begin{tikzpicture}[scale=\scale]
+			\ruban{G}{0,3.5}{0,2.5}{2,3.65}{2,4.65}{fill=gris!10}
+			\ruban{G}{2,1.35}{2,2.35}{0,3.5}{0,2.5}{fill=gris!80}
+			\ruban{D}{0,5.8}{0,4.8}{2,7.2}{1,7.2}{fill=gris!10}
+			\ruban{G}{2,3.65}{2,4.65}{0,5.8}{0,4.8}{fill=gris!80}
+			\ruban{F}{0,0}{1,0}{2,1.35}{2,2.35}{fill=gris!10}
+			\draw(-1,-1.5)rectangle(2,-0.5);\foreach\i in{-0.25,0.5,1.25}\draw(\i,-1.5)--(\i,-0.5);
+			\node at (-0.625,-1){\couleur{rouge}{V}};
+			\node at (0.125,-1){\couleur{rouge}{V}};
+			\node at (0.875,-1){\couleur{rouge}{V}};
+			\node at (1.625,-1){\couleur{rouge}{D}};
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\question{2}
+Donnez les codes de tortillage de chacun des rubans numérotés.\\
+\begin{minipage}{55mm}
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\node at (3.5,13.75){5};
+			% Ruban de droite
+			\coordinate(A)at(0,0);
+			\coordinate(B)at(1.25,0);
+			\coordinate(C)at(4,2.85);
+			\coordinate(D)at(4,3.85);
+			\coordinate(E)at(0,5.4);
+			\coordinate(F)at(0,6.4);
+			\coordinate(G)at(4,7.5);
+			\coordinate(H)at(4,8.5);
+			\coordinate(I)at(0,9.5);
+			\coordinate(J)at(0,10.5);
+			\coordinate(K)at(3,13.25);
+			\coordinate(L)at(4,13.25);
+			% Ruban de gauche
+			\coordinate(A')at(3.5,0);
+			\coordinate(B')at(4.75,0);
+			\coordinate(C')at(0.75,2.8);
+			\coordinate(D')at(0.75,3.8);
+			\coordinate(E')at(4.75,5);
+			\coordinate(F')at(4.75,6);
+			\coordinate(G')at(0.75,7.5);
+			\coordinate(H')at(0.75,8.5);
+			\coordinate(I')at(4.75,9.8);
+			\coordinate(J')at(4.75,10.8);
+			\coordinate(K')at(0.75,13.25);
+			\coordinate(L')at(1.75,13.25);
+			\draw[fill=gris!10](I')..controls($(I')+(0.1,0.7)$)and($(K')+(-0.2,-2.3)$)..(K')--(L')..controls($(L')+(-0.2,-1.3)$)and($(J')+(0.1,0.7)$)..(J')--cycle;
+			\draw[fill=gris!10](G)..controls($(G)+(-0.1,0.7)$)and($(I)+(0.1,-0.7)$)..(I)--(J)..controls($(J)+(0.1,-0.6)$)and($(H)+(-0.1,0.7)$)..(H)--cycle;
+			\draw[fill=gris!10](C)..controls($(C)+(-0.1,0.7)$)and($(E)+(0.1,-0.7)$)..(E)--(F)..controls($(F)+(0.1,-0.6)$)and($(D)+(-0.1,0.7)$)..(D)--cycle;
+			\draw[fill=gris!80](I)..controls($(I)+(0.1,0.7)$)and($(L)+(-0.2,-2.3)$)..(L)--(K)..controls($(K)+(-0.2,-1.3)$)and($(J)+(0.1,0.7)$)..(J)--cycle;
+			\draw[fill=gris!10](E')..controls($(E')+(0.1,0.7)$)and($(G')+(-0.1,-0.7)$)..(G')--(H')..controls($(H')+(-0.1,-0.7)$)and($(F')+(0.1,0.7)$)..(F')--cycle;
+			\draw[fill=gris!80](E)..controls($(E)+(0.1,0.7)$)and($(G)+(-0.1,-0.7)$)..(G)--(H)..controls($(H)+(-0.1,-0.7)$)and($(F)+(0.1,0.7)$)..(F)--cycle;
+			\draw[fill=gris!10](A')..controls($(A')+(0.1,1.7)$)and($(C')+(-0.1,-0.7)$)..(C')--(D')..controls($(D')+(-0.1,-0.7)$)and($(B')+(0.1,2.19)$)..(B')--cycle;
+			\draw[fill=gris!80](A)..controls($(A)+(0.2,2.3)$)and($(D)+(-0.1,-0.7)$)..(D)--(C)..controls($(C)+(-0.1,-0.7)$)and($(B)+(0.1,1.7)$)..(B)--cycle;
+			\draw[fill=gris!80](G')..controls($(G')+(-0.1,0.7)$)and($(I')+(0.1,-0.7)$)..(I')--(J')..controls($(J')+(0.1,-0.7)$)and($(H')+(-0.1,0.7)$)..(H')--cycle;
+			\draw[fill=gris!80](C')..controls($(C')+(-0.1,0.7)$)and($(E')+(0.1,-0.7)$)..(E')--(F')..controls($(F')+(0.1,-0.7)$)and($(D')+(-0.1,0.7)$)..(D')--cycle;
+			\draw(-0.5,-2.5)rectangle(5.5,-1);\foreach\i in{1,2.5,4}\draw(\i,-2.5)--(\i,-1);
+			\node at (0.25,-1.75){\couleur{rouge}{\Huge D}};
+			\node at (1.75,-1.75){\couleur{rouge}{\Huge V}};
+			\node at (3.25,-1.75){\couleur{rouge}{\Huge D}};
+			\node at (4.75,-1.75){\couleur{rouge}{\Huge V}};
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{55mm}
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\node at (3.5,13.75){6};
+			% Ruban de droite
+			\coordinate(A)at(0,0);
+			\coordinate(B)at(1.25,0);
+			\coordinate(C)at(4,2.85);
+			\coordinate(D)at(4,3.85);
+			\coordinate(E)at(0,5.4);
+			\coordinate(F)at(0,6.4);
+			\coordinate(G)at(4,7.5);
+			\coordinate(H)at(4,8.5);
+			\coordinate(I)at(0,9.5);
+			\coordinate(J)at(0,10.5);
+			\coordinate(K)at(3,13.25);
+			\coordinate(L)at(4,13.25);
+			% Ruban de gauche
+			\coordinate(A')at(3.5,0);
+			\coordinate(B')at(4.75,0);
+			\coordinate(C')at(0.75,2.8);
+			\coordinate(D')at(0.75,3.8);
+			\coordinate(E')at(4.75,5);
+			\coordinate(F')at(4.75,6);
+			\coordinate(G')at(0.75,7.5);
+			\coordinate(H')at(0.75,8.5);
+			\coordinate(I')at(4.75,9.8);
+			\coordinate(J')at(4.75,10.8);
+			\coordinate(K')at(0.75,13.25);
+			\coordinate(L')at(1.75,13.25);
+			\draw[fill=gris!80](I)..controls($(I)+(0.1,0.7)$)and($(L)+(-0.2,-2.3)$)..(L)--(K)..controls($(K)+(-0.2,-1.3)$)and($(J)+(0.1,0.7)$)..(J)--cycle;
+			\draw[fill=gris!10](A')..controls($(A')+(0.1,1.7)$)and($(C')+(-0.1,-0.7)$)..(C')--(D')..controls($(D')+(-0.1,-0.7)$)and($(B')+(0.1,2.19)$)..(B')--cycle;
+			\draw[fill=gris!80](A)..controls($(A)+(0.2,2.3)$)and($(D)+(-0.1,-0.7)$)..(D)--(C)..controls($(C)+(-0.1,-0.7)$)and($(B)+(0.1,1.7)$)..(B)--cycle;
+			\draw[fill=gris!80](G')..controls($(G')+(-0.1,0.7)$)and($(I')+(0.1,-0.7)$)..(I')--(J')..controls($(J')+(0.1,-0.7)$)and($(H')+(-0.1,0.7)$)..(H')--cycle;
+			\draw[fill=gris!10](C)..controls($(C)+(-0.1,0.7)$)and($(E)+(0.1,-0.7)$)..(E)--(F)..controls($(F)+(0.1,-0.6)$)and($(D)+(-0.1,0.7)$)..(D)--cycle;
+			\draw[fill=gris!80](E)..controls($(E)+(0.1,0.7)$)and($(G)+(-0.1,-0.7)$)..(G)--(H)..controls($(H)+(-0.1,-0.7)$)and($(F)+(0.1,0.7)$)..(F)--cycle;
+			\draw[fill=gris!10](E')..controls($(E')+(0.1,0.7)$)and($(G')+(-0.1,-0.7)$)..(G')--(H')..controls($(H')+(-0.1,-0.7)$)and($(F')+(0.1,0.7)$)..(F')--cycle;
+			\draw[fill=gris!10](G)..controls($(G)+(-0.1,0.7)$)and($(I)+(0.1,-0.7)$)..(I)--(J)..controls($(J)+(0.1,-0.6)$)and($(H)+(-0.1,0.7)$)..(H)--cycle;
+			\draw[fill=gris!80](C')..controls($(C')+(-0.1,0.7)$)and($(E')+(0.1,-0.7)$)..(E')--(F')..controls($(F')+(0.1,-0.7)$)and($(D')+(-0.1,0.7)$)..(D')--cycle;
+			\draw[fill=gris!10](I')..controls($(I')+(0.1,0.7)$)and($(K')+(-0.2,-2.3)$)..(K')--(L')..controls($(L')+(-0.2,-1.3)$)and($(J')+(0.1,0.7)$)..(J')--cycle;
+			\draw(-0.5,-2.5)rectangle(5.5,-1);\foreach\i in{1,2.5,4}\draw(\i,-2.5)--(\i,-1);
+			\node at (0.25,-1.75){\couleur{rouge}{\Huge V}};
+			\node at (1.75,-1.75){\couleur{rouge}{\Huge V}};
+			\node at (3.25,-1.75){\couleur{rouge}{\Huge D}};
+			\node at (4.75,-1.75){\couleur{rouge}{\Huge V}};
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{55mm}
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\node at (3.5,13.75){7};
+			% Ruban de droite
+			\coordinate(A)at(0,0);
+			\coordinate(B)at(1.1,0);
+			\coordinate(C)at(4,2.85);
+			\coordinate(D)at(4,3.85);
+			\coordinate(E)at(0,5.4);
+			\coordinate(F)at(0,6.4);
+			\coordinate(G)at(4,7.5);
+			\coordinate(H)at(4,8.5);
+			\coordinate(I)at(0,9.5);
+			\coordinate(J)at(0,10.5);
+			\coordinate(K)at(3,13.25);
+			\coordinate(L)at(4,13.25);
+			% Ruban du centre
+			\coordinate(A')at(4.4,0);
+			\coordinate(B')at(5.5,0);
+			\coordinate(C')at(1.5,2.8);
+			\coordinate(D')at(1.5,3.8);
+			\coordinate(E')at(5.5,5);
+			\coordinate(F')at(5.5,6);
+			\coordinate(G')at(1.5,7.5);
+			\coordinate(H')at(1.5,8.5);
+			\coordinate(I')at(5.5,9.8);
+			\coordinate(J')at(5.5,10.8);
+			\coordinate(K')at(1.6,13.25);
+			\coordinate(L')at(2.6,13.25);
+			% Ruban de gauche
+			\coordinate(A'')at(1.4,0);
+			\coordinate(B'')at(2.5,0);
+			\coordinate(C'')at(-1.5,2.8);
+			\coordinate(D'')at(-1.5,3.8);
+			\coordinate(E'')at(2.5,5);
+			\coordinate(F'')at(2.5,6);
+			\coordinate(G'')at(-1.5,7.5);
+			\coordinate(H'')at(-1.5,8.5);
+			\coordinate(I'')at(2.5,9.8);
+			\coordinate(J'')at(2.5,10.8);
+			\coordinate(K'')at(-1.5,13.25);
+			\coordinate(L'')at(-0.5,13.25);
+			\draw[fill=gris!10](I')..controls($(I')+(0.1,0.7)$)and($(K')+(-0.2,-2.3)$)..(K')--(L')..controls($(L')+(-0.2,-1.3)$)and($(J')+(0.1,0.7)$)..(J')--cycle;
+			\draw[fill=gris!80](I)..controls($(I)+(0.1,0.7)$)and($(L)+(-0.2,-2.3)$)..(L)--(K)..controls($(K)+(-0.2,-1.3)$)and($(J)+(0.1,0.7)$)..(J)--cycle;
+			\draw[fill=gris!10](A'')..controls($(A'')+(0.1,1.7)$)and($(C'')+(-0.1,-0.7)$)..(C'')--(D'')..controls($(D'')+(-0.1,-0.7)$)and($(B'')+(0.1,2.19)$)..(B'')--cycle;
+			\draw[fill=gris!80](A)..controls($(A)+(0.2,2.3)$)and($(D)+(-0.1,-0.7)$)..(D)--(C)..controls($(C)+(-0.1,-0.7)$)and($(B)+(0.1,1.7)$)..(B)--cycle;
+			\draw[fill=gris!10](A')..controls($(A')+(0.1,1.7)$)and($(C')+(-0.1,-0.7)$)..(C')--(D')..controls($(D')+(-0.1,-0.7)$)and($(B')+(0.1,2.19)$)..(B')--cycle;
+			\draw[fill=gris!80](G')..controls($(G')+(-0.1,0.7)$)and($(I')+(0.1,-0.7)$)..(I')--(J')..controls($(J')+(0.1,-0.7)$)and($(H')+(-0.1,0.7)$)..(H')--cycle;
+			\draw[fill=gris!80](C')..controls($(C')+(-0.1,0.7)$)and($(E')+(0.1,-0.7)$)..(E')--(F')..controls($(F')+(0.1,-0.7)$)and($(D')+(-0.1,0.7)$)..(D')--cycle;
+			\draw[fill=gris!10](C)..controls($(C)+(-0.1,0.7)$)and($(E)+(0.1,-0.7)$)..(E)--(F)..controls($(F)+(0.1,-0.6)$)and($(D)+(-0.1,0.7)$)..(D)--cycle;
+			\draw[fill=gris!10](E'')..controls($(E'')+(0.1,0.7)$)and($(G'')+(-0.1,-0.7)$)..(G'')--(H'')..controls($(H'')+(-0.1,-0.7)$)and($(F'')+(0.1,0.7)$)..(F'')--cycle;
+			\draw[fill=gris!80](E)..controls($(E)+(0.1,0.7)$)and($(G)+(-0.1,-0.7)$)..(G)--(H)..controls($(H)+(-0.1,-0.7)$)and($(F)+(0.1,0.7)$)..(F)--cycle;
+			\draw[fill=gris!10](E')..controls($(E')+(0.1,0.7)$)and($(G')+(-0.1,-0.7)$)..(G')--(H')..controls($(H')+(-0.1,-0.7)$)and($(F')+(0.1,0.7)$)..(F')--cycle;
+			\draw[fill=gris!80](C'')..controls($(C'')+(-0.1,0.7)$)and($(E'')+(0.1,-0.7)$)..(E'')--(F'')..controls($(F'')+(0.1,-0.7)$)and($(D'')+(-0.1,0.7)$)..(D'')--cycle;
+			\draw[fill=gris!80](G'')..controls($(G'')+(-0.1,0.7)$)and($(I'')+(0.1,-0.7)$)..(I'')--(J'')..controls($(J'')+(0.1,-0.7)$)and($(H'')+(-0.1,0.7)$)..(H'')--cycle;
+			\draw[fill=gris!10](G)..controls($(G)+(-0.1,0.7)$)and($(I)+(0.1,-0.7)$)..(I)--(J)..controls($(J)+(0.1,-0.6)$)and($(H)+(-0.1,0.7)$)..(H)--cycle;
+			\draw[fill=gris!10](I'')..controls($(I'')+(0.1,0.7)$)and($(K'')+(-0.2,-2.3)$)..(K'')--(L'')..controls($(L'')+(-0.2,-1.3)$)and($(J'')+(0.1,0.7)$)..(J'')--cycle;
+			\fill[gris!10](E')..controls($(E')+(0.1,0.7)$)and($(G')+(-0.1,-0.7)$)..(G')--(F');
+			\draw(-0.25,-2.5)rectangle(5.75,-1);\foreach\i in{1.25,2.75,4.25}\draw(\i,-2.5)--(\i,-1);
+			\node at (0.5,-1.75){\couleur{rouge}{\Huge V}};
+			\node at (2,-1.75){\couleur{rouge}{\Huge V}};
+			\node at (3.5,-1.75){\couleur{rouge}{\Huge D}};
+			\node at (5,-1.75){\couleur{rouge}{\Huge V}};
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\pagebreak
+\question{3}
+Repassez en noir les contours apparents et coloriez les rubans avec deux couleurs de votre choix en respectant le code de tortillage.\\
+
+\medskip
+\begin{minipage}{60mm}
+	\begin{center}
+		\fbox{V V V V}\\
+		\medskip
+		\begin{tikzpicture}
+			\ruban{F}{0,0}{1,0}{2,1.35}{2,2.35}{fill=rouge!20}
+			\ruban{G}{0,3.5}{0,2.5}{2,3.65}{2,4.65}{fill=rouge!20}
+			\ruban{D}{0,5.8}{0,4.8}{2,7.2}{1,7.2}{fill=rouge!20}
+			\ruban{G}{2,1.35}{2,2.35}{0,3.5}{0,2.5}{fill=rouge}
+			\ruban{G}{2,3.65}{2,4.65}{0,5.8}{0,4.8}{fill=rouge}
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+	\begin{center}
+		\fbox{D D D D}\\
+		\medskip
+		\begin{tikzpicture}
+			\ruban{G}{2,1.35}{2,2.35}{0,3.5}{0,2.5}{fill=rouge!20}
+			\ruban{G}{2,3.65}{2,4.65}{0,5.8}{0,4.8}{fill=rouge!20}
+			\ruban{F}{0,0}{1,0}{2,1.35}{2,2.35}{fill=rouge}
+			\ruban{G}{0,3.5}{0,2.5}{2,3.65}{2,4.65}{fill=rouge}
+			\ruban{D}{0,5.8}{0,4.8}{2,7.2}{1,7.2}{fill=rouge}
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+	\begin{center}
+		\fbox{V D V D}\\
+		\medskip
+		\begin{tikzpicture}
+			\ruban{D}{0,5.8}{0,4.8}{2,7.2}{1,7.2}{fill=rouge!20}
+			\ruban{G}{2,3.65}{2,4.65}{0,5.8}{0,4.8}{fill=rouge}
+			\ruban{G}{0,3.5}{0,2.5}{2,3.65}{2,4.65}{fill=rouge!20}
+			\ruban{G}{2,1.35}{2,2.35}{0,3.5}{0,2.5}{fill=rouge}
+			\ruban{F}{0,0}{1,0}{2,1.35}{2,2.35}{fill=rouge!20}
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}

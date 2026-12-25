@@ -1,0 +1,165 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/article/pagination.tex}
+	\input{D:/Codage/LaTeX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+
+\begin{document}
+	\vspace*{-5mm}\begin{tblr}{hlines,vlines,colspec={Q[c,15mm]Q[c,40mm,cmd={\detokenize}]},rows={m,5mm},cell{1}{1}={c=2}{bg=bleu!40,font=\bfseries}}
+		Délimiteurs\\
+		\accol{a}&\accol{a}\\
+		\anuplet{a b c}&\anuplet{a b c}\\
+		\crochet{a}&\crochet{a}\\
+		\parent{a}&\parent{a}\\
+		\nuplet{a b c}&\nuplet{a b c}\\
+		$f\rnuplet{x y}$&$f\rnuplet{x y}$\\
+		\varabs{12}&\varabs{12}\\
+		\norme{\vecti}&\norme{\vecti}\\
+		\Pentier{2.5}&\Pentier{2.5}\\
+	\end{tblr}
+	\hspace*{10mm}
+	\begin{tblr}{hline{1-3,6-Z},vlines,colspec={Q[c,40mm]Q[c,60mm,cmd={\detokenize}]},rows={m,5mm},cell{1}{1}={c=2}{bg=bleu!40,font=\bfseries}}
+		Notations\\
+		\manus{a}&\manus{a}\\
+		\np{12345.678901}&\np{123456.789012}\\
+		\np[cm]{12.5}&\np[cm]{12.5}\\
+		\np{123.45e12}&\np{123.45e12}\\
+		$a\equiv b\pmod n$&$a\equiv b\pmod n$\\
+		\ppmc(a,b)\quad\pgdc(a,b)&\ppmc(a,b) \pgdc(a,b)\\
+		$\binom{a}{b}$&$\binom{a}{b}$\\
+		\Angle{ABC}=30°&\Angle{ABC}=30°\\
+		\arccercle{AB}&\arccercle{AB}\\
+		\proba{A}&\proba{A}\\
+	\end{tblr}\\
+	
+	\begin{tblr}{hlines,vlines,colspec={Q[c,10mm]Q[c,35mm,cmd={\detokenize}]},rows={m,5mm},cell{1}{1}={c=2}{bg=bleu!40,font=\bfseries}}
+		Opérations\\
+		$\pm$&$\pm$\\
+		$\times\quad\div$&$\times$ $\div$\\
+		$\mid\quad\nmid$&$\mid$ $\nmid$\\
+		\ppq\quad\pgq&\ppq \pgq\\
+		$\prec$\quad$\preceq$&$\prec$ $preceq$\\
+		$\neq$&$\neq$\\
+		$\approx$&$\approx$\\
+	\end{tblr}
+	\hspace*{2mm}
+	\begin{tblr}{hlines,vlines,colspec={Q[c,15mm]Q[c,40mm,cmd={\detokenize}]},rows={m,5mm},cell{1}{1}={c=2}{bg=bleu!40,font=\bfseries}}
+		Logique\\
+		$\top$\quad\quad$\bot$&$\top$ $\bot$\\
+		\neg\quad$\land$\quad$\lor$&\neg $\land$ $\lor$\\
+		$\implies$&$\implies$\\
+		$\iff$&$\iff$\\
+		$\forall$&$\forall$\\
+		$\exists$&$\exists$\\
+		$\equiv$\quad$\not\equiv$&$\equiv$ $\not\equiv$\\
+	\end{tblr}
+	\hspace*{2mm}
+	\begin{tblr}{hlines,vlines,colspec={Q[c,10mm]Q[c,40mm,cmd={\detokenize}]},rows={m,5mm},cell{1}{1}={c=2}{bg=bleu!40,font=\bfseries}}
+		Relations\\
+		$\setminus$&$\setminus$\\
+		$\cap$&$\cap$\\
+		$\cup\quad\sqcup$&$\cup$ $\sqcup$\\
+		$\in$\quad$\notin$&$\in$ $\notin$\\
+		$\subset$\quad$\subseteq$&$\subset$ $\subseteq$\\
+		$\parallel$&$\parallel$ OU \|\\
+		$\perp$&$\perp$\\
+	\end{tblr}
+	\begin{center}
+		\begin{tblr}{hline{1-5,8,9,11-13,17-Z},vlines,colspec={Q[c,60mm]Q[c,80mm,cmd={\detokenize}]},rows={m,5mm},cell{1}{1}={c=2}{bg=bleu!40,font=\bfseries}}
+			Ensembles\\
+			E=\ensemble{n\in\N}{n^{2}>10}&E=\ensemble{n\in\N}{n^{2}>10}\\
+			\vide&\vide\\
+			\N\quad\Z\quad\Q\quad\R\quad\C\quad\K&\N \Z \Q \R \C \K\\
+			\R*&\R[*] OU \R*\\
+			\R+\quad\R-&\R[+] OU \R+ \R[-] OU \R-\\
+			\R[+*]\quad\R[-*]&\R[+*] OU \R[*+] \R[-*] OU \R[*-]\\
+			\R[1]\quad\R[5]\quad\R[n]&R[1] \R[5] \R[n]\\
+			\R[0]\quad\R[-6]\quad\R[-n]&\R[0] \R[-6] \R[-n]\\
+			\R[0][Y]\quad\R[-6][Y]\quad\R[-n][Y]&\R[0][Y] \R[-6][Y] \R[-n][Y]\\
+			\R/\quad\R/+\quad\R/-&\R/ \R/+ \R/-\\
+			\Ientier{3,12}&\Ientier{3,12}\\
+			$\interoo{-1 1}$&$\interoo{-1 1}$\\
+			$\interof{-1 1}$&$\interof{-1 1}$\\
+			$\interfo{-1 1}$&$\interfo{-1 1}$\\
+			$\interff{-1 1}$&$\interff{-1 1}$\\
+			\plusinf\quad\moinsinf&\plusinf \moinsinf\\
+			\I\qquad($\I^{2}=-1$)&\I\\
+			$\pRe(z)$\quad$\pIm(z)$&$\pRe(z)$ $\pIm(z)$\\
+		\end{tblr}
+	\end{center}
+	\begin{center}
+		\begin{tblr}{hline{1,2,4-7,9,12,15,16,Z},vlines,colspec={Q[c,60mm]Q[c,85mm,cmd={\detokenize}]},rows={m,5mm},cell{1}{1}={c=2}{bg=bleu!40,font=\bfseries}}
+			Vecteurs\\
+			\V{AB}&\vecteur{AB} OU \V{AB}\\
+			\V*{AB}&\vecteur*{AB} OU \V*{AB}\\
+			\prodscal{\vectu,\vectv}&\prodscal{\vectu,\vectv}\\
+			\vecti\quad\vectj\quad\vectk\quad\vectu\quad\vectv&\vecti \vectj \vectk \vectu \vectv\\
+			\base[1]\quad\base[2]\quad\base[3]&\base[1] \base[2] \base[3]\\
+			\repere[1]\quad\repere[2]\quad\repere[3]&\repere[1] \repere[2] \repere[3]\\
+			\repere[1][O']\quad\repere[2][O']\quad\repere[3][O']&\repere[1][O'] \repere[2][O'] \repere[3][O']\\
+			\rog&\rog\\
+			\ron&\ron\\
+			\rond&\rond\\
+			\repcom&\repcom\\
+			\roncom&\roncom\\
+			\rondcom&\rondcom\\
+			\Repere\quad\Repere*&\Repere \Repere*\\
+			\Rog&\Rog\\
+			\Ron&\Ron\\
+			\Rond&\Rond\\
+		\end{tblr}
+	\end{center}
+	\begin{center}
+		\begin{tblr}{hline{1,2,5,6,8,9,10,12,Z},vlines,colspec={Q[c,60mm]Q[c,85mm,cmd={\detokenize}]},rows={m,5mm},cell{1}{1}={c=2}{bg=bleu!40,font=\bfseries}}
+			Fonctions\\
+			$f : \R\dans\R$&$f : \R\dans\R$\\
+			$x\donne y$&$x\donne y$\\
+			$\Ker f\quad\Img f$&$\Ker f$ $\Img f$\\
+			\E&\E\\
+			\eu{2x+1}&\eu{2x+1}\\
+			$\devlim[1]{7}$&$\devlim[1]{7}$\\
+			$f(x)\tendversen{0}\plusinf$&$f(x)\tendversen{0}\plusinf$\\
+			$\ddrv{f(x)}{x}$&$\ddrv{f(x)}{x}$\\
+			$\derpart{f\rnuplet{x y z}}{xxyyyz}$&$\derpart{f\rnuplet{x y z}}{xxyyyz}$\\
+			$\intgen{2}{5}{\dfrac{\D x}{\ln x}}$&$\intgen{2}{5}{\dfrac{\D x}{\ln x}}$\\
+			$\integrer{0}{\pi}{\cos 2x}{x}$&$\integrer{0}{\pi}{\cos 2x}{x}$\\
+			\integrale{a}{b}{f}{x}&\integrale{a}{b}{f}{x}\\
+		\end{tblr}
+	\end{center}
+	\hspace*{3cm}\begin{minipage}{60mm}
+		\begin{center}
+			\begin{array}{lrcl}
+				f : &\R&\dans&\R\\
+				&x&\donne&x^{2}\\
+			\end{array}
+		\end{center}
+	\end{minipage}
+	\begin{minipage}{80mm}
+		\begin{center}
+			\begin{verbatim}
+				\begin{array}{lrcl}
+					f : &\R&\dans&\R\\
+					&x&\donne&x^{2}\\
+				\end{array}
+			\end{verbatim}
+		\end{center}
+	\end{minipage}
+	\begin{center}
+		\begin{tblr}{hline{1-4,9,Z},vlines,colspec={Q[c,70mm]Q[c,70mm,cmd={\detokenize}]},rows={m,5mm},cell{1}{1}={c=2}{bg=bleu!40,font=\bfseries}}
+			Suites\\
+			\suite&\suite\\
+			\suite*\quad\suite*[\N*]\quad\suite*[\N][w]&\suite* \suite*[\N*] \suite*[\N][w]\\
+			\suitar{3}{5}&\suitar{3}{5}\\
+			\suitar{3}{5}[est]&\suitar{3}{5}[est]\\
+			\suitar{3}[1]{5}&\suitar{3}[1]{5}\\
+			\suitar[w]{3}{2}{5}&\suitar[w]{3}{2}{5}\\
+			\suitar*[\N*][v]{3}[1]{9}&\suitar*[\N][v]{3}[1]{9}\\
+			\suitgeo{3}{5}&\suitgeo{3}{5}\\
+			\suitgeo{3}{5}[est]&\suitgeo{3}{5}[est]\\
+			\suitgeo{3}[1]{5}&\suitgeo{3}[1]{5}\\
+			\suitgeo[w]{3}[2]{5}&\suitgeo[w]{3}{2}{5}\\
+			\suitgeo*[\N*][v]{3}[1]{9}&\suitar*[\N][v]{3}[1]{9}\\
+		\end{tblr}
+	\end{center}
+\end{document}

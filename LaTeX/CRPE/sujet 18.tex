@@ -1,0 +1,26 @@
+\begin{exercice}
+    On considère un triangle $ABC$ rectangle en $A$, avec $AB=c$, $AC=b$ et $BC=a$.\\
+    \begin{center}
+        \begin{tikzpicture}
+            \tkzDefPoint(0,0){A}
+            \tkzDefPoint(4,0){B}
+            \tkzDefPoint(0,3){C}
+            \tkzDrawPolygon(A,B,C)
+            \tkzLabelPoint[below](A){A}
+            \tkzLabelPoint[below](B){B}
+            \tkzLabelPoint[above](C){C}
+            \tkzMarkRightAngle(B,A,C)
+            \tkzLabelSegment[below,midway](A,B){$c$}
+            \tkzLabelSegment[left,midway](A,C){$b$}
+            \tkzLabelSegment[above right,midway](B,C){$a$}
+        \end{tikzpicture}
+    \end{center}
+    Construire à la règle non graduée et au compas, un carré $AEFD$ de côté $b+c$ et tel que $B$ appartienne au segment $[AE]$ et $C$ au segment $[AD]$.\\
+    Àl'intérieur de ce carré, tracer trois autres triangles rectangles isométriques au triangle $ABC$, de manière à ce que leur quatre hypoténuses forment le contour d'un quadrilatère central.
+    \begin{questions}
+        \item Justifier que le quadrilatère central est un carré, en s'appuyant sur des arguments géométriques (angles, parallélisme, égalité de longueurs).
+        \item Calculer l'aire du carré $AEFD$ directement puis à l'aide des cinq pièces du puzzle qui forme ce carré.
+        \item En déduire un théorème fondamental des triangles rectangles.
+        \item On a une échelle de 3 m appuyée à un mur vertical. Si le pied de l'échelle est à une distance de 1 m du mur, à quelle hauteur se situera le haut de l'échelle ?
+    \end{questions}
+\end{exercice}

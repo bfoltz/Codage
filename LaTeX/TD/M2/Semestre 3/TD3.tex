@@ -1,0 +1,983 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[TD]{Champ multiplicatif}[Master 2]
+	\begin{objectifs}
+		\begin{puce}{43}
+			\item Utiliser la multiplication et la division
+			\item Comprendre les techniques opératoires
+			\item Identifier les erreurs des élèves
+			\item Classification de Vergnaud
+		\end{puce}
+	\end{objectifs}
+	\bandeau{SITUATION D'HOMOLOGIE}
+	\begin{activite*}[La course à vingt]
+		\begin{center}
+			\begin{small}
+				La course à vingt in Concertum - La division en formation initiale - H. Péault, D. Butlen pp. 287 - 291.
+			\end{small}
+		\end{center}
+		Cette activité a été décrite et étudiée en détail par Guy Brousseau.\\
+		Initialement, elle visait à introduire avec les élèves l'algorithme de la division : \enquote{La course à $n$ et les leçons qui la suivent tendent à remplacer toutes les soi-disant explications et justifications, qui alourdissent, sans le rendre plus efficace, l'apprentissage de la division}.\\
+		
+		Mais cette activité a aussi un intérêt d'être une situation riche que l'on peut analyser dans le cadre de la théorie des situations. Elle est intéressante à utiliser en formation. Outre ses liens avec la division, elle est l'occasion de revenir sur divers concepts de didactique.\\
+		
+		\begin{large}
+			\textbf{Objectifs :}
+		\end{large}
+		\begin{puce}{43}
+			\item Faire apparaître l'utilisation de la division comme procédure experte pour définir une stratégie gagnante d'un jeu.
+			\item 	Donner du sens, à partir de l'analyse de l'activité, à des notions didactiques, en particulier la dialectique de l'action, de la formulation, de la validation, de l'institutionnalisation, notions de situations didactiques et a-didactiques.\\
+		\end{puce}
+		
+		\begin{large}
+			\textbf{Le jeu :}\\
+		\end{large}
+		Deux adversaires $A_1$ et $A_2$ sont en présence.\\
+		$A_1$ commence et dit 1 ou 2 puis $A_2$ dit le nombre obtenu en ajoutant soit 1 soit 2 au nombre dit par $A_1$.\\
+		$A_1$ à son tour dit le nombre obtenu en ajoutant soit 1 soit 2 au nombre dit par $A_2$, et ainsi de suite.\\
+		Le premier qui dit 20 a gagné.\\
+		
+		\begin{large}
+			\textbf{Exemple de partie avec gain pour le joueur $A_2$ :}\\
+		\end{large}
+		\qquad 2 - 3 - 5- 6 - 7 - 9 - 10 - 11 - 13 - 15 - 16 - 17 - 18 - \textbf{20}.\\
+		
+		Ce jeu peut aussi être appelé \enquote{course à vingt de pas de 2}, en tant que cas particulier du cas plus général de la \enquote{course à $n$ de pas de $p$}.\\
+		Soient $n$ et $p$ deux naturels avec $p<n$.\\
+		Deux adversaires $A_1$ et $A_2$ sont en présence.
+		$A_1$ commence et dit un entier inférieur à $p$ puis $A_2$ dit le nombre obtenu en ajoutant un nombre inférieur à $p$ au nombre dit par $A_1$.\\
+		$A_1$ à son tour dit le nombre obtenu en ajoutant un nombre inférieur à $p$ au nombre dit par $A_2$, et ainsi de suite.\\
+		Le premier qui dit $n$ a gagné.\\
+		
+		Ce dernier jeu peut lui même être considéré comme un cas particulier du jeu suivant : Soient $a_1, a_2, \dots, a_k$, $k$ entiers distincts et $n$ un naturel.\\
+		Deux adversaires $A_1$ et $A_2$ sont en présence.\\
+		$A_1$ commence et dit l'un des $a_i$ puis $A_2$ ajoute l'un des $a_i$ au nombre dit par $A_1$.\\
+		$A_1$ ajoute à son tour l'un des $a_i$ au nombre dit par $A_2$, et ainsi de suite.\\
+		Le premier qui dépasse $n$ a perdu (c'est-à-dire que celui qui dit $n$ a gagné mais $n$ peut ne pas être atteint).\\
+		
+		Tous ces jeux font partie de la catégorie des \textbf{jeux de NIM}.\\
+		Ils se caractérisent par le fait que toute position possible du jeu est soit gagnante soit perdante avec le sens suivant :
+		\begin{itemize}
+			\item\textbf{Une position est gagnante}, si toute position suivante est une position perdante,
+			\item\textbf{Une position est perdante}, s'il existe au moins une position gagnante parmi les positions suivantes.\\
+		\end{itemize}
+		
+		À partir de la position gagnante définie par le but du jeu, une analyse rétrograde permet de déterminer de proche en proche les positions gagnantes et les positions perdantes.\\
+		
+		\begin{exemple}
+			Avec le cas du jeu le plus général et les valeurs suivantes : $n= 30$ et $k=3$ avec $a_1=2, a_2=3, a_3=6$.
+			\begin{puce}{52}
+				\item 30 est gagnant ainsi que 29 (ces positions obligent l'adversaire à dépasser 30)
+				\item 28 est perdant car la position gagnante 30 peut être atteinte (+2)
+				\item 27 est perdant car une position gagnante peut être atteinte (+2 ou +3)
+				\item 26 est perdant (accès à une position gagnante par (+3)
+				\item 25 est gagnant car (+2, +3 ou +6) conduisent à une position perdante
+				\item 24 est perdant (+6)
+				\item 23 est perdant (+2 ou +6)
+				\item 22 est perdant (+3)
+				\item 21 est gagnant car (+2, +3 ou +6) conduisent à une position perdante
+				\item 20 est gagnant pour la même raison
+				\item 19 est perdant ainsi que 18 et 17
+				\item 16 est gagnant 
+				\item 15 est perdant ainsi que 14 et 13
+				\item 12 est gagnant ainsi que 11
+				\item 10 est perdant ainsi que 9 et 8
+				\item 7 est gagnant
+				\item 6 est perdant ainsi que 5 et 4
+				\item 3 est gagnant ainsi que 2.
+			\end{puce}
+		\end{exemple}
+		
+		Finalement, \textbf{les positions gagnantes sont 2, 3, 7, 11, 12, 16, 20,21, 25, 29, 30}.\\
+		La stratégie gagnante consiste alors à jouer en premier et à commencer soit par 2 soit par 3, ce qui permettra toujours de conserver une position gagnante.\\
+		
+		Si on prend maintenant $n=32$, les positions gagnantes sont translatées et deviennent : \textbf{4, 5, 9, 13, 14, 18, 22, 23, 27, 31, 32}.\\
+		La stratégie gagnante consiste alors à laisser l'adversaire jouer en premier, ce qui permettra ensuite d'obtenir à coup sûr une position gagnante.\\
+		
+		Lorsque $n$ est grand, cette analyse rétrograde est longue, d'où l'intérêt de rechercher une règle permettant d'établir en fonction de $n$ et des $a_i$ la liste des positions gagnantes.\\
+		
+		\begin{large}
+			\textbf{Stratégie gagnante :}\\
+		\end{large}
+		À notre connaissance, une telle règle n'a jamais été formulée dans le cas du jeu le plus général. Par contre, et c'est l'intérêt de ce jeu ici, il est possible de formuler une règle dans le cas de \enquote{la course à $n$ de pas de $p$}.\\
+		
+		Cette règle est la suivante : Soit $r$ le reste de la division euclidienne de $n$ par $p+1$, les positions gagnantes sont de la forme : $r+k(p+1)$.\\
+	\end{activite*}
+	\begin{formateur}	
+		Étudions directement la course à 20 avant de généraliser à la course à $n$.
+		\begin{enumerate}[label=\bfseries Phase~\arabic*~:,leftmargin=25mm]
+			\item\textbf{Découverte de l'analyse rétrograde}\\
+			Les étudiants sont répartis par groupe de 2 et sont invités à jouer jusqu'à la découverte d'une stratégie gagnante présentée comme hypothétique. Lorsque des groupes trouvent une telle stratégie, le professeur leur propose de rejouer avec changement de la case d'arrivée puis du pas, afin qu'ils généralisent leur stratégie ; pour les groupes les plus avancés, un changement des variables numériques ($n$ et $p$ plus grands) pourra conduire à des formulations en termes de division.\\
+			
+			\textit{Commentaires : Après quelques parties dans lesquelles les étudiants jouent au hasard, le théorème \enquote{17 est une position gagnante} apparait en général assez vite, d'abord implicitement puis explicitement. Lorsqu'on leur demande, les étudiants n'ont pas trop de difficultés à argumenter cette proposition. Le passage à l'analyse rétrograde est beaucoup plus délicat. Il faut parfois inviter les étudiants à faire une partie en jouant à la course à 17 puis les faire jouer à nouveau à la course à 20 ; on peut recommencer en les faisant jouer à la course à 14... Certains ont beaucoup de mal à \enquote{remonter}» entièrement la suite des nombres jusqu'à la position initiale. Une mise en commun collective sur ce que sont des \enquote{positions gagnantes} et des \enquote{positions perdantes} est en général nécessaire.}
+			\item\textbf{Lien avec la division}\\
+			Cette phase peut se dérouler collectivement sous forme d'échanges sur les stratégies découvertes.\\
+			Il s'agira dans un premier temps d'institutionnaliser le principe de détermination des positions gagnantes et des positions perdantes. La consigne sera ensuite de trouver le plus vite possible la solution initiale. L'augmentation des valeurs de $n$ et $p$ (par exemple course à 227 avec un pas de 23) oblige à optimiser les calculs des positions gagnantes, ce qui permettra d'institutionnaliser la règle de gain en lien avec la division.\\
+			
+			\textit{Commentaires : Ce jeu a l'avantage de ne pas évoquer spontanément une situation de division. La première procédure efficace qui apparait est celle des soustractions successives $n-(p+1)-(p+1)-(p+1)-(p+1)...$.\\
+			Il faut parfois quelque temps avant que les étudiants y voient le lien avec la division. C'est donc un moyen intéressant pour une réflexion sur le sens \enquote{soustractions successives} de la division.}
+			\item\textbf{Institutionnalisation didactique}\\
+			Une réflexion sur les variables didactiques et là encore sur les différents types de situations pourra être menée par le professeur.\\
+			Voir les commentaires précédents à propos de la situation \enquote{Concertum}. On peut discuter le choix d'introduire la division à l'école à partir de la course à 20.\\
+			Il reste que l'activité est en soi une situation problème intéressante à proposer à des élèves.
+		\end{enumerate}
+	\end{formateur}
+	\bandeau{EXERCICES}
+	\begin{exercice}[Technique opératoire de la multiplication]
+		Poser et calculer les multiplications suivantes :\\
+		$425\times 7$\qquad\qquad$354\times 56$\qquad\qquad$798\times 208$
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tblr}{colspec={*3{Q[c,40mm]}}}
+				\opmul[displayshiftintermediary=shift]{245}{7}&\opmul[displayshiftintermediary=shift]{354}{56}&\opmul[displayshiftintermediary=shift]{798}{205}
+			\end{tblr}
+		\end{center}
+	\end{correction}
+	\begin{exercice}[Technique opératoire de la division euclidienne]
+		Poser et effectuer :
+		\begin{arabe}
+			\item la division euclidienne de 1375 par 47.
+			\item la division de 175,8 par 12.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{definition*}
+			Il existe deux types de division : \textbf{la division} (appelée parfois division décimale) et \textbf{la division euclidienne}.\\
+			
+			\textbf{Définition de la division décimale :} pour tous réels $a$ et $b$ avec $b$ non nul, il existe un unique réel $k$ tel que $k\times b=a$ on le note $a/b=\dfrac{a}{b}$.\\
+			
+			\textbf{Définition de la division euclidienne :} soient $a$ et $b$ deux entiers naturels avec $b$ non nul, il existe un unique couple d'entiers naturels $(q;r)$ tel que $a=b\times q+r$ avec $0\ppq r<b$.
+		\end{definition*}
+		\begin{minipage}[t]{80mm}
+			\textbf{1.}\qquad\opdiv[maxdivstep=2,displayintermediary=all,voperation=top]{1375}{47}\\
+			
+			\bigskip $1375=47\times 29+12$
+		\end{minipage}
+		\begin{minipage}[t]{80mm}
+			\textbf{2.}\qquad\opdiv[maxdivstep=4,displayintermediary=all,voperation=top]{175,8}{12}\\
+			
+			\medskip $175,8/12=14,65$
+		\end{minipage}
+	\end{correction}
+	\begin{exercice}
+		Dans la division euclidienne d'un nombre non nul par 7, on trouve un quotient égal au double du reste. Trouver toutes les valeurs possibles du dividende, du quotient et du reste de cette division.
+	\end{exercice}
+	\begin{correction}
+		Notons $d$ le dividende et $r$ le reste.\\
+		Le quotient est égal à $2r$, donc l'égalité qui traduit la division euclidienne est $d=7\times 2r+r$ avec $r<7$ et $d$ non nul, c'est-à-dire $d=15r$.\\
+		
+		\textbf{Valeurs possibles :}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c},row{1}={font=\bfseries}}
+				Reste $r$ & Dividende $d$ & Quotient $2r$\\
+				0 & 0 (impossible car $d$ non nul) &\\
+				1 & 15 & 2\\
+				2 & 30 & 4\\
+				3 & 45 & 6\\
+				4 & 60 & 8\\
+				5 & 75 & 10\\
+				6 & 90 & 12
+			\end{tblr}
+		\end{center}
+		Comme $r<7$, il n'y a pas d'autres possibilités.
+	\end{correction}
+	\begin{exercice}[Technique opératoire de la division]
+		Poser et calculer les divisions suivantes :\\
+		$347\div 5$\qquad\qquad$425\div 7$\qquad\qquad$\np{7245}\div 24$\qquad\qquad$\np{1287}\div 27$
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tblr}{colspec={*4{Q[c,40mm]}}}
+				\opidiv[displayintermediary=all,voperation=top,dividendbridge]{347}{5}
+				&
+				\opidiv[displayintermediary=all,voperation=top,dividendbridge]{425}{7}
+				&
+				\opidiv[displayintermediary=all,voperation=top,dividendbridge]{7245}{24}
+				&
+				\opidiv[displayintermediary=all,voperation=top,dividendbridge]{1287}{27}
+			\end{tblr}
+		\end{center}
+	\end{correction}
+	\begin{exercice}
+		\begin{minipage}[t]{80mm}
+			Une division a été posée ci-dessous.\\
+			
+			\opdiv[maxdivstep=3,displayintermediary=all,voperation=top]{415}{192}
+		\end{minipage}
+		\begin{minipage}[t]{80mm}
+			Quelles sont les égalités exactes ?
+			\begin{lettre}
+				\item $415\div 192=2,16$
+				\item $415=2,16\times 192+28$
+				\item $415=2,16\times 192+\dfrac{28}{100}$
+				\item $415=2,16\times 192+0,28$
+				\item $415=2,16\times 192+0,0028$
+			\end{lettre}
+		\end{minipage} 
+	\end{exercice}
+	\begin{correction}
+		\begin{lettre}
+			\item Faux
+			\item Faux
+			\item Vrai
+			\item Vrai
+			\item Faux
+		\end{lettre}
+	\end{correction}
+	\begin{exercice}[Interprétation du calcul d'une division]
+		\begin{arabe}
+			\item 257 personnes voyagent dans des bus de 48 places chacun, combien de bus faut-il prévoir ?
+			\item 257 personnes voyagent dans des bus de 48 places chacun, combien de places libres reste-t-il ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		La formulation de ces problèmes (plus particulièrement le deuxième avec le mot inducteur \enquote{reste} peut donner à penser à une résolution directement à l'aide d'une division euclidienne.\\
+		En fait, ils sont plus complexes : la procédure experte nécessite deux opérations.\\
+		\begin{center}
+			\opidiv{257}{48}
+		\end{center}
+		\begin{arabe}
+			\item La solution est \textbf{le quotient} de la division euclidienne de 257 par 48 \textbf{plus 1}, soit 6.
+			\item La solution est \textbf{le nombre de place d'un bus moins le reste} de la division euclidienne de 257 par 48, soit 31.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Voici deux énoncés de problèmes :
+		\begin{enumerate}[label=\bf Énoncé~\arabic*~:,leftmargin=25mm]
+			\item On souhaite partager de façon équitable 19 jetons entre 3 joueurs. Combien chaque joueur recevra-t-il de jetons ?
+			\item On souhaite répartir 19 jetons en sachets de 3 jetons, chaque sachet devant contenir le même nombre de jetons. Combien de sachets pourra-t-on réaliser ?\\
+		\end{enumerate}		
+		Envisager différentes procédures que pourraient mettre en \oe{}uvre des élèves du cycle 1 au cycle 3, en les hiérarchisant.
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}[label=\bf Cycle~\arabic*~:,leftmargin=20mm]
+			\item\textbf{Énoncé  1 :} Distribution des jetons\\
+			\textbf{Énoncé 2 :} Faire des groupes de 3
+			\item Mêmes procédures qu'au cycle 1, mais également addition itérée, voire tests de multiplication ($3\times 5=15$ - $3\times 6=18$ - $3\times 7=21$) voire division euclidienne.
+			\item Mêmes procédures et utilisation de la division euclidienne.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		Hugo et ses 11 amis ont récupéré 109 chocolats pour son anniversaire.\\
+		Les 12 amis se disputent pour le partage. Hugo dit alors : \enquote{Je me sacrifie, partagez-vous les chocolats équitablement, je prendrai ce qui reste}.\\
+		Que pensez-vous de son sacrifice ?
+	\end{exercice}
+	\begin{correction}
+		Le nombre 109 n'est pas divisible par 12 (il n'est même pas divisible par 2).\\
+		La division euclidienne de 109 par 12 s'écrit : $109=12\times 9+1$.\\
+		Ainsi le partage en 12 parts égales affecterait 9 chocolats à chacun et laisserait un chocolat orphelin.\\
+		
+		La division euclidienne de 109 par 11 s'écrit $109=11\times 9+10$.\\
+		Ainsi, avec le \enquote{sacrifice} de Hugo, chacun de ses amis recevra 9 chocolats tandis qu'Hugo, lui, recevra 10 chocolats, c'est-à-dire un chocolat de plus que ses amis et tout à la fois un chocolat de plus que dans le partage équitable en 12 parts. Son sacrifice n'en est pas un.
+	\end{correction}
+	\begin{exercice}
+		Un libraire veut expédier 842 exemplaires du même livre. Il les répartit dans des caisses identiques. Il remplit complètement une caisse avant de passer à la suivante. 20 caisses sont expédiées.
+		\begin{arabe}
+			\item Combien de caisses pleines sont expédiées ?
+			\item Combien de livres contient une caisse pleine ? Donner toutes les solutions possibles.
+			\item Transformez le problème du libraire en deux problèmes dont l'unique solution est le quotient euclidien de 842 par 19 :
+			\begin{lettre}
+				\item Le premier problème aura pour solution un nombre de caisses.
+				\item Le deuxième problème aura pour solution un nombre de livres.
+			\end{lettre}
+			\item Expliquer succinctement les différences entre ces trois problèmes (le problème initial et les deux problèmes de la question \textbf{3.}).
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Comme 842 n'est pas un multiple de 20, les 20 caisses ne peuvent pas être toutes pleines mais, comme le libraire remplit complètement une caisse avant de passer à la suivante, il y a 19 caisses pleines et une caisse qui n'est pas pleine.\\
+			\textbf{19 caisses pleines sont expédiées}.
+			\item
+			\begin{enumerate}[label=\bf Méthode~\arabic*~:,leftmargin=25mm]
+				\item Soit $b$ le nombre de livres contenus dans une caisse pleine et $r$ le nombre de livres dans la dernière caisse (non pleine).\\
+				On doit avoir $842=b\times 19+r$ avec $0\ppq r<b$.\\
+				On en déduit que $19b=842-r$.\\
+				Comme $0\ppq r$, on doit avoir $19b\ppq 842$ soit $b\ppq 44$ (car $b$ est un entier) et comme $r<b$, on doit aussi avoir $842-19b<b$ soit $842<20b$ ou $43\ppq b$ (car $b$ est un entier).\\
+				Il n'y a donc que deux possibilités : $b=43$ et $b=44$.\\
+				\textbf{Vérification :}\\
+				Si $b=43$, il y $43\times 19$ livres soit 817 livres dans les 19 premières caisses et 25 livres dans la dernière caisse.\\
+				Si $b=44$, il y a $44\times 19$ livres soit 836 livres dans les 19 premières caisses et 6 livres dans la dernière caisse.
+				\item (Pour ceux qui ont du mal avec l'algèbre) :\\
+				$842=42\times 20+2=42\times 19+42+2$.\\
+				Or il y a 20 caisses identiques et on remplit les caisses avant de passer à la suivante, donc nécessairement la 20\ieme caisse est incomplète et doit avoir moins de livres que dans les 19 précédentes.\\
+				Donc il ne peut pas y avoir 42 livres par caisse puisque sinon il y en aurait 44 dans la dernière.\\
+				On rajoute donc des livres pour les premières caisses :\\
+				$842=42\times 19+19+19+6=43\times 19+(19+6)=44\times 19+6$.\\
+				On a donc deux solutions : \textbf{44 livres pour les 19 premières caisses et 6 pour la dernière} ou \textbf{43 livres pour 19 caisses et 25 pour la dernière}.\\
+				\textit{On a vu que 42 livres par caisse ne convenait et donc tous les nombres inférieurs à 42 non plus}.
+			\end{enumerate}
+			\item
+			\begin{lettre}
+				\item Un libraire dispose d'un lot de 842 \textbf{livres identiques}. À l'aide de ces livres, il veut remplir complètement le maximum possible de \textbf{caisses pouvant contenir 19 livres}.\\
+			Combien de caisses peut-il remplir ?
+				\item Un libraire veut répartir équitablement \textbf{le plus possible} de livres tirés d'un lot de 842 \textbf{livres identiques} dans 19 caisses. Chaque caisse peut contenir jusqu'à 50 livres.\\
+			Combien doit-il mettre de livres dans chaque caisse ?
+			\end{lettre}
+			\item Les réponses aux deux problèmes de la question 3 peuvent être trouvées en calculant le quotient dans la division euclidienne de 842 par 19 alors que la réponse à la question \enquote{Combien de livres contient une caisse pleine ?} du problème initial ne peut être trouvée en calculant ce même quotient.\\
+			Le premier problème de la question 3 est un problème de regroupement (\textbf{division-quotition} : recherche du nombre de parts) alors que le deuxième problème de la question 3 est un problème de partage (\textbf{division-partition} : recherche de la valeur d'une part).
+		\end{arabe}
+	\end{correction}
+	\bandeau{CLASSIFICATION DES PROBLÈMES}
+	\begin{exercice}
+		Indiquer par quel type de division vous modélisez les problèmes suivants et le type de problèmes pour chacun.\\
+		\begin{enumerate}[label=Problème~\Alph*~:,leftmargin=22.5mm]
+			\item On découpe un ruban de 322 cm en 4. Quelle est la longueur de chaque ruban ?
+			\item On découpe un ruban de 322 cm en rubans de 4 cm. Quel est le plus grand nombre de rubans que l'on peut découper ?
+			\item Un libraire veut expédier 842 exemplaires du même livre. Il les répartit dans des caisses identiques. Il remplit complètement une caisse avant de passer à la suivante. 20 caisses sont expédiées. Combien de caisses pleines sont expédiées ?
+			\item On découpe un ruban de 322 cm en rubans de même longueur 4 cm. Combien de rubans ai-je fait ?
+			\item On souhaite partager de façon équitable 19 jetons entre 3 joueurs. Combien chaque joueur recevra-t-il de jetons ?
+			\item On souhaite répartir 19 jetons en sachets de 3 jetons. Combien de sachets pourra-t-on réaliser au maximum ?
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,58mm]Q[c,40mm]Q[c,40mm]},rows={m,8mm},column{1}={font=\bfseries},row{1}={font=\bfseries}}
+				\diagbox{Modèle}{Représentation} & Division & Division euclidienne\\
+				Problèmes de division-partition & A & C - E\\
+				Problèmes de division-quotition & D & B - F\\
+			\end{tblr}
+		\end{center}
+	\end{correction}
+	\begin{exercice}
+		Retrouver la classe de chacun des problèmes ci-dessous, issus principalement de Cap Maths (Édition Hatier).
+		\begin{arabe}
+			\item Dans son album, Ludo place 10 petites photos par page. Il y a 40 photos. Combien de pages va-t-il remplir ?
+			\item Dans la bibliothèque d'Anaïs, il y a 6 étagères. Sur chaque étagère, Anaïs a rangé 15 livres. Combien Anaïs a-t-elle de livres ?
+			\item Plume a entre 40 et 50 noisettes. Quand il range ses noisettes par paquets de 6, il lui en reste 4. Combien Plume a-t-il de noisettes ?
+			\item Chloé distribue 28 cartes d'un jeu à 4 joueurs. Combien chacun recevra-t-il de cartes ?
+			\item Jamel a donné ses images à 8 amis. Chacun a reçu 10 images. Combien Jamel avait-il d'images ?
+			\item Sophia a 75 beaux timbres. Elle décide d'en donner le plus possible à ses 8 meilleures amies. Chacune doit avoir le même nombre de timbres. Combien peut-elle en donner à chacune ?
+			\item Maïa a placé 28 baguettes verticalement et 12 horizontalement. Combien y a-t-il de croisements de baguettes ?
+			\item Lydia a reçu 5 boîtes de crayons de couleur. Dans chacune des 3 petites boîtes, il y a 10 crayons et dans chacune des 2 grandes boîtes, il y a 24 crayons. Combien Lydia a-t-elle reçu de crayons ?
+			\item Marie ouvre son placard et voit 3 pantalons et 5 tee-shirts. De combien de façons différentes peut-elle s'habiller aujourd'hui ?
+			\item Géomette avance son pion sur une ligne graduée de 1 en 1. Elle part de 0 et avance de 8 en 8. Elle vient de faire 25 sauts. Sur quel nombre se trouve son pion ?
+			\item Un champ rectangulaire a pour aire 3500 m$^2$. Sa largeur est de 50 m. Quelle est sa longueur ?
+			\item Une course cycliste se déroule sur un circuit de 6 km. Le coureur qui est en tête a parcouru 78 km. Combien de tours a-t-il déjà faits ?
+			\item Zoé a 7 fois plus de timbres qu'Arthur et en a 84. Combien de timbres a Arthur ?
+			\item Dans un restaurant on a le choix entre 4 entrées, 3 plats et 5 desserts ; combien de menus différents contenant chacun une entrée, un plat, un dessert peut-on réaliser ?
+			\item Tim place 15 baguettes verticalement. Combien doit-il en placer horizontalement pour obtenir 90 croisements ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item\textbf{Proportionnalité directe, division quotition}.\\
+			On connait le nombre total de photos et le nombre de photos par page et on recherche le nombre de pages (nombre de parts) de l'album.
+			\item\textbf{Proportionnalité directe, multiplication}.\\
+			On connait le nombre d'étagères (nombre de parts) et le nombre de livres sur une étagère (valeur d'une part) et on recherche le nombre total de livres.
+			\item\textbf{Proportionnalité directe, division quotition}.\\
+			On connait un encadrement du dividende , le diviseur et le reste ; $a = 6q+4$ et $40\leq a\leq 50$ ; 6 est la valeur d'une part et on recherche le nombre de parts.
+			\item\textbf{Proportionnalité directe, division partition}.\\
+			On connait le nombre total de cartes et le nombre de joueurs (nombre de parts)  et on recherche la valeur dune part.
+			\item\textbf{Proportionnalité directe, multiplication}.\\
+			On connait le nombre d'amis(nombre de parts) et le nombre d'images par ami (valeur d'une part) et on recherche le nombre total d'images.
+			\item\textbf{Proportionnalité directe, division partition}.\\
+			On connait le nombre total de timbres et le nombre d'amis (nombre de parts)  et on recherche la valeur dune part.
+			\item\textbf{Produit de mesure, multiplication}.\\
+			Recherche du nombre de n\oe{}uds d'un quadrillage contenant 28 colonnes et 12 lignes.
+			\item Décomposition de ce problème en trois sous problèmes, les deux premiers  relèvent de la \textbf{Proportionnalité directe, multiplication}, le dernier de \textbf{la composition d'états avec recherche de la composée (champ additif)}.
+			\item\textbf{Produit de mesures : produit cartésien}.\\
+			Le premier ensemble est l'ensemble des pantalons, le second ensemble celui des tee-shirts.\\
+			Schématisation par un arbre ou un tableau à double entrée.
+			\item\textbf{Proportionnalité directe, multiplication}.\\
+			On connait le nombre de sauts et la valeur d'un saut on recherche la position après déplacement (contexte ordinal).
+			\item\textbf{Produit de mesure. Division}.\\
+			Calcul d'une longueur connaissant l'autre longueur et l'aire du rectangle.
+			\item\textbf{Proportionnalité directe, division quotition}.\\
+			On connait la longueur totale parcourue ainsi que celle du circuit (valeur d'une part) et on recherche le nombre de tours (nombre de parts).
+			\item\textbf{Multiplication}.\\
+			Problèmes dans lesquels est défini un rapport multiplicatif entre deux grandeurs de même nature (le nombre de timbres).
+			\item\textbf{Produit de mesures, multiplication}.\\
+			Schématisation par un arbre.
+			\item\textbf{Produit de mesures, division}.\\
+			On connait le nombre total de croisements et le nombre de baguettes verticales.\\
+			Schématisation par un rectangle.
+		\end{arabe}
+	\end{correction}
+	\bandeau{ANALYSE DIDACTIQUE}
+	\begin{exercice}
+		En CM1 lors d'une séance de calcul mental, le maître écrit au tableau le calcul à faire. Après un moment de recherche, au signal, les élèves écrivent leur résultat sur l'ardoise et lèvent leur ardoise. Le maître demande alors à certains d'entre eux d'expliquer comment ils ont obtenu leur résultat.\\
+		Vous trouverez ci-après les réponses et les explications orales fournies par 10 élèves que l'on désignera par l'initiale de leur prénom, A, B, C, D, E, F, G, H, I et J.
+		\begin{arabe}
+			\item Relever et analyser les erreurs commises. Quelles sont les procédures mises en \oe{}uvre qui n'ont pas abouti ?
+			\item Relever trois procédures qui ont permis d'obtenir le résultat. Par quelles propriétés ou règles de la multiplication chacune d'elles se justifie-t-elle ? Pour chacune indiquer les enfants qui l'ont employée.
+		\end{arabe}
+		\begin{cadre}[gris][gris!40]{16cm}
+			\begin{tblr}{colspec={Q[c,20mm]Q[l,130mm]}}
+				Albert & {\textbf{Sur l'ardoise :} 90\\\textbf{Explications :} 18 c'est presque 20, je calcule $20\times 5$, c'est 100 et il faut enlever 5 et encore 5.}\\
+				Bérénice & {\textbf{Sur l'ardoise :} 90\\\textbf{Explications :} 18 plus 18 ça fait 36 et encore 36, 72, et encore 18, 90.}\\
+				Cindy & {\textbf{Sur l'ardoise :} 45\\\textbf{Explications :} Je compte 5 fois 8 quarante et 5 fois 1 cinq. Ça fait 45.}\\
+				Djamel & {\textbf{Sur l'ardoise :} 90\\\textbf{Explications :} 5 c'est la moitié de 10, je fais 18 multiplié par 10 ça fait 180 puis je prends la moitié 50 et 40.}\\
+				Elvis & {\textbf{Sur l'ardoise :} 94\\\textbf{Explications :} J'ai posé l'opération dans ma tête : 5 fois 8 quarante, 0 et je retiens 4, 5 fois 1 cinq et 4 neuf.}\\
+				Fatoumata & {\textbf{Sur l'ardoise :} 90\\\textbf{Explications :} J'ai fait 20 moins 2 égal 18, 20 fois 5 cent, 2 fois 5 dix et cent moins 10 ça fait 90.}\\
+				Gaëlle & {\textbf{Sur l'ardoise :} 90\\\textbf{Explications :} 18 fois 5 c'est comme 9 fois 2 fois 5.}\\
+				Hugo & {\textbf{Sur l'ardoise :} 540\\\textbf{Explications :} Pas d'explications}\\
+				Iris & {\textbf{Sur l'ardoise :} 72\\\textbf{Explications :} 18 plus 18, 36 plus 18 c'est comme 20 moins 2 ça fait 54, plus 18, 72 plus 18, 90. J'avais faux.}\\
+				Jules & {\textbf{Sur l'ardoise :} 90\\\textbf{Explications :} 10 multiplié par 5 cinquante, 8 multiplié par 5 quarante, 40 plus 50, 90.}
+			\end{tblr}
+		\end{cadre}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item
+			\begin{itemize}
+				\item\textbf{Erreurs :}
+				\begin{itemize}
+					\item\textbf{Multiplication incorrecte des dizaines (règle des zéros)}\\
+					Il s'agit de l'erreur commise par Cindy et probablement, par Hugo.\\
+					Il semble en effet que tous deux décomposent 18 en 1 dizaine et 8 unités puis calculent le produit de chaque terme par 5 (utilisation implicite de la distributivité). Mais pour Cindy, les 5 dizaines qu'elle obtient jouent le même rôle que 5 unités (parce que c'est 5 fois 1), alors que pour Hugo, il s'agit de 5 centaines. En fait, pour Hugo, l'erreur est probablement liée à la disposition spatiale : le 1 est placé avant le 8, donc le 5 (5 fois 1) doit être placé avant le 40 (5 fois 8) : il juxtapose les nombres.
+					\item\textbf{Algorithme mal maîtrisé}\\
+					C'est le cas d'Elvis. Il effectue \enquote{dans sa tête} l'algorithme, mais utilise deux fois la retenue de 4 : une première fois pour l'ajouter à 5, et une seconde fois comme unité. Cela est très probablement dû à une surcharge cognitive (trop de choses à mémoriser pour utiliser ainsi l'algorithme).
+					\item\textbf{Double comptage incorrect}\\
+					C'est le cas d'Iris. Si l'on considère qu'elle a obtenu son résultat sur l'ardoise par un procédé analogue à celui qu'elle explique, cela signifie qu'elle a ajouté 18 quatre fois et non cinq. C'est donc une erreur dans le double comptage : (1 ; 18), (2 ; $18+18=36$), (3 ; $36+18=54$), etc. Cette erreur s'explique probablement par la difficulté à gérer à la fois ce double comptage et les additions (ses procédures additives demandent des mises en mémoire). 
+				\end{itemize}
+				\item\textbf{Procédures :}\\
+				Les procédures n'aboutissant pas, ou plutôt, aboutissant à un résultat erroné, ont déjà été étudiées dans le cadre des erreurs. On peut pour résumer, les classer en deux groupes : celles qui reposent sur la distributivité implicite (Cindy, Elvis et Hugo) et celles qui utilisent la définition de la multiplication comme addition itérée (Iris).
+			\end{itemize}
+			\item
+			\begin{itemize}
+				\item\textbf{Procédures utilisant l'associativité :} $(a\times b)\times c=a\times(b\times c)=a\times b\times c$\\
+				Il s'agit de la procédure utilisée par Gaëlle et que l'on peut formaliser par :\\
+				$18\times 5=(9\times 2)\times 5=9\times(2\times 5)=9\times 10=90$.\\
+				La procédure utilisée par Djamel est du même type, mais avec la division au lieu de la multiplication. On peut la formaliser par :\\
+				$18\times 5=18\times(10\div 2)=(18\times 10)\div 2=180\div 2=(100+80)\div 2=100\div 2+80\div 2=50+40=90$\\
+				\textit{On peut remarquer l'intervention de la distributivité de la division sur l'addition utilisée pour terminer.}
+				\item\textbf{Procédures d'addition itérée :} $a\times b=b+b+\ldots+b$, a fois\\
+				Il s'agit de la procédure utilisée par Bérénice, procédure que l'on peut schématiser par :\\
+				$18\times 5=18+18+18+18+18=36+36+18=72+18=90$\\
+				Iris utilise aussi cette procédure, mais avec un succès mitigé.
+				\item\textbf{Procédures utilisant la distributivité de la multiplication sur l'addition ou la soustraction :} $a\times(b+c)=a\times b+a\times c$ (idem, mutatis mutandis, avec \enquote{moins}).\\
+				Il s'agit des procédures utilisées par Albert et Fatoumata (distributivité sur la soustraction) et Jules (distributivité sur l'addition).\\
+				La procédure de Fatoumata par exemple, se formalise par :\\
+				$18\times 5=(20-2)\times 5=20\times 5-2\times 5=100-10=90$ et celle de Jules par :\\
+				$18\times 5=(10+8)\times 5=10\times 5+8\times 5=50+40=90$.\\
+				\textit{On peut remarquer, en ce qui concerne Albert, que si sa procédure est proche de celle de Fatoumata, il l'achève en interprétant $2\times 5$ comme une addition itérée (il retranche 5, puis 5).}
+			\end{itemize}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Dans une classe de CE2, les élèves doivent résoudre individuellement et par écrit, le problème suivant :
+		\begin{center}
+			\begin{cadre}[gris][gris!40]{14cm}
+				Le directeur de l'école a reçu, pour ses classes, un colis qui contient 34 boîtes de crayons de couleur. Dans chaque boîte, il y a 12 crayons de couleur. Combien y a-t-il de crayons de couleur dans ce colis ?
+			\end{cadre}
+		\end{center}
+		Vous trouverez ci-dessous les productions de 6 élèves qui ont été recopiées en l'état pour en faciliter la lecture, identifiés A, B, C, D, E et F.\\
+		Dans la progression suivie par l'enseignant, les élèves ont travaillé auparavant sur l'addition (résolution de problèmes additifs et calcul additif) et sur la multiplication (résolution de problèmes multiplicatifs simples, calcul du produit de deux nombres dont l'un a un chiffre, calcul du produit d'un nombre entier par 10 et par 100.) \\
+		À la suite de ce problème, la technique usuelle de la multiplication par un nombre de deux chiffres sera mise à l'étude.
+		\begin{arabe}
+			\item Expliquer quelle a pu être la démarche de l'élève A pour calculer la réponse au problème.
+			\item Indiquer les compétences que mobilise l'élève B dans ses calculs.
+			\item Comparer les procédures de calcul des élèves B et D, en justifiant votre réponse.
+			\item Pour les procédures de calcul incorrectes, émettre des hypothèses sur l'origine des erreurs.
+		\end{arabe}
+			\begin{center}
+			\begin{tikzpicture}
+				% Production A
+				\draw(0,7.5)rectangle(7.75,13.5);
+				\draw(0,13)rectangle(0.5,13.5);
+				\node at (0.25,13.25){A};
+				\node at (0.9,13.1){\scriptsize\textcursive{4}};
+				\node[left] at (1.4,12.8){\textcursive{34}};
+				\foreach\i in {1,2,...,11}{
+					\node[left] at (1.4,8+0.4*\i){\textcursive{$+$34}};
+				}
+				\draw(0.5,8.2)--(1.4,8.2);
+				\node[left] at (1.4,8){\textcursive{408}};
+				\node[right] at(2,12){\textcursive{34$\times$12$=$408}};
+				\node[right] at(5,12){\textcursive{12$\times$4$=$48}};
+				\node[right] at(3.5,10.5){\textcursive{(12$\times$3)$+$4$=$40}};
+				\node[right] at(2,9){\textcursive{Il y a 408 crayons de couleur}};
+				% Production B
+				\draw(0,4)rectangle(7.75,7);
+				\draw(0,6.5)rectangle(0.5,7);
+				\node at (0.25,6.75){B};
+				\node[left] at (1.5,6){\textcursive{34}};
+				\node[left] at (1.5,5.6){\textcursive{$\times$12}};
+				\draw(0.5,5.4)--(1.5,5.4);
+				\node[left] at (1.5,5.2){\textcursive{408}};
+				\node[left] at (3.5,6){\textcursive{34}};
+				\node[left] at (3.5,5.6){\textcursive{$\times$10}};
+				\draw(2.5,5.4)--(3.5,5.4);
+				\node[left] at (3.5,5.2){\textcursive{340}};
+				\node[left] at (5.5,6){\textcursive{34}};
+				\node[left] at (5.5,5.6){\textcursive{$\times$ 2}};
+				\draw(4.5,5.4)--(5.5,5.4);
+				\node[left] at (5.5,5.2){\textcursive{68}};
+				\node at (7.25,6.3){\scriptsize\textcursive{1}};
+				\node[left] at (7.5,6){\textcursive{340}};
+				\node[left] at (7.5,5.6){\textcursive{$+$ 68}};
+				\draw(6.5,5.4)--(7.5,5.4);
+				\node[left] at (7.5,5.2){\textcursive{408}};
+				\node[right] at (0.5,4.5){\textcursive{Il a reçu 340 crayons de couleur.}};
+				% Production C
+				\draw(0,0)rectangle(7.75,3.5);
+				\draw(0,3)rectangle(0.5,3.5);
+				\node at (0.25,3.25){C};
+				\node[left] at (1.5,2.6){\textcursive{34}};
+				\node[left] at (1.5,2.2){\textcursive{$\times$12}};
+				\draw(0.5,2)--(1.5,2);
+				\node[left] at (1.5,1.8){\textcursive{68}};
+				\node[right] at (3.5,2.2){\textcursive{34$\times$12$=$68}};
+				\node[right] at (0.5,1){\textcursive{Il y a dans ce colis,}};
+				\node[right] at (3,0.5){\textcursive{68 crayons de couleurs.}};
+				% Production D
+				\draw(8.25,9.5)rectangle(16,13.5);
+				\draw(8.25,13)rectangle(8.75,13.5);
+				\node at (8.5,13.25){D};
+				\node[left] at (13.5,12.6){\textcursive{12}};
+				\node[left] at (13.5,12.2){\textcursive{$\times$34}};
+				\draw(12.75,12)--(13.5,12);
+				\node[left] at (13.5,11.8){{\scriptsize\textcursive{1}}\textcursive{48}};
+				\node[left] at (13.5,11.4){\textcursive{$+$360}};
+				\draw(12.5,11.2)--(13.5,11.2);
+				\node[left] at (13.5,11){\textcursive{408}};
+				\node[right] at (8.5,10){\textcursive{il y a 408 crayons de couleur de le colis}};
+				% Production E
+				\draw(8.25,5)rectangle(16,9);
+				\draw(8.25,8.5)rectangle(8.75,9);
+				\node at (8.5,8.75){E};
+				\node[left] at (9.5,8.1){\textcursive{34}};
+				\node[left] at (9.5,7.7){\textcursive{$\times$12}};
+				\draw(8.5,7.5)--(9.5,7.5);
+				\node[left] at (9.5,7.3){\textcursive{38}};
+				\node[right] at (9.5,6){\textcursive{il y a 38 crayons de couleurs.}};
+				% Production F
+				\draw(8.25,0)rectangle(16,4.5);
+				\draw(8.25,4)rectangle(8.75,4.5);
+				\node at (8.5,4.25){F};
+				\node[right] at (9,3.5){\textcursive{34$\times$12$=$38}};
+				\node[left] at (13.5,2.1){\textcursive{34}};
+				\node[left] at (13.5,1.7){\textcursive{$\times$12}};
+				\draw(12.25,1.5)--(13.5,1.5);
+				\node[left] at (13.5,1.3){\textcursive{6}{\tiny\textcursive{1}}\textcursive{80}};
+				\node[left] at (13.5,0.9){\textcursive{$+$4\phantom{,}30}};
+				\draw(12.25,0.7)--(13.5,0.7);
+				\node[left] at (13.5,0.5){\textcursive{11\phantom{,}10}};
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}	
+	\begin{correction}
+		\begin{arabe}
+			\item L'élève A a probablement reconnu un problème multiplicatif puisqu'il écrit en ligne $34\times 12=$, égalité qu'il complétera ensuite avec le nombre 408.\\
+			Pour effectuer, son calcul, il pose certes une addition en colonne de 12 termes égaux à 34, mais n'engage probablement pas l'algorithme classique de l'addition : il multiplie le chiffre des unités par 12 et écrit $12\times 4=48$, puis calcule le nombre de dizaines en écrivant $(12\times 3)+4=40$.\\
+			Il conduit donc le calcul d'une multiplication à travers une organisation différente de la disposition habituelle. Il en reproduit néanmoins une bonne réalisation, appuyée par une bonne intelligence des principes de la numération.\\
+			Notons que le chiffre de la retenue, égal à 4, est parfaitement identifié et distingué en étant entouré.\\
+			Par ailleurs il a ajouté douze fois 34 alors que la situation décrite était plutôt associée à l'ajout de trente-quatre fois 12, il est légitime de penser que cet élève a mis en \oe{}uvre implicitement la commutativité de la multiplication.
+			\item L'élève B sait effectuer le calcul d'un produit de deux nombres dont le multiplicateur est 10 ou bien ne s'écrit qu'avec un seul chiffre. Il pose correctement la multiplication $34\times 12$ qu'il ne sait pas calculer et, pour obtenir le résultat, il calcule séparément les produits $34\times 10$ et $34\times 2$. Il additionne ensuite ces deux produits partiels pour obtenir la réponse correcte qui est bien 408. On peut donc penser qu'il sait décomposer un nombre en séparant unités et dizaines et que, de plus, il le fait à bon escient pour utiliser (implicitement mais effectivement) la distributivité de la multiplication sur l'addition.\\
+			Il montre donc qu'il sait appliquer ce qui a été l'objet de l'enseignement précédent.\\
+			Malheureusement, en formulant sa réponse finale à la question du problème, il reporte un résultat intermédiaire (340) au lieu de 408.
+			\item Comparaison des procédures de calcul des élèves B et D :
+			\begin{center}
+				\begin{tblr}{hline{1}={2-Z}{},hline{2-Z},vline{1}={2-6}{},vline{2-Z},colspec={Q[c,15mm]*4{Q[c,30mm]}},column{1}={font=\bfseries},rows={m,10mm},row{1}={font=\bfseries}}
+					&Nombre d'opérations posées & Calculs de produits & Addition & Réponse\\
+					Élève B & {4 opérations pour calculer $34\times 12$} & {Calculs effectués séparément de $34\times 10$ et $34\times 2$} & {$34\times 10+34\times 2$\\L'addition est posée séparément et en colonnes} & {408 mais report d'un produit intermédiaire 340}\\
+					Élève D & {Une seule opération pour calculer $12\times 34$}	& {Opération en colonne.\\Le second produit écrit est 360, donc le problème du décalage dû à l'absence du 0 des unités est évité} & {$12\times 4+12\times 30$\\Cette addition est intégrée à la suite des autres calculs, dans la même opération (technique usuelle)} & 408\\
+				\end{tblr}
+			\end{center}
+			\item Les procédures de calcul incorrectes sont celles des élèves C, E et F.
+			\begin{itemize}[leftmargin=18mm]
+				\item[Élève C :] S'il pose correctement la multiplication $34\times 12$, cet élève ne franchit pas l'étape du calcul d'un produit par un multiplicateur à deux chiffres et semble s'arrêter à l'étape précédemment apprise puisqu'il calcule correctement le produit $34\times 2=68$ et propose ce nombre comme réponse au problème. Il n'a donc pas su gérer la présence du second chiffre du multiplicateur. Peut-être aussi a-t-il implicitement utilisé le fait que 1 est l'élément neutre de la multiplication et que donc multiplier par 1 n'allait pas changer le résultat obtenu.
+				\item[Élève E :] Sans doute a-t-il pensé \enquote{4 multiplié par 2 égale 8 et 3 multiplié par 1 égale 3} ce qui permettrait d'expliquer qu'il obtienne 38 comme résultat de $34\times  12$. Cette procédure est sensiblement calquée sur celle de l'addition, l'expression \enquote{multiplié par} se substituant à \enquote{plus}. Il traite d'abord les chiffres des unités entre eux puis les chiffres des dizaines de la même manière (il ne crée pas de centaines), l'absence de retenue lui évitant aussi une éventuelle remise en cause.
+				\item[Élève F :] Le premier calcul en ligne semble analogue au précédent, mais la réponse 38 lui a peut-être semblé invraisemblable puisqu'il tente une seconde fois de calculer différemment le produit $34\times 12$.\\
+				Sur la première ligne : $34\times 2=680$ au lieu de 68. Le chiffre 0 a-t-il été ajouté ensuite pour aligner les produits partiels en colonne ?\\
+				Sur la deuxième ligne : $34\times 10=430$ au lieu de 340. Quelle raison l'a amené à inverser les chiffres 3 et 4 ? Le chiffre 0 a-t-il été ajouté ensuite pour aligner les chiffres en colonnes et avoir le même nombre de chiffres aux deux produits partiels ?\\
+				Il additionne les deux termes 680 et 430 et ne gère pas franchement la présence de la dernière retenue en proposant un résultat ambigu : est-ce 110 ou 1110 ?
+			\end{itemize}
+		\end{arabe}
+	\end{correction}
+	\newpage
+	\begin{exercice}
+		La situation suivante est extraite de Cap Maths (éd. Hatier, 2010).\\
+		\begin{center}
+			\includegraphics[scale=1]{TD3exo14.png}
+		\end{center}
+		\begin{arabe}
+			\item À quel niveau peut-on proposer cette situation ?
+			\item Proposer différentes procédures. Quelle est la procédure visée par l'enseignant ?
+			\item Pourquoi ne pas avoir donné directement les nombres de points en écriture décimale (608, 753 et 178) ?
+			\item Discuter la progressivité des cas.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\textit{L'objectif de cet exercice est de travailler sur une situation problème pour construire les techniques opératoires (et leurs sens !) de la division posée : on évoquera notamment le rang du premier chiffre du quotient et les restes \enquote{intermédiaires}.\\
+		Ce sera l'occasion de revenir sur le rôle d'une situation problème ainsi que sur les choix (et leurs effets) de certaines variables didactiques.\\
+		On pourra demander de poser les divisions, ce qui permettra d'évoquer les différentes techniques (rappelées dans la synthèse) et souligner le fait que pour la division, à la différence des techniques opératoires des autres opérations, on s'intéresse d'abord aux unités de numération de plus grand ordre.}
+		\begin{arabe}
+			\item Au vu des nombres en jeu, cette situation pourrait être proposée dès le CE1 comme problème de recherche.\\
+			Elle est utilisée dans le Cap Maths CM1 pour introduire l'algorithme de la division posée.
+			\item À partir du cas 2 :
+			\begin{enumerate}[label=\bf Procédure~\arabic*~:~,leftmargin=27mm]
+				\item  On peut distribuer une par une les étiquettes \enquote{100} (deux cents points par personne) et laisser l'étiquette restante de côté, idem pour les étiquettes \enquote{10} (10 points par personnes) et \enquote{1} (un point par personne). Il reste une étiquette \enquote{100} et deux étiquettes \enquote{10}.\\
+				On échange l'étiquette \enquote{100} contre dix étiquettes \enquote{10} et on distribue une par une les douze étiquettes \enquote{10} restantes (quarante points par personne).\\
+				On additionne deux cents points, un point et quarante points pour obtenir le nombre de points de chaque personne, à savoir 251. Il ne reste aucune étiquette donc aucun point.
+				\item On peut additionner les nombres de points représentés par toutes les étiquettes. On obtient 753.\\
+				Sans se servir des étiquettes, on cherche le plus grand multiple de 3 inférieur ou égal à 723.\\
+				On trouve 251, par exemple en sachant que $75=25\times 3$ donc $750=250\times 3$.
+				On donne deux étiquettes \enquote{100}, cinq étiquettes \enquote{10} et l'étiquette \enquote{1} à une personne et on fait la monnaie nécessaire pour pouvoir donner la même chose aux autres.\\
+			\end{enumerate}
+			La procédure visée par l'enseignant est celle qui va se rapprocher le plus de l'algorithme de la division posée : on cherche le nombre maximal de centaines puis le nombre maximal de dizaines restantes puis le nombre maximal d'unités restantes qu'on peut donner à chaque personne.
+			\item En donnant les nombres de points en écriture décimale, l'enseignant aurait peut-être favorisé des procédures de calcul réfléchi avant de faire le partage concrètement. Or il souhaiterait ici que les élèves n'anticipent pas le nombre obtenu par chaque personne.
+			\item Dans le premier cas, aucun échange n'est nécessaire et la distribution se fait facilement (ce qui va peut-être inciter les élèves à ne pas faire de calcul.\\
+			Le deuxième cas nécessite d'échanger une centaine restante contre dix dizaines.\\
+			Le dernier cas nécessite de faire deux échanges : une centaine contre dix dizaines comme précédemment et deux dizaines contre vingt unités.
+		\end{arabe}
+	\end{correction}
+	\bandeau{ANALYSE DE TRAVAUX D'ÉLÈVES}
+	\begin{exercice}
+		On a posé l'exercice suivant à des élèves de CM2.
+		\begin{center}
+			\begin{cadre}[gris][gris!40]{14cm}
+				Il faut 9 litres d'huile pour remplir 5 bidons identiques.\\
+				Quelle est la contenance, en litres, de chacun de ces bidons ?
+			\end{cadre}
+		\end{center}
+		Les réponses de quatre élèves sont fournies ci-dessous.
+		\begin{arabe}
+			\item Quelle opération permet de résoudre le problème ?
+			\item Expliciter les procédures mises en \oe{}uvre  par les sept élèves et préciser, parmi les 6 compétences travaillées en mathématiques, celles qui semblent maîtrisées.
+			\item Proposer deux questions à l'élève Cindy et deux questions à l'élève Benjamin pour qu'ils puissent poursuivre ou modifier leur réponse.
+			\item Quelles modifications, concernant les nombres en jeu dans le problème, peut proposer l'enseignant à Louis pour l'encourager à changer de procédure ?
+		\end{arabe}
+		\begin{center}
+			\newcommand{\bidon}{
+				\draw[thick,fill=gris!20,rounded corners=6pt](0,0)rectangle(1.3,1.5);
+				\draw[thick,fill=bleu!75](0.9,1.5)rectangle(1.05,1.61);
+				\draw[thick,fill=bleu!50](0.835,1.61)rectangle(1.115,1.66);
+				\node[align=center,font=\sffamily\bfseries,text=black] at (0.65,0.75){HUILE};
+			}
+			\begin{tblr}{hline{1,3,5,7,9},vline{1,2,3},colspec={Q[l,85mm]Q[l,85mm]},row{1,3,5,7,9}={font=\bf}}
+				Cindy & Paul \\
+				{\begin{tikzpicture}
+					\draw(0,0)rectangle(8.5,3.5);
+					\node[right] at (0.1,3.25){\small Utilise ce cadre pour faire tes recherches.};
+					\begin{scope}[xshift=5mm,yshift=10mm]
+						\bidon
+						\node at (0.65,-0.25){|};
+						\node at (0.65,-0.75){0,5};
+					\end{scope}
+					\begin{scope}[xshift=20mm,yshift=10mm]
+						\bidon
+						\node at (0.65,-0.25){|};
+						\node at (0.65,-0.75){0,5};
+					\end{scope}
+					\begin{scope}[xshift=35mm,yshift=10mm]
+						\bidon
+						\node at (0.65,-0.25){|};
+						\node at (0.65,-0.75){0,5};
+					\end{scope}
+					\begin{scope}[xshift=50mm,yshift=10mm]
+						\bidon
+						\node at (0.65,-0.25){|};
+						\node at (0.65,-0.75){0,5};
+					\end{scope}
+					\begin{scope}[xshift=65mm,yshift=10mm]
+						\bidon
+						\node at (0.65,-0.25){|};
+						\node at (0.65,-0.75){0,5};
+					\end{scope}
+				\end{tikzpicture}\\
+				Réponse : \textcursive{Dans chaque bidons il y a 1,5 et il reste 1,5}}
+				&
+				{\begin{tikzpicture}
+					\draw(0,0)rectangle(8.5,3.5);
+					\node[right] at (0.1,3.25){\small Utilise ce cadre pour faire tes recherches.};
+					\node at (4,2.75){\textcursive{9 l}};
+					\draw[pointeF](4.5,2.75)--(5,2.75)--(5,2.5);
+					\draw(4.75,2)ellipse(3cm and 0.5cm);
+					\draw(2.5,1.75)rectangle(3,2.25);\draw(3.5,1.75)rectangle(4,2.25);
+					\draw(4.5,1.75)rectangle(5,2.25);\draw(5.5,1.75)rectangle(6,2.25);
+					\draw(6.5,1.75)rectangle(7,2.25);
+					\node[right] at (4,1){\textcursive{9$\times$5$=$45 pour tout}};
+					\node[right] at (4,0.6){\textcursive{les bidons.}};
+				\end{tikzpicture}\\
+				Réponse : \textcursive{45 l en tout}\\
+				}\\
+				Manon & Benjamin \\
+				{\begin{tikzpicture}
+					\draw(0,0)rectangle(8.5,3.5);
+					\node[right] at (0.1,3.25){\small Utilise ce cadre pour faire tes recherches.};
+					\node[left] at (1.5,2.5){\textcursive{9,0}};
+					\node[right] at (1.5,2.5){\textcursive{5}};
+					\draw(1.5,2.75)--(1.5,0.5);\draw(1.5,2.3)--(2.5,2.3);
+					\node[left] at (1.2,2.1){\textcursive{$-$5}};
+					\node[right] at (1.5,2){\textcursive{1,8}};
+					\draw[pointeF](1.25,2.35)--(1.25,1.85);
+					\draw(0.8,1.85)--(1.1,1.85);
+					\node[left] at (1.5,1.6){\textcursive{4\phantom{,}0}};
+					\node[left] at (1.5,1.2){\textcursive{$-$4\phantom{,}0}};
+					\draw(0.8,1)--(1.4,1);
+					\node[left] at (1.5,0.7){\textcursive{0\phantom{,}0}};
+				\end{tikzpicture}\\
+				Réponse : \textcursive{La contenance est de 1,8 litre pour chacun de ces bidons.}
+				}
+				&
+				{\begin{tikzpicture}
+					\draw(0,0)rectangle(8.5,3.5);
+					\node[right] at (0.1,3.25){\small Utilise ce cadre pour faire tes recherches.};
+					\draw(0.5,2)rectangle(1.5,3);\draw(3,2)rectangle(4,3);
+					\draw(1.75,1.25)rectangle(2.75,2.25);
+					\draw[pointeD](3.5,1.75)--(4.5,1.75)node[right]{\textcursive{5 bidons}};
+					\draw(0.5,0.5)rectangle(1.5,1.5);\draw(3,0.5)rectangle(4,1.5);
+					\node[left] at (7,2.75){\textcursive{9}};
+					\node[right] at (7.25,2.75){\textcursive{5}};
+					\draw(7.25,3)--(7.25,1.75);\draw(7.25,2.55)--(7.75,2.55);
+					\node[left] at (7.25,2.3){\textcursive{40}};
+					\node[right] at (7.25,2.3){\textcursive{1,08}};
+					\node[left] at (7.25,1.9){\textcursive{0}};
+					\node[right] at (5,1){\textcursive{en litre, il faut}};
+					\node[right] at (5.25,0.4){\textcursive{metre 1,08}};
+				\end{tikzpicture}\\
+				Réponse : \textcursive{\dots\dots\dots\dots\dots\dots}\\
+				}\\
+				Julia & Karima \\
+				{\vspace*{-10mm}\begin{tikzpicture}
+					\draw(0,0)rectangle(8.5,3.5);
+					\node[right] at (0.1,3.25){\small Utilise ce cadre pour faire tes recherches.};
+					\node[right] at(0.5,2.75){\textcursive{9 litres}};
+					\node[right] at(5,2.75){\textcursive{5 bidons}};
+					\node[right] at (0.5,1.75){|| || \strikeThrough{|| || |}};
+					\draw[decorate,decoration={brace,mirror}](0.65,1.5)--(1.15,1.5);
+					\node[right] at (5.5,1.75){|\quad |\quad |\quad |\quad |};
+					\node[right] at (0.5,1.2){\textcursive{4 litres $=$ 8 demis}};
+					\node[right] at (0,-0.3){Réponse : \textcursive{1,5 litres et reste 3 demis litres}};
+					\node[right] at (0,-0.8){};
+				\end{tikzpicture}}
+				&
+				{\begin{tikzpicture}
+					\draw(0,0)rectangle(8.5,3.5);
+					\node[right] at (0.1,3.25){\small Utilise ce cadre pour faire tes recherches.};
+					\node[left] at (1.15,2.8){\footnotesize\textcursive{1}};
+					\node[left] at (2,2.4){\textcursive{1,3\quad 4}};
+					\node[left] at (1.5,2.0){\textcursive{$+$1,3}};
+					\node[left] at (1.5,1.6){\textcursive{$+$1,3}};
+					\node[left] at (1.5,1.2){\textcursive{$+$1,3}};
+					\node[left] at (1.5,0.8){\textcursive{$+$1,3}};
+					\draw(0.65,0.575)--(1.4,0.575);
+					\node[left] at (1.5,0.35){\textcursive{5}};
+					\draw(0.5,1)--(1.5,2);\draw(0.5,2)--(1.5,1);
+					\begin{scope}
+						\node[left] at (1.15,2.8){\footnotesize\textcursive{2}};
+						\node[left] at (1.5,2.4){\textcursive{2,5}};
+						\node[left] at (1.5,2.0){\textcursive{$+$2,5}};
+						\node[left] at (1.5,1.6){\textcursive{$+$2,5}};
+						\node[left] at (1.5,1.2){\textcursive{$+$2,5}};
+						\node[left] at (1.5,0.8){\textcursive{$+$2,5}};
+						\node[left] at (1.5,0.35){\textcursive{9}};
+					\end{scope}
+					\begin{scope}[xshift=2cm]
+						\node[left] at (1.15,2.8){\footnotesize\textcursive{1}};
+						\node[left] at (1.5,2.4){\textcursive{2,2}};
+						\node[left] at (1.5,2.0){\textcursive{$+$2,2}};
+						\node[left] at (1.5,1.6){\textcursive{$+$2,2}};
+						\node[left] at (1.5,1.2){\textcursive{$+$2,2}};
+						\node[left] at (1.5,0.8){\textcursive{$+$2,2}};
+						\draw(0.65,0.575)--(1.4,0.575);
+						\node[left] at (1.5,0.35){\textcursive{0}};
+						\draw(0.5,1)--(1.5,2);\draw(0.5,2)--(1.5,1);
+					\end{scope}
+					\node[left] at (4.75,2){\textcursive{9}};
+					\node[right] at (4.75,2){\textcursive{5}};
+					\draw(4.75,2.25)--(4.75,1.25);\draw(4.75,1.8)--(5.25,1.8);
+					\node[left] at (4.75,1.6){\textcursive{4}};
+					\node[right] at (4.75,1.6){\textcursive{1}};
+					\begin{scope}[xshift=6cm]
+						\node[left] at (1.5,2.4){\textcursive{1,4}};
+						\node[left] at (1.5,2.0){\textcursive{$+$1,4}};
+						\node[left] at (1.5,1.6){\textcursive{$+$1,4}};
+						\node[left] at (1.5,1.2){\textcursive{$+$1,4}};
+						\node[left] at (1.5,0.8){\textcursive{$+$1,4}};
+						\draw(0.65,0.575)--(1.4,0.575);
+					\end{scope}
+					\node[right] at (0,-0.4){Réponse : \textcursive{\strikeThrough{Il faut 1 l 50} Il faut 1,4 litre}};
+					\node[right] at (0,-0.8){};
+				\end{tikzpicture}}\\
+				Louis \\
+				{\begin{tikzpicture}
+					\draw(0,0)rectangle(8.5,3.5);
+					\node[right] at (0.1,3.25){\small Utilise ce cadre pour faire tes recherches.};
+					\node[left] at (1.5,2){\textcursive{5}};
+					\node[left] at (1.5,1.6){$\times$\textcursive{1,5}};
+					\draw(0.65,1.35)--(1.5,1.35);
+					\node[left] at (1.5,1.1){\textcursive{7,5}};
+					\node[left] at (3.5,2){\textcursive{5}};
+					\node[left] at (3.75,1.6){$\times$\textcursive{1,75}};
+					\draw(2.65,1.35)--(3.65,1.35);
+					\node[left] at (3.75,1.1){\textcursive{8,75}};
+					\node[left] at (5.5,2){\textcursive{5}};
+					\node[left] at (5.5,1.6){$\times$\textcursive{2}};
+					\draw(4.65,1.35)--(5.5,1.35);
+					\node[left] at (5.5,1.1){\textcursive{10}};
+					\node[left] at (7.5,2){\textcursive{5}};
+					\node[left] at (7.75,1.6){$\times$\textcursive{1,80}};
+					\draw(6.65,1.35)--(7.65,1.35);
+					\node[left] at (7.75,1.1){\textcursive{9,00}};
+				\end{tikzpicture}\\
+				Réponse : \textcursive{1,80 litre}\\
+				}
+			\end{tblr}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Il s'agit d'un problème de division-partition dans un contexte de volume (recherche de la contenance d'un bidon sachant que 5 bidons contiennent 9 L.\\
+			$9\div 5=\np[L]{1,8}$.
+			\item\textbf{Cindy} s'appuie sur un dessin et procède par additions (distributions) successives de 1 L  et de demi-litres mais elle ne sait pas partager les 1,5 L restant en 5 pour les répartir dans les 5 bidons.\\
+			\textbf{Paul} représente correctement la situation, identifie bien qu'il relève du champ multiplicatif mais n'interprète pas correctement les données (il considère contrairement à son schéma qu'il y a 9 L dans chaque bidon) pour reconnaitre un problème de division.\\
+			\textbf{Manon} ne s'appuie pas sur une représentation graphique, interprète correctement les données et mobilise la procédure experte (division des deux entiers avec quotient décimal $9/5=1,8$) pour fournir une réponse correcte.\\
+			\textbf{Benjamin} dessine 5 bidons mais le dessin contrairement à Cindy ne sert pas d'appui à sa méthode de résolution. Il interprète correctement les données et reconnait un problème de division qu'il pose correctement (sans les soustractions intermédiaires). Cependant il commet une erreur de calcul, pour les dixièmes il pose simultanément un zéro dans le reste partiel et dans le quotient, ce qui génère son erreur.\\
+			\textbf{Julia} utilise un schéma pour partager 9 L dans les 5 bidons. Elle distribue 1 L qu'elle barre sous les 9 litres et utilise l'égalité 4 L = 8 demi-litres qu'elle partage. Comme Cindy, elle ne partage pas les 3 demi-litres qui restent.\\
+			\textbf{Karima} tente de faire des additions itérées pour trouver le résultat du partage. Elle enlève 5 et veut partager les 4 L qui restent, elle donne alors la réponse 1,4 L sans calculer son addition itérée pour vérifier.\\
+			\textbf{Louis} tente diverses multiplications pour trouver le résultat.
+			\item\textbf{Questions pour Cindy :}
+			\begin{itemize}
+				\item Avec ce qu'il reste, peux-tu encore verser une même quantité d'huile dans chaque bidon ?
+				\item Sais-tu combien y a-t-il de décilitres dans 1,5 litres ?
+			\end{itemize}
+			\textbf{Questions pour Benjamin :}
+			\begin{itemize}
+				\item Comment peux-tu vérifier le résultat d'une division ?
+				\item Quel résultat trouverais-tu si on t'avait demandé de répartir 90 décilitres dans 5 bidons ?
+			\end{itemize}
+			\item Le nombre de bidons peut être supérieur à 10, ce qui rendra plus long les calculs des essais par multiplication. On peut également donner 9,7 L à partager en 5 bidons par exemple.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Des travaux d'élèves, à qui il était demandé d'effectuer la division euclidienne de \np{38742} par 38 sont reproduits ci-dessous.\\
+		
+		Étudier les productions des quatre élèves, vérifier les résultats (quotient et reste) et analyser les erreurs commises en formulant des hypothèses sur leur origine.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(0,0)rectangle(16,3);
+				\node[right] at (0.5,2.5){\bf Élève A :};
+				\node[right] at (1,1.8){\textcursive{38 $\times$ 2 $=$ 76}};
+				\node[right] at (1,1.4){\textcursive{38 $\times$ 10 $=$ 380}};
+				\node[right] at (1,1){\textcursive{38 $\times$ 9 $=$ 342}};
+				\node at (7.8,2.25){\rotatebox{-90}{(}};
+				\node[left] at (9,2){\textcursive{38 742}};
+				\node[left] at (10.7,2){\textcursive{38}};
+				\draw(10,2.25)--(10,0.5);\draw(10,1.8)--(11,1.8);
+				\node at (9,1.6){\textcursive{74}\hspace*{4mm}\small\textcursive{(-38)}};
+				\draw[pointeF](8.75,1.8)--(8.75,1.4);
+				\node at (10.5,1.6){\textcursive{1190}};
+				\node at (10.5,1.4){. . . .};
+				\node at (9.05,1.2){\textcursive{362} \small\textcursive{(-342)}};
+				\node at (8.65,0.8){\textcursive{20}};
+				\begin{scope}[yshift=-5cm]
+					\draw(0,0)rectangle(16,5);
+					\node[right] at (0.5,4.5){\bf Élève B :};
+					\node[right] at (1,3.8){\textcursive{38 $\times$ 1 $=$ 38}};
+					\node[right] at (1,3.4){\textcursive{38 $\times$ 2 $=$ 76}};
+					\node[right] at (1,3){\textcursive{38 $\times$ 4 $=$ 152}};
+					\node[right] at (1,2.6){\textcursive{38 $\times$ 8 $=$ 304}};
+					\node[right] at (1,2.2){\textcursive{38 $\times$ 9 $=$ 342}};
+					\node[right] at (1,1.8){\textcursive{38 $\times$ 10 $=$ 380}};
+					\node[right] at (1,1.4){\textcursive{38 $\times$ 20 $=$ 760}};
+					\node[left] at (9,4){\textcursive{38 742}};
+					\node[left] at (9.75,4){\textcursive{38}};
+					\draw(9.1,4.25)--(9.1,0.5);\draw(9.1,3.8)--(10.1,3.8);
+					\node[left] at (9,3.6){\textcursive{$-$38 000}};
+					\node[left] at (10.2,3.6){\textcursive{1000}};
+					\draw(7.3,3.4)--(8.9,3.4);
+					\node[left] at (9,3.2){\textcursive{742}};
+					\node[left] at (10.2,3.2){\textcursive{10}};
+					\node[left] at (9,2.8){\textcursive{$-$380}};
+					\node[left] at (10.2,2.8){\textcursive{10}};
+					\draw(7.9,2.6)--(8.9,2.6);
+					\node[left] at (9,2.4){\textcursive{462}};
+					\node[left] at (10.2,2.4){\textcursive{2}};
+					\draw(9.2,2.2)--(10.1,2.2);
+					\node[left] at (9,2){\textcursive{$-$380}};
+					\node[left] at (10.2,2){\textcursive{1022}};
+					\draw(7.9,1.8)--(8.9,1.8);
+					\node[left] at (9,1.6){\textcursive{82}};
+					\node[left] at (9,1.2){\textcursive{$-$76}};
+					\draw(7.9,1)--(8.9,1);
+					\node[left] at (9,0.8){\textcursive{6}};
+				\end{scope}
+				\begin{scope}[yshift=-13cm]
+					\draw(0,0)rectangle(8,8);
+					\node[right] at (0.5,7.5){\bf Élève C :};
+					\node[right] at (1,6.8){\textcursive{38 $\times$ 1 $=$ 38}};
+					\node[right] at (1,6.4){\textcursive{38 $\times$ 2 $=$ 76}};
+					\node[right] at (1,6){\textcursive{38 $\times$ 3 $=$ 114}};
+					\node[right] at (1,5.6){\textcursive{38 $\times$ 4 $=$ 152}};
+					\node[right] at (1,5.2){\textcursive{38 $\times$ 5 $=$ 190}};
+					\node[right] at (1,4.8){\textcursive{38 $\times$ 6 $=$ 228}};
+					\node[right] at (1,4.4){\textcursive{38 $\times$ 7 $=$ 266}};
+					\node[right] at (1,4){\textcursive{38 $\times$ 8 $=$ 304}};
+					\node[right] at (1,3.6){\textcursive{38 $\times$ 9 $=$ 342}};
+					\node at (4.8,7.05){\rotatebox{-90}{(}};
+					\node[left] at (6,6.8){\textcursive{38 742}};
+					\node[left] at (6.75,6.8){\textcursive{38}};
+					\draw(6.1,7)--(6.1,4.5);\draw(6.1,6.6)--(6.75,6.6);
+					\node at (5.4,6.6){\rotatebox{-90}{(}};
+					\node[left] at (6,6.4){\textcursive{0 742}};
+					\node at (6.7,6.4){\textcursive{1019}};
+					\node at (6.7,6.2){. . . .};
+					\node[left] at (6,6){\textcursive{$-$380}};
+					\draw(4.9,5.8)--(5.9,5.8);
+					\node[left] at (6,5.6){\textcursive{362}};
+					\node[left] at (6,5.2){\textcursive{$-$342}};
+					\draw(4.9,5)--(5.9,5);
+					\node[left] at (6,4.8){\textcursive{20}};
+					\node[right] at (2,2.5){\textcursive{je vérifie}};
+					\node[left] at (6,2.5){\textcursive{1019}};
+					\node[left] at (6,2.1){\textcursive{$\times$ 38}};
+					\draw(4.75,1.9)--(6,1.9);
+					\node[left] at (6,1.7){\textcursive{8152}};
+					\node[left] at (6,1.3){\textcursive{30570}};
+					\draw(4.75,1.1)--(6,1.1);
+					\node[left] at (6,0.9){\textcursive{38722}};
+				\end{scope}
+				\begin{scope}[xshift=8cm,yshift=-13cm]
+					\draw(0,0)rectangle(8,8);
+					\node[right] at (0.5,7.5){\bf Élève D :};
+					\node[right] at (1,6.8){\textcursive{38 $\times$ 10 $=$ 38}};
+					\node[right] at (1,6){\textcursive{38 $\times$ 11 $=$ 76}};
+					\node[right] at (1,5.2){\textcursive{38 $\times$ 12 $=$ 114}};
+					\node at (5,4.25){\rotatebox{-90}{(}};
+					\node[left] at (6,4){\textcursive{38742}};
+					\node[left] at (6.75,4){\textcursive{38}};
+					\draw(6.1,4.2)--(6.1,1.75);\draw(6.1,3.8)--(6.75,3.8);
+					\node[left] at (5.75,3.6){\textcursive{0074}};
+					\node at (5.35,3.45){\tiny\textcursive{1}};
+					\draw[pointeF](5.8,3.8)--(5.8,3);
+					\node at (6.6,3.6){\textcursive{1112}};
+					\node at (6.6,3.4){. . . .};
+					\node[left] at (5.75,3.2){\textcursive{$-$38}};
+					\draw(4.9,3)--(5.7,3);
+					\node[left] at (6,2.8){\textcursive{462}};
+					\node[left] at (6,2.4){\textcursive{$-$456}};
+					\draw(4.9,2.2)--(5.9,2.2);
+					\node[left] at (6,2){\textcursive{6}};
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tblr}{hline{1}={2-Z}{},hline{2-Z},vline{1}={2-6}{},vline{2-Z},colspec={Q[c,25mm]*4{Q[c,30mm]}},column{1}={font=\bfseries},rows={m,10mm},row{1}={font=\bfseries}}
+				 & Élève A & Élève B & Élève C & Élève D\\
+				Résultat & {Le quotient de la division est faux mais le reste est correct} & {Le quotient et le reste de la division sont faux}	& {Le quotient et le reste de la division sont corrects} & {Le quotient et le reste de la division sont faux}\\
+				Technique & {L'élève pose la division sans poser les soustractions intermédiaires} & {L'élève B pose les soustractions intermédiaires dans la division, en prenant en compte la totalité du dividende à chaque fois} & {L'élève pose les soustractions intermédiaires dans la division} & {L'élève pose les soustractions intermédiaires dans la division}\\
+				Estimation de la taille du résultat & {Il a évalué la taille du quotient au préalable} & {Il n'a pas eu besoin d'évaluer la taille du résultat, puisqu'il procède en retirant au dividende des multiples simples de 38 ($38\times\np{1000}$, $38\times 10$, $38\times 2$) et en additionnant les résultats intermédiaires ainsi obtenus au quotient} & {Il a évalué la taille du quotient au préalable}	& {Il a évalué la taille du quotient au préalable}\\
+				Répertoire des multiples de 38 & {Il écrit quelques multiples de 38 à côté de la division, dont $38\times 10$ qui n'a pas sa place ici} & {Il écrit une partie du répertoire des multiples de 38, dont $38\times  10$ et $38\times  20$, qui ont un sens ici puisqu'il ne procède pas en divisant les rangs les uns après les autres, mais en divisant tout le nombre} & {Il a posé tout le répertoire des multiples de 38 jusqu'à $39\times  9$}	& {Il n'a écrit que quelques multiples de 38 à côté de la division, par 10, 11, et 12, qui montrent que l'élève s'est retrouvé par erreur face à un reste plus grand que le diviseur}
+			\end{tblr}
+			\begin{tblr}{hline{1}={2-Z}{},hline{2-Z},vline{1}={2-6}{},vline{2-Z},colspec={Q[c,25mm]*4{Q[c,30mm]}},column{1}={font=\bfseries},rows={m,10mm},row{1}={font=\bfseries}}
+				 & Élève A & Élève B & Élève C & Élève D\\
+				Erreurs et origine & {Après avoir divisé par 38 les 38 milliers, il \enquote{descend} directement les 74 dizaines, sans poser un zéro intermédiaire pour le chiffre des centaines dans le quotient. C'est peut-être dû au fait que l'élève s'appuie sur ce qu'il a fait pour les premiers chiffres : en effet, pour les 38 milliers, on n'a pas eu besoin de mettre un zéro au quotient avant le 1 (il ne servirait à rien). L'élève rajoute un zéro pour combler le 4\ieme point (les unités du quotient), probablement parce qu'on ne peut plus diviser 20 par 38, ou bien juste pour compléter} & {L'erreur commise vient du fait que la 2\ieme soustraction est fausse : en effet, dans $742-380$, l'élève a fait une erreur de retenue (qui pourrait être une étourderie, puisque l'élève ne refait pas la même erreur dans la soustraction suivante)} & {Pas d'erreur. L'élève a vérifié le résultat obtenu à l'aide d'une multiplication, même s'il ne va pas jusqu'au bout de la vérification puisqu'il n'ajoute pas le reste} & {Cette erreur est due à une erreur de retenue dans l'une des soustractions. Aussi, pour pouvoir compléter les 4 points placés au quotient, il trouve qu'on peut mettre $12\times 38$ dans l'avant dernier reste, et il écrit donc 12 au quotient}
+			\end{tblr}
+		\end{center}
+	\end{correction}
+\end{document}

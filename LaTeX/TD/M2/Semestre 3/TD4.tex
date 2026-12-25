@@ -1,0 +1,1719 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[TD]{Géométrie dans l'espace}[Master 2]
+	\begin{objectifs}
+		\begin{puce}{43}
+			\item Reconnaître et nommer les faces, les arêtes, les sommets de différents solides
+			\item Reconnaître le patron de différents solides
+		\end{puce}
+	\end{objectifs}
+	\bandeau{ASPECTS MATHÉMATIQUES}
+	\begin{exercice}
+		\begin{arabe}
+			\item Voici des solides.\\
+			Déterminer, si possible, le nombre de faces, de sommets, d'arêtes pour chacun d'eux. Préciser le nom de ces solides.
+			\begin{center}
+				\begin{tikzpicture}
+					% ----- Solide (1) -----
+					\begin{scope}
+						\draw(0,0)--(3,0)--(3,1.5)--(0,1.5)--cycle;
+						\draw(0,1.5)--(0.8,1.9)--(3.8,1.9)--(3,1.5);
+						\draw(3,0)--(3.8,0.4)--(3.8,1.9);
+					\end{scope}
+					\node at (1.9,-0.5){Solide (1)};
+					% ----- Solide (2) -----
+					\begin{scope}[shift={(4.5,0)}]
+						\draw(0,0)--(3,0)--(2.5,1.5)--(0.5,1.5)--cycle;
+						\draw(0.5,1.5)--(1.3,1.9)--(3.3,1.9)--(2.5,1.5);
+						\draw(3,0)--(3.8,0.4)--(3.3,1.9);
+					\end{scope}
+					\node at (6.4,-0.5){Solide (2)};
+					% ----- Solide (3) -----
+					\begin{scope}[shift={(9.5,0)}]
+				  		\draw(0,0)--(3,0)--(1.5,2)--cycle;
+				  		\draw(3,0)--(3.8,1)--(1.5,2);
+				  	\end{scope}
+				  	\node at (11.5,-0.5){Solide (3)};
+				  	\node at (11.5,-0.9){La base est un triangle};
+				  	% ----- Solide (4) -----
+				  	\begin{scope}[shift={(2,-3.5cm)}]
+				  		\foreach\i in {0,...,3}{
+				  			\coordinate(A\i) at ({1.5*cos(60*(\i-3))},{0.5*sin(60*(\i-3))});
+				  		}
+				  		\draw (A0)--(A1)--(A2)--(A3);
+				  		\foreach\i in {0,...,5}{
+				  			\coordinate (B\i) at ({1.5*cos(60*(\i-3))},{0.5*sin(60*(\i-3))+1.5});
+				  		}
+				  		\draw (B0)--(B1)--(B2)--(B3)--(B4)--(B5)--cycle;
+				  		\foreach\i in {0,...,3}{
+				  			\draw(A\i)--(B\i);
+				  		}
+				  	\end{scope}
+				  	\node at (2,-4.5){Solide (4)};
+				  	% ----- Solide (5) -----
+				  	\begin{scope}[shift={(4.5,-3.75cm)}]
+				  		\draw(0,0)--(2,0)--(1,1.6)--cycle;
+				  		\draw(2,0)--(4.5,1)--(3.5,2.6)--(1,1.6);
+				  	\end{scope}
+				  	\node at (7,-4.5){Solide (5)};
+				  	% ----- Solide (6) -----
+				  	\begin{scope}[shift={(11,-3.5cm)}]
+				  		\draw(-1.2,0)arc(180:360:1.2cm and 0.4cm);
+				  		\draw(-1.2,0)--(0,2.11)--(1.2,0);
+				  	\end{scope}
+				  	\node at (11.5,-4.5){Solide (6)};
+				  	% ----- Solide (7) -----
+				  	\begin{scope}[shift={(15,-3.5)}]
+				  		\draw(-1.2,0)arc(180:360:1.2cm and 0.4cm);
+				  		\draw(-1.2,0)--(-1.2,5);
+				  		\draw (1.2,0)--(1.2,5);
+				  		\draw(0,5)ellipse(1.2cm and 0.4cm);
+					\end{scope}
+				  	\node at (15,-4.5){Solide (7)};
+				\end{tikzpicture}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,15mm]Q[c,35mm]*3{Q[c,25mm]}},rows={m,10mm},column{1}={font=\bf},row{1}={font=\bf}}
+					Solide & Nom & Nombre de faces & Nombre de sommets & Nombre d'arêtes\\
+					1 & & & & \\
+					2 & & & & \\
+					3 & & & & \\
+					4 & & & & \\
+					5 & & & & \\
+					6 & & & & \\
+					7 & & & & \\
+				\end{tblr}
+			\end{center}
+			\item Qu'est-ce qu'une pyramide à base triangulaire ?
+			\item Dans le dessin du solide (3), est-on obligé de préciser que la base est un triangle ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item~
+			\hspace*{-5mm}\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,15mm]Q[c,35mm]*3{Q[c,25mm]}},rows={m,10mm},column{1}={font=\bf},row{1}={font=\bf}}
+					Solide & Nom & Nombre de faces & Nombre de sommets & Nombre d'arêtes\\
+					1 & Pavé droit & 6 & 8 & 12\\
+					2 & Pyramide tronquée & 6 & 8 & 12\\
+					3 & Tétraèdre & 4 & 4 & 6\\
+					4 & Prisme droit à base hexagonale & 8 & 12 & 18\\
+					5 & Prisme droit à base triangulaire & 5 & 6 & 9\\
+				\end{tblr}
+			\end{center}
+			Une face est un polygone qui limite un solide.\\
+			Les solides (6) et (7) ne sont pas limités uniquement par des faces. Le solide (6) est appelé un cône et le solide (7) un cylindre.
+			\item Une pyramide à base triangulaire est un tétraèdre.
+			\item On est obligé de préciser que la base est un triangle car les arêtes cachées ne sont pas tracées en pointillés.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Donner le nom du solide qui correspond à chaque patron :
+		\begin{center}
+			\begin{tikzpicture}[scale=1]
+				% ----- Patron 1 -----
+				\node at (1.5,3){Patron 1};
+				\begin{scope}
+					\draw(0,0)--(0.75,1.299)--(1.5,0)--cycle;
+					\draw(1.5,0)--(2.25,1.299)--(3,0)--cycle;
+					\draw(0.75,1.299)--(1.5,2.598)--(2.25,1.299)--cycle;
+				\end{scope}
+				% ----- Patron 2 -----
+				\node at (6,3){Patron 2};
+				\begin{scope}[shift={(4.5,0)}]
+					\draw(0,0)rectangle(3.14,1.5);
+					\draw(1,2)circle(0.5);
+					\draw(1,-0.5)circle(0.5);
+				\end{scope}
+				% ----- Patron 3 -----
+				\node at (10.5,3){Patron 3};
+				\begin{scope}[shift={(10.5,2)}]
+					\draw(0,0)--(2.5,0)arc[start angle=0,end angle=-100,radius=2.5]--cycle;
+					\draw[rotate=-30](3.2,0)circle(0.7);
+				\end{scope}
+				% ----- Patron 4 -----
+				\node at (1.5,-1.5){Patron 4};
+				\begin{scope}[shift={(-0.5,-3.75)}]
+					\draw(0,0)--(0.75,1.299)--(1.5,0)--cycle;
+					\draw(1.5,0)--(2.25,1.299)--(3,0)--cycle;
+					\draw(0.75,1.299)--(3.75,1.299)--(3,0);
+				\end{scope}
+				% ----- Patron 5 -----
+				\node at (6,-1.5){Patron 5};
+				\begin{scope}[shift={(6,-4.5)}]
+					\foreach\i/\j in {0/0,1/0,-1/1,0/1,-2/2,-1/2}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				% ----- Patron 6 -----
+				\node at (10.5,-1.5){Patron 6};
+				\begin{scope}[shift={(10.5,-4.5)}]
+					\foreach\i/\j in {0/0,-1/1,0/1,1/1,-2/2,-1/2}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		Donner le nom du solide qui correspond à chaque patron :
+		\begin{enumerate}[label=Patron~\arabic*~:~,leftmargin=25mm]
+			\item Tétraèdre
+			\item Cylindre
+			\item Cône
+			\item Tétraèdre
+			\item Cube
+			\item Cube
+		\end{enumerate}
+		Il existe 11 patrons de cubes :
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8]
+				\begin{scope}
+					\foreach\i/\j in {0/0,0/1,0/2,0/3,-1/3,1/2}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(3,0)}]
+					\foreach\i/\j in {0/0,0/1,0/2,0/3,-1/3,1/1}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(6,0)}]
+					\foreach\i/\j in {0/0,0/1,0/2,0/3,-1/3,1/0}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(9,0)}]
+					\foreach\i/\j in {0/0,0/1,0/2,0/3,-1/2,1/2}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(12,0)}]
+					\foreach\i/\j in {0/0,0/1,0/2,0/3,-1/2,1/1}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(15,0)}]
+					\foreach\i/\j in {0/0,0/1,0/2,0/3,-1/3,1/3}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(1.75,-3.5)}]
+					\foreach\i/\j in {0/0,0/1,0/2,-1/2,-1/3,1/0}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(4.75,-3.5)}]
+					\foreach\i/\j in {0/0,0/1,0/2,-1/2,-1/3,1/1}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(7.75,-3.5)}]
+					\foreach\i/\j in {0/0,0/1,0/2,-1/2,-1/3,1/2}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(10.5,-3.5)}]
+					\foreach\i/\j in {0/2,0/3,0/4,1/0,1/1,1/2}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+				\begin{scope}[shift={(14.25,-3.5)}]
+					\foreach\i/\j in {0/0,1/0,-1/1,0/1,-2/2,-1/2}{
+						\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+					}
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{correction}
+	\begin{exercice}
+		Parmi ces dessins, quels sont les patrons de pavé ?
+		\begin{center}
+			\begin{tikzpicture}
+				% Figure 1
+				\node at (1.5,3){Figure 1};
+				\begin{scope}
+					\draw(0,0)rectangle(1.5,1);
+					\draw(0,1)rectangle(1.5,1.5);
+					\draw(0,1.5)rectangle(1.5,2.5);
+					\draw(1.5,1)rectangle(2.5,1.5);
+					\draw(2.5,1)rectangle(4,1.5);
+					\draw(3.5,0)rectangle(4,1);
+				\end{scope}
+				\node at (7,3){Figure 2};
+				\begin{scope}[shift={(5,1)}]
+					\draw(0,0)rectangle(1.5,1);
+					\draw(1.5,0)rectangle(2,1);
+					\draw(2,0)rectangle(3.5,1);
+					\draw(3.5,0)rectangle(4,1);
+					\draw(2,1)rectangle(3.5,1.5);
+					\draw(2,0)rectangle(3.5,-0.5);
+				\end{scope}
+				\node at (12.5,3){Figure 3};
+				\begin{scope}[shift={(10,0)}]
+					\draw(0,0)rectangle(1.5,1);
+					\draw(0,1)rectangle(1.5,1.5);
+					\draw(0,1.5)rectangle(1.5,2.5);
+					\draw(1.5,1)rectangle(2.5,1.5);
+					\draw(2.5,1)rectangle(4,1.5);
+				\end{scope}
+				\node at (4.25,-1){Figure 4};
+				\begin{scope}[shift={(2,-3)}]
+					\draw(0,0)rectangle(0.5,1);
+					\draw(0.5,0)rectangle(2,1);
+					\draw(2,0)rectangle(2.5,1);
+					\draw(2,0)rectangle(2.5,-1.5);
+					\draw(2.5,0)rectangle(3.5,-1.5);
+					\draw(3.5,0)rectangle(4,-1.5);
+				\end{scope}
+				\node at (10.25,-1){Figure 5};
+				\begin{scope}[shift={(9,-3)}]
+					\draw(0,0)rectangle(0.5,1);
+					\draw(0.5,0)rectangle(2,1);
+					\draw(2,0)rectangle(2.5,1);
+					\draw(0.5,1)rectangle(2,1.5);
+					\draw(2,0)rectangle(2.5,-1.5);
+					\draw(2.5,0)rectangle(3.5,-1.5);
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		Les figures 2, 4 et 5 sont des patrons de pavé car elles respectent les conditions d'un patron : par pliage, on peut obtenir ce solide sans chevauchement de faces.\\
+		Pour la figure 1, il y a des faces qui se chevauchent.\\
+		Pour la figure 3, il manque une face.
+	\end{correction}
+	\begin{exercice}
+		\begin{minipage}[t]{12cm}
+			On coupe l'angle d'un cube comme indiqué ci-contre.\\
+			Quel est le nombre de faces, de sommets, d'arêtes du solide obtenu une fois ce bout enlevé ?
+		\end{minipage}
+		\hspace*{5mm}\begin{minipage}[t]{4cm}
+			\begin{center}
+				\begin{tikzpicture}[scale=3]
+					% Coordonnées du cube
+					\coordinate(A) at (1,0,0);
+					\coordinate(B) at (1,1,0);
+					\coordinate(C) at (0,1,0);
+					\coordinate(D) at (0,0,1);
+					\coordinate(E) at (1,0,1);
+					\coordinate(F) at (1,1,1);
+					\coordinate(G) at (0,1,1);
+					% Faces du cube
+					\draw[bleu,fill=bleu!40,opacity=0.5](D)--(E)--(F)--(G)--cycle;
+					\draw[bleu,fill=bleu!40,opacity=0.5](F)--(G)--(C)--(B)--cycle;
+					\draw[bleu,fill=bleu!40,opacity=0.5](F)--(B)--(A)--(E)--cycle;
+					% Milieux des arêtes
+					\coordinate(M1) at ($(F)!0.5!(E)$);
+					\coordinate(M2) at ($(F)!0.5!(B)$);
+					\coordinate(M3) at ($(F)!0.5!(G)$);
+					% Tetraèdre
+					\draw[rouge,fill=rouge!80,opacity=0.7](F)--(M1)--(M2)--cycle;
+					\draw[rouge,fill=rouge!80,opacity=0.7](F)--(M2)--(M3)--cycle;
+					\draw[rouge,fill=rouge!80,opacity=0.7](F)--(M3)--(M1)--cycle;
+%\fill[red!60,opacity=0.7] (M2)--(M3)--(M4)--cycle;
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		Il y a 7 faces, 10 sommets et 15 arêtes.
+	\end{correction}
+	\begin{exercice}
+		\begin{minipage}[t]{11.5cm}
+			On peint les 6 faces d'un cube, puis on le découpe comme ci-contre en petits cubes.\\
+			Combien y a-t-il de cubes peints sur 4 faces, sur 3 faces, sur 2 faces, sur 1 face et sur aucune face ?
+		\end{minipage}
+		\hspace*{5mm}\begin{minipage}[t]{4cm}
+			\begin{center}
+				\begin{tikzpicture}
+					% Coordonnées du cube
+			        \coordinate(A) at (4,0,0);
+			        \coordinate(B) at (4,0,4);
+			        \coordinate(C) at (0,0,4);
+			        \coordinate(D) at (0,4,0);
+			        \coordinate(E) at (4,4,0);
+			        \coordinate(F) at (4,4,4);
+			        \coordinate(G) at (0,4,4);
+					% Faces du cube
+					\draw(D)--(E)--(F)--(G)--cycle;
+					\draw(F)--(G)--(C)--(B)--cycle;
+					\draw(F)--(B)--(A)--(E)--cycle;
+			        % Subdivisions
+			        \foreach\i in {1,2,3}{
+			            \draw(\i,0,4)--(\i,4,4);
+			            \draw(0,\i,4)--(4,\i,4);
+			            \draw(4,\i,0)--(4,\i,4);
+			            \draw(4,0,\i)--(4,4,\i);
+			            \draw(0,4,\i)--(4,4,\i);
+			            \draw(\i,4,0)--(\i,4,4);
+			        }
+			    \end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		Il n'y a aucun cube peint sur 4 faces.\\
+		Il y a 8 cubes peints sur les 3 faces (les 8 sommets).\\
+		Il y a 24 cubes peints sur 2 faces (2 sur chacune des 12 arêtes).\\
+		Il y a 24 cubes peints sur 1 face (4 sur chacune des 6 faces).\\
+		Il y a 8 cubes qui ne sont peints sur aucune face.
+	\end{correction}
+	\begin{exercice}
+		Le patron ci-dessous est celui d'un cube. Quel est le dessin de la face de dessus de ce cube ?
+		\begin{center}
+			\begin{tikzpicture}
+				% Patron du cube
+				\draw(0,0)rectangle(1,1)node[midway]{\Large $\times$};
+				\draw(1,0)rectangle(2,1)node[midway]{$\bigcirc$};
+				\draw(2,0)rectangle(3,1)node[midway]{\rotatebox{45}{$\Box$}};
+				\draw(3,0)rectangle(4,1)node[midway]{\Large +};
+				\draw(1,1)rectangle(2,2)node[midway]{$\triangle$};
+				\draw(1,-1)rectangle(2,0)node[midway]{$\Box$};
+				% Cube en 3D
+				\begin{scope}[shift={(6,0)}]
+					% Coordonnées du cube
+			        \coordinate(A) at (1,0,0);
+			        \coordinate(B) at (1,0,1);
+			        \coordinate(C) at (0,0,1);
+			        \coordinate(D) at (0,1,0);
+			        \coordinate(E) at (1,1,0);
+			        \coordinate(F) at (1,1,1);
+			        \coordinate(G) at (0,1,1);
+					% Faces du cube
+					\draw(D)--(E)--(F)--(G)--cycle;
+					\draw(F)--(G)--(C)--(B)--cycle;
+					\draw(F)--(B)--(A)--(E)--cycle;
+					% Symboles sur les faces
+					\node at (0.5,0.5,1){$\bigcirc$};
+					\node at (0.5,1,0.5){\rotatebox{-45}{?}};
+					\node at (1,0.5,0.5){\rotatebox{-90}{$\triangle$}};
+        		\end{scope}
+    		\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		Le dessin de la face du dessus est la croix $\times$.
+	\end{correction}
+	\begin{exercice}
+		On considère le cube ci-dessous représenté en perspective cavalière.
+		\begin{center}
+			\begin{tikzpicture}
+				\coordinate(A) at (0,0,0);
+	            \coordinate(B) at (2,0,0);
+	            \coordinate(C) at (2,0,2);
+	            \coordinate(D) at (0,0,2);
+	            \coordinate(E) at (0,2,0);
+	            \coordinate(F) at (2,2,0);
+	            \coordinate(G) at (2,2,2);
+	            \coordinate(H) at (0,2,2);
+				\draw(E)--(F)--(G)--(H)--cycle;
+				\draw(F)--(H);
+				\draw(C)--(D)--(H)--(G)--cycle;
+				\draw(C)--(H);
+				\draw(B)--(C)--(G)--(F)--cycle;
+				\draw(C)--(F);
+				\draw[dashed](D)--(A)--(B);
+				\draw[dashed](E)--(A);
+			\end{tikzpicture}
+		\end{center}
+		Un seul des patrons suivants correspond à ce cube. Lequel ?
+		\begin{center}
+			\begin{tikzpicture}
+				% Patron A
+		        \begin{scope}
+		        	\foreach\i in {0,1,...,3}{
+		        		\draw(\i,0)rectangle(\i+1,1);
+		        	}
+		            \draw(2,1)rectangle(3,2);
+		            \draw(2,-1)rectangle(3,0);
+		            \draw(0,0)--(1,1);
+		            \draw(2,-1)--(4,1);
+		        \end{scope}
+		        \node at (2.5,-1.5){Patron A};
+		        % Patron B
+		        \begin{scope}[xshift=4.5cm]
+		            \foreach\i in {0,1,...,3}{
+		        		\draw(\i,0)rectangle(\i+1,1);
+		        	}
+		            \draw(2,1)rectangle(3,2);
+		            \draw(2,-1)rectangle(3,0);
+		            \draw(0,1)--(1,0);
+		            \draw(2,0)--(3,-1);
+		            \draw(3,1)--(4,0);
+				\end{scope}
+		        \node at (7,-1.5){Patron B};
+		        % Patron C
+		        \begin{scope}[xshift=9cm]
+		        	\foreach\i in {0,1,...,3}{
+		        		\draw(\i,0)rectangle(\i+1,1);
+		        	}
+		            \draw(2,1)rectangle(3,2);
+		            \draw(2,-1)rectangle(3,0);
+		            \draw(0,1)--(1,0);
+		            \draw(2,-1)--(4,1);
+				\end{scope}
+				\node at (11.5,-1.5){Patron C};
+				% Patron D
+				\begin{scope}[xshift=13.5cm]
+					\foreach\i in {0,1,...,3}{
+		        		\draw(\i,0)rectangle(\i+1,1);
+		        	}
+		            \draw(2,1)rectangle(3,2);
+		            \draw(2,-1)rectangle(3,0);
+		            \draw(0,0)--(1,1);
+		            \draw(2,0)--(3,-1);
+		            \draw(3,1)--(4,0);
+		       \end{scope}
+		       \node at (16,-1.5){Patron D};
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		C'est le patron C.
+	\end{correction}
+	\begin{exercice}
+		On sectionne un cylindre par un plan.\\
+		Peut-on obtenir, comme section, un disque ? Un rectangle ?\\
+		Si oui, vous pouvez vous aider d'un dessin pour expliquer comment.
+	\end{exercice}
+	\begin{correction}
+		On obtient comme plan de section un disque si le plan est perpendiculaire à l'axe et un rectangle si le plan de section est perpendiculaire au plan de base.\\
+		\begin{minipage}{75mm}
+			\begin{center}
+    			\begin{tikzpicture}
+    				\def\a{1.2}
+    				\def\b{0.4}
+    				\def\h{2.5}
+    				% Cylindre
+    				\draw(0,\h)ellipse(\a cm and \b cm);
+    				\draw(-\a,0)--(-\a,\h);
+				  	\draw(\a,0)--(\a,\h);
+				  	\draw[dashed](\a,0)arc(0:180:\a cm and \b cm);
+    				\draw(-\a,0)arc(180:360:\a cm and \b cm);
+    				% Plan
+    				\draw[fill=bleu,opacity=0.5]({-2*\a-0.25},{\h/2-0.6})--({-2*\a+0.25},{\h/2+0.6})--({2*\a+0.25},{\h/2+0.6})--({2*\a-0.25},{\h/2-0.6})--cycle;
+    				% Section
+    				\draw[dashed,fill=bleu!20](\a,\h/2)arc(0:180:\a cm and \b cm);
+    				\draw[fill=bleu!20](-\a,\h/2)arc(180:360:\a cm and \b cm);
+    				% Axe
+    				\draw(0,-0.75)--(0,-\b);
+    				\draw[dashed](0,-\b)--(0,\h);
+    				\draw(0,\h)--(0,\h+0.75);
+    			\end{tikzpicture}
+    		\end{center}
+		\end{minipage}
+		\hspace*{10mm}\begin{minipage}{75mm}
+			\begin{center}
+    			\begin{tikzpicture}
+    				\def\a{1.2}
+    				\def\b{0.4}
+    				\def\h{2.5}
+    				% Cylindre
+    				\draw(0,\h)ellipse(\a cm and \b cm);
+    				\draw(-\a,0)--(-\a,\h);
+				  	\draw(\a,0)--(\a,\h);
+				  	\draw[dashed](\a,0)arc(0:180:\a cm and \b cm);
+    				\draw(-\a,0)arc(180:360:\a cm and \b cm);
+    				% Plan
+    				\draw[fill=bleu,opacity=0.5](-1.1,-1.2)--(-1.1,\h+0.4)--(-0.25,\h+1.33)--(-0.25,-0.13)--cycle;
+    				% Section
+    				\fill[bleu!20](-0.95,-0.25)--(-0.95,\h-0.25)--(-0.4,\h+0.35)--(-0.4,0.35)--cycle;
+    				\draw(-0.95,-0.25)--(-0.95,\h-0.25)--(-0.4,\h+0.35);
+    				\draw[dashed](-0.95,-0.25)--(-0.4,0.35)--(-0.4,\h+0.35);
+    				% Axe
+    				\draw(0,-0.75)--(0,-\b);
+    				\draw[dashed](0,-\b)--(0,\h);
+    				\draw(0,\h)--(0,\h+0.75);
+    			\end{tikzpicture}
+    		\end{center}
+    	\end{minipage}
+	\end{correction}
+	\begin{exercice}
+		On sectionne une orange parfaitement sphérique.\\
+		Quelle est la nature de la section obtenue ? Y a-t-il plusieurs cas possibles ?
+	\end{exercice}
+	\begin{correction}
+		On obtient toujours un disque.
+		\begin{center}
+			\begin{tikzpicture}
+				% Sphère
+				\draw(0:2)arc[start angle=0,end angle=230,radius=2];
+				\draw[dashed](225:2)arc[start angle=225,end angle=310,radius=2];
+				\draw(310:2)arc[start angle=310,end angle=360,radius=2];
+				% Plans
+				\draw[fill=bleu,opacity=0.5](-3.5,0.4)--(-3,1.6)--(3.5,1.6)--(3,0.4)--cycle;
+				\draw[fill=bleu,opacity=0.5](-3.5,-0.6)--(-3,0.6)--(3.5,0.6)--(3,-0.6)--cycle;
+				\draw[fill=bleu,opacity=0.5](-3.5,-2.15)--(-3,-0.95)--(3.5,-0.95)--(3,-2.15)--cycle;
+				% Sections
+				\draw[dashed,fill=bleu!20](2,0)arc(0:180:2cm and 0.5cm);
+    			\draw[fill=bleu!20](-2,0)arc(180:360:2cm and 0.5cm);
+    			\draw[dashed,fill=bleu!20](1.7,1)arc(0:180:1.7cm and 0.25cm);
+    			\draw[fill=bleu!20](-1.7,1)arc(180:360:1.7cm and 0.25cm);
+    			\draw[dashed,fill=bleu!20](1.3,-1.5)arc(0:180:1.3cm and 0.125cm);
+    			\draw[fill=bleu!20](-1.3,-1.5)arc(180:360:1.3cm and 0.125cm);
+			\end{tikzpicture}
+		\end{center}
+	\end{correction}
+	\begin{exercice}
+		Nommer dans le cube ci-dessous toutes les pyramides à base carrée.
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8]
+				\coordinate(A) at (0,3.5,0);\node[above left] at (A){A};
+				\coordinate(B) at (4,3.5,0);\node[above right] at (B){B};
+				\coordinate(C) at (6,3.5,2);\node[above right] at (C){C};
+				\coordinate(D) at (2,3.5,2);\node[above right] at (D){D};
+				\coordinate(E) at (0,0,0);\node[below left] at (E){E};
+				\coordinate(F) at (2,0,2);\node[below right] at (F){F};
+				\coordinate(G) at (6,0,2);\node[below right] at (G){G};
+				\coordinate(H) at (4,0,0);\node[below] at (H){H};
+				\coordinate(I) at (3,1.75,1);\node[below] at (I){I};
+				\draw(A)--(B)--(C)--(D)--cycle;
+				\draw(A)--(D)--(F)--(E)--cycle;
+				\draw(D)--(C)--(G)--(F)--cycle;
+				\draw[dashed](E)--(H)--(B)(H)--(G);
+				\draw[thick,dotted](A)--(I)--(B);
+				\draw[thick,dotted](C)--(I)--(D);
+				\draw[thick,dotted](E)--(I)--(F);
+				\draw[thick,dotted](G)--(I)--(H);
+    		\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		Les 6 pyramides sont ADFEI, ADCBI, ABHEI, DCGFI, BCGFI, EFGHI.
+		\begin{center}
+			\echelle{0.8}
+			\begin{minipage}{45mm}
+				\begin{tikzpicture}[scale=\scale]
+					\coordinate(A) at (0,3.5,0);\node[above left] at (A){A};
+					\coordinate(B) at (4,3.5,0);\node[above right] at (B){B};
+					\coordinate(C) at (6,3.5,2);\node[above right] at (C){C};
+					\coordinate(D) at (2,3.5,2);\node[above right] at (D){D};
+					\coordinate(E) at (0,0,0);\node[below left] at (E){E};
+					\coordinate(F) at (2,0,2);\node[below right] at (F){F};
+					\coordinate(G) at (6,0,2);\node[below right] at (G){G};
+					\coordinate(H) at (4,0,0);\node[below] at (H){H};
+					\coordinate(I) at (3,1.75,1);\node[below] at (I){I};
+					\draw(A)--(B)--(C)--(D)--cycle;
+					\draw(D)--(C)--(G)--(F)--cycle;
+					\draw[dashed](E)--(H)--(B)(H)--(G);
+					\draw[dashed](A)--(I)--(E);
+					\draw[thick,dotted](C)--(I)--(G);
+					\draw[thick,dotted](B)--(I)--(H);
+					\draw[ultra thick,fill=rouge,opacity=0.5](A)--(D)--(F)--(E)--cycle;
+					\draw[ultra thick,fill=rouge,opacity=0.5](D)--(I)--(F);
+	    		\end{tikzpicture}
+			\end{minipage}
+			\hspace*{5mm}\begin{minipage}{45mm}
+				\begin{tikzpicture}[scale=\scale]
+					\coordinate(A) at (0,3.5,0);\node[above left] at (A){A};
+					\coordinate(B) at (4,3.5,0);\node[above right] at (B){B};
+					\coordinate(C) at (6,3.5,2);\node[above right] at (C){C};
+					\coordinate(D) at (2,3.5,2);\node[above right] at (D){D};
+					\coordinate(E) at (0,0,0);\node[below left] at (E){E};
+					\coordinate(F) at (2,0,2);\node[below right] at (F){F};
+					\coordinate(G) at (6,0,2);\node[below right] at (G){G};
+					\coordinate(H) at (4,0,0);\node[below] at (H){H};
+					\coordinate(I) at (3,1.75,1);\node[below] at (I){I};
+					\draw(A)--(D)--(F)--(E)--cycle;
+					\draw(D)--(C)--(G)--(F)--cycle;
+					\draw[dashed](E)--(H)--(B)(H)--(G);
+					\draw[dashed](B)--(I);
+					\draw[thick,dotted](E)--(I)--(F);
+					\draw[thick,dotted](G)--(I)--(H);
+					\draw[ultra thick,fill=rouge,opacity=0.5](A)--(B)--(C)--(D)--cycle;
+					\draw[ultra thick,fill=rouge,opacity=0.5](C)--(I)--(D);
+					\draw[ultra thick,fill=rouge,opacity=0.5](A)--(I)--(D);
+	    		\end{tikzpicture}
+			\end{minipage}
+			\hspace*{5mm}\begin{minipage}{45mm}
+				\begin{tikzpicture}[scale=\scale]
+					\coordinate(A) at (0,3.5,0);\node[above left] at (A){A};
+					\coordinate(B) at (4,3.5,0);\node[above right] at (B){B};
+					\coordinate(C) at (6,3.5,2);\node[above right] at (C){C};
+					\coordinate(D) at (2,3.5,2);\node[above right] at (D){D};
+					\coordinate(E) at (0,0,0);\node[below left] at (E){E};
+					\coordinate(F) at (2,0,2);\node[below right] at (F){F};
+					\coordinate(G) at (6,0,2);\node[below right] at (G){G};
+					\coordinate(H) at (4,0,0);\node[below] at (H){H};
+					\coordinate(I) at (3,1.75,1);\node[below] at (I){I};
+					\draw(A)--(B)--(C)--(D)--cycle;
+					\draw(A)--(D)--(F)--(E)--cycle;
+					\draw(D)--(C)--(G)--(F)--cycle;
+					\draw[dashed](E)--(H)--(B)(H)--(G);
+					\draw[thick,dotted](C)--(I)--(D);
+					\draw[thick,dotted](E)--(I)--(F);
+					\draw[thick,dotted](G)--(I)--(H);
+					\draw[thick,dotted,fill=rouge,opacity=0.5](A)--(I)--(E);
+					\draw[thick,dotted,fill=rouge,opacity=0.5](B)--(I)--(H);
+					\draw[ultra thick,fill=rouge,opacity=0.5](A)--(I)--(B);
+					\draw[ultra thick,fill=rouge,opacity=0.5](E)--(I)--(H);
+	    		\end{tikzpicture}
+			\end{minipage}\\
+			\begin{minipage}{45mm}
+				\begin{tikzpicture}[scale=\scale]
+					\coordinate(A) at (0,3.5,0);\node[above left] at (A){A};
+					\coordinate(B) at (4,3.5,0);\node[above right] at (B){B};
+					\coordinate(C) at (6,3.5,2);\node[above right] at (C){C};
+					\coordinate(D) at (2,3.5,2);\node[above right] at (D){D};
+					\coordinate(E) at (0,0,0);\node[below left] at (E){E};
+					\coordinate(F) at (2,0,2);\node[below right] at (F){F};
+					\coordinate(G) at (6,0,2);\node[below right] at (G){G};
+					\coordinate(H) at (4,0,0);\node[below] at (H){H};
+					\coordinate(I) at (3,1.75,1);\node[below] at (I){I};
+					\draw(A)--(B)--(C)--(D)--cycle;
+					\draw(A)--(D)--(F)--(E)--cycle;
+					\draw[dashed](E)--(H)--(B)(H)--(G);					
+					\draw[dashed](C)--(I)--(D);
+					\draw[dashed](F)--(I)--(G);
+					\draw[thick,dotted](A)--(I)--(B);
+					\draw[thick,dotted](E)--(I)--(H);
+					\draw[ultra thick,fill=rouge,opacity=0.5](D)--(C)--(G)--(F)--cycle;
+	    		\end{tikzpicture}
+			\end{minipage}
+			\hspace*{5mm}\begin{minipage}{45mm}
+				\begin{tikzpicture}[scale=\scale]
+					\coordinate(A) at (0,3.5,0);\node[above left] at (A){A};
+					\coordinate(B) at (4,3.5,0);\node[above right] at (B){B};
+					\coordinate(C) at (6,3.5,2);\node[above right] at (C){C};
+					\coordinate(D) at (2,3.5,2);\node[above right] at (D){D};
+					\coordinate(E) at (0,0,0);\node[below left] at (E){E};
+					\coordinate(F) at (2,0,2);\node[below right] at (F){F};
+					\coordinate(G) at (6,0,2);\node[below right] at (G){G};
+					\coordinate(H) at (4,0,0);\node[below] at (H){H};
+					\coordinate(I) at (3,1.75,1);\node[below] at (I){I};
+					\draw(A)--(B)--(C)--(D)--cycle;
+					\draw(A)--(D)--(F)--(E)--cycle;
+					\draw(D)--(C)--(G)--(F)--cycle;
+					\draw[dashed](E)--(H)--(B)(H)--(G);
+					\draw[thick,dotted](A)--(I)--(B);
+					\draw[thick,dotted](C)--(I)--(D);
+					\draw[thick,dotted](E)--(I)--(F);
+					\draw[ultra thick,fill=rouge,opacity=0.5](G)--(I)--(H);
+					\draw[ultra thick,fill=rouge,opacity=0.5](C)--(I)--(G);
+					\draw[ultra thick,fill=rouge,opacity=0.5](B)--(I)--(C);
+	    		\end{tikzpicture}
+			\end{minipage}
+			\hspace*{10mm}\begin{minipage}{45mm}
+				\begin{tikzpicture}[scale=\scale]
+					\coordinate(A) at (0,3.5,0);\node[above left] at (A){A};
+					\coordinate(B) at (4,3.5,0);\node[above right] at (B){B};
+					\coordinate(C) at (6,3.5,2);\node[above right] at (C){C};
+					\coordinate(D) at (2,3.5,2);\node[above right] at (D){D};
+					\coordinate(E) at (0,0,0);\node[below left] at (E){E};
+					\coordinate(F) at (2,0,2);\node[below right] at (F){F};
+					\coordinate(G) at (6,0,2);\node[below right] at (G){G};
+					\coordinate(H) at (4,0,0);\node[below] at (H){H};
+					\coordinate(I) at (3,1.75,1);\node[below] at (I){I};
+					\draw(A)--(B)--(C)--(D)--cycle;
+					\draw(A)--(D)--(F)--(E)--cycle;
+					\draw(D)--(C)--(G)--(F)--cycle;
+					\draw[dashed](E)--(H)--(B)(G)--(H)--(I);
+					\draw[thick,dotted](A)--(I)--(B);
+					\draw[thick,dotted](C)--(I)--(D);
+					\draw[ultra thick,fill=rouge,opacity=0.5](E)--(I)--(F);
+					\draw[ultra thick,fill=rouge,opacity=0.5](F)--(I)--(G);
+	    		\end{tikzpicture}
+			\end{minipage}
+		\end{center}
+	\end{correction}
+	\bandeau{ASPECTS DIDACTIQUES}
+	\begin{exercice}
+		Voici quatre exercices proposés à des élèves de fin de cycle 3 ainsi que les réponses apportées par certains d'entre eux.\\
+		Analyser ces productions en dégageant chaque fois la procédure mise en place et les origines possibles de cette procédure.\\
+		\begin{cadre}{16cm}
+			\textbf{Exercice 1 :}\\
+			L'enseignant présente un cube aux élèves. Il leur demande de le représenter soigneusement sur une feuille de papier non quadrillé pour qu'un camarade puisse à partir de leur dessin le reconnaitre parmi d'autres solides.\\
+			\begin{minipage}{85mm}
+				\begin{center}
+					Réponse de l'élève 1 :\\
+					\vspace*{2mm}\begin{tikzpicture}
+						\draw(0,0)rectangle(1.5,1.5);
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+			\hspace*{5mm}
+			\begin{minipage}{85mm}
+				\begin{center}
+					Réponse de l'élève 2 :\\
+					\vspace*{2mm}\begin{tikzpicture}
+						\draw(0,0)rectangle(1.5,1.5);
+						\draw(0,0)--(-0.5,0)--(-0.5,1.75)--(2,1.75)--(2,0)--(1.5,0);
+						\draw(0,1.5)--(-0.5,1.75);
+						\draw(1.5,1.5)--(2,1.75);
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+			\medskip
+			\textbf{Exercice 2 :}\\
+			Quel est le nombre de faces de ce solide ?\\
+			\begin{minipage}{85mm}
+				\begin{center}
+					\begin{tikzpicture}[x={(1cm,0cm)},y={(0.5cm,0.5cm)},z={(0cm,1cm)},scale=0.75]
+						\coordinate(A1) at (0,0,0);
+						\coordinate(A2) at (2,-1,0);
+						\coordinate(A3) at (2.5,-0.5,0);
+						\coordinate(A4) at (2,1.5,0);
+						\coordinate(A5) at (0,2,0);
+						\coordinate(B1) at (0,0,1.5);
+						\coordinate(B2) at (2,-1,1.5);
+						\coordinate(B3) at (2.5,-0.5,1.5);
+						\coordinate(B4) at (2,1.5,1.5);
+						\coordinate(B5) at (0,2,1.5);
+						\draw[thick](A1)--(A2)--(A3)--(A4);
+						\draw[thick](B1)--(B2)--(B3)--(B4)--(B5)--cycle;
+						\draw[thick](A1)--(B1);
+						\draw[thick](A2)--(B2);
+						\draw[thick](A3)--(B3);
+						\draw[thick](A4)--(B4);
+					\end{tikzpicture}		
+				\end{center}
+			\end{minipage}
+			\hspace*{5mm}
+			\begin{minipage}{85mm}
+				Réponse d'un élève : 4
+			\end{minipage}
+			\medskip
+			\textbf{Exercice 3 :}\\
+			Observe les solides ci-dessous puis reproduis et complète le tableau ci-après en plaçant des croix dans la ou les cases correspondant à ta réponse :
+			\begin{center}
+				\begin{tikzpicture}[x={(1cm,0cm)},y={(0.5cm,0.5cm)},z={(0cm,1cm)}]
+					\coordinate(A) at (0,0,1.5);
+					\coordinate(B) at (1.5,0,1.5);
+					\coordinate(C) at (1.5,1.5,1.5);
+					\coordinate(D) at (0,1.5,1.5);
+					\coordinate(E) at (0,0,0);
+					\coordinate(F) at (1.5,0,0);
+					\coordinate(G) at (1.5,1.5,0);
+					\coordinate(H) at (0,1.5,0);
+					\draw(A)--(B)--(C)--(D)--cycle;
+					\draw(A)--(B)--(F)--(E)--cycle;
+					\draw(B)--(C)--(G)--(F)--cycle;
+					\draw[dashed](D)--(H)--(E)(H)--(G);
+					\node at (1.5,-0.75){a};
+					\begin{scope}[xshift=3cm]
+						\coordinate(A) at (0,0,1);
+						\coordinate(B) at (2,0,1);
+						\coordinate(C) at (2,1,1);
+						\coordinate(D) at (0,1,1);
+						\coordinate(E) at (0,0,0);
+						\coordinate(F) at (2,0,0);
+						\coordinate(G) at (2,1,0);
+						\coordinate(H) at (0,1,0);
+						\draw(A)--(B)--(C)--(D)--cycle;
+						\draw(A)--(B)--(F)--(E)--cycle;
+						\draw(B)--(C)--(G)--(F)--cycle;
+						\draw[dashed](D)--(H)--(E)(H)--(G);
+						\node at (1.5,-0.75){b};
+					\end{scope}
+					\begin{scope}[xshift=6cm]
+						\coordinate(A) at (0,0,0);
+						\coordinate(B) at (2,0,0);
+						\coordinate(C) at (-0.5,2.5,0);
+						\coordinate(D) at (2,0,1);
+						\coordinate(E) at (4,0,1);
+						\coordinate(F) at (1.5,2.5,1);
+						\draw(A)--(B)--(C)--cycle;
+						\draw(C)--(F)--(E)--(B);
+						\draw[dashed](E)--(D)--(F)(D)--(A);
+						\node at (3,-0.75){c};
+					\end{scope}
+				\end{tikzpicture}
+			\end{center}
+			\vspace{-5mm}Réponse d'un élève :
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={*5{Q[c,25mm]}}}
+					Le solide a des faces qui sont ... & ... des carrés & ... des rectangles & ... des triangles & ... d'autres polygones\\
+					Solide a & X &   &   & X\\
+					Solide b &   & X &   & X\\
+					Solide c &   &   & X & X\\
+				\end{tblr}
+			\end{center}
+			
+			\textbf{Exercice 4 :}\\
+			Précise si le dessin ci-dessous est le patron d'un pavé droit :\\
+			\begin{minipage}{85mm}
+				\begin{center}
+					\begin{tikzpicture}
+						\draw(2,1)rectangle(3,2);
+						\draw(0,0)rectangle(2,1);
+						\draw(2,0)rectangle(3,1);
+						\draw(3,0)rectangle(5,1);
+						\draw(5,0)rectangle(6,1);
+						\draw(2,-1)rectangle(3,0);
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+			\hspace*{5mm}
+			\begin{minipage}{85mm}
+				Réponse d'un élève : oui 
+			\end{minipage}
+		\end{cadre}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}[label=\bf Exercice~\arabic*~:~,leftmargin=25mm]
+			\item\textbf{Élève 1 :}\\
+			\textit{Démarche : }Il a représenté la face avant du cube en ignorant les autres.\\
+			\textit{Origine de cette démarche : }Plusieurs hypothèses peuvent être avancées :
+			\begin{itemize}
+				\item L'élève tel qu'il est placé ne voit du cube que la face avant, il ne représente donc que ce qu'il voit.
+				\item L'élève estime que cette information suffit pour permettre à un camarade de  repérer le solide représenté.
+				\item Pour beaucoup d'élèves il y a assimilation entre le cube et le carré.
+				\item L'élève n'envisage pas de moyens pour représenter les autres faces.\\
+			\end{itemize}
+			\textbf{Élève 2 :}\\
+			\textit{Démarche : }L'élève a représenté 4 faces. Dans la partie inférieure du dessin les arêtes sont alignées, ce qui n'est pas le cas pour la partie supérieure.\\
+			\textit{Origine de cette démarche : }Contrairement à l'élève 1, cet élève essaie de représenter le maximum de faces ; ainsi plutôt que de représenter ce qu'il voit, il chercher à représenter ce qu'il sait en faisant coexister sur son dessin plusieurs points de vue. Les faces latérales sont déformées, l'élève tente de prendre en compte la tridimensionnalité de l'objet. Les arêtes inférieures sont alignées, sans doute pour rendre compte du fait qu'elles sont toutes sur la table qui est plane.
+			\item\textit{Démarche : }L'élève a compté uniquement les faces visibles\\
+			\textit{Origine de cette démarche : }L'élève assimile le dessin à l'objet comme il le fait pour les dessins du plan. Il faut préciser que la réponse à cet exercice est ambigüe dans la mesure où l'absence de pointillés pour représenter les arêtes cachées empêche de savoir ce qu'il y a derrière la face avant.
+			\item\textit{Démarche : }L'élève ne compte comme faces rectangulaires que celles qui sont représentées effectivement par des rectangles (ou des carrés)\\
+			\textit{Origine de cette démarche : }Deux hypothèses complémentaires :
+			\begin{itemize}
+				\item L'élève pense qu'il y a une parfaite correspondance entre représentant et représenté (comme c'est le cas généralement pour la géométrie plane).
+				\item Répondre correctement à cette question suppose de connaître les conventions de la perspective cavalière et pouvoir se construire une image mentale de l'objet représenté. C'est en effet de cette image mentale qui nous permet de savoir, par exemple, que le solide c a 3 faces rectangulaires. L'élève n'est peut-être pas capable de mobiliser ces images mentales.
+			\end{itemize}
+			\item\textit{Démarche : }L'élève a peut-être constaté que le dessin est formé de 6 rectangles et qu'il a la forme en croix classique du patron d'un pavé.\\
+			\textit{Origine de cette démarche : }Suite aux activités proposées par l'enseignant concernant la reconnaissance de patron de pavé, l'élève n'a retenu comme critères pertinents que le fait que le patron doit avoir 6 faces et une forme de croix. Cela peut avoir deux origines :
+			\begin{itemize}
+				\item L'enseignant a choisi des exercices de reconnaissances de patrons pour lesquels ces critères étaient suffisants pour répondre correctement.
+				\item L'élève n'arrive pas à mobiliser les images mentales nécessaires pour contrôler que les arêtes, qui se correspondent, ont bien les mêmes dimensions.
+			\end{itemize}
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}[Analyse d'une séance et quatre exercices sur le cube et ses patrons]
+		\textbf{CRPE, Paris - Créteil - Versailles, 2005}\\
+		\begin{arabe}
+			\item Quelles sont les intentions d'un enseignant qui utiliserait l'ensemble des documents suivants de l'annexe :
+			\begin{enumerate}[label=\bf Document~\no\arabic*~:~,leftmargin=35mm]
+				\item Extrait de Diagonale, livre du maître CE2, 2002.
+				\item Exercice \no1 (extrait de Diagonale, livre de l'élève CE2, 2002) et exercice \no2, 3 et 4 (extraits de Euro-Maths CE2, 2003).
+			\end{enumerate}
+			\item Dans le document extrait du livre du maître (Document \no1), il est demandé de donner une signification du mot \enquote{patron}. Que donneriez-vous comme signification aux élèves ?
+			\item Expliquer sans avoir à découper réellement pourquoi les assemblages b, c et d (exercice \no1 du document \no2) ne sont pas des patrons de cubes.\\
+			\textit{On aura intérêt à mettre en place un codage pour expliquer.}
+			\item Comparer les exercices 1 et 2 du document \no2 aux niveaux :
+			\begin{itemize}
+				\item de la présentation,
+				\item de la consigne,
+				\item de la vérification.
+			\end{itemize}
+			\item Comment justifier l'exercice \no3 après avoir travaillé sur l'exercice \no2 (figure B) ?
+			\item Comment justifier l'exercice \no4 après avoir proposé de travailler sur l'exercice \no2 (figure E) ?
+			\item En prolongement, l'enseignant souhaiterait travailler sur un patron de pyramide à base carrée. Qu'en pensez-vous par rapport aux programmes de l'École Primaire ?
+		\end{arabe}
+		\begin{cadre}{180mm}
+			\begin{center}
+				\begin{large}
+					\textbf{Document 1}
+				\end{large}
+			\end{center}
+			\begin{minipage}[t]{120mm}
+				MATÉRIEL :
+				\begin{itemize}[font=\color{bleu},leftmargin=*]
+					\item Le livre de l'élève page 131 ;
+					\item Une vingtaine de carrés (de quatre carrés sur quatre) par groupe de deux élèves ;
+		    		\item Des morceaux d'adhésif repositionnable ;
+		    		\item Une paire de ciseaux ;
+		    		\item Une feuille de papier quadrillé.
+				\end{itemize}
+				\medskip
+				\textbf{1\textsuperscript{ère} phase : fabriquer des assemblages de carrés}
+				\medskip
+				\begin{itemize}[leftmargin=*]
+					\item Regrouper les élèves par deux et leur demander d'assembler des carrés pour obtenir un patron d'un cube. Leur préciser les étapes du travail :
+					\begin{itemize}[leftmargin=*]
+						\item recherche et réalisation d'un assemblage ;
+						\item reproduction de l'assemblage sur la feuille quadrillée (un carré représentant une face) ;
+						\item validation par construction d'un cube ;
+						\item en cas de réussite, inscription de OUI à côté de la reproduction de l'assemblage fait sur la feuille, dans le cas contraire, inscription de NON. Faire rechercher ainsi divers assemblages et vérifier s'il s'agit de patrons d'un cube ou non.
+					\end{itemize}
+					\item Partager le tableau en deux parties : une colonne pour les bons patrons, une autre pour les mauvais patrons. Collectivement, demander aux élèves de venir, équipe après équipe, faire une nouvelle proposition d'assemblage et la dessiner dans la bonne colonne (bon ou mauvais patron).
+					\item Quand cinq ou six assemblages figurent au tableau, inviter les élèves à les observer et à formuler des remarques, en particulier par rapport aux raisons qui font que les assemblages de la colonne mauvais patrons ne conviennent pas.
+				\end{itemize}
+			\end{minipage}
+			\hspace*{5mm}
+			\begin{minipage}[t]{50mm}
+				\vspace*{5mm}Remarques :
+				\begin{itemize}[leftmargin=*]
+					\item\small Utiliser des feuilles rigides (fiches de bristol) pour faciliter les manipulations. On peut faire découper les carrés par les élèves.
+				\end{itemize}
+				\vspace*{15mm}
+				\begin{itemize}[leftmargin=*]
+					\item Rappeler la signification du mot \enquote{patron}.
+					\item Pour fixer les faces entre elles, inviter les élèves à utiliser des petites bandes d'adhésif repositionnable.
+					\item Dans ce travail, les élèves seront amenés à faire certains constats dès la construction du cube.
+					\item Il ne s'agit pas d'obtenir de façon exhaustive tous les patrons d'un cube, mais les patrons d'un cube, mais de permettre aux élèves de relever des informations permettant d'éliminer certains assemblages, de reconnaître les caractéristiques de bons patrons.
+				\end{itemize}
+			\end{minipage}
+		\end{cadre}
+		\begin{cadre}{180mm}
+			% Traits croisés
+			\tikzdeclarepattern{
+				name=p1,type=uncolored,bottom left={(0,0)},top right={(6pt,6pt)},tile size={(6pt,6pt)},code={\draw[line width=0.4pt](0,0)--(6pt,6pt);\draw[line width=0.4pt](6pt,0)--(0,6pt);}
+			}
+			% Traits parallèles
+			\tikzdeclarepattern{
+				name=p2,type=uncolored,bottom left={(0,0)},top right={(6pt,6pt)},tile size={(6pt,6pt)},code={\draw[line width=0.4pt](0,0)--(6pt,6pt);}
+			}
+			% Uni blanc
+			\tikzdeclarepattern{
+				name=p3,type=colored,bottom left={(0,0)},top right={(1pt,1pt)},tile size={(1pt,1pt)},code={\fill[white] (0,0)rectangle(1pt,1pt);}
+			}
+			% Uni gris clair
+			\tikzdeclarepattern{
+		  		name=p4,type=colored,bottom left={(0,0)},top right={(1pt,1pt)},tile size={(1pt,1pt)},code={\fill[gris!40](0,0)rectangle(1pt,1pt);}
+		  	}
+		  	% Uni noir
+		  	\tikzdeclarepattern{
+		  		name=p5,type=colored,bottom left={(0,0)},top right={(1pt,1pt)},tile size={(1pt,1pt)},code={\fill[black] (0,0)rectangle(1pt,1pt);}
+		  	}
+			\begin{center}
+				\begin{large}
+					\textbf{Document 2}
+				\end{large}
+			\end{center}
+			\echelle{0.85}
+			\textbf{Exercice 1 :}\\
+			Trouve les deux assemblages de carrés qui permettent de construire un cube. Reproduis-les.
+			\begin{center}
+				\begin{tikzpicture}[scale=\scale]
+				    % Cube
+				    \begin{scope}[xshift=1.5cm,yshift=0.5cm]
+				    	\draw[thick](0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+				    	\draw[thick](0,1,1)--(1,1,1)--(1,1,0)--(0,1,0)--cycle;
+				    	\draw[thick](1,1,0)--(1,0,0)--(1,0,1);
+				    	\draw[thick,dashed](0,1,0)--(0,0,0)--(1,0,0)(0,0,0)--(0,0,1);
+				    \end{scope}
+				    % Patron a
+				    \begin{scope}[xshift=4cm]
+				    	\node at (2,2.25){a};
+				    	\foreach \x/\y in {0/0,1/0,2/0,1/1,2/-1,3/-1}{
+				        	\draw[thick](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    \end{scope}
+				    % Patron b
+				    \begin{scope}[xshift=9cm]
+				        \node at (2,2.25){b};
+				    	\foreach \x/\y in {0/0,1/0,2/0,3/0,1/1,3/1}{
+				        	\draw[thick](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    \end{scope}
+				    % Patron c
+				    \begin{scope}[yshift=-3.5cm]
+				    	\node at (2,2.25){c};
+				    	\foreach \x/\y in {0/0,1/0,2/0,3/0,4/0,1/1,3/-1}{
+				        	\draw[thick](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    \end{scope}
+				    % Patron d
+				    \begin{scope}[xshift=6cm,yshift=-3.5cm]
+				    	\node at (2,2.25){d};
+				    	\foreach \x/\y in {0/0,1/0,2/0,1/1,2/1,1/1,2/-1}{
+				        	\draw[thick](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    \end{scope}
+				    % Patron e
+				    \begin{scope}[xshift=10cm,yshift=-3.5cm]
+				        \node at (2,2.25){e};
+				    	\foreach \x/\y in {0/0,1/0,2/0,3/0,3/1,3/-1}{
+				        	\draw[thick](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    \end{scope}
+				\end{tikzpicture}
+			\end{center}
+			\textbf{Exercice 2 :}\\
+			Quelles figures te permettent de reconstituer un cube? Vérifie en essayant de construire le cube, après avoir reproduit les figures. Utilise du papier quadrillé.
+			\begin{center}
+				\begin{tikzpicture}[scale=\scale]
+					% Patron A
+					\node at (2,1.25){A};
+			    	\foreach \x/\y in {0/0,1/0,2/0,3/0,0/-1,3/-1}{
+			        	\draw[dashed](\x,\y)rectangle(\x+1,\y+1);
+			    	}
+			    	\draw[ultra thick](0,1)--(4,1)--(4,-1)--(3,-1)--(3,0)--(1,0)--(1,-1)--(0,-1)--cycle;
+					% Patron B
+				    \begin{scope}[yshift=3cm]
+				        \node at (2,2.25){B};
+				    	\foreach \x/\y in {0/0,1/0,2/0,3/0,2/1,2/-1}{
+				        	\draw[dashed](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    	\draw[ultra thick](0,0)--(0,1)--(2,1)--(2,2)--(3,2)--(3,1)--(4,1)--(4,0)--(3,0)--(3,-1)--(2,-1)--(2,0)--cycle;
+				    \end{scope}
+				    % Patron C
+				    \begin{scope}[xshift=7cm]
+				        \node at (0.5,1.25){C};
+				    	\foreach \x/\y in {0/0,1/0,2/0,0/-1,-1/-1,-2/-1}{
+				        	\draw[dashed](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    	\draw[ultra thick](0,0)--(0,1)--(3,1)--(3,0)--(1,0)--(1,-1)--(-2,-1)--(-2,0)--cycle;
+				    \end{scope}
+				    % Patron D
+				    \begin{scope}[xshift=6cm,yshift=3cm]
+				        \node at (1,2.25){D};
+				    	\foreach \x/\y in {0/0,1/0,-1/1,0/1,1/-1,2/-1}{
+				        	\draw[dashed](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    	\draw[ultra thick](0,0)--(0,1)--(-1,1)--(-1,2)--(1,2)--(1,1)--(2,1)--(2,0)--(3,0)--(3,-1)--(1,-1)--(1,0)--cycle;
+				    \end{scope}
+				    % Patron E
+				    \begin{scope}[xshift=11cm,yshift=1cm]
+				        \node at (0.5,4.25){E};
+				    	\foreach \x/\y in {0/0,0/1,0/2,0/3,-1/3,1/3}{
+				        	\draw[dashed](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    	\draw[ultra thick](0,0)--(0,3)--(-1,3)--(-1,4)--(2,4)--(2,3)--(1,3)--(1,0)--cycle;
+				    \end{scope}
+				    % Patron F
+				    \begin{scope}[xshift=16cm,yshift=1cm]
+				        \node at (1,4.25){F};
+				    	\foreach \x/\y in {0/0,0/1,0/2,1/1,1/2,1/3}{
+				        	\draw[dashed](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    	\draw[ultra thick](0,0)--(0,3)--(1,3)--(1,4)--(2,4)--(2,1)--(1,1)--(1,0)--cycle;
+				    \end{scope}
+				    % Patron G
+				    \begin{scope}[xshift=11cm,yshift=-1cm]
+						\node at (2,1.25){G};
+				    	\foreach \x/\y in {0/0,1/0,2/0,3/0,0/-1,3/1}{
+				        	\draw[dashed](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    	\draw[ultra thick](0,1)--(3,1)--(3,2)--(4,2)--(4,0)--(1,0)--(1,-1)--(0,-1)--cycle;
+				    \end{scope}
+				\end{tikzpicture}
+			\end{center}
+			\textbf{Exercice 3 :}\\
+			À quel cube correspond ce patron ? Vérifie en construisant le cube après avoir reproduit le patron sur du papier quadrillé.
+			\begin{center}
+				\begin{tikzpicture}
+					\begin{scope}[rotate=30]
+				    	\foreach \x/\y/\p in {0/0/p1,1/0/p2,2/0/p4,3/0/p3,2/1/p5,2/-1/p3}{
+				        	\draw[pattern=\p](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+				    \end{scope}
+				    \begin{scope}[xshift=5cm,yshift=1cm,rotate=30]
+				    	\draw[thick](0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+				    	\draw[thick,pattern=p1](0,1,1)--(1,1,1)--(1,1,0)--(0,1,0)--cycle;
+				    	\draw[thick,pattern=p2](1,1,0)--(1,0,0)--(1,0,1)--(1,1,1)--cycle;
+				    \end{scope}
+				    \node at (5,2.5){a};
+				    \begin{scope}[xshift=8cm,rotate=60]
+				    	\draw[thick,pattern=p1](0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+				    	\draw[thick,pattern=p5](0,1,1)--(1,1,1)--(1,1,0)--(0,1,0)--cycle;
+				    	\draw[thick](1,1,0)--(1,0,0)--(1,0,1)--(1,1,1)--cycle;
+				    \end{scope}
+				    \node at (8,1.5){b};
+				    \begin{scope}[xshift=10cm,yshift=2cm,rotate=-60]
+				    	\draw[thick,pattern=p4](0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+				    	\draw[thick](0,1,1)--(1,1,1)--(1,1,0)--(0,1,0)--cycle;
+				    	\draw[thick,pattern=p2](1,1,0)--(1,0,0)--(1,0,1)--(1,1,1)--cycle;
+				    \end{scope}
+				    \node at (10,3){c};
+				\end{tikzpicture}
+			\end{center}
+			\textbf{Exercice 4 :}\\
+			\begin{minipage}{70mm}
+				\begin{center}
+					\hspace*{10mm}\begin{tikzpicture}[scale=\scale]
+						\foreach \x/\y in {0/0,1/0,2/0,3/0,0/1,0/-1}{
+				        	\draw[thick](\x,\y)rectangle(\x+1,\y+1);
+				    	}
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+			\hspace*{5mm}
+			\begin{minipage}[t]{100mm}
+				\vspace*{-5mm}Sur un dé à jouer, la somme des points inscrits sur deux faces opposées est 7. Inscris les points sur le patron. Puis, vérifie tes prévisions en construisant le dé.
+			\end{minipage}
+		\end{cadre}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Le maître souhaite :
+			\begin{itemize}
+				\item Faire émerger les caractéristiques d'un patron de cube (document 1)
+				\item Faire reconnaître un patron de cube parmi différentes représentations (document 2)
+				\item Faire travailler le passage du plan (le patron) à l'espace (document 3)
+			\end{itemize}
+			\item Un patron d'un solide est une surface plane d'un seul tenant qui, par pliage, permet de reconstituer le solide, sans recouvrement de ses faces.
+			\begin{remarque}
+				En classe, ce ne sont pas les connaissances formelles (définitions) qui sont visées mais des connaissances fonctionnelles : on ne cherchera pas à faire retenir par les élèves une telle définition.
+			\end{remarque}
+			\item Pour l'assemblage c, ce n'est pas un patron du cube parce qu'il comporte 7 carrés alors qu'un cube n'a que 6 faces carrées.\\
+			Pour l'assemblage b, les faces 1 et 2 vont se chevaucher lorsqu'on va reconstituer le solide.\\
+			Pour l'assemblage d, les faces 1, 2, 3 et 4 ont un sommet en commun, ce qui est impossible puisque la somme des angles issus de ce sommet étant égale à $4×90° = 360°$, les quatre faces sont dans le même plan.\\
+			Donc b et d ne sont pas non plus des patrons du cube :
+			\begin{center}
+				\begin{tikzpicture}
+					\begin{scope}
+						\foreach\i/\j in {0/0,1/0,2/0,3/0,1/1,3/1}{
+							\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+						}
+						\node at (1.15,1.1){1};
+						\node at (2.65,1.1){2};
+					\end{scope}
+					\node at (1.5,-0.5){Assemblage b};
+					\begin{scope}[xshift=6.5cm]
+						\foreach\i/\j in {0/0,1/0,2/0,1/1,2/1,2/-1}{
+							\draw(0.75*\i,0.75*\j)rectangle({0.75*(\i+1)},{0.75*(\j+1)});
+						}
+						\node at (1.15,1.1){1};
+						\node at (1.85,1.1){2};
+						\node at (1.15,0.4){3};
+						\node at (1.85,0.4){4};
+					\end{scope}
+					\node at (6.5,-0.5){Assemblage d};
+				\end{tikzpicture}
+			\end{center}
+			\item\textbf{Comparaison des exercices 1 et 2 :}
+			\begin{itemize}
+				\item Concernant la présentation :\\
+				Dans les deux exercices, on trouve une consigne écrite, suivie du dessin de différents assemblages de carrés. Cependant :
+				\begin{itemize}
+					\item Dans l'exercice 1, on a en plus la présence d'un cube représenté en perspective.
+					\item L'exercice 1 comporte 5 assemblages alors qu'il y en a 7 dans l'exercice 2.
+					\item Dans l'exercice 2, les \enquote{traits de pliage} sont représentés par des pointillés alors que ce sont des traits pleins dans l'exercice 1.
+					\item Les figures sont plus grandes dans l'exercice que dans l'exercice 2.
+					\item Dans l'exercice 1, un des assemblages est formé de 7 carrés, alors que tous ceux de l'exercice 2 n'en possèdent que 6.\\
+				\end{itemize}
+				\item Concernant la consigne :\\
+				\begin{itemize}
+					\item Le statut des objets :\\
+					Dans l'exercice 1, on parle d'\enquote{assemblage de carrés}, alors que dans l'exercice 2, on parle de \enquote{figures}.
+					\item La formulation :\\
+					Dans l'exercice 1, la question est fermée : il s'agit de trouver \textit{les deux seuls} patrons de cube. Dans l'exercice 2, le nombre de réponses n'est pas donné.
+					\item La réponse attendue :\\
+					Dans l'exercice 1, les élèves doivent reproduire deux assemblages alors que dans l'exercice 2,ils doivent reproduire sur papier quadrillé les figures permettant de construire le cube et vérifier en essayant de le construire effectivement.
+				\end{itemize}
+				\begin{remarque}
+					Connaître le nombre exact de solutions peut limiter la recherche (\enquote{J'en ai déjà deux, donc je ne regarde pas les autres}). Dans le cas contraire, chaque figure proposée doit faire l'objet d'une analyse de la part de l'élève.
+				\end{remarque}
+				\item Concernant la vérification :\\
+				Dans l'exercice 1, aucune vérification n'est évoquée. Au contraire, dans l'exercice 2, l'élève doit vérifier ses propositions par reconstruction du cube à partir des patrons. La reproduction est facilitée par l'utilisation du papier quadrillé.
+				\begin{remarque}
+					Dans l'énoncé de l'exercice 1, il semble que la vérification ne soit pas du ressort de l'élève, mais elle apparaît effectivement dans le déroulement proposé dans le livre du maître : l'analyse de l'énoncé ne peut en aucun cas refléter la mise en \oe{}uvre de sa résolution en classe.
+				\end{remarque}
+			\end{itemize}
+		\item Dans l'exercice 2, il est demandé à l'élève d'anticiper le résultat d'une construction à partir du \enquote{développement à plat} du solide en repérant les éventuelles superpositions de faces.\\
+		Dans l'exercice 3, il s'agit de situer des faces voisines du cubes les unes par rapport aux autres sur le patron et dans une représentation de cube en perspective.\\
+		Cependant la résolution de l'exercice 3 nécessite le passage d'une représentation du cube en dimension 2 (le patron) à un autre type de représentation du cube en dimension 2 (la perspective), ce qui est difficile sans l'intermédiaire de l'objet lui-même.\\
+		Cet exercice peut donc être considéré comme un prolongement de l'exercice 2, à condition que les élèves aient au préalable travaillé la lecture de représentations en perspective.
+		\item À l'issue de l'exercice 2, l'élève possède un patron de cube à partir de la figure E, patron qu'il peut manipuler pour reconstruire le dé.\\
+		Dans l'exercice 4, il s'agit de repérer les faces opposées et la vérification se fait par construction.\\
+		Ainsi, proposer l'exercice 4 à la suite de l'exercice 2 permet une continuité de l'apprentissage : reconnaître des patrons du cube, puis travailler plus précisément sur les positions relatives des différentes faces de ces patrons.
+		\item À l'école primaire, il est possible de travailler sur d'autres patrons que ceux du parallélépipède rectangle ou du cube. En effet, il est spécifié dans les documents d'applications que \enquote{\dots les activités qui permettent de construire ces compétences [\textit{percevoir un solide, construire un solide},\dots] peuvent concerner d'autres solides (prisme, pyramide,\dots) \dots}.\\
+		On pourra donc envisager par exemple, après la description d'une pyramide à base carrée, de prendre l'empreinte de ses faces, puis d'en faire construire un patron.\\
+		En revanche, on ne pourra pas demander à l'élève de \textit{savoir reconnaître} un patron de pyramide à base carrée, compétence non exigible au cycle 3.
+		\end{arabe}
+	\end{correction}
+	\newpage
+	\bandeau{POUR ALLER PLUS LOIN}
+	\begin{exercice}[Caractérisation d'un patron]
+		\textbf{Issu de Concours de professeurs des écoles, Mathématiques, R. Charnay et M. Mante, Hatier concours PE1 et PE2, édition 1996}
+		\begin{arabe}
+			\item Analyse de l'exercice E1 proposé ci-dessous.
+			\begin{center}
+				\begin{cadre}{14cm}
+					On a représenté 4 polyèdres et 5 patrons de polyèdres.\\
+					Relie par une flèche chaque polyèdre au patron correspondant.\\
+					\begin{center}
+						\begin{tikzpicture}[
+							triangle/.style={draw,regular polygon,regular polygon sides=3,minimum size=5mm},
+							carre/.style={draw,regular polygon,regular polygon sides=4,minimum size=6mm},
+							pentagone/.style={draw,regular polygon,regular polygon sides=5,minimum size=7mm},
+							hexagone/.style={draw,regular polygon,regular polygon sides=6,minimum size=8mm},
+						]
+							% Solide a
+							\foreach\n in {0,...,9}{\coordinate(D\n) at (90+\n*36:1);}
+							\draw[thick](D0)\foreach\n in {1,...,9}{--(D\n)}--cycle;
+							\foreach\n in {0,...,4}{\coordinate(P\n) at (-90+\n*72:0.6);}
+							\draw[thick](P0)\foreach\n in {1,...,4}{--(P\n)}--cycle;
+							\draw(P0)--(D5);\draw(P1)--(D7);\draw(P2)--(D9);\draw(P3)--(D1);\draw(P4)--(D3);
+							\node at (0,-1.25){a};
+							% Solide b
+							\begin{scope}[xshift=3cm,yshift=-0.4cm]
+								\foreach\n in {0,...,5}{\coordinate(A\n) at (60+\n*60:0.6);}
+								\draw(A0)\foreach\n in {1,...,5}{--(A\n)}--cycle;
+								\coordinate(A'0) at ([shift={(0,0.6)}]A0);
+								\coordinate(A'1) at ([shift={(0,0.6)}]A1);
+								\draw(A0)--(A'0)--(A'1)--(A1);
+								\coordinate(B0) at ([shift={(0.3,0.1)}]A'0);
+								\coordinate(B1) at ([shift={(0.3,0.1)}]A4);
+								\coordinate(B2) at ([shift={(0.3,0.1)}]A5);
+								\draw(B0)--(A'0);\draw(B1)--(A4);\draw(B2)--(A5);
+								\coordinate(C0) at ([shift={(-0.3,0.1)}]A'1);
+								\coordinate(C1) at ([shift={(-0.3,0.1)}]A2);
+								\coordinate(C2) at ([shift={(-0.3,0.1)}]A3);
+								\draw(C0)--(A'1);\draw(C1)--(A2);\draw(C2)--(A3);
+								\draw(B1)--(B2);\draw(C1)--(C2);
+								\coordinate(M) at ($0.5*(A5)+0.5*(B2)$);
+								\coordinate(M') at ($(M)!1!90:(A5)$);
+								\coordinate(B3) at ($2*($(M)!(A0)!(M')$)-(A0)$);
+								\draw(B2)--(B3)--(B0);
+								\coordinate(N) at ($0.5*(A2)+0.5*(C1)$);
+								\coordinate(N') at ($(N)!1!90:(A2)$);
+								\coordinate(C3) at ($2*($(N)!(A1)!(N')$)-(A1)$);
+								\draw(C1)--(C3)--(C0);
+								\coordinate(A''0) at ($2*($(B0)!(A'0)!(C0)$)-(A'0)$);
+								\coordinate(A''1) at ($2*($(B0)!(A'1)!(C0)$)-(A'1)$);
+								\draw(B0)--(A''0)--(A''1)--(C0);
+								\node at (0,-0.85){b};
+							\end{scope}
+							% Solide c
+							\begin{scope}[xshift=6cm]
+								\coordinate(A) at (0,1);
+								\coordinate(B) at (-1,0);
+								\coordinate(C) at (1,0);
+								\coordinate(D) at (0,-1);
+								\coordinate(E) at (0.2,-0.2);
+								\draw(A)--(B)--(D)--(C)--cycle;
+								\draw(A)--(E)--(D);
+								\draw(B)--(E)--(C);
+								\node at (0,-1.25){c};
+							\end{scope}
+							% Solide d
+							\begin{scope}[xshift=9cm]
+								\foreach\n in {0,...,5}{\coordinate(A\n) at (60+\n*60:0.8);}
+								\draw(A0)\foreach\n in {1,...,5}{--(A\n)}--cycle;
+								\coordinate(A'0) at ([shift={(-0.75,0.5)}]A0);
+								\coordinate(A'3) at ([shift={(-0.75,0.5)}]A3);
+								\draw(A0)--(A'0);\draw(A3)--(A'3);
+								\draw(A'0)--(A1);\draw(A'3)--(A2);
+								\coordinate(A'1) at ($2*($(A'0)!(A1)!(A'3)$)-(A1)$);
+		    					\coordinate(A'2) at ($2*($(A'0)!(A2)!(A'3)$)-(A2)$);
+		    					\draw(A'0)--(A'1)--(A'2)--(A'3);
+								\node at (0,-1.25){d};
+							\end{scope}
+							% Patron 1
+							\begin{scope}[yshift=-2.5cm]
+								\node[pentagone](A){};
+								\node[pentagone,anchor=side 1,rotate=180]() at (A.side 1){};
+								\node[pentagone,anchor=side 2,rotate=180](B) at (A.side 2){};
+								\node[pentagone,anchor=side 3,rotate=180]() at (A.side 3){};
+								\node[pentagone,anchor=side 4,rotate=180]() at (A.side 4){};
+								\node[pentagone,anchor=side 5,rotate=180]() at (A.side 5){};
+								\node[pentagone,anchor=side 4](C) at (B.side 4){};
+								\node[pentagone,anchor=side 2,rotate=180](D) at (C.side 2){};
+								\node[pentagone,anchor=side 3]() at (D.side 3){};
+								\node[pentagone,anchor=side 4]() at (D.side 4){};
+								\node[pentagone,anchor=side 5]() at (D.side 5){};
+								\node at (-1,-1.75){1};
+							\end{scope}
+							% Patron 2
+							\begin{scope}[xshift=9cm,yshift=-2.5cm]
+								\node[hexagone](A){};
+								\node[carre,anchor=side 1](A') at (A.side 4){};
+								\node[hexagone,anchor=side 6](B) at (A.side 3){};
+								\node[carre,anchor=side 3]() at (B.side 1){};
+								\node[hexagone,anchor=side 5](C) at (B.side 2){};
+								\node[hexagone,anchor=side 4]() at (C.side 1){};
+								\node[hexagone,anchor=side 6](D) at (C.side 3){};
+								\node[carre,anchor=side 1]() at (C.side 4){};
+								\node[hexagone,anchor=side 1]() at (D.side 4){};
+								\node[hexagone,anchor=side 5](E) at (D.side 2){};
+								\node[carre,anchor=side 3]() at (D.side 1){};
+								\node[hexagone,anchor=side 6](F) at (E.side 3){};
+								\node[carre,anchor=side 3]() at (F.side 1){};
+								\node at (-1.5,-1.75){2};
+							\end{scope}
+							% Patron 3
+							\begin{scope}[xshift=-0.5cm,yshift=-6cm]
+								\node[triangle](A){};
+								\node[triangle,anchor=side 1,rotate=180](B) at (A.side 1){};
+								\node[triangle,anchor=side 3,rotate=180]() at (A.side 3){};
+								\node[triangle,anchor=side 2]() at (B.side 2){};
+								\node[triangle,anchor=side 3](C) at (B.side 3){};
+								\node[triangle,anchor=side 1,rotate=180](D) at (C.side 1){};
+								\node[triangle,anchor=side 2,rotate=180]() at (C.side 2){};
+								\node[triangle,anchor=side 3]() at (D.side 3){};
+								\node at (-0.5,-2.25){3};
+							\end{scope}
+							% Patron 4
+							\begin{scope}[xshift=6.75cm,yshift=-6cm]
+								\node[hexagone](A){};
+								\node[hexagone,anchor=side 4]() at (A.side 1){};
+								\node[pentagone,anchor=side 3,rotate=180]() at (A.side 4){};
+								\node[hexagone,anchor=side 6](B) at (A.side 3){};
+								\node[pentagone,anchor=side 3]() at (B.side 1){};
+								\node[hexagone,anchor=side 1](C) at (B.side 4){};
+								\node[pentagone,anchor=side 3,rotate=180]() at (C.side 4){};
+								\node[hexagone,anchor=side 5](D) at (B.side 2){};
+								\node[pentagone,anchor=side 3,rotate=180]() at (D.side 4){};
+								\node[hexagone,anchor=side 4](E) at (D.side 1){};
+								\node[pentagone,anchor=side 3]() at (E.side 1){};
+								\node[hexagone,anchor=side 6](F) at (D.side 3){};
+								\node[hexagone,anchor=side 1]() at (F.side 4){};
+								\node[hexagone,anchor=side 5](G) at (F.side 2){};
+								\node[pentagone,anchor=side 3]() at (F.side 1){};
+								\node[hexagone,anchor=side 4]() at (G.side 1){};
+								\node[pentagone,anchor=side 3,rotate=180]() at (G.side 4){};
+								\node[hexagone,anchor=side 6](H) at (G.side 3){};
+								\node[pentagone,anchor=side 3]() at (H.side 1){};
+								\node[hexagone,anchor=side 1]() at (H.side 4){};
+								\node[hexagone,anchor=side 5](I) at (H.side 2){};
+								\node[hexagone,anchor=side 4]() at (I.side 1){};
+								\node[pentagone,anchor=side 3,rotate=180]() at (I.side 4){};
+								\node[hexagone,anchor=side 6](K) at (I.side 3){};
+								\node[hexagone,anchor=side 1]() at (K.side 4){};
+								\node[pentagone,anchor=side 3]() at (K.side 1){};
+								\node[hexagone,anchor=side 5](L) at (K.side 2){};
+								\node[pentagone,anchor=side 3,rotate=180]() at (L.side 4){};
+								\node[hexagone,anchor=side 6](M) at (L.side 3){};
+								\node[hexagone,anchor=side 1]() at (M.side 4){};
+								\node[pentagone,anchor=side 3]() at (M.side 1){};
+								\node at (-2.5,-2.25){4};
+							\end{scope}
+							% Patron 5
+							\begin{scope}[xshift=10cm,yshift=-6cm]
+								\node[hexagone](A){};
+								\node[triangle,anchor=side 2,scale=0.7]() at (A.side 1){};
+								\node[hexagone,anchor=side 5](B) at (A.side 2){};
+								\node[triangle,anchor=side 2,rotate=180,scale=0.7]() at (B.side 4){};
+								\node[hexagone,anchor=side 6](C) at (B.side 3){};
+								\node[triangle,anchor=side 2,scale=0.7]() at (C.side 1){};
+								\node[hexagone,anchor=side 5](D) at (C.side 2){};
+								\node[triangle,anchor=side 2,rotate=180,scale=0.7]() at (D.side 4){};
+								\node at (-1,-2.25){5};
+							\end{scope}
+						\end{tikzpicture}
+					\end{center}
+				\end{cadre}
+			\end{center}
+			\begin{lettre}
+				\item Explicitez les procédures que les élèves peuvent mettre en place pour réussir cet exercice.
+				\item Expliquez pourquoi on peut répondre sans qu'il y ait compréhension de ce qu'est un patron.
+			\end{lettre}
+			\item Analyse de l'exercice E2 proposé ci-dessous
+			\begin{center}
+				\begin{cadre}{16cm}
+					On veut construire une boîte comme celle qui est représentée ci-dessous :\\
+					\begin{center}
+						\begin{tikzpicture}
+							\coordinate(A) at (0,0,0);
+							\coordinate(B) at (1.75,0,0);
+						 	\coordinate(C) at (1.25,1,0);
+							\coordinate(D) at (0.75,1,0);
+							\coordinate(E) at (0.25,0,-1.25);
+							\coordinate(F) at (2,0,-1.25);
+							\coordinate(G) at (1.25,1,-0.75);
+							\coordinate(H) at (0.75,1,-0.75);
+							\draw(A)--(B)--(C)--(D)--cycle;
+							\draw(B)--(F)--(G)--(C)--cycle;
+							\draw(G)--(H)--(D);
+							\draw[dashed](A)--(E)--(H)(E)--(F);
+						\end{tikzpicture}
+					\end{center}
+					\vspace*{0.5mm}
+					Voici des figures qui représentent des feuilles de carton découpées.\\
+					Entoure celles qui permettent de reconstruire la boîte en pliant suivant les pointillés.
+					\begin{center}
+						\begin{tikzpicture}
+							% Patron A
+							\begin{scope}[rotate=-45]
+								\coordinate(A) at (0,0);
+								\coordinate(B) at (-0.75,0.375);
+								\coordinate(C) at (-1.5,0);
+								\coordinate(D) at (-1.5,1.5);
+								\coordinate(E) at (-0.75,1.125);
+								\coordinate(F) at (0,1.5);
+								\coordinate(G) at (0.375,2.25);
+								\coordinate(H) at (0.375,3);
+								\coordinate(I) at (1.125,3);
+								\coordinate(J) at (1.125,2.25);
+								\coordinate(K) at (1.5,1.5);
+								\coordinate(L) at (2.25,1.125);
+								\coordinate(M) at (2.25,0.375);
+								\coordinate(N) at (1.5,0);
+								\draw(A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--cycle;
+								\draw[dashed](A)--(F)(B)--(E)(G)--(J)(F)--(K)--(N);
+							\end{scope}
+							\node at (1,1.5){A};
+							% Patron B
+							\begin{scope}[xshift=4cm,rotate=-45]
+								\coordinate(A) at (0,0);
+								\coordinate(B) at (-0.75,0.375);
+								\coordinate(C) at (-0.75,1.125);
+								\coordinate(D) at (0,1.5);
+								\coordinate(E) at (0.375,2.25);
+								\coordinate(F) at (0.375,3);
+								\coordinate(G) at (1.125,3);
+								\coordinate(H) at (1.125,2.25);
+								\coordinate(I) at (1.5,1.5);
+								\coordinate(J) at (2.25,1.125);
+								\coordinate(K) at (2.25,0.375);
+								\coordinate(L) at (2.85,-0.075);
+								\coordinate(M) at (2.7,-0.9);
+								\coordinate(N) at (1.5,0);
+								\draw(A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--cycle;
+								\draw[dashed](A)--(D)(B)--(C)(E)--(H)(D)--(I)--(N)--(K);
+							\end{scope}
+							\node at (5,1.5){B};
+							% Patron C
+							\begin{scope}[xshift=10cm,yshift=-1.5cm]
+								\coordinate(A) at (0,0);
+								\coordinate(B) at (-0.75,0.375);
+								\coordinate(C) at (-1.5,0.375);
+								\coordinate(D) at (-1.5,1.125);
+								\coordinate(E) at (-0.75,1.125);
+								\coordinate(F) at (0,1.5);
+								\coordinate(G) at (0.375,1.5);
+								\coordinate(H) at (0,2.25);
+								\coordinate(I) at (0.375,3);
+								\coordinate(J) at (1.125,3);
+								\coordinate(K) at (1.5,2.25);
+								\coordinate(L) at (1.125,1.5);
+								\coordinate(M) at (1.5,1.5);
+								\coordinate(N) at (2.25,1.125);
+								\coordinate(O) at (2.25,0.375);
+								\coordinate(P) at (1.5,0);
+								\draw(A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--(O)--(P)--cycle;
+								\draw[dashed](A)--(F)(B)--(E)(G)--(L)(H)--(K)(M)--(P);
+							\end{scope}
+							\node at (10.75,-1.75){C};
+							% Patron D
+							\begin{scope}[yshift=-3.5cm]
+								\coordinate(A) at (0,0);
+								\coordinate(B) at (-0.75,0.375);
+								\coordinate(C) at (-0.375,-0.375);
+								\coordinate(D) at (-1.875,-0.375);
+								\coordinate(E) at (-1.5,0.375);
+								\coordinate(F) at (-1.5,1.125);
+								\coordinate(G) at (-1.875,1.875);
+								\coordinate(H) at (-0.375,1.875);
+								\coordinate(I) at (-0.75,1.125);
+								\coordinate(J) at (0,1.5);
+								\coordinate(K) at (0.375,1.5);
+								\coordinate(L) at (1.125,1.5);
+								\coordinate(M) at (1.5,1.5);
+								\coordinate(N) at (2.25,1.125);
+								\coordinate(O) at (2.25,0.375);
+								\coordinate(P) at (1.5,0);
+								\draw(A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--(O)--(P)--cycle;
+								\draw[dashed](A)--(J)(E)--(B)--(I)--(F)(M)--(P);
+							\end{scope}
+							\node at (0.75,-1.75){D};
+							% Patron E
+							\begin{scope}[xshift=6cm,yshift=-3cm,rotate=-30]
+								\coordinate(A) at (0,0);
+								\coordinate(B) at (0,1.5);
+								\coordinate(C) at (1.5,1.5);
+								\coordinate(D) at (2.7,2.4);
+								\coordinate(E) at (4.14,1.98);
+								\coordinate(F) at (3.57,1.365);
+								\coordinate(G) at (3.36,0.645);
+								\coordinate(H) at (2.64,0.855);
+								\coordinate(I) at (2.85,1.575);
+								\coordinate(J) at (2.25,1.125);
+								\coordinate(K) at (2.25,0.375);
+								\coordinate(L) at (2.85,-0.075);
+								\coordinate(M) at (2.7,-0.9);
+								\coordinate(N) at (1.5,0);
+								\draw(A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--cycle;
+								\draw[dashed](J)--(C)--(N)--(K)(D)--(I)--(F);
+							\end{scope}
+							\node at (8,-2){E};
+						\end{tikzpicture}
+					\end{center}
+				\end{cadre}
+			\end{center}
+			\begin{lettre}
+				\item Quels sont les dessins qui ne sont pas des patrons ?
+				\item Quelles consignes supplémentaires peut-on proposer pour vérifier que les enfants sont à même de pouvoir justifier l'obtention, ou non de la boite, à partir des figures proposées, et ceci sans découpage ?
+				\item Faites un bilan comparatif des deux exercices.
+			\end{lettre}
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Analyse de l'exercice E1.
+			\begin{lettre}
+				\item Il s'agit ici d'une tâche de mise en relation de patrons avec des solides.\\
+				Pour savoir si un dessin est le patron d'un solide, les élèves peuvent repérer si toutes les faces et seulement elles sont représentées, s'assurer soit en pliant mentalement, soit réellement que les côtés des faces qui se correspondent sont bien de même longueur et que deux faces ne se superposent pas.\\
+				Le solide étant représenter, l'élève peut \og étaler \fg{} mentalement chacune de ses faces.\\
+				Ici il n'est pas possible d'utiliser l'une de ces deux procédures car les solides ont un trop grand nombres de faces. Les élèves peuvent néanmoins réussir la tâche proposée en mettant en place une procédure de reconnaissance, non répertoriée ci-dessus parce qu'elle n'est utilisable qu'à cause du choix de certaines variables didactiques (ou à cause de lui).\\
+				Ici les consignes induisent que chaque solide a son patron parmi les 5 dessins. Les élèves peuvent donc dans un premier temps exclure l'intrus. Pour le reconnaître, il suffit de comparer la nature des faces des solides avec celles des dessins, ce qui permet d'exclure le dessin 4 qui n'est formé que de pentagones et d'hexagones. Le solide a est formé uniquement de faces pentagonales, son patron est donc celui de la figure 1. Les élèves peuvent procéder de la même façon pour les autres solides.
+				\item Pour réussir cet exercice, il est inutile de passer par l'une des procédures citées ci-dessus, seule intervient ici l'identification de la nature des faces visibles avec les polygones qui constituent les dessins. On peut donc répondre sans qu'il y ait compréhension de ce qu'est un patron.
+			\end{lettre}
+			\item Analyse de l'exercice E2.
+			\begin{lettre}
+				\item A : deux faces peuvent se superposer et C : les arêtes n'ont pas la bonne longueur.
+				\item On peut leur demander de relier par des flèches ou de colorier de la même couleur les côtés des faces qui se toucheront au moment du pliage.
+				\item Dans les deux cas, l'objectif visé par l'activité est d'apprendre aux élèves à reconnaître un patron d'un solide représenté en perspective cavalière. Pour réussir cette tâche, un élève de l'école primaire doit s'assurer de trois conditions :
+				\begin{itemize}
+					\item Toutes les faces du solides et elles seules sont représentées sur le dessin.
+					\item Les dimensions des côtés des polygones qui se correspondent par pliage sont égales.
+					\item Deux faces ne se superposent pas.
+				\end{itemize}
+				On a constaté que la tâche correspondant au document 1 peut être réussie sans que les élèves ne prennent en compte les conditions 2 et 3, ni totalement la condition 1 (il n'a pas besoin de s'assurer que toutes les faces sont représentées). En revanche, la réussite de la tâche 2 nécessite la prise en compte des conditions 2 et 3 (surtout si on rajoute la consigne de la question 2.b), mais on n'est pas certain que les élèves prennent en compte la condition 1. En effet, tous les dessins représentés sont formés de toutes les faces du solide et d'elles seulement. On aurait pu rajouter un dessin du même type que ci-dessous pour s'assurer de la prise en compte de cette condition.\\
+				\textbf{Finalement la tâche 2 du document semble plus pertinente que celle du document 1.}
+			\end{lettre}
+			\begin{center}
+				\begin{tikzpicture}
+					\begin{scope}[rotate=-90]
+						\coordinate(A) at (0,0);
+						\coordinate(B) at (-0.75,0.375);
+						\coordinate(C) at (-0.75,1.125);
+						\coordinate(D) at (0,1.5);
+						\coordinate(E) at (0.375,2.25);
+						\coordinate(F) at (0.375,3);
+						\coordinate(G) at (1.125,3);
+						\coordinate(H) at (1.125,2.25);
+						\coordinate(I) at (1.5,1.5);
+						\coordinate(J) at (2.25,1.125);
+						\coordinate(K) at (2.25,0.375);
+						\coordinate(L) at (1.5,0);
+						\draw(A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--cycle;
+						\draw[dashed](A)--(D)(B)--(C)(E)--(H)(D)--(I)--(L)--(K);
+					\end{scope}
+					\begin{scope}[xshift=9cm,yshift=-2cm]
+						\coordinate(A) at (0,0);
+						\coordinate(B) at (-0.75,0.375);
+						\coordinate(C) at (-1.5,0.375);
+						\coordinate(D) at (-1.5,1.125);
+						\coordinate(E) at (-1.875,1.875);
+						\coordinate(F) at (-0.375,1.875);
+						\coordinate(G) at (-0.75,1.125);
+						\coordinate(H) at (0,1.5);
+						\coordinate(I) at (0.375,2.25);
+						\coordinate(J) at (1.125,2.25);
+						\coordinate(K) at (1.5,1.5);
+						\coordinate(L) at (2.25,1.125);
+						\coordinate(M) at (2.25,0.375);
+						\coordinate(N) at (1.5,0);
+						\draw(A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--(I)--(J)--(K)--(L)--(M)--(N)--cycle;
+						\draw[dashed](A)--(H)--(K)--(N)(B)--(G)--(D);
+					\end{scope}
+				\end{tikzpicture}
+			\end{center}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		\textit{Inspiré de Concours de professeurs des écoles, Mathématiques, R. Charnay et M. Mante, Hatier concours PE1 et PE2, édition 1996}\\
+		Dans une classe de cycle 3, l'enseignant a distribué différents polyèdres, avec la consigne suivante : \enquote{Vous devez décrire le polyèdre que vous avez reçu du mieux que vous pouvez, afin que d'autres enfants puissent le reconnaître parmi d'autres. On ne tient pas compte de la couleur et de la matière du polyèdre.}\\
+		Les élèves ont travaillé par groupe de quatre. Nous appelons « émetteur » un élève engagé dans cette tâche. Vous trouverez ci-dessous une copie des messages élaborés par les élèves. Au cours d'une autre séance, l'enseignant a distribué les messages dans la classe et les élèves, groupés comme précédemment, ont eu pour tâche de reconnaître le polyèdre décrit à parmi un ensemble de polyèdres. Nous appelons « récepteur » un élève engagé dans cette nouvelle tâche.
+		\begin{arabe}
+			\item Pour chaque message, nommer un polyèdre simple pouvant correspondre à la description et en faire un schéma à main levée respectant les règles de la perspective.
+			\item Elle concerne la deuxième séance, les élèves sont donc récepteurs de messages. Le maître a donné la consigne suivante : \enquote{Vous allez recevoir un message, notez sur une feuille les renseignements qui vous manquent pour construire le polyèdre.}\\
+			Donnez votre réponse à la consigne (si certains messages permettent de construire le polyèdre sans difficulté, indiquez-le)
+			\begin{center}
+				\begin{tblr}{hline{1,3,5},vline{1,2,3},colspec={Q[75mm]Q[75mm]},row{1,3}={c,font=\bf}}
+					Groupe 1 & Groupe 2\\
+					{\begin{cursive}
+						\begin{itemize}[label=-]
+							\item 5 faces dont 4 faces triang\hspace{0pt}ulaire ;\\
+							1 faces carré.\\
+							\item Sur ce solide, il y a 8 arrêts.\\
+							\item 16 cm de longueure\\
+							\item 8 cm de largeure
+						\end{itemize}
+					\end{cursive}}
+					&
+					{\begin{cursive}
+						8 faces Rectang\hspace{0pt}ulaire\\
+						Largeur de face 3,2 cm\\
+						longueur de face 14,9\\
+					\end{cursive}
+					\begin{tikzpicture}
+						\node at (5.25,3.75){\textcursive{(haut et bas)}};
+						\begin{scope}[rotate=22.5,xshift=3.5cm,yshift=1.5cm]
+							\draw[thick](0:1.5)\foreach\i in {45,90,...,315}{--(\i:1.5)}--cycle;
+			    		\end{scope}
+			    		\draw[pointeF](3.75,0.75)--(3.75,1.75);
+						\node[right] at (1.5,0.5){\textcursive{2 face comme cel-ci}};
+					\end{tikzpicture}}\\
+					Groupe 3 & Groupe 4\\
+					{\begin{cursive}
+						nombre d'aretes : 9\\
+						3 faces rectang\hspace{0pt}ulaires\\
+						\begin{tikzpicture}
+							\draw[thick](0,0)rectangle(4,2);
+							\node[rotate=0,above] at (2,0){16 cm};
+							\node[rotate=0,below] at (2,2){16 cm};
+							\node[rotate=90,right] at (0.2,0.5){8 cm};
+							\node[rotate=-90,left] at (3.8,0.5){8 cm};
+						\end{tikzpicture}\\
+						2 faces triang\hspace{0pt}ulaires\\
+						\begin{tikzpicture}
+							\draw(0,0)--(1.5,2.598)--(3,0)--cycle;
+							\node[rotate=0,above] at (1.5,0){\small 8 cm};
+							\node[rotate=60,right] at (0.85,0.85){\small 8 cm};
+							\node[rotate=-60,right] at (1.7,1.7){\small 8 cm};
+						\end{tikzpicture}
+					\end{cursive}}
+					&
+					{\begin{cursive}
+						Il a trois faces triang\hspace{0pt}ulaire
+						
+						$+$ un triangle en dessous.\\
+						
+						Son hauteur et de 15 cm,\\
+						
+						il a 4 sommets.
+					\end{cursive}}
+				\end{tblr}
+			\end{center}
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item\textbf{Groupe 1 : }Pyramide à base carrée
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)--(2,-0.25)--(3.25,1.25);
+					\draw[dashed](0,0)--(1.25,1.5)--(3.25,1.25);
+					\draw(0,0)--(1.75,3)--(2,-0.25)(1.75,3)--(3.25,1.25);
+					\draw[dashed](1.75,3)--(1.25,1.5);
+				\end{tikzpicture}
+			\end{center}
+			\textbf{Groupe 2 : }Prisme droit dont la base est un octogone régulier
+			\begin{center}
+				\begin{tikzpicture}
+			  		\foreach\i in {0,...,7}{
+			  			\coordinate(A\i) at ({1.5*cos(45*(\i-3))},{0.5*sin(45*(\i-3))});
+			  		}
+			  		\draw(A7)--(A0)--(A1)--(A2)--(A3);
+			  		\draw[dashed](A3)--(A4)--(A5)--(A6)--(A7);
+			  		\foreach\i in {0,...,7}{
+			  			\coordinate (B\i) at ({1.5*cos(45*(\i-3))},{0.5*sin(45*(\i-3))+2});
+			  		}
+			  		\draw(B0)--(B1)--(B2)--(B3)--(B4)--(B5)--(B6)--(B7)--cycle;
+			  		\foreach\i in {0,...,3,7}{
+			  			\draw(A\i)--(B\i);
+			  		}
+			  		\foreach\i in {4,5,6}{
+			  			\draw[dashed](A\i)--(B\i);
+			  		}
+				\end{tikzpicture}
+			\end{center}
+			\textbf{Groupe 3 : }Prisme droit à base triangulaire
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)rectangle(2,2.5);
+					\draw(0,2.5)--(0.75,3.25)--(2,2.5);
+					\draw[dashed](0,0)--(0.75,0.75)--(2,0);
+					\draw[dashed](0.75,0.75)--(0.75,3.25);
+				\end{tikzpicture} 
+			\end{center}
+			\textbf{Groupe 4 : }Tétraèdre
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)--(2,-0.25)--(2.5,0.75)--(1.25,2.5);
+					\draw[dashed](0,0)--(2.5,0.75);
+					\draw(0,0)--(1.25,2.5)--(2,-0.25);
+				\end{tikzpicture}
+			\end{center}
+			\item\textbf{Groupe 1 : }Quelle est la nature précise des faces triangulaires : sont-elles identiques ? isocèles ? équilatérales ?\\
+			La largeur est-elle la longueur du côté du carré ? La longueur est-elle la hauteur des triangles latéraux ou la hauteur de la pyramide ?\\
+			\textbf{Groupes 2 et 3 : }Aucun renseignement ne manque.\\
+			\textbf{Groupe 4 : }Nature et dimension des faces triangulaires ?\\
+			Que représente la hauteur évoquée par les élèves : la hauteur d'un des triangles (Si oui, lequel ?) ou la longueur d'une arête ?  
+		\end{arabe}
+	\end{correction}
+\end{document}

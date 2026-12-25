@@ -1,0 +1,22 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \usepackage{geometry}
+        \geometry{a4paper,landscape,left=8mm,right=8mm,top=8mm,bottom=8mm}
+    \usepackage{fancyhdr}
+        \pagestyle{empty}
+    \usepackage{parskip}
+        \setlength{\parindent}{0pt}
+        \setlength{\parskip}{0pt}
+
+\begin{document}
+    \begin{center}
+        \begin{Huge}
+            \textbf{BANDE QUADRILLÉE}\\
+            \vspace*{50mm}
+        \end{Huge}
+        \begin{tikzpicture}
+            \draw[step=2cm,ultra thick](0,0)grid(28,2);
+        \end{tikzpicture}
+    \end{center}
+\end{document}

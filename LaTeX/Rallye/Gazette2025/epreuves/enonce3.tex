@@ -1,0 +1,55 @@
+\vspace{5mm}
+\epreuve{Labyrinthes numériques}
+
+\medskip
+Dans ces labyrinthes numériques, on peut se déplacer d'une salle à une salle voisine \textbf{à condition que le nombre inscrit dans la nouvelle salle soit plus grand} que celui de la salle où l'on est. Autrement dit, on ne peut se déplacer qu'en suivant \textbf{l'ordre croissant} des nombres.\\
+Attention, on ne peut pas se déplacer en diagonale.\\
+
+\begin{minipage}[t]{8.5cm}
+    Par exemple, on peut sortir ainsi du labyrinthe ci-dessous :
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \path(-0.75,2.5)node{Entrée $\longrightarrow$};
+            \path(0.5,0.5)node{\huge\bf 4,7};
+            \path(1.5,0.5)node{\huge\bf 8,6};
+            \fill[lightgray](2,0)rectangle(3,1);
+            \path(2.5,0.5)node{\huge\bf 7,7};
+            \fill[lightgray](0,1)rectangle(1,2);
+            \path(0.5,1.5)node{\huge\bf 3,4};
+            \fill[lightgray](1,1)rectangle(2,2);
+            \path(1.5,1.5)node{\huge\bf 5,8};
+            \fill[lightgray](2,1)rectangle(3,2);
+            \path(2.5,1.5)node{\huge\bf 6,9};
+            \fill[lightgray](0,2)rectangle(1,3);
+            \path(0.5,2.5)node{\huge\bf 2,7};
+            \path(1.5,2.5)node{\huge\bf 6,2};
+            \path(2.5,2.5)node{\huge\bf 8,5};
+            \path(3.6,0.5)node{$\longrightarrow$ Sortie};
+            \draw(0,0)grid(3,3);
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{8.5cm}
+    Mais le parcours ci-dessous aboutit dans un cul-de-sac : impossible de ressortir de la salle marquée 8,6.
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \path(-0.75,2.5)node{Entrée $\longrightarrow$};
+            \fill[lightgray](0,0)rectangle(1,1);
+            \path(0.5,0.5)node{\huge\bf 4,7};
+            \fill[lightgray](1,0)rectangle(2,1);
+            \path(1.5,0.5)node{\huge\bf 8,6};
+            \path(2.5,0.5)node{\huge\bf 7,7};
+            \fill[lightgray](0,1)rectangle(1,2);
+            \path(0.5,1.5)node{\huge\bf 3,4};
+            \path(1.5,1.5)node{\huge\bf 5,8};
+            \path(2.5,1.5)node{\huge\bf 6,9};
+            \fill[lightgray](0,2)rectangle(1,3);
+            \path(0.5,2.5)node{\huge\bf 2,7};
+            \path(1.5,2.5)node{\huge\bf 6,2};
+            \path(2.5,2.5)node{\huge\bf 8,5};
+            \path(3.6,0.5)node{$\longrightarrow$ Sortie};
+            \draw(0,0)grid(3,3);
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}

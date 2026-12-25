@@ -1,0 +1,96 @@
+\begin{exercice}[(20 points)]
+	Cet exercice est un questionnaire à choix multiple (QCM).\\
+	Pour chaque question, quatre réponses sont proposées. Une seule réponse est exacte. Recopier sur la copie le numéro de la question et la réponse choisie. Aucune justification n'est demandée.
+	\begin{center}
+    	\newcounter{nbligne}
+    	\newcommand{\numligne}{\addtocounter{nbligne}{1}\textbf{\thenbligne.~}}
+		\begin{tblr}{hlines,vlines,colspec={Q[m,70mm]*{4}{Q[c,20mm]}}}
+			\centering Questions&Réponse A&Réponse B&Réponse C&Réponse D\\
+			\begin{minipage}[t]{4mm}
+				\numligne
+			\end{minipage}
+			\begin{minipage}[t]{66mm}
+				$(-3)^2$ est égal à
+			\end{minipage}
+			&-9&-6&6&9\\
+			\begin{minipage}[t]{4mm}
+				\numligne
+			\end{minipage}
+			\begin{minipage}[t]{66mm}
+				La décomposition en produit de facteurs premiers du nombre 360 est
+			\end{minipage}
+			&$2^3\times 9\times 5$&$8\times 3^2\times 5$&$2^3\times 3^2\times 7$&$2^3\times 3^2\times 5$\\
+			\begin{minipage}[t]{4mm}
+				\numligne
+			\end{minipage}
+			\begin{minipage}[t]{66mm}
+				Un rectangle d'aire \np[cm^2]{135} a pour largeur 3 cm. Combien mesure sa longueur ?
+			\end{minipage}
+			&15 cm&45 cm&132 cm&405 cm\\
+			\begin{minipage}[t]{4mm}
+				\numligne
+			\end{minipage}
+			\begin{minipage}[t]{66mm}
+				Quelle expression littérale correspond à la longueur du segment $[BG]$ ?
+				\begin{center}
+					\begin{tikzpicture}
+						\coordinate(B) at (0,0);
+						\coordinate(D) at (1,0);
+						\coordinate(E) at (2,0);
+						\coordinate(G) at (5,0);
+						\draw(B)+(0,-2pt)--+(0,2pt);
+						\draw(D)+(0,-2pt)--+(0,2pt);
+						\draw(E)+(0,-2pt)--+(0,2pt);
+						\draw(G)+(0,-2pt)--+(0,2pt);
+						\node[above] at (B){$B$};
+						\node[above] at (D){$D$};
+						\node[above] at (E){$E$};
+						\node[above] at (G){$G$};
+						\draw(-0.1,0)--(5.1,0);
+						\node at (0.5,0){\footnotesize /};
+						\node at (1.5,0){\footnotesize /};
+						\draw[pointeDF](0,-0.25)--(1,-0.25)node[below,midway]{$x$};
+						\draw[pointeDF](2,-0.25)--(5,-0.25)node[below,midway]{3};
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+			&$3x^2$&$2x^2+3$&$5x$&$2x+3$\\
+			\begin{minipage}[t]{4mm}
+				\numligne
+			\end{minipage}
+			\begin{minipage}[t]{66mm}
+				Le rectangle $ADCB$ est partagé en neuf rectangles identiques.
+				\begin{center}
+					\begin{tikzpicture}
+						\draw(0,0)rectangle(4.5,3);
+						\draw(1.5,0)--(1.5,3);\draw(3,0)--(3,3);
+						\draw(0,1)--(4.5,1);\draw(0,2)--(4.5,2);
+						\node[below left] at (0,0){$B$};\node[left] at (0,1){$K$};\node[left] at (0,2){$E$};\node[above left] at (0,3){$A$};
+						\node[below] at (1.5,0){$O$};\node[above right] at (1.5,1){$L$};\node[above right] at (1.5,2){$F$};\node[above] at (1.5,3){$G$};
+						\node[below] at (3,0){$P$};\node[above right] at (3,1){$M$};\node[above right] at (3,2){$H$};\node[above] at (3,3){$I$};
+						\node[below right] at (4.5,0){$C$};\node[right] at (4.5,1){$N$};\node[right] at (4.5,2){$I$};\node[above right] at (4.5,3){$D$};
+					\end{tikzpicture}\
+				\end{center}
+				L'image du rectangle $GFHI$ par la translation qui transforme $D$ en $M$ est le rectangle
+			\end{minipage}
+			&$EKLF$&$HMNJ$&$KBOL$&$MPCN$\\
+		\end{tblr}
+    \end{center}
+\end{exercice}
+\begin{correction}
+	\begin{enumerate}
+		\item\textbf{Bonne réponse : D}\\
+		En effet, comme c'est $(-3)^2=9$, le résultat est bien positif.
+		\item\textbf{Bonne réponse : D}\\
+		En effet, dans deux propositions, on a 9 et 8 qui ne sont pas des nombres premiers. Dans la troisième proposition fausse, le calcul ne donne pas 360 ($2^3\times 3^2\times 7=504\neq360$).\\
+		Par contre, $2^3\times 3^2\times 5=360$ et les facteurs représentés sont 2, 3 et 5, qui sont bien premiers.
+		\item\textbf{Bonne réponse : B}\\
+		En effet, l'aire du rectangle est donnée par $\mathcal{A}=L\times\ell$, où $L$ est la longueur du rectangle et $\ell$ sa largeur.\\
+		En remplaçant les informations connues, on a $135=L\times 3$, donc $L=135\div 3=\np[cm]{45}$.
+		\item\textbf{Bonne réponse : D}\\
+		En effet, les points $D$ et $E$ sont sur le segment $[BG]$, et les longueurs $BD$ et $DE$ sont codées comme étant égales.\\
+		On a donc $BG=BD+DE+EG=x+x+3=2x+3$.
+		\item\textbf{Bonne réponse : C}\\
+		En effet, la translation qui transforme $D$ en $M$ transforme $G$ en $K$, $F$ en $B$, $H$ en $O$ et $I$ en $L$.
+	\end{enumerate}
+\end{correction}

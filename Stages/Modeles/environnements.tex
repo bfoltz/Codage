@@ -1,0 +1,183 @@
+% =====================================================
+% Environnements et styles de l'écrit conseil
+% =====================================================
+
+% -----------------------------------------------------
+% Couleurs
+% -----------------------------------------------------
+
+\definecolor{bleufonce}{RGB}{31,73,125}
+\definecolor{turquoise}{RGB}{75,172,198}
+\definecolor{vertpomme}{RGB}{155,187,89}
+
+% -----------------------------------------------------
+% Liens
+% -----------------------------------------------------
+
+\usepackage{xurl}
+\newcommand{\lien}[1]{\href{#1}{\small\nolinkurl{#1}}}
+
+% -----------------------------------------------------
+% Titres des grandes parties
+% -----------------------------------------------------
+
+\makeatletter
+    \newcounter{compteurpartie}
+    \newcommand{\titrepartie}{%
+        \@ifstar{\titrepartienonum}{\titrepartienum}%
+    }
+    \newcommand{\titrepartienum}[1]{%
+        \refstepcounter{compteurpartie}%
+        \par\medskip
+        {\Large\sffamily\bfseries\color{bleufonce}
+            \arabic{compteurpartie}.\enspace #1
+        }%
+        \medskip\par
+    }
+    \newcommand{\titrepartienonum}[1]{%
+        \par\medskip
+        {\Large\sffamily\bfseries\color{bleufonce}#1}%
+        \medskip\par
+    }
+\makeatother
+
+% -----------------------------------------------------
+% Axes
+% -----------------------------------------------------
+
+\newcounter{compteuraxe}
+\newcommand{\axe}[1]{%
+    \refstepcounter{compteuraxe}%
+    \begin{tcolorbox}[
+        enhanced,
+        colback=blue!15,
+        colframe=blue!15,
+        boxrule=0pt,
+        arc=0pt,
+        left=3mm,
+        right=3mm,
+        top=2mm,
+        bottom=2mm,
+        width=\textwidth,
+        boxsep=0pt
+    ]
+        \color{blue!70!black}\bfseries
+        Axe \arabic{compteuraxe} : #1
+    \end{tcolorbox}%
+}
+
+% -----------------------------------------------------
+% OUI ou NON
+% -----------------------------------------------------
+
+\newcommand{\OUI}{\textcolor{vert}{\ding{51}}}
+\newcommand{\NON}{\textcolor{rouge}{\ding{55}}}
+
+% =====================================================
+% Encadrés
+% =====================================================
+
+% -----------------------------------------------------
+% Styles communs des encadrés
+% -----------------------------------------------------
+
+\tcbset{
+    ecritconseil/.style={
+        enhanced,
+        breakable,
+        boxrule=0.4pt,
+        arc=1mm,
+        left=3mm,
+        right=3mm,
+        top=2mm,
+        bottom=2mm,
+        before skip=4pt,
+        after skip=6pt,
+        fonttitle=\sffamily\bfseries
+    }
+}
+
+% -----------------------------------------------------
+% Documents consultés
+% -----------------------------------------------------
+
+\newtcolorbox{documentsconsultes}{
+    ecritconseil,
+    colframe=bleufonce!45,
+    coltext=bleufonce,
+    before skip=5pt,
+    after skip=5pt
+}
+
+% -----------------------------------------------------
+% Observation d'une activité
+% -----------------------------------------------------
+
+\newtcolorbox{observation}[1]{
+    ecritconseil,
+    colframe=bleufonce!45,
+    coltitle=bleufonce,
+    title={#1},
+    before skip=5pt,
+    after skip=10pt
+}
+
+% -----------------------------------------------------
+% Commentaires
+% -----------------------------------------------------
+
+\newtcolorbox{commentaires}{
+    ecritconseil,
+    colback=white,
+    colframe=turquoise,
+    coltitle=white,
+    colbacktitle=turquoise,
+    title={Commentaires},
+    before skip=5pt,
+    after skip=10pt
+}
+
+
+% -----------------------------------------------------
+% Remarques générales
+% -----------------------------------------------------
+
+\newtcolorbox{remarquesgenerales}{
+    ecritconseil,
+    colback=vertpomme!10,
+    colframe=vertpomme,
+    colbacktitle=vertpomme,
+    coltitle=white,
+    title={Remarques générales},
+    before skip=10pt,
+    after skip=10pt
+}
+% -----------------------------------------------------
+% Analyse
+% -----------------------------------------------------
+
+\newtcolorbox{analyse}{
+    ecritconseil,
+    colback=white,
+    colframe=turquoise,
+    coltitle=white,
+    colbacktitle=turquoise,
+    title={Analyse \& conseils},
+    before skip=5pt,
+    after skip=10pt
+}
+
+% -----------------------------------------------------
+% Ressources
+% -----------------------------------------------------
+
+\newtcolorbox{ressources}{
+     ecritconseil,
+    colback=vertpomme!10,
+    colframe=vertpomme,
+    colbacktitle=vertpomme,
+    coltitle=white,
+    title={Ressources},
+    before skip=10pt,
+    after skip=10pt
+}

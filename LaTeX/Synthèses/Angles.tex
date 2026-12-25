@@ -1,0 +1,360 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES ANGLES}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Définition}{bleu}
+            Un \textbf{angle} est une figure formée par deux demi-droites de même origine.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \coordinate(O)at(0,0);
+                    \node[below left]at(O){$O$};
+                    \draw[thick](O)--(3.2,0)node[right]{$x$};
+                    \draw[thick](O)--(2.2,1.98)node[above right]{$y$};
+                    \draw[bleu](1,0)arc(0:42:1);
+                    \draw[pointeF](4,1)node[right]{côtés}--(1.5,0.05);\draw[pointeF](4,1)--(1,0.85);
+                    \draw[pointeF](-2,1)node[left]{sommet}--(-0.05,0);
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            La mesure de l'angle $\widehat{xOy}$ est exprimée en degrés ($^\circ$).\\[5mm]
+            \textbf{Quelques angles particuliers :}\\
+            \begin{tblr}{colspec={*{5}{Q[c,m,12mm]}}}
+                \begin{tikzpicture}[scale=0.5]
+                    \draw[thick](0,0)--(1.8,0);
+                    \fill(0,0)circle(2pt);
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.5]
+                    \coordinate(O)at(0,0);
+                    \coordinate(A)at(1.8,0);
+                    \coordinate(B)at(45:1.8);
+                    \draw[thick](A)--(O)--(B);
+                    \pic[draw,angle radius=0.4cm]{angle=A--O--B};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.5]
+                    \coordinate(O)at(0,0);
+                    \coordinate(A)at(1.8,0);
+                    \coordinate(B)at(90:1.8);
+                    \draw[thick](A)--(O)--(B);
+                    \pic[draw,angle radius=0.35cm]{right angle=A--O--B};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.5]
+                    \coordinate(O)at(0,0);
+                    \coordinate(A)at(1.8,0);
+                    \coordinate(B)at(130:1.8);
+                    \draw[thick](A)--(O)--(B);
+                    \pic[draw,angle radius=0.4cm]{angle=A--O--B};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.5]
+                    \coordinate(O)at(0,0);
+                    \coordinate(A)at(1.3,0);
+                    \coordinate(B)at(180:1.3);
+                    \draw[thick](A)--(O)--(B);
+                    \fill(0,0)circle(2pt);
+                    \pic[draw,angle radius=0.4cm]{angle=A--O--B};
+                \end{tikzpicture}
+                \\
+                nul & aigu & droit & obtus & plat\\
+            \end{tblr}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Bissectrice}{rose}
+            La \textbf{bissectrice d'un angle} est la demi-droite qui partage cet angle en deux angles de même mesure.
+            \begin{center}
+                \begin{tikzpicture}
+                    \coordinate(O)at(0,0);
+                    \node[below left]at(O){$O$};
+                    \draw[thick](O)--(3.2,0)node[right]{$x$};
+                    \draw[thick](O)--(2.2,1.98)node[above right]{$y$};
+                    \draw[dashed](2,0)arc(0:42:2);
+                    \coordinate(A)at(0:2);
+                    \coordinate(B)at(42:2);
+                    \path[name path=arcA](A)++(15:2)arc(15:75:2);
+                    \path[name path=arcB](B)++(-30:2)arc(-30:30:2);
+                    \path[name intersections={of=arcA and arcB,by=I}];
+                    \draw[dashed](A)++(28:2)arc(28:58:2);
+                    \draw[dashed](B)++(-16:2)arc(-16:14:2);
+                    \draw[very thick,bleu](O)--($(O)!4cm!(I)$)node[above right]{$z$};
+                    \draw[bleu](1,0)arc(0:21:1);
+                    \draw[bleu](21:1.1)arc(21:42:1.1);
+                    \draw[bleu](10.5:0.93)--(10.5:1.07);
+                    \draw[bleu](31.5:1.03)--(31.5:1.17);
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{2mm}
+            \[\widehat{xOz}=\widehat{zOy}\]
+            \vspace*{5mm}\\
+            Tout point de la bissectrice est équidistant des deux côtés de l'angle.
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[150mm]{Relations entre les angles}{vert}
+            \textbf{Angles adjacents :}\\
+            Deux angles sont adjacents lorsqu'ils ont le même sommet, un côté en commun et qu'ils sont situés de part et d'autre de ce côté commun.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.65]
+                    \coordinate(O)at(0,0);
+                    \node[below left]at(O){$O$};
+                    \coordinate(A)at(2.5,0);
+                    \coordinate(B)at(35:2.5);
+                    \coordinate(C)at(80:2.5);
+                    \draw[thick](O)--(A)node[right]{$x$};
+                    \draw[thick,bleu](O)--(B)node[above right]{$y$ : côté commun};
+                    \draw[thick](O)--(C)node[above]{$z$};
+                    \pic[draw,angle radius=0.6cm]{angle=A--O--B};
+                    \pic[draw,angle radius=0.75cm]{angle=B--O--C};
+                    \pic[draw,angle radius=0.85cm]{angle=B--O--C};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{2mm}
+            \textbf{Angles opposés par le sommet :}\\
+            Deux angles sont opposés par le sommet lorsqu'ils ont le même sommet et que leurs côtés sont dans le prolongement l'un de l'autre.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.65]
+                    \coordinate(O)at(0,0);
+                    \node[below=4pt]at(O){$O$};
+                    \coordinate(A)at(-1.8,-0.8);
+                    \coordinate(B)at(1.8,0.8);
+                    \coordinate(C)at(-1.5,1.1);
+                    \coordinate(D)at(1.5,-1.1);
+                    \draw[thick](A)--(B);
+                    \draw[thick](C)--(D);
+                    \pic[draw,angle radius=0.6cm]{angle=D--O--B};
+                    \pic[draw,angle radius=0.6cm]{angle=C--O--A};
+                \end{tikzpicture}
+            \end{center}
+            \couleur{rouge}{Deux angles opposés par le sommet ont toujours la même mesure.}\\[5mm]
+            \textbf{Angles complémentaires :}\\
+            Deux angles sont complémentaires lorsque la somme de leurs mesures est égale à \(90^{\circ }\).\\[2mm]
+            Ils forment un angle droit lorsqu'ils sont adjacents.\\[5mm]
+            \textbf{Angles supplémentaires :}\\
+            Deux angles sont supplémentaires lorsque la somme de leurs mesures est égale à \(180^{\circ }\).\\[2mm]
+            Ils forment un angle plat lorsqu'ils sont adjacents.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[150mm]{Angles formés par deux droites et une sécante}{violet}
+            \begin{center}
+                \begin{tikzpicture}[scale=0.9]
+                    \path[name path=d1](-2.5,1.4)--(3.2,2.2)node[right]{$(d_1)$};
+                    \path[name path=d2](-2.5,-0.4)--(3.2,-1.6)node[right]{$(d_2)$};
+                    \path[name path=sec](-1.3,-2.3)--(1.8,3.0)node[above right]{$(d)$};
+                    \draw[thick](-2.5,1.4)--(3.2,2.2);
+                    \draw[thick](-2.5,-0.4)--(3.2,-1.6);
+                    \draw[thick,bleu](-1.3,-2.3)--(1.8,3.0);
+                    \path[name intersections={of=d1 and sec,by=A}];
+                    \path[name intersections={of=d2 and sec,by=B}];
+                    \coordinate(D1_L)at(-2.5,1.4);
+                    \coordinate(D1_R)at(3.2,2.2);
+                    \coordinate(D2_L)at(-2.5,-0.4);
+                    \coordinate(D2_R)at(3.2,-1.6);
+                    \coordinate(S_B)at(-1.3,-2.3);
+                    \coordinate(S_T)at(1.8,3.0);
+                    \pic[draw,angle radius=0.55cm,"1",angle eccentricity=1.45]{angle=D1_R--A--S_T};
+                    \pic[draw,angle radius=0.55cm,"2",angle eccentricity=1.45]{angle=S_T--A--D1_L};
+                    \pic[draw,angle radius=0.55cm,"3",angle eccentricity=1.45]{angle=D1_L--A--S_B};
+                    \pic[draw,angle radius=0.55cm,"4",angle eccentricity=1.45]{angle=S_B--A--D1_R};
+                    \pic[draw,angle radius=0.55cm,"5",angle eccentricity=1.45]{angle=D2_R--B--S_T};
+                    \pic[draw,angle radius=0.55cm,"6",angle eccentricity=1.45]{angle=S_T--B--D2_L};
+                    \pic[draw,angle radius=0.55cm,"7",angle eccentricity=1.45]{angle=D2_L--B--S_B};
+                    \pic[draw,angle radius=0.55cm,"8",angle eccentricity=1.45]{angle=S_B--B--D2_R};
+                \end{tikzpicture}
+            \end{center}
+            \textbf{Angles alternes-externes :}\\
+            Les angles 1 et 7 et les angles 2 et 8.\\[5mm]
+            \textbf{Angles alternes-internes :}\\
+            Les angles 3 et 5 et les angles 4 et 6.\\[5mm]
+            \textbf{Angles correspondants :}\\
+            Les angles 1 et 5 ; les angles 2 et 6 ; les angles 3 et 7 et les angles 4 et 8.\\[5mm]
+            \begin{bloc}[30mm]{Parallélisme}{violet}
+                Les droites $(d_1)$ et $(d_2)$ sont parallèles si et seulement si :
+                \begin{itemize}
+                    \item soit les angles alternes-externes sont égaux.
+                    \item soit les angles alternes-internes sont égaux.
+                    \item soit les angles correspondants sont égaux.
+                \end{itemize}
+            \end{bloc}
+        \end{bloc}
+    \end{minipage}
+    \newpage
+    \begin{bloc}[65mm]{Angles des figures usuelles}{jaune}
+        \begin{minipage}[t]{0.485\textwidth}
+            \textbf{Dans un triangle $ABC$}, la somme des mesures des angles est égale à :
+            \begin{center}
+                \begin{tikzpicture}[scale=0.85]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(3.6,0.3);
+                    \coordinate(C)at(1.3,2.3);
+                    \pic[draw=bleu,fill=bleu!15,angle radius=0.55cm]{angle=B--A--C};
+                    \pic[draw=rouge,fill=rouge!15,angle radius=0.55cm]{angle=C--B--A};
+                    \pic[draw=vert,fill=vert!15,angle radius=0.55cm]{angle=A--C--B};
+                    \draw[thick](A)--(B)--(C)--cycle;
+                    \node[below left]at(A){$A$};
+                    \node[below right]at(B){$B$};
+                    \node[above]at(C){$C$};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            \[\boxed{\widehat{A}+\widehat{B}+\widehat{C}=180^\circ}\]
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \textbf{Dans un quadrilatère $ABCD$}, la somme des mesures des angles est égale à :
+            \begin{center}
+                \begin{tikzpicture}[scale=0.85]
+                    \coordinate(A)at(0,0.2);
+                    \coordinate(B)at(3.4,0);
+                    \coordinate(C)at(3.8,2.1);
+                    \coordinate(D)at(0.8,2.4);
+                    \pic[draw=bleu,fill=bleu!15,angle radius=0.5cm]{angle=B--A--D};
+                    \pic[draw=rouge,fill=rouge!15,angle radius=0.5cm]{angle=C--B--A};
+                    \pic[draw=vert,fill=vert!15,angle radius=0.5cm]{angle=D--C--B};
+                    \pic[draw=orange,fill=orange!15,angle radius=0.5cm]{angle=A--D--C};
+                    \draw[thick](A)--(B)--(C)--(D)--cycle;
+                    \node[below left]at(A){$A$};
+                    \node[below right]at(B){$B$};
+                    \node[above right]at(C){$C$};
+                    \node[above left]at(D){$D$};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            \[\boxed{\widehat{A}+\widehat{B}+\widehat{C}+\widehat{D}=360^\circ}\]
+        \end{minipage}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[80mm]{Angles et cercle}{orange}
+        \begin{minipage}[t]{0.315\textwidth}
+            \textbf{Angle inscrit dans un demi-cercle :}\\
+            Un angle inscrit qui intercepte un diamètre est un angle droit.\\[5mm]
+            \begin{center}
+                \begin{tikzpicture}
+                    \def\R{1.45}
+                    \coordinate(O)at(0,0);
+                    \fill(O)circle(1.5pt)node[below]{$O$};
+                    \coordinate(A)at(185:\R);
+                    \coordinate(B)at(5:\R);
+                    \coordinate(C)at(115:\R);
+                    \draw[thick,gris](B)arc(5:185:\R);
+                    \draw[very thick,bleu](A)--(B);
+                    \pic[draw,thick,angle radius=0.3cm]{right angle=A--C--B};
+                    \draw[thick](A)--(C)--(B);
+                    \node[below left]at(A){$A$};
+                    \node[below right]at(B){$B$};
+                    \node[above]at(C){$C$};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            \[\widehat{ACB}=90^\circ\]
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.315\textwidth}
+            \textbf{Angles inscrits interceptant le même arc :}\\
+            Deux angles inscrits qui interceptent le même arc de cercle ont la même mesure.\\
+            \begin{center}
+                \begin{tikzpicture}
+                    \def\R{1.45}
+                    \coordinate(O)at(0,0);
+                    \coordinate(A)at(220:\R);
+                    \coordinate(B)at(320:\R);
+                    \coordinate(C)at(125:\R);
+                    \coordinate(D)at(60:\R);
+                    \draw[thick, gris](O)circle(\R);
+                    \draw[very thick,bleu](A)arc(220:320:\R);
+                    \pic[draw,angle radius=0.45cm]{angle=A--C--B};
+                    \pic[draw,angle radius=0.45cm]{angle=A--D--B};
+                    \draw[thick](A)--(C)--(B);
+                    \draw[thick](A)--(D)--(B);
+                    \node[below left]at(A){$A$};
+                    \node[below right]at(B){$B$};
+                    \node[above]at(C){$C$};
+                    \node[above]at(D){$D$};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            \[\widehat{ACB}=\widehat{ADB}\]
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.315\textwidth}
+            \textbf{Angle au centre et angle inscrit :}\\
+            Pour un même arc, l'angle au centre mesure le double de l'angle inscrit.\\
+            \begin{center}
+                \begin{tikzpicture}
+                    \def\R{1.45}
+                    \coordinate(O)at(0,0);
+                    \fill(O)circle(1.5pt)node[above]{$O$};
+                    \coordinate(A)at(215:\R);
+                    \coordinate(B)at(325:\R);
+                    \coordinate(C)at(105:\R);
+                    \draw[thick,gris](O)circle(\R);
+                    \draw[very thick,bleu](A)arc(215:325:\R);
+                    \pic[draw,angle radius=0.45cm]{angle=A--C--B};
+                    \pic[draw,angle radius=0.40cm]{angle=A--O--B};
+                    \pic[draw,angle radius=0.50cm]{angle=A--O--B};
+                    \draw[thick](A)--(C)--(B);
+                    \draw[thick](A)--(O)--(B);
+                    \node[below left]at(A){$A$};
+                    \node[below right]at(B){$B$};
+                    \node[above]at(C){$C$};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            \[\widehat{AOB}=2\widehat{ACB}\]
+        \end{minipage}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[90mm]{Trigonométrie}{marron}
+        \begin{center}
+            \begin{tikzpicture}
+                \coordinate(A)at(0,0);
+                \coordinate(B)at(3,0);
+                \coordinate(C)at(0,2);
+                \draw[thick](A)--(B)--(C)--cycle;
+                \draw(0.25,0)--(0.25,0.25)--(0,0.25);
+                \draw(2,0)arc(180:146:1);
+                \node at (1.75,0.3){$\alpha$};
+                \node[below]at(1.5,-0.125){côté adjacent};
+                \node[left]at(-0.25,1){côté opposé};
+                \node[above right]at(1.5,1){hypoténuse};
+            \end{tikzpicture}
+            
+            \begin{tblr}{colspec={*2{Q[c,80mm]}},rowsep=5pt}
+                $\boxed{\sin\alpha=\frac{\text{côté opposé}}{\text{hypoténuse}}}$
+                &
+                $\alpha=\arcsin\left(\frac{\text{côté opposé}}{\text{hypoténuse}}\right)$
+                \\
+                $\boxed{\cos\alpha=\frac{\text{côté adjacent}}{\text{hypoténuse}}}$
+                &
+                $\alpha=\arccos\left(\frac{\text{côté adjacent}}{\text{hypoténuse}}\right)$
+                \\
+                $\boxed{\tan\alpha=\frac{\text{côté opposé}}{\text{côté adjacent}}}$
+                &
+                $\alpha=\arctan\left(\frac{\text{opposé}}{\text{adjacent}}\right)$
+            \end{tblr}
+            \vspace*{5mm}\\
+            \textbf{Vérifier que la calculatrice est réglée en degrés.}
+        \end{center}
+    \end{bloc}
+\end{document}

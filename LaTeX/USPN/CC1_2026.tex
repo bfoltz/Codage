@@ -1,0 +1,187 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LaTeX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/article/pagination.tex}
+	\input{D:/Codage/LaTeX/commun/article/structure.tex}
+	\input{D:/Codage/LaTeX/commun/article/exercices.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+	\input{D:/Codage/LaTeX/commun/personnalisation/USPN.tex}
+
+\begin{document}
+    \vspace*{5mm}\Controle{1}
+	\question Soit l'énoncé suivant \enquote{(E) : Tout nombre réel, dont le carré est nul, est nul.}.
+	\begin{arabe}
+    	\item Écrire en français la négation de l'énoncé (E).\\
+    	\feuillePtKRo[34]{4}
+		\begin{correction}
+			Il existe un nombre réel dont le carré est nul et qui n'est pas nul.
+		\end{correction}
+    	\item Écrire formellement la négation de (E).\\
+    	\feuillePtKRo[34]{4}
+		\begin{correction}
+			$\exists x\in\R,\,(x^2=0\land x\neq 0)$
+		\end{correction}
+    	\item  En déduire l'écriture formelle de (E).\\
+    	\feuillePtKRo[34]{4}
+		\begin{correction}
+			$\forall x\in\R,\,(x^2=0\Rightarrow x=0)$.\\
+			Cet énoncé est vrai car dans $\R$, $x^2=0\iff x=0$.
+		\end{correction}
+	\end{arabe}
+	\question Soit $E$ un ensemble quelconque, et soient $A$ et $B$ des sous-ensembles de $E$.\\
+	Pour chacune des assertions suivantes, décidez si elle est vraie ou fausse et justifier.
+	\begin{arabe}
+		\item $A\subset B\implies A\cap B=B$\\
+		\feuillePtKRo[34]{6}
+		\begin{correction}
+			Faux.\\
+			Si $A\subset B$, alors tout élément de $A$ appartient à $B$, donc $A\cap B=A$.\\
+			
+			Contre-exemple :\\
+			Soit $E=\{1,2,3\}$, $A=\{1\}$, $B=\{1,2\}$.\\
+			Alors $A\subset B$ or $A\cap B=\{1\}\neq B$.
+		\end{correction}
+		\item $A\cup(B\cap A)=(A\cup B)\cap A$\\
+		\feuillePtKRo[34]{6}
+		\begin{correction}
+			Vrai.\\
+			On procède par double inclusion.
+			\begin{itemize}
+				\item $A\cup(B\cap A)\subset(A\cup B)\cap A$\\
+				Soit $x\in A\cup(B\cap A)$, alors $(x\in A)\lor(x\in B\cap A)$.
+				\begin{itemize}
+					\item Si $x\in A$, alors $x\in A\cup B$ et $x\in A$, donc $x\in(A\cup B)\cap A$.
+					\item Si $x\in B\cap A$, alors $x\in B$ et $x\in A$, d'où $x\in A\cup B$ et $x\in A$, donc $x\in(A\cup B)\cap A$.
+				\end{itemize}
+				Dans tous les cas, $x\in(A\cup B)\cap A$ et $A\cup(B\cap A)\subset(A\cup B)\cap A$.
+				\item $(A\cup B)\cap A\subset A\cup(B\cap A)$\\
+				Soit $x\in(A\cup B)\cap A$, alors $(x\in A\cup B)\land(x\in A)$.\\
+				Or, de $x\in A\cup B$, on déduit que $(x\in A)\lor(x\in B)$.
+				\begin{itemize}
+					\item Si $x\in A$, alors immédiatement $x\in A\cup(B\cap A)$.\\
+					\item Si $x\in B$, alors, comme on sait déjà que $x\in A$, on a $x\in B\cap A$, donc $x\in A\cup(B\cap A)$.
+				\end{itemize}
+				Ainsi $(A\cup B)\cap A\subset A\cup(B\cap A)$.
+			\end{itemize}
+		\end{correction}
+	\end{arabe}
+	\sautpage
+	\question Soit l'assertion (p) : $2+2=5\implies 3+1=4$.
+	\begin{arabe}
+		\item (p) est-elle vraie ou fausse ? Justifier votre réponse.\\
+		\feuillePtKRo[34]{4}
+		\begin{correction}
+			L'antécédent $2+2=5$ est faux.\\
+			Une implication dont l'antécédent est faux est vraie.\\
+			Donc $(p)$ est vraie.
+		\end{correction}
+		\item Écrire la réciproque de (p).\\
+		\feuillePtKRo[34]{4}
+		\begin{correction}
+			$(p) : 3+1=4\implies 2+2=5$.
+		\end{correction}
+		\item Écrire la contraposée de (p).\\
+		\feuillePtKRo[34]{4}
+		\begin{correction}
+			$3+1\neq 4\implies 2+2\neq 5$.
+		\end{correction}
+		\item Écrire la négation de (p).\\
+		\feuillePtKRo[34]{4}
+		\begin{correction}
+			$(2+2=5)\land (3+1\neq 4)$.
+		\end{correction}
+		\item Parmi ces trois assertions, lesquelles ont des valeurs de vérité qui découlent de la valeur de vérité de (p) ? Justifier votre réponse.\\
+		\feuillePtKRo[34]{4}
+		\begin{correction}
+			La contraposée est logiquement équivalente à l'implication initiale.
+		\end{correction}
+	\end{arabe}
+	\question On considère les sous-ensembles de $\R$ suivants : $A=\interfo{-2,3}$ et $B=\interof{1,5}$.\\
+	Écrire les sous-ensembles suivants comme intervalle ou réunion d'intervalles :
+	\begin{arabe}
+		\item $A\cup B$\\
+		\feuillePtKRo[34]{4}
+		\begin{correction}
+			$A\cup B=\interff{-2,5}$.
+		\end{correction}
+		\item $A\cap B$\\
+		\feuillePtKRo[34]{4}
+		\begin{correction}
+			$A\cap B=\interoo{1,3}$.
+		\end{correction}
+		\item $\R\setminus A$\\
+		\feuillePtKRo[34]{4}
+		\begin{correction}
+			$\R\setminus A=\interoo{-\infty,-2}\cup\interfo{3,+\infty}$.
+		\end{correction}
+	\end{arabe}
+	\sautpage
+	\question On considère un ensemble à trois éléments $E=\{a,b,c\}$ et l'ensemble de ses parties $\parties E$.
+	\begin{arabe}
+		\item Donnez en extension $\parties E$.\\
+		\feuillePtKRo[34]{5}
+		\begin{correction}
+			$\parties E=\{\varnothing,\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}\}$.
+		\end{correction}
+		On définit $A=\{X\in\parties E, (a\in X)\land(c\not\in X)\}$
+		\item Donnez en extension le sous-ensemble $A$.\\
+		\feuillePtKRo[34]{5}
+		\begin{correction}
+			$A=\{ \{a\},\{a,b\}\}$.
+		\end{correction}
+		\item Donnez en intension le sous-ensemble $\overline{A}$.\\
+		\feuillePtKRo[34]{5}
+		\begin{correction}
+			$\overline{A}=\{X\subset E\mid a\notin X\lor c\in X\}$.
+		\end{correction}
+	\end{arabe}
+	\question Soit la proposition logique $(A\implies(B\implies C))\implies((A\land B)\implies C)$.
+	\begin{arabe}
+		\item Donner la structure de l’arbre de décomposition.\\
+		\feuillePtKRo[34]{14}
+		\begin{correction}
+			\begin{center}
+				$\implies
+				\begin{cases}
+					\implies
+					\begin{cases}
+						A\\
+						\implies
+						\begin{cases}
+							B\\
+							C
+						\end{cases}
+					\end{cases}\\
+					\implies
+					\begin{cases}
+						\land
+						\begin{cases}
+							A\\
+							B
+						\end{cases}\\
+						C
+					\end{cases}
+				\end{cases}$
+			\end{center}
+		\end{correction}
+		\item Établir, à l'aide d'une table de vérité, que c'est une tautologie.\\
+		\feuillePtKRo[34]{12}
+		\begin{correction}
+		 	\begin{center}
+		 		\begin{tblr}{colspec={*{3}{c}||*{5}{c}},hline{2},vline{2-Y}}
+		 			$A$&$B$&$C$&$B\implies C$&$A\implies(B\implies C)$&$A\land B$&$(A\land B)\implies C$&{$(A\implies(B\implies C))$\\$\implies((A\land B)\implies C)$}\\
+					V & V & V & V & V & V & V & V\\
+					V & V & F & F & F & V & F & V\\
+					V & F & V & V & V & F & V & V\\
+					V & F & F & V & V & F & V & V\\
+					F & V & V & V & V & F & V & V\\
+					F & V & F & F & V & F & V & V\\
+					F & F & V & V & V & F & V & V\\
+					F & F & F & V & V & F & V & V\\
+		 		\end{tblr}
+		 	\end{center}
+		\end{correction}
+	\end{arabe}
+\end{document}

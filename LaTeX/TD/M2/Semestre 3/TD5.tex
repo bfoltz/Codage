@@ -1,0 +1,920 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[TD]{Fonctions numériques}[Master 2]
+	\begin{objectifs}
+		\begin{puce}{43}
+			\item Lire et interpréter des graphiques
+			\item Représenter une fonction
+			\item Résoudre des problèmes
+		\end{puce}
+	\end{objectifs}
+	\bandeau{LECTURES GRAPHIQUES ET INTERPRÉTATION - REPRÉSENTER UNE FONCTION}
+	\begin{exercice}
+		\begin{center}
+			Évolution de la vitesse du parachutiste en fonction du temps
+			\begin{tikzpicture}
+				\def\xscale{0.8};
+				\def\xmin{-0.25*\xscale};
+				\def\xmax{16.5*\xscale};
+				\def\yscale{0.25};
+				\def\ymin{-0.1*\yscale};
+				\def\ymax{31*\yscale};
+				\Origine
+				\draw[thick,pointeF](\xmin,0)--(\xmax,0)node[right]{Temps (en s)};
+				\foreach\x in {1,2,...,16}\draw(\x*\xscale,0)+(0,-0.1)--+(0,0.1);
+	 			\foreach\x in {2,4,...,16}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+	 			\draw[thick,pointeF](0,\ymin)--(0,\ymax)node[above]{Vitesse (en m/s)};
+	 			\foreach\y in {1,2,...,30}\draw(0,\y*\yscale)+(-0.1,0)--+(0.1,0);
+				\foreach\y in {5,10,...,30}\draw(0,\y*\yscale)node[left]{\y}--(16*\xscale,\y*\yscale);
+				\draw[rouge,very thick]plot[smooth]coordinates{(0,0)(1*\xscale,8*\yscale)(2*\xscale,18*\yscale)(2.5*\xscale,22.5*\yscale)(3*\xscale,25*\yscale)(3.4*\xscale,24*\yscale)(3.8*\xscale,19*\yscale)(4*\xscale,15*\yscale)(4.5*\xscale,8*\yscale)(5*\xscale,6*\yscale)(5.5*\xscale,5.25*\yscale)(5.75*\xscale,5.1*\yscale)(6*\xscale,5*\yscale)(7*\xscale,5*\yscale)(14*\xscale,5*\yscale)};
+				\draw[rouge,very thick](14*\xscale,0)--(16*\xscale,0);
+			\end{tikzpicture}
+		\end{center}
+		Le graphique ci-dessus décrit l'évolution de la vitesse d'un parachutiste lors d'un saut en fonction du temps.
+		\begin{arabe}
+			\item Pendant combien de temps la vitesse est-elle constante ?
+			\item À quel moment ouvre-t-il son parachute ?
+			\item Comment évolue la vitesse du parachutiste après 3 secondes ?
+			\item Quelle est la distance parcourue par le parachutiste entre 7 et 14 secondes ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item La vitesse du parachutiste est constante lorsqu'elle conserve la même valeur entre deux instants. Sur la représentation graphique, cela correspond à l'ensemble des points qui ont la même ordonnée. Ici, sur la représentation graphique, on constate que la vitesse conserve la même valeur 5 m/s entre 6 s et 14 s.\\
+			On constate aussi que la vitesse du parachutiste est égale à 0 entre les instants 14 s et 16 s.\\ 
+			La vitesse du parachutiste est donc constante sur les intervalles de temps $\interff{6 14}$ et $\interof{14 16}$.
+			\item Lorsque le parachute s'ouvre, la vitesse arrête d'augmenter pour commencer à décroître. Sur le graphique, le point de la courbe qui représente cet instant est celui qui a la plus grande ordonnée, soit le point de coordonnées $(3~;~25)$.\\
+			Le parachute s'ouvre à l'instant 3 s et la vitesse à cet instant est égale à 25 m/s.
+			\item Sur le graphique, on peut lire qu'entre les instants 3 s et 6 s, la vitesse du parachute décroît : elle passe de 25 m/s à 5 m/s.\\
+			La diminution se fait très rapidement entre 3 s et 5 s puis elle se fait plus lentement entre 5 s et 6 s.
+			\item La durée de la chute du parachutiste est égale à 14 s. La deuxième moitié du temps de sa chute correspond à une durée de 7 s entre les instants 7 s et 14 s.\\
+			Sur le graphique, on peut lire que dans cet intervalle de temps, la vitesse du parachutiste est de 5 m/s.\\
+			La distance parcourue durant la deuxième moitié de la chute est donc de $d=v\times t=5\times 7=\np[m]{35}$.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Voici un graphique qui représente la distance parcourue par un cycliste par rapport à la durée du parcours.\\
+		\begin{minipage}[t]{80mm}
+			\begin{arabe}
+				\item Décrire ce parcours.
+				\item Voici les réponses d'un élève à deux questions portant sur ce graphique. Analyser les erreurs commises par cet élève.\\
+				\textbf{Questions posées :}
+				\begin{lettre}
+					\item Sur quelle partie du parcours le cycliste a-t-il été le plus rapide ?
+					\item Que s'est-il passé entre la 25\ieme et la 30\ieme minute ?
+				\end{lettre}
+				\textbf{Réponses de l'élève :}
+				\begin{lettre}
+					\item Le cycliste a été le plus rapide entre la 25\ieme et la 30\ieme minute.
+					\item Il était sur du plat entre la 25\ieme et la 30\ieme minute.
+				\end{lettre}
+			\end{arabe}
+		\end{minipage}
+		\hspace*{5mm}\begin{minipage}[t]{80mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\def\xscale{0.25};
+					\def\xmin{0*\xscale};
+					\def\xmax{31*\xscale};
+					\def\yscale{0.25};
+					\def\ymin{0*\yscale};
+					\def\ymax{17*\yscale};
+					\Origine
+					\draw[thick,pointeF](\xmin,0)--(\xmax,0);
+		 			\foreach\x in {15,25,30}\draw(\x*\xscale,0)node[below]{\x~min}+(0,-0.1)--+(0,0.1);
+		 			\draw[thick,pointeF](0,\ymin)--(0,\ymax);
+					\foreach\y in {7,16}\draw(0,\y*\yscale)node[left]{\y~km}+(-0.1,0)--+(0.1,0);
+					\draw[rouge,very thick](0,0)--(15*\xscale,7*\yscale)--(25*\xscale,16*\yscale)--(30*\xscale,16*\yscale);
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage} 
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Le cycliste parcourt 7 km pendant les 15 premières minutes, il accélère entre les 15\ieme et 25\ieme minutes et parcourt 9 km. Il s'arrête entre les 25\ieme et 30\ieme minutes.
+			\item
+			\begin{lettre}
+				\item L'élève formule une réponse incorrecte.\\
+				Il considère probablement implicitement que l'axe des ordonnées représente la vitesse du cycliste et non le nombre de kilomètres parcouru. Il lit donc l'ordonnée la plus grande.
+				\item L'élève formule une réponse incorrecte.\\
+				Il considère probablement implicitement que le graphique représente l'altitude du coureur.
+			\end{lettre}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Un viticulteur propose un de ses vins aux deux tarifs suivants :
+		\begin{enumerate}[label=\bf Tarif~\arabic*~:~,leftmargin=25mm]
+			\item 7,50 € la bouteille, transport compris.
+			\item 6 € la bouteille, mais avec un forfait de transport de 18 €.
+		\end{enumerate}
+		\begin{arabe}
+			\item On veut acheter 6 bouteilles, quel est le tarif le plus avantageux ?
+			\item À partir de combien de bouteilles le tarif 2 est-il plus avantageux que le tarif 1 ? Vous proposerez trois méthodes de résolution.
+			\item On dispose de 70 €. Lequel des deux tarifs permet d'acheter le plus grand nombre de bouteilles ? Préciser le nombre de bouteilles. Vous proposerez trois méthodes de résolution.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item\textbf{Tarif 1} : $7,5×6=45$ € et \textbf{Tarif 2} : $6×6+18=54$ €.\\
+			Le tarif 1 est le plus avantageux.
+			\item
+			\begin{enumerate}[label=\bf Méthode~\arabic*~:~,leftmargin=20mm]
+				\item\textbf{Par essais/erreur}\\
+				On cherche le nombre de bouteilles pour lequel le tarif est 2 le plus avantageux. Pour cela, on peut comparer les tarifs pour une, deux, trois bouteilles et ainsi de suite. Dès que le tarif 2 est strictement supérieur au tarif 1, le nombre de bouteille recherché est trouvé.\\
+				Les résultats peuvent être rangés dans un tableau comme ci-dessous :
+				\begin{center}
+					\begin{tblr}{hlines,vlines,colspec={Q[l,40mm]*8{Q[c,7mm]}},column{1}={font=\bfseries},row{1}={font=\bfseries}}
+						Nombre de bouteilles & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+						Prix au tarif 1 en € & 7,5 & 15 & 22,5 & 30 & 37,5 & 45 & 52,5 & 60\\
+						Prix au tarif 2 en € & 24 &	30 & 36 & 42 & 48 & 54 & 60 & 66\\
+					\end{tblr}
+					\begin{tblr}{hlines,vlines,colspec={Q[l,40mm]*8{Q[c,7mm]}},column{1}={font=\bfseries},row{1}={font=\bfseries}}
+						Nombre de bouteilles & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16\\
+						Prix au tarif 1 en € & 67,5 & 75 & 82,5 & 90 & 97,5 & 105 & 112,5 & 120\\
+						Prix au tarif 2 en € & 72 & 78 & 84 & 90 & 96 & 102 & 108 & 114\\
+					\end{tblr}
+				\end{center}
+				À partir de 13 bouteilles le tarif 2 est plus avantageux que le tarif 1.
+				\item\textbf{Par l'algèbre}\\
+				Exprimons le prix payé par le consommateur en fonction du nombre x de bouteilles achetées pour chaque tarif.\\
+				\textbf{Tarif 1} : $7,5x$  et \textbf{Tarif 2} : $6x+18$.\\
+				Chercher le nombre $x$ de bouteilles à partir duquel le tarif 2 est plus avantageux que le tarif 1, c'est chercher le nombre de bouteilles à partir duquel le tarif 2 est inférieur au tarif 1 ; cela revient à résoudre l'inéquation $6x+18<7,5x$.\\
+				Résolvons cette équation :
+				\begin{center}
+					\begin{tblr}{Q[c,20mm]Q[c,5mm]Q[c,20mm]Q[l,80mm]}
+						$6x+18$ & < & $7,5x$ & \\
+						$6x+18-6x$ & < &$7,5x-6x$ & On enlève $6x$ aux deux membres. \\
+						$18$ & < & $1,5x$ & On simplifie chaque membre. \\
+					\end{tblr}
+				\end{center}
+				\begin{theoreme*}
+					On obtient une équation équivalente à une inéquation donnée en ajoutant ou retranchant aux deux membres de cette dernière une même expression.
+				\end{theoreme*}
+				\begin{center}
+					\begin{tblr}{Q[c,20mm]Q[c,5mm]Q[c,20mm]Q[l,80mm]}
+						$\dfrac{18}{1,5}$ & < & $\dfrac{1,5}{1,5}x$ & On divise chaque membre par 1,5.\\
+						$12$ & < & $x$ & On simplifie chaque membre. \\
+					\end{tblr}
+				\end{center}
+				\begin{theoreme*}
+					On obtient une inéquation équivalente à une inéquation donnée en multipliant ou en divisant ses deux membres par une même expression strictement positive.
+				\end{theoreme*}
+				À partir de 13 bouteilles le tarif 2 est plus avantageux que le tarif 1.
+				\item\textbf{Par la résolution graphique}\\
+				Le prix payé par le consommateur pour chaque tarif est une fonction du nombre $x$ de bouteilles achetées.\\
+				Le \textbf{tarif 1} est modélisé par la fonction $f$ définie par $f(x)=7,5x$ pour des valeurs de $x$ strictement positives.\\
+				Le \textbf{tarif 2} est modélisé par le fonction $g$ définie par $g(x)=6x+18$ pour des valeurs de $x$ strictement positives.\\
+				On trace sur une feuille de papier millimétré ou sur une calculatrice graphique les représentations graphiques des fonctions $f$ et $g$. Pour tracer les représentations graphiques des fonctions sur papier millimétré, on placera l'origine dans le coin inférieur gauche de la feuille et on prendre les unités suivantes :
+				\begin{itemize}
+					\item Sur l'axe des abscisses : 1 cm représente 1 bouteille.
+					\item Sur l'axe des ordonnées : 1 cm représente 10 €.
+				\end{itemize}
+				\begin{center}
+					\begin{tikzpicture}
+						\def\xscale{0.8};
+						\def\xmin{0*\xscale};
+						\def\xmax{16*\xscale};
+						\def\yscale{0.1};
+						\def\ymin{0*\yscale};
+						\def\ymax{120*\yscale};
+						\draw[xstep=0.5*\xscale,ystep=5*\yscale,thin,gris!50](\xmin,\ymin)grid(\xmax,\ymax);
+						\draw[xstep=1*\xscale,ystep=10*\yscale,thin,color=bleu!50](\xmin,\ymin)grid(\xmax,\ymax); 
+						\Origine
+						\draw[thick,pointeF](\xmin,0)--(\xmax+0.2,0)node[above left]{\small Nombre de bouteilles};
+			 			\foreach\x in {1,2,...,16}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+			 			\draw[thick,pointeF](0,\ymin)--(0,\ymax+0.2)node[above]{\small Prix à payer (en €)};
+						\foreach\y in {10,20,...,120}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+						\draw[line width=2pt,rouge,domain=0:16,samples=100]plot(\x*\xscale,{7.5*\x*\yscale});
+						\node[rouge,below] at (5*\xscale,32*\yscale){Tarif 1};
+						\draw[line width=2pt,vert,domain=0:16,samples=100]plot(\x*\xscale,{(6*\x+18)*\yscale});
+						\node[vert,above] at (5*\xscale,52*\yscale){Tarif 2};
+						\draw[dashed,very thick](12*\xscale,0)--(12*\xscale,90*\yscale)--(0,90*\yscale);
+					\end{tikzpicture}
+				\end{center}
+				Le tarif 2 est égal au tarif 1 lorsque les deux courbes se coupent, c'est-à-dire, par lecture graphique pour 12 bouteilles.\\
+				Le tarif 2 est plus avantageux que le tarif 1 dès que la courbe représentative de la fonction $f$ est au-dessus de celle de la fonction $g$, c'est-à-dire à partir de 13 bouteilles.
+			\end{enumerate}
+			\item Les trois méthodes proposées reprennent celles proposées à la question 2.
+			\begin{enumerate}[label=\bf Méthode~\arabic*~:~,leftmargin=20mm]
+				\item\textbf{Par essais/erreur}\\
+				D'après les calculs de la question 1 pour la méthode par essais-erreur, on trouve qu'avec 70 € on peut acheter au plus 9 bouteilles avec le tarif 1 et au plus 8 bouteilles avec le tarif 2.
+				\item\textbf{Par l'algèbre}\\
+				\textbf{Tarif 1 : }$7,5x\leq 70$ et \textbf{Tarif 2 : }$6x+18\leq 70$.\\
+				
+				Résolvons l'inéquation : $7,5x\ppq 70$.
+				\begin{center}
+					\begin{tblr}{Q[c,20mm]Q[c,5mm]Q[c,20mm]Q[l,80mm]}
+						$7,5x$ & \ppq & 70 \\
+						$\dfrac{7,5}{7,5}x$ & \ppq & $\dfrac{70}{7,5}$ & On divise chaque membre par 7,5.\\
+						$x$ & \ppq & $9+\frac{1}{3}$ & On simplifie chaque membre \\
+					\end{tblr}
+				\end{center}
+				Pour le tarif 1, avec 70 €, on peut acheter au plus 9 bouteilles.\\
+				
+				Résolvons l'inéquation : $6x+18\ppq 70$.
+				\begin{center}
+					\begin{tblr}{Q[c,20mm]Q[c,5mm]Q[c,20mm]Q[l,80mm]}
+						$6x+18$ & \ppq & 70 \\
+						$6x+18-18$ & \ppq & $70-18$ & On enlève 18 aux deux membres.\\
+						$6x$ & \ppq & 52 & On simplifie chaque membre\\
+						$\dfrac{6}{6}x$ & \ppq & $\dfrac{52}{6}$ & On divise chaque membre par 6.\\
+						$x$ & \ppq & $\dfrac{8\times 6+4}{6}$	& On simplifie chaque membre.\\
+						$x$ & \ppq & $8+\dfrac{2}{3}$ & \\
+					\end{tblr}
+				\end{center}
+				Pour le tarif 2, avec 70 €, on peut acheter au plus 8 bouteilles.\\
+				
+				Donc, le tarif 1 est plus avantageux que le tarif 2 lorsqu'on souhaite acheter un maximum de bouteilles avec 70 €.
+				\item\textbf{Par lecture graphique}
+				\begin{center}
+					\begin{tikzpicture}
+						\def\xscale{0.8};
+						\def\xmin{0*\xscale};
+						\def\xmax{16*\xscale};
+						\def\yscale{0.1};
+						\def\ymin{0*\yscale};
+						\def\ymax{120*\yscale};
+						\draw[xstep=0.5*\xscale,ystep=5*\yscale,thin,gris!50](\xmin,\ymin)grid(\xmax,\ymax);
+						\draw[xstep=1*\xscale,ystep=10*\yscale,thin,color=bleu!50](\xmin,\ymin)grid(\xmax,\ymax); 
+						\Origine
+						\draw[thick,pointeF](\xmin,0)--(\xmax+0.2,0)node[above left]{\small Nombre de bouteilles};
+			 			\foreach\x in {1,2,...,16}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+			 			\draw[thick,pointeF](0,\ymin)--(0,\ymax+0.2)node[above]{\small Prix à payer (en €)};
+						\foreach\y in {10,20,...,120}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+						\draw[line width=2pt,rouge,domain=0:16,samples=100]plot(\x*\xscale,{7.5*\x*\yscale});
+						\node[rouge,below] at (5*\xscale,32*\yscale){Tarif 1};
+						\draw[line width=2pt,vert,domain=0:16,samples=100]plot(\x*\xscale,{(6*\x+18)*\yscale});
+						\node[vert,above] at (5*\xscale,52*\yscale){Tarif 2};
+						\draw[bleu,very thick,pointeF](0,70*\yscale)--(8.66*\xscale,70*\yscale);
+						\draw[bleu,very thick,pointeF](8.66*\xscale,70*\yscale)--(8.66*\xscale,0);
+						\draw[bleu,very thick,pointeF](0,70*\yscale)--(9.33*\xscale,70*\yscale);
+						\draw[bleu,very thick,pointeF](9.33*\xscale,70*\yscale)--(9.33*\xscale,0);
+					\end{tikzpicture}
+				\end{center}
+				Par lecture graphique, on obtient qu'avec 70 €, on peut acheter au plus 9 bouteilles avec le tarif 1 et au plus 8 bouteilles avec le tarif 2.\\
+				Donc, le tarif 1 est plus avantageux que le tarif 2 lorsqu'on souhaite acheter une maximum de bouteilles avec 70 €.
+			\end{enumerate}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Un gendarme poursuit un voleur. Le gendarme court à 15 km/h et le voleur à 12 km/h. Le gendarme est parti du point G et le voleur du point V. La distance GV est égale à 0,2 km.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(0,0)--(10,0);
+				\draw(0.5,-0.1)--(0.5,0.1)node[above left]{G};
+				\draw(2.5,-0.1)--(2.5,0.1)node[above right]{V};
+				\draw(9.5,-0.1)--(9.5,0.1)node[above]{A};
+				\draw[pointeDF](0.5,0.25)--(2.5,0.25)node[midway,above]{0,2 km};
+				\draw[pointeDF](0.5,-0.25)--(9.5,-0.25)node[midway,below]{$y$ km};
+			\end{tikzpicture}
+ 		\end{center}
+ 		Le gendarme va rattraper le voleur en un point A situé à $y$ Km de G.
+ 		\begin{arabe}
+ 			\item Représenter graphiquement le déplacement des deux personnages (mettre le temps en abscisse et la distance en ordonnée).\\
+ 			Déterminer la durée de la poursuite et la distance $y$, à l'aide du graphique.
+ 			\item Déterminer la durée de la poursuite, par le calcul.
+ 			\item Quelle distance parcourt le gendarme ?
+ 		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Représenter graphiquement le déplacement des deux personnages (mettre le temps en abscisse et la distance en ordonnée).\\
+			Le gendarme court à 15 km/h ce qui signifie qu'en 1 heure (soit 60 min), il parcourt 15 km.\\
+			Donc en 1 min, il parcourt $\dfrac{15}{60}=\dfrac{1}{4}=0,25$ km soit \textbf{250 m}.\\
+			Le voleur court à 12 km/h ce qui signifie qu'en 1 heure (soit 60 min), il parcourt 12 km.\\
+			Donc en 1 min, il parcourt $\dfrac{12}{60}=\dfrac{1}{5}=0,2$ km soit \textbf{200 m}.\\
+			Le voleur a 200 m d'avance sur le gendarme. On utilise $d=v\times t$.\\
+			
+			\textbf{Pour tracer les fonctions, on place 3 points (2 suffisent à tracer une droite mais le 3\up{ème} permet de vérifier les valeurs calculées.}
+			\begin{center}
+				\begin{tikzpicture}
+					\def\xscale{2};
+					\def\xmin{0*\xscale};
+					\def\xmax{5*\xscale};
+					\def\yscale{0.01};
+					\def\ymin{0*\yscale};
+					\def\ymax{1300*\yscale};
+					\draw[xstep=0.5*\xscale,ystep=50*\yscale,thin,gris!50](\xmin,\ymin)grid(\xmax,\ymax);
+					\draw[xstep=1*\xscale,ystep=100*\yscale,thin,color=bleu!50](\xmin,\ymin)grid(\xmax,\ymax); 
+					\Origine
+					\draw[thick,pointeF](\xmin,0)--(\xmax+0.2,0)node[right]{\small Temps (en min)};
+		 			\foreach\x in {1,2,...,5}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+		 			\draw[thick,pointeF](0,\ymin)--(0,\ymax+0.2)node[above]{\small Distance (en m)};
+					\foreach\y in {100,200,...,1300}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+					\draw[line width=2pt,rouge,domain=0:5,samples=100]plot(\x*\xscale,{250*\x*\yscale});
+					\node[rouge,below] at (2.6*\xscale,450*\yscale){Gendarme $y=250x$};
+					\draw[line width=2pt,vert,domain=0:5,samples=100]plot(\x*\xscale,{(200*\x+200)*\yscale});
+					\node[vert,above] at (1.2*\xscale,600*\yscale){Voleur $y=200x+200$};
+					\draw[dashed,very thick](4*\xscale,0)--(4*\xscale,1000*\yscale)--(0,1000*\yscale);
+				\end{tikzpicture}
+			\end{center}
+			\item La poursuite dure 4 minutes, car :
+			\begin{enumerate}[label=\bf Méthode~\arabic*~:~,leftmargin=20mm]
+				\item On peut écrire les fonctions représentant les trajets du gendarme et du voleur :\\
+				$v(x)=200x+200$ (pour le voleur) et $g(x)=250x$ (pour le gendarme).\\
+				On doit trouver $x$ qui vérifie l'équation $v(x)=g(x)$, soit $200x+200=250x$.\\
+				Donc $200=50x$ et $x=4$.
+				\item On peut dire :\\
+				\begin{itemize}
+					\item Que le gendarme a 200 m de plus à parcourir.
+					\item Qu'il parcourt 3 km de plus à l'heure ou 1 km de plus au $\dfrac{1}{3}$ d'heure.
+				\end{itemize}
+				Donc il parcourt $\dfrac{1}{5}$ de km (ce qui correspond à 200 m) de plus en $\dfrac{1}{15}$ d'heure.\\
+				Or $\dfrac{1}{15}$ d'heure = $60\div 15\text{ min }=\np[min]{4}$.\\
+				Ainsi, le gendarme rattrapera le voleur au bout de 4 minutes.
+			\end{enumerate}
+			\item La distance parcouru par le gendarme est de \np[m]{1000}, car à 15 km/h, le gendarme parcourt \np[m]{15000} en 60 minutes soit 250 m en 1 minute.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Le départ en croisière choisi par Julien a lieu le 10 juillet (entre 0 h et 12 h).\\
+		Le graphique ci-dessous décrit les variations de la hauteur de la mer dans le port de Fort de France selon l'heure de la matinée (entre 0 h et 12 h) du 10 juillet.
+		\begin{center}
+			\begin{tikzpicture}
+				\def\xscale{0.8};
+				\def\xmin{0*\xscale};
+				\def\xmax{12.25*\xscale};
+				\def\yscale{1};
+				\def\ymin{0*\yscale};
+				\def\ymax{4.2*\yscale};
+				\Origine
+				\draw[xstep=0.5*\xscale,ystep=0.2*\yscale,gris!40](0,0)grid(12*\xscale,4*\yscale);
+				\draw[xstep=1*\xscale,ystep=1*\yscale,gris](0,0)grid(12*\xscale,4*\yscale);
+				\draw[thick,pointeF](\xmin,0)--(\xmax,0)node[right]{Heure (en h)};;
+	 			\foreach\x in {6,12}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+	 			\draw[thick,pointeF](0,\ymin)--(0,\ymax)node[above]{Hauteur d'eau (en m)};;
+				\foreach\y in {1,2,3,4}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+				\draw[very thick]plot[smooth]coordinates{(0,3.45*\yscale)(1*\xscale,3.4*\yscale)(2*\xscale,3*\yscale)(3*\xscale,2.4*\yscale)(4*\xscale,2*\yscale)(5*\xscale,1.8*\yscale)(6*\xscale,1.95*\yscale)(7*\xscale,2.7*\yscale)(8*\xscale,3.45*\yscale)(9*\xscale,3.8*\yscale)(10*\xscale,3.95*\yscale)(10.5*\xscale,4*\yscale)(11*\xscale,3.95*\yscale)(12*\xscale,3.8*\yscale)};
+			\end{tikzpicture}
+		\end{center}
+		On nomme $f$ la fonction définie par cette courbe.
+		\begin{arabe}
+			\item Le voilier ne peut sortir du port que si la hauteur d'eau dépasse 3,20 mètres. Quelles sont les tranches horaires de départs possibles pour ce voilier ?
+			\item Finalement, Julien, le skipper du voilier, décide de partir lorsque la hauteur d'eau est maximale. A quelle heure Julien va-t-il partir ?
+			\item Donner la (ou les) image(s) de 2 par la fonction $f$. Interpréter ce résultat dans le contexte du problème.
+			\item Donner le (ou les) antécédent(s) de 2 par la fonction $f$. Interpréter ce résultat dans le contexte du problème.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Il peut partir de 0 h à 1 h 30 et de 7 h 35 à 12 h. (Les valeurs obtenues par lecture graphique sont approximatives.)
+			\item Il va partir à 10 h 30.
+			\item L'image de 2 par la fonction $f$ est 3. La hauteur d'eau à 2 h est 3 m.
+			\item Les antécédents de 2 par la fonction $f$ sont 4 et 6. La hauteur d'eau est 2 m à 4 h et 6 h.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[Extrait du CRPE Groupement 2, 2022]
+		On considère les fonctions $f$ et $g$ définies pour tout $x$ compris entre 0 et 5 par $f(x)=210-14x$ et  $g(x)=112x$.\\
+		On a représenté dans un repère orthogonal ces deux fonctions.
+		\begin{center}
+			\begin{tikzpicture}
+				\def\xscale{2.75};
+				\def\xmin{0*\xscale};
+				\def\xmax{5*\xscale};
+				\def\yscale{0.015};
+				\def\ymin{0*\yscale};
+				\def\ymax{600*\yscale};
+				\Origine
+				\draw[xstep=0.1*\xscale,ystep=20*\yscale,gris!40](0,0)grid(5*\xscale,600*\yscale);
+				\draw[xstep=0.5*\xscale,ystep=100*\yscale,gris](0,0)grid(5*\xscale,600*\yscale);
+				\draw[thick,pointeF](\xmin,0)--(\xmax,0);
+	 			\foreach\x in {0.5,1,...,5}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+	 			\draw[thick,pointeF](0,\ymin)--(0,\ymax);
+				\foreach\y in {100,200,...,600}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+				\draw[rouge,very thick](0,210*\yscale)--(5*\xscale,140*\yscale);\node[right] at (4.6*\xscale,575*\yscale){$(D_1)$};
+				\draw[rouge,very thick](0,0)--(5*\xscale,560*\yscale);\node[right] at (4.6*\xscale,160*\yscale){$(D_2)$};
+			\end{tikzpicture}
+ 		\end{center}
+ 		\begin{arabe}
+ 			\item  Déterminer quelle fonction ($f$ ou $g$) est représentée par chacune des droites $(D_1)$ et $(D_2)$ ? Justifier.
+ 			\item Déterminer avec la précision permise par le graphique les valeurs de $x$ pour lesquelles $f(x)$ (le volume du socle en bois de l'exercice 11) est inférieur ou égal à $g(x)$ (volume de la pyramide en verre).
+\item Retrouver le résultat précédent en posant puis en résolvant une inéquation.
+ 		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item $f(0)=210$ et $g(0)=0$.\\
+			La fonction $g$ est donc linéaire, la droite qui la représente passe par l'origine donc $g$  est représentée par la droite $(D_2)$ et $f$ par la droite $(D_1)$.
+			\item On cherche les valeurs de $x$ pour lesquelles la droite $(D_1)$ est en-dessous de la droite $(D_2)$.\\
+			Donc pour $x$ entre 1,7 et 5.
+			\begin{center}
+				\begin{tikzpicture}
+					\def\xscale{2.75};
+					\def\xmin{0*\xscale};
+					\def\xmax{5*\xscale};
+					\def\yscale{0.015};
+					\def\ymin{0*\yscale};
+					\def\ymax{600*\yscale};
+					\Origine
+					\draw[xstep=0.1*\xscale,ystep=20*\yscale,gris!40](0,0)grid(5*\xscale,600*\yscale);
+					\draw[xstep=0.5*\xscale,ystep=100*\yscale,gris](0,0)grid(5*\xscale,600*\yscale);
+					\draw[thick,pointeF](\xmin,0)--(\xmax,0);
+		 			\foreach\x in {0.5,1,...,5}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+		 			\draw[thick,pointeF](0,\ymin)--(0,\ymax);
+					\foreach\y in {100,200,...,600}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+					\draw[rouge,very thick](0,210*\yscale)--(5*\xscale,140*\yscale);\node[right] at (4.6*\xscale,575*\yscale){$(D_1)$\small\couleur{bleu}{Fonction $f$}};
+					\draw[rouge,very thick](0,0)--(5*\xscale,560*\yscale);\node[right] at (4.6*\xscale,160*\yscale){$(D_2)$\small\couleur{bleu}{Fonction $g$}};
+					\draw[bleu,very thick,pointeF](1.7*\xscale,186.7*\yscale)--(1.7*\xscale,0)node[below]{\small\couleur{bleu}{1,7}};
+				\end{tikzpicture}
+			\end{center}
+			\item On doit résoudre l'inéquation :
+			$$\begin{array}{ccc}
+				210-14x			 & \ppq & 112x\\
+				210				 & \ppq & 112x+14x\\
+				210				 & \ppq & 126x\\
+				\dfrac{210}{126} & \ppq & x
+			\end{array}$$
+			Donc $x\pgq\dfrac{5}{3}$ et $\dfrac{5}{3}\approx 1,67$.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		On veut représenter la fonction $f:x\donne f(x)=x^3-2x+2$ dans un repère orthonormé \Repere.
+		\begin{arabe}
+			\item Compléter le tableau suivant :
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]*7{Q[c,10mm]}},rows={m,8mm}}
+					$x$ & -2 & -1 & -0,5 & 0 & 0,5 & 1 & 2\\
+					$f(x)=x^3-2x+2$ & & & & & & &\\
+				\end{tblr}
+			\end{center}
+			\item On admet que la courbe représentative de la fonction peut être construite en joignant les points obtenus à main levée. Construire la courbe.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		On veut représenter la fonction $f:x\donne f(x)=x^3-2x+2$ dans un repère orthonormé \Repere.
+		\begin{arabe}
+			\item Compléter le tableau suivant :
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]*7{Q[c,10mm]}},rows={m,8mm}}
+					$x$ & -2 & -1 & -0,5 & 0 & 0,5 & 1 & 2\\
+					$f(x)=x^3-2x+2$ & -2 & 3 & 2,875 & 2 & 1,125 & 1 & 6\\
+				\end{tblr}
+			\end{center}
+			\item~
+			\begin{center}
+				\vspace*{-10mm}\begin{tikzpicture}
+					\def\xscale{1};
+					\def\xmin{-3*\xscale};
+					\def\xmax{3*\xscale};
+					\def\yscale{1};
+					\def\ymin{-5*\yscale};
+					\def\ymax{5*\yscale};
+					\draw[xstep=0.5*\xscale,ystep=0.5*\yscale,thin,gris!50](\xmin,\ymin)grid(\xmax,\ymax);
+					\Origine
+					\draw[thick,pointeF](\xmin,0)--(\xmax+0.2,0)node[right]{$x$};
+		 			\foreach\x in {-3,-2,-1,1,2,3}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+		 			\draw[thick,pointeF](0,\ymin)--(0,\ymax+0.2)node[above]{$y$};
+					\foreach\y in {-5,-4,-3,-2,-1,1,2,3,4,5}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+					\draw[line width=2pt,rouge,domain=-2.263:1.895,samples=100]plot(\x*\xscale,{(\x^3-2*\x+2)*\yscale});
+				\end{tikzpicture}
+			\end{center}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[Associer une variation en pourcentage et une fonction linéaire]
+		Relier chaque expression à l'application linéaire correspondante :
+		\begin{center}
+			\Relie[LargeurG=5cm,LargeurD=5cm]{{Augmenter de 3,3\%}/{$f(x)=0,967x$}/6,{Diminuer de 3\%}/{$f(x)=1,33x$}/5,{Augmenter de 300\%}/{$f(x)=0,67x$}/4,{Diminuer de 33\%}/{$f(x)=4x$}/3,{Augmenter de 33\%}/{$f(x)=0,97x$}/2,{Diminuer de 3,3\%}/{$f(x)=1,033x$}/1}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\Relie[LargeurG=5cm,LargeurD=5cm,Solution]{{Augmenter de 3,3\%}/{$f(x)=0,967x$}/6,{Diminuer de 3\%}/{$f(x)=1,33x$}/5,{Augmenter de 300\%}/{$f(x)=0,67x$}/4,{Diminuer de 33\%}/{$f(x)=4x$}/3,{Augmenter de 33\%}/{$f(x)=0,97x$}/2,{Diminuer de 3,3\%}/{$f(x)=1,033x$}/1}
+		\end{center}
+	\end{correction}
+	\begin{exercice}
+		Dans un repère orthonormé \Repere représenter les fonctions $f$, $g$, $h$, $k$ et $j$ définies par :\\
+		$f(x)=2x+3$\hspace{2cm}$g(x)=-x+1$\hspace{2cm}$h(x)=0,5x-2$\hspace{2cm}$k(x)=x$\hspace{2cm}$j(x)=-x$.
+	\end{exercice}
+	\begin{correction}
+		Les fonctions $f$, $g$, $h$, $k$ et $j$ sont des fonctions affines (certaines linéaires) donc elles se représentent par des droites. Il suffit donc d'obtenir pour chaque fonction deux points (\emph{trois pour vérifier}) par lesquels passera la droite.
+		\begin{center}
+			\begin{tblr}{colspec={Q[c,25mm]*3{Q[c,20mm]}}}
+				$f(x)=2x+3$ & $f(0)=3$ & $f(1)=5$ & $f(2)=7$ \\
+				$g(x)=-x+1$ & $g(0)=1$ & $g(1)=0$ & $g(2)=-1$ \\
+				$h(x)=0,5x-2$ & $h(0)=-2$ & $h(1)=-1,5$ & $h(2)=-1$ \\
+				$k(x)=x$ & $k(0)=0$ & $k(1)=1$ & $k(2)=2$ \\
+				$j(x)=-x$ & $j(0)=0$ & $j(1)=-1$ & $j(2)=-2$ \\
+			\end{tblr}
+			\begin{tikzpicture}
+				\def\xscale{1};
+				\def\xmin{-6*\xscale};
+				\def\xmax{6*\xscale};
+				\def\yscale{1};
+				\def\ymin{-6*\yscale};
+				\def\ymax{6*\yscale};
+				\draw[xstep=0.5*\xscale,ystep=0.5*\yscale,thin,gris!50](\xmin,\ymin)grid(\xmax,\ymax);
+				\Origine
+				\draw[thick,pointeF](\xmin,0)--(\xmax+0.2,0)node[right]{$x$};
+	 			\foreach\x in {-6,-5,...,-1,1,2,...,6}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+	 			\draw[thick,pointeF](0,\ymin)--(0,\ymax+0.2)node[above]{$y$};
+				\foreach\y in {-6,-5,...,-1,1,2,...,6}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+				\draw[line width=2pt,rouge,domain=-4.5:1.5,samples=100]plot(\x*\xscale,{(2*\x+3)*\yscale})node[below right]{$\mathscr{C}_f$};
+				\draw[line width=2pt,bleu,domain=-5:6,samples=100]plot(\x*\xscale,{(-\x+1)*\yscale})node[left]{$\mathscr{C}_g$};
+				\draw[line width=2pt,vert,domain=-6:6,samples=100]plot(\x*\xscale,{(0.5*\x-2)*\yscale})node[above left]{$\mathscr{C}_h$};
+				\draw[line width=2pt,violet,domain=-6:6,samples=100]plot(\x*\xscale,\x*\yscale)node[below right]{$\mathscr{C}_k$};
+				\draw[line width=2pt,orange,domain=-6:6,samples=100]plot(\x*\xscale,-\x*\yscale)node[left]{$\mathscr{C}_j$};
+			\end{tikzpicture}
+		\end{center}
+	\end{correction}
+	\bandeau{POUR ALLER PLUS LOIN}
+	\begin{exercice}[Problème d'optimisation d'une aire puis d'un périmètre à l'aide d'une fonction]
+		\partie{Étude des rectangles de périmètre $20u$ ou $u$ est une unité de longueur}
+		On désigne par $L$ leurs longueurs et $\ell$ leurs largeurs.
+		\begin{arabe}
+			\item Compléter le tableau suivant dans lequel tout est exprimé en $u$.
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]*5{Q[c,10mm]}},rows={m,8mm}}
+					Longueur & & & & & \\
+					Largeur & & & & & \\
+					Périmètre & 20 & 20 & 20 & 20 & 20 \\
+				\end{tblr}
+			\end{center}
+			\item Exprimer $\ell$ en fonction de $L$.
+			\item Donner l'aire $A$ de ces rectangles en fonction de $L$ et $\ell$.
+			\item À partir des questions 2 et 3, donner l'aire $A(L)$ de ces rectangles en fonction de $L$.
+			\item Dans un repère orthogonal représenter la fonction $x\donne A(x)$ pour tout $x$ compris entre 0 et 10.
+			\item Peut-on trouver des rectangles de périmètre 20 et de longueur $L>10$ ?\\
+			En déduire si la fonction $x\donne A(x)$ est définie pour $x>10$ ?
+			\item En déduire une conjecture sur les variations et extremum de la fonction $x\donne A(x)$ pour tout $x$ compris entre 0 et 10.
+			\item On considère l'expression $B(x)=A(x)-25$. Démontrer que $B(x)=-(x-5)^2$.\\
+			En déduire à l'aide de $B$ que $A(x)\ppq 25$ pour tout $x$ compris entre 0 et 10.\\
+			Pour quelle valeur de $x$, $A(x)=25$ ? Peut-on maintenant confirmer la conjecture obtenue grâce au graphique ?
+			\item Faire une phrase de conclusion.
+		\end{arabe}
+		\partie{Étude des rectangles d'aire $25u^2$ ou $u$ est une unité de longueur}
+		\begin{arabe}
+			\item Compléter le tableau suivant dans lequel tout est exprimé en $u$.
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]*5{Q[c,10mm]}},rows={m,8mm}}
+					Longueur & & & & & \\
+					Largeur & & & & & \\
+					Aire & 25 & 25 & 25 & 25 & 25 \\
+				\end{tblr}
+			\end{center}
+			\item Exprimer $\ell$ en fonction de $L$.
+			\item Donner le périmètre $P$ de ces rectangles en fonction de $L$ et $\ell$.
+			\item À partir des questions 2 et 3, donner le périmètre $P(L)$ de ces rectangles en fonction de $L$.
+			\item La fonction $x\donne P(x)$ est-elle définie pour tout $x$ compris entre 0 et 10 ?
+			\item La fonction $x\donne P(x)$ est-elle  définie pour tout $x>10$ ?\\
+			Peut-on trouver des rectangles d'aire 25 u$^2$ et de longueur $L>10$ ?
+			\item Dans un repère orthogonal représenter la fonction $x\donne P(x)$ pour $x$ compris entre 0 et 10.\\
+			\emph{On fera au préalable un tableau de valeurs comportant une dizaine de valeurs pour $x$ compris entre 0 et 10.}
+			\item Que remarque-t-on ? Faire une phrase de conclusion (même si dans ce cas là, on n'a pas démontré de résultat).
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\setcounter{exopart}{0}
+		\partie{Étude des rectangles de périmètre $20u$ ou $u$ est une unité de longueur}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\vspace*{-5mm}\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]*5{Q[c,10mm]}},rows={m,8mm}}
+					Longueur & 1 & 1,5 & 2,2 & 4,55 & 5 \\
+					Largeur & 9 & 8,5 & 7,8 & 5,45 & 5 \\
+					Périmètre & 20 & 20 & 20 & 20 & 20 \\
+				\end{tblr}
+			\end{center}
+			\item Comme $P=2\times (L+\ell)$ et $P=20u$, on a $\ell=10-L$.
+			\item $A=L\times\ell$.
+			\item $A(L)=L\times(10-L)$.
+			\item~
+			\begin{center}
+				\vspace*{-5mm}\begin{tikzpicture}
+					\def\xscale{1};
+					\def\xmin{0*\xscale};
+					\def\xmax{10*\xscale};
+					\def\yscale{0.25};
+					\def\ymin{0*\yscale};
+					\def\ymax{26*\yscale};
+					\draw[xstep=0.5*\xscale,ystep=2*\yscale,thin,gris!50](\xmin,\ymin)grid(\xmax,\ymax);
+					\Origine
+					\draw[thick,pointeF](\xmin,0)--(\xmax+0.2,0)node[right]{$x$};
+		 			\foreach\x in {1,2,...,10}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+		 			\draw[thick,pointeF](0,\ymin)--(0,\ymax+0.2)node[above]{$y$};
+					\foreach\y in {2,4,...,26}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+					\draw[line width=2pt,rouge,domain=0:10,samples=100]plot(\x*\xscale,{(10*\x-\x^2)*\yscale});
+				\end{tikzpicture}
+			\end{center}
+			\item La fonction $x\donne A(x)$ ne peut être définie en dehors de $\interff{0 10}$ dans le cas où elle modélise le problème de périmètre (qui doit être positif).
+			\item Sur $interff{0 10}$, on peut conjecturer graphiquement que la fonction est croissante sur $\interff{0 10}$, puis décroissante sur $\interff{5 10}$ et qu'elle possède un maximum en $x=5$ et $A(5)=25$.
+			\item D'une part $B(x)=A(x)-25\iff B(x)=x(10-x)-25\iff B(x)=10x-x^2-25$.\\
+			D'autre part $-(x-5)^2=-(x^2-10x+25)=-x^2+10x-25$.\\
+			On a bien $B(x)=-(x-5)^2$.\\
+			$B(x)\ppq 0$. En effet $(x-5)^2\pgq 0$ pour tout $x$ appartenant  $\interff{0 10}$, donc $A(x)\ppq  25$. On remarque que $A(5)=25$, on peut en déduire qu'en $x=5$, $A$ possède un maximum : la conjecture est validée !
+			\item Parmi les rectangles de périmètre 20, il y a un rectangle d'aire maximale, c'est le carré de côté 5 u.
+		\end{arabe}
+		\partie{Étude des rectangles d'aire $25u^2$ ou $u$ est une unité de longueur}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\vspace*{-5mm}\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]*5{Q[c,10mm]}},rows={m,8mm}}
+					Longueur & 6,25 & 12,5 & 20 & 25 & 50 \\
+					Largeur & 4 & 2 & 1,25 & 1 & 0,5 \\
+					Aire & 25 & 25 & 25 & 25 & 25 \\
+				\end{tblr}
+			\end{center}
+			\item Comme $A=L\times\ell$ et $A=25u^2$, on a $\ell=\dfrac{25}{L}$.
+			\item $P=2\times(L+\ell)$
+			\item $P(L)=2\times\left(L+\dfrac{25}{L}\right)$.
+			\item La fonction $x\donne P(x)$ n'est pas définie pour $x=0$.
+			\item La fonction $x \longmapsto P(x)$ est  définie pour tout $x > 10$.\\
+			On peut trouver des rectangles d'aire $25u^2$ et de longueur $L>10$, leur largeur est alors $\dfrac{25}{L}$ qui devient très petit si $L$ devient très grand.
+			\item~
+			\begin{center}
+				\vspace*{-5mm}\begin{tikzpicture}
+					\def\xscale{0.5};
+					\def\xmin{0*\xscale};
+					\def\xmax{20*\xscale};
+					\def\yscale{0.125};
+					\def\ymin{0*\yscale};
+					\def\ymax{68*\yscale};
+					\draw[xstep=1*\xscale,ystep=4*\yscale,thin,gris!50](\xmin,\ymin)grid(\xmax,\ymax);
+					\Origine
+					\draw[thick,pointeF](\xmin,0)--(\xmax+0.2,0)node[right]{$x$};
+		 			\foreach\x in {2,4,...,20}\draw(\x*\xscale,0)node[below]{\x}+(0,-0.1)--+(0,0.1);
+		 			\draw[thick,pointeF](0,\ymin)--(0,\ymax+0.2)node[above]{$y$};
+					\foreach\y in {4,8,...,68}\draw(0,\y*\yscale)node[left]{\y}+(-0.1,0)--+(0.1,0);
+					\draw[line width=2pt,rouge,domain=0.75:20,samples=100]plot(\x*\xscale,{2*(\x+25/\x)*\yscale});
+				\end{tikzpicture}
+			\end{center}
+			\item On peut conjecturer que la fonction P possède un minimum.\\
+			Parmi les rectangles d'aire 25, il y a un rectangle de périmètre minimal, c'est le carré de côté 5 u.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[Début du sujet de CRPE de l'exercice 6 proposé plus haut]
+		\setcounter{exopart}{0}
+		On considère un pavé droit $ABCDA'B'C'D'$ avec $DD'=\np[cm]{5}~;~DC=\np[cm]{6}$ et $DA=\np[cm]{7}$.\\
+		On note $L$ le point d'intersection des diagonales $[AC]$ et $[BD]$.\\
+		On souhaite creuser ce pavé, en retirant une pyramide $OABCD$ de hauteur $[OL]$.
+		\partie{On suppose que $OL=\np[cm]{4}$.}
+		\begin{minipage}[t]{100mm}
+			\begin{arabe}
+				\item Montrer que $AL\approx\np[cm]{4,6}$.
+				\item Construire le triangle $ALO$ en vraie grandeur.
+				\item
+				\begin{lettre}
+					\item Calculer le volume de la pyramide $OABCD$.
+					\emph{On rappelle que le volume d'une pyramide est égal au tiers du produit de l'aire de sa base par sa hauteur.}
+					\item Calculer le volume du pavé creusé.
+				\end{lettre}
+			\end{arabe}
+		\end{minipage}
+		\begin{minipage}[t]{70mm}
+			\begin{center}
+				\begin{tikzpicture}
+					% Coordonnées des sommets du parallélépipède
+					\coordinate(A) at (0,4,0);
+					\coordinate(B) at (6,4,0);
+					\coordinate(C) at (6,4,4);
+					\coordinate(D) at (0,4,4);
+					\coordinate(A') at (0,0,0);
+					\coordinate(B') at (6,0,0);
+					\coordinate(C') at (6,0,4);
+					\coordinate(D') at (0,0,4);
+					\coordinate(L) at (3,4,2);
+					\coordinate(O) at (3,2,2);
+					% Marquage
+					\node[above] at (A){$A$};
+					\node[above] at (B){$B$};
+					\node[below right] at (C){$C$};
+					\node[below left] at (D){$D$};
+					\node[above right] at (A'){$A'$};
+					\node[above right] at (B'){$B'$};
+					\node[below] at (C'){$C'$};
+					\node[below] at (D'){$D'$};
+					\node[above] at (L){$L$};
+					\node[below] at (O){$O$};
+					% Dessin du cube
+					\draw(A)--(B)--(C)--(D)--cycle;
+					\draw(B)--(C)--(C')--(B')--cycle;
+					\draw(C)--(D)--(D')--(C')--cycle;
+					\draw[dotted](A)--(A')--(D')(A')--(B');
+					\draw[dotted](A)--(C)(B)--(D);
+					% Dessin de la pyramide
+					\draw[dashed](A)--(O)--(B);
+					\draw[dashed](C)--(O)--(D);
+					\draw[dashed](O)--(L);
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+		\partie{On pose $OL=x$, où $x$ est un nombre compris entre 0 et 5.}
+		\begin{minipage}[t]{90mm}
+			Le pavé creusé que l'on obtient est le socle en bois d'un trophée. Sur ce socle, on pose une pyramide en verre $OEFGH$ qui est un agrandissement de la pyramide $OABCD$ de rapport 2.
+			\begin{arabe}
+				\item Exprimer le volume de la pyramide $OABCD$ en fonction de $x$.
+				\item Montrer que le volume du socle en bois est $210-14x$.
+				\item Montrer que le volume de la pyramide en verre $OEFGH$ est $112x$.
+				\item Quelle valeur choisir pour $x$, pour que le volume de la pyramide en verre soit égal au double du volume du socle en bois ?
+			\end{arabe}
+		\end{minipage}
+		\begin{minipage}[t]{70mm}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.75]
+					% Coordonnées des sommets du parallélépipède
+					\coordinate(A) at (0,4,0);
+					\coordinate(B) at (6,4,0);
+					\coordinate(C) at (6,4,4);
+					\coordinate(D) at (0,4,4);
+					\coordinate(A') at (0,0,0);
+					\coordinate(B') at (6,0,0);
+					\coordinate(C') at (6,0,4);
+					\coordinate(D') at (0,0,4);
+					\coordinate(L) at (3,4,2);
+					\coordinate(O) at (3,2,2);
+					% Marquage
+					\node[above] at (A){$A$};
+					\node[above] at (B){$B$};
+					\node[below right] at (C){$C$};
+					\node[below left] at (D){$D$};
+					\node[above right] at (A'){$A'$};
+					\node[above right] at (B'){$B'$};
+					\node[below] at (C'){$C'$};
+					\node[below] at (D'){$D'$};
+					\node[above] at (L){$L$};
+					\node[below] at (O){$O$};
+					% Dessin du cube
+					\draw[dashed](C)--(B)--(A)--(D);
+					\draw[dashed](B)--(C);
+					\draw(C)--(C')--(B')--(B);
+					\draw(C)--(D)--(D')--(C')--cycle;
+					\draw[dotted](A)--(A')--(D')(A')--(B');
+					\draw[dotted](A)--(C)(B)--(D);
+					% Dessin de la pyramide
+					\draw[dashed](A)--(O)--(B);
+					\draw[dashed](C)--(O)--(D);
+					\draw[dashed](O)--(L);
+					% Prolongation de la pyramide
+					\coordinate(E) at (-1.5,5,-1);
+					\coordinate(F) at (7.5,5,-1);
+					\coordinate(G) at (7.5,5,5);
+					\coordinate(H) at (-1.5,5,5);
+					\node[above] at (E){$E$};
+					\node[above] at (F){$F$};
+					\node[below] at (G){$G$};
+					\node[below left] at (H){$H$};
+					\draw[dashed](A)--(E);
+					\draw[thick,dashed](B)--(F);
+					\draw(C)--(G);
+					\draw[thick](D)--(H);
+					\draw(E)--(F)--(G)--(H)--cycle;
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		\setcounter{exopart}{0}
+		\partie{On suppose que $OL=\np[cm]{4}$.}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\begin{minipage}[t]{110mm}
+					\begin{tikzpicture}
+						% Coordonnées des sommets du parallélépipède
+						\coordinate(A) at (0,4,0);
+						\coordinate(B) at (6,4,0);
+						\coordinate(C) at (6,4,4);
+						\coordinate(D) at (0,4,4);
+						\coordinate(A') at (0,0,0);
+						\coordinate(B') at (6,0,0);
+						\coordinate(C') at (6,0,4);
+						\coordinate(D') at (0,0,4);
+						\coordinate(L) at (3,4,2);
+						\coordinate(O) at (3,2,2);
+						% Marquage
+						\node[above] at (A){$A$};
+						\node[above] at (B){$B$};
+						\node[below right] at (C){$C$};
+						\node[below left] at (D){$D$};
+						\node[above right] at (A'){$A'$};
+						\node[above right] at (B'){$B'$};
+						\node[below] at (C'){$C'$};
+						\node[below] at (D'){$D'$};
+						\node[above] at (L){$L$};
+						\node[below] at (O){$O$};
+						% Dessin du cube
+						\draw(A)--(B)node[midway,above,rouge]{\bf 6}--(C)node[midway,below right,rouge]{\bf 7}--(D)--cycle;
+						\draw(B)--(C)--(C')--(B')--cycle;
+						\draw(C)--(D)--(D')node[midway,left,rouge]{\bf 5}--(C')--cycle;
+						\draw[dotted](A)--(A')--(D')(A')--(B');
+						\draw[dotted](A)--(C)(B)--(D);
+						% Dessin de la pyramide
+						\draw[dashed](A)--(O)--(B);
+						\draw[dashed](C)--(O)--(D);
+						\draw[dashed,rouge,very thick](O)--(L)node[midway,right]{\bf h=4};
+					\end{tikzpicture}
+				\end{minipage}
+				\begin{minipage}[t]{40mm}
+					\begin{tikzpicture}
+						\coordinate(A) at (0,2);
+						\coordinate(B) at (3,2);
+						\coordinate(C) at (3,0);
+						\coordinate(D) at (0,0);
+						\draw(D)rectangle(B);
+						\fill[gris!20](A)--(D)--(C)--cycle;
+						\tkzMarkRightAngle(A,D,C)
+						\draw(B)node[above]{$B$}--(D)node[below]{$D$};
+						\draw(A)node[above]{$A$}--(C)node[below]{$C$};
+						\node[above] at ($(A)!0.5!(C)$){$L$};
+					\end{tikzpicture}
+				\end{minipage}
+			\end{center}
+			Dans le triangle rectangle en $D$, d'après le théorème de Pythagore, on a $DA^2+DC^2=AC^2$\\
+			Donc $AC^2=7^2+6^2=49+36=85$ d'où $AC=\sqrt{85}\approx\np{9,2195}$\\
+			Les diagonales d'un rectangle $ABCD$ se coupent en leur milieu donc $AL=\dfrac{AC}{2}=\dfrac{\sqrt{85}}{2}\approx\np[cm]{4,61}$.
+			\item $[LO]$ est la hauteur de la pyramide d'où $[LO]\perp[AL]$ donc le triangle $ALO$ est rectangle en L avec $OL=\np[cm]{4}$ et $AL\approx\np[cm]{4,6}$.
+			\begin{center}
+				\begin{tikzpicture}[scale=1]
+					\coordinate(O) at (0,4.6);
+					\coordinate(L) at (0,0);
+					\coordinate(A) at (4,0);
+					\draw(A)node[right]{$A$}--(L)node[left]{$L$}--(O)node[above]{$O$}--cycle;
+					\tkzMarkRightAngle(O,L,A)
+				\end{tikzpicture}
+			\end{center}
+			\item
+			\begin{lettre}
+				\item $V=\dfrac{1}{3}B\times h$ avec $B=A_{ABCD}=6\times 7=\np[cm^2]{42}$ et $h=\np[cm]{4}$.\\
+				Donc $V=\dfrac{1}{3}\times 42\times 4=\np[cm^3]{56}$.
+				\item Le volume du pavé est $V_{ABCDA'B'C'D'}=5\times 6\times 7=\np[cm^3]{210}$.\\
+				Donc le volume du pavé creusé est $V_\text{pavé\,creusé}=210-56=\np[cm^3]{154}$.
+			\end{lettre}
+		\end{arabe}
+		\partie{On pose $OL=x$, où $x$ est un nombre compris entre 0 et 5.}
+		\begin{arabe}
+			\item $V_{OABCD}=\dfrac{1}{3}B\times h=\dfrac{1}{3}\times 42\times x=14x$.
+			\begin{center}
+				\vspace*{-5mm}\begin{tikzpicture}[scale=0.75]
+					% Coordonnées des sommets du parallélépipède
+					\coordinate(A) at (0,4,0);
+					\coordinate(B) at (6,4,0);
+					\coordinate(C) at (6,4,4);
+					\coordinate(D) at (0,4,4);
+					\coordinate(A') at (0,0,0);
+					\coordinate(B') at (6,0,0);
+					\coordinate(C') at (6,0,4);
+					\coordinate(D') at (0,0,4);
+					\coordinate(L) at (3,4,2);
+					\coordinate(O) at (3,2,2);
+					% Marquage
+					\node[above] at (A){$A$};
+					\node[above] at (B){$B$};
+					\node[below right] at (C){$C$};
+					\node[below left] at (D){$D$};
+					\node[above right] at (A'){$A'$};
+					\node[above right] at (B'){$B'$};
+					\node[below] at (C'){$C'$};
+					\node[below] at (D'){$D'$};
+					\node[above] at (L){$L$};
+					\node[below] at (O){$O$};
+					% Dessin du cube
+					\draw[dashed](C)--(B)--(A)--(D);
+					\draw[dashed](B)--(C);
+					\draw(C)--(C')--(B')--(B);
+					\draw(C)--(D)--(D')--(C')--cycle;
+					\draw[dotted](A)--(A')--(D')(A')--(B');
+					\draw[dotted](A)--(C)(B)--(D);
+					% Dessin de la pyramide
+					\draw[dashed](A)--(O)--(B);
+					\draw[dashed](C)--(O)--(D);
+					\draw[dashed,rouge,very thick](O)--(L)node[midway,right]{\bf x};
+					% Prolongation de la pyramide
+					\coordinate(E) at (-1.5,5,-1);
+					\coordinate(F) at (7.5,5,-1);
+					\coordinate(G) at (7.5,5,5);
+					\coordinate(H) at (-1.5,5,5);
+					\node[above] at (E){$E$};
+					\node[above] at (F){$F$};
+					\node[below] at (G){$G$};
+					\node[below left] at (H){$H$};
+					\draw[dashed](A)--(E);
+					\draw[thick,dashed](B)--(F);
+					\draw(C)--(G);
+					\draw[thick](D)--(H);
+					\draw(E)--(F)--(G)--(H)--cycle;
+				\end{tikzpicture}
+			\end{center}
+			\item Le volume du socle en bois est celui du pavé creusé soit $V_\text{socle}=210-14x$ car le volume du pavé droit est toujours \np[cm^3]{210}.
+			\item La pyramide en verre $OEFGH$ est un agrandissement de la pyramide $OABCD$ de rapport 2, ce qui signifie que les longueurs sont multipliées par 2, les aires par $2^2=4$ et les volumes par $2^3=8$.\\
+			Donc  $V_{OEFGH}=V_{OABCD}\times 8=14x\times 8=112x$.
+			\item On veut que $V_{OEFGH}=2\times V_text{socle}$ soit $112x=2(210-14x)$.\\
+			D'où $112x=420-28x$.
+			\begin{align*}
+				112x&=420-28x\\
+				112x+28&=420\\
+				140x&=420\\
+				x&=\dfrac{420}{140}=3
+			\end{align*}
+			Il faut que $x=3$ pour que le volume de la pyramide en verre soit égal au double du volume du socle en bois.
+		\end{arabe}
+	\end{correction}
+\end{document}

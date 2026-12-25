@@ -1,0 +1,250 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 10 : Les lois de composition externe}
+	\end{center}
+	\begin{exercice}
+		On s'intéresse à l'opération moyenne arithmétique $(a,b)\longmapsto a\star b=\frac{a+b}{2}$.
+		\begin{questions}
+		    \item Dans quels ensembles parmi \N, \Q[+], \R[+] cette loi est-elle une loi de composition interne ? On choisit un ensemble satisfaisant cette propriété.
+		    \begin{correction}
+				Cette opération n'est pas une loi interne dans \N, car la moyenne de deux entiers naturels n'est pas toujours un entier naturel (exemple : $\frac{1+2}{2}=\frac{3}{2}=1,5\not\in\N$)\\
+				Cette opération est une loi de composition interne sur \Q[+] et \R[+] car la moyenne de deux nombres strictement positifs est strictement positive.
+			\end{correction}
+		    \item Dans cet ensemble, cette loi est-elle commutative ?
+		    \begin{correction}
+				L'opération est commutative, car $\frac{a+b}{2}=\frac{b+a}{2}$, d'après la commutativité de l'addition dans \N, \Q[+] et \R[+].
+			\end{correction}
+		    \item Calculer $(16\star 8)\star 14$ et $16\star(8\star 14)$. Quelle conclusion peut-on en tirer ?
+		    \begin{correction}
+				$(16\star 8)\star 14=\frac{16+8}{2}\star 14=12\star 14=\frac{12+14}{2}=13$\\
+				$16\star(8\star 14)=16\star\frac{8+14}{2}=16\star 11=\frac{16+11}{2}=13,5$\\
+				Donc, l'opération n'est pas associative.
+			\end{correction}
+		    \item Existe-t-il un élément neutre ?
+		    \begin{correction}
+				Il n'existe pas d'élément neutre $e$ tel que $\frac{a+e}{2}=a$ pour tout $a$, car cela impliquerait $e=a$ pour tout $a$, ce qui est impossible.
+			\end{correction}
+		    \item Existe-t-il un élément absorbant ?
+		    \begin{correction}
+				Il n'existe pas d'élément absorbant $z$, tel que $\frac{a+z}{2}=z$ pour tout $a$, sauf si $a=z$.
+			\end{correction}
+		    \item Résoudre en $x$ les équations :
+		    \begin{itemize}
+		        \item $16\star x=10$
+		        \item $5\star x=1$
+		    \end{itemize}
+		    \begin{correction}
+		    	\begin{itemize}
+		    		\item $\frac{16+x}{2}=10\implies 16+x=20\implies x=4$\\
+		    		L'équation a une solution dans \N, \Q[+] et \R[+].
+		    		\item $\frac{5+x}{2}=1\implies 5+x=2\implies x=-3$\\
+		    		L'équation n'a pas de solution dans \N, \Q[+] et \R[+].
+		    	\end{itemize}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Étudier dans $\N$ et dans $\Q$ l'opération $a\star b=a+b+2ab$.
+		\begin{questions}
+		    \item Est-ce une loi de composition interne ?
+		    \begin{correction}
+				Cette opération $a\star b$ est bien défini est interne dans \N (la somme et le produit de deux entiers naturels sont des entiers naturels) et dans \Q (la somme et le produit de deux rationnels sont des rationnels).
+			\end{correction}
+		    \item Est-elle commutative ?
+		    \begin{correction}
+				L'opération est commutative, car $a+b+2ab=b+a+2ba$, d'après la commutativité de l'addition et de la multiplication dans \N et \Q.
+			\end{correction}
+		    \item Est-elle associative ?
+		    \begin{correction}
+				L'opération est associative, car :
+				\begin{align*}
+					(a\star b)\star c&=(a+b+2ab)\star c\\
+					&=(a+b+2ab)+c+2(a+b+2ab)c\\
+					&=a+b+c+2ab+2ac+2bc+4abc
+				\end{align*}
+				\begin{align*}
+					a\star(b\star c)&=(a+b+2ab)\star c\\
+					&=(a+b+2ab)+c+2(a+b+2ab)c\\
+					&=a+b+c+2ab+2ac+2bc+4abc
+				\end{align*}
+			\end{correction}
+		    \item Existe-t-il un élément neutre ?
+		    \begin{correction}
+				0 est l'élément neutre dans \N et \Q, car $a+e+2ae=a\implies e(1+2a)=0$.
+				Dans \N, $e=0$, car on a $\forall a\in\N, 1+2a\neq 0$.\\
+				Dans \Q, $e=0$, car si $1+2a\neq 0$, on a $e=0$ et si $1+2a=0$, $e=0$ est encore un bon candidat.
+			\end{correction}
+		    \item Existe-t-il un élément absorbant ?
+		    \begin{correction}
+		    	$-\frac{1}{2}$ est l'élément absorbant dans\Q, car $a+z+2az=z\iff a+2az=0\iff a(1+2z)=0$.
+		    	Donc, si $a\neq 0$, alors $(1+2z)=0\iff z=-\frac{1}{2}$ et si $a=0$, alors $z=-\frac{1}{2}$ est encore un bon candidat.
+			\end{correction}
+		    \item Quels sont les éléments qui possèdent un inverse ?
+		    \begin{correction}
+				L'inverse de $a$, noté $a^{-1}$, est tel que $a\star a^{-1}=0\implies a+a^{-1}+2aa^{-1}=0\implies a^{-1}=\frac{-a}{1+2a}$ si $a\neq -\frac{1}{2}$, donc aucun élément de \N n'a un inverse et tous les éléments dans $\Q\setminus\{-\frac{1}{2}\}$ ont un inverse.
+			\end{correction}
+		    \item Résoudre en $x$ les équations :
+	        \begin{itemize}
+	            \item $16 \star x = 10$
+	            \item $3 \star x = 12$
+	        \end{itemize}
+	        \begin{correction}
+				\begin{itemize}
+					\item $16+x+2\times 16x=10\implies x(1+32)=-6\implies x=\frac{-6}{33}$\\
+					L'équation a une solution dans \Q.
+					\item $3+x+6x=12\implies x(1+6)=9\implies x=\frac{9}{7}$\\
+					L'équation a une solution dans \Q.
+				\end{itemize}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Dans $\parties{E}$, avec $E$ ayant plus de deux éléments, on considère la loi de composition interne $A\Delta B=(A \cup B)\setminus(A\cap B)$.
+		\begin{questions}
+		    \item Est-elle commutative ?
+		    \begin{correction}
+				L'opération est commutative, car $A\Delta B=(A\cup B)\setminus(A\cap B)=(B\cup A)\setminus(B\cap A)=B\Delta A$.
+			\end{correction}
+		    \item Est-elle associative ?
+		    \begin{correction}
+		    	On a :
+		    	\vspace*{-2mm}\begin{align}
+		    		A\Delta B&=(A\cup B)\setminus(A\cap B)\\
+		    		&=(A\setminus B)\cup(B\setminus A)\\
+		    		&=(A\cup B)\cap(\overline{A}\cup\overline{B})\\
+		    		&=(A\cap\overline{B})\cup(\overline{A}\cap B)
+		    	\end{align}
+		    	L'opération est associative, car :
+				\vspace*{-2mm}\begin{align*}
+					(A\Delta B)\Delta C&=\left[\left((A\cap\overline{B})\cup(\overline{A}\cap B)\right)\cap\overline{C}\right]\cup\left[\left(\overline{(A\cap\overline{B})\cup(\overline{A}\cap B)}\right)\cap C\right]\text{ d'après $(4)$}\\
+					&=\left[\left((A\cap\overline{B})\cup(\overline{A}\cap B)\right)\cap\overline{C}\right]\cup\left[\left((\overline{A}\cup B)\cap(A\cup\overline{B})\right)\cap C\right]\text{ d'après les lois de De Morgan}\\
+					&=(A\cap\overline{B}\cap\overline{C})\cup(\overline{A}\cap B\cap\overline{C})\cup\left[\left((\overline{A}\cap\overline{B})\cup(A\cap B)\right)\cap C\right]\text{ d'après $(3)$}\\
+					&=(A\cap\overline{B}\cap\overline{C})\cup(\overline{A}\cap B\cap\overline{C})\cup(\overline{A}\cap\overline{B}\cap C)\cup(A\cap B\cap C)\text{ d'après la distributivité}
+				\end{align*}
+				\begin{align*}
+					A\Delta(B\Delta C)&=\left[A\cap\left(\overline{(B\cap\overline{C})\cup(\overline{B}\cap C)}\right)\right]\cup\left[\overline{A}\cap\left((B\cap\overline{C})\cup(\overline{B}\cap C)\right)\right]\text{ d'après $(4)$}\\
+					&=\left[A\cap\left((\overline{B}\cup C)\cap(B\cup\overline{C})\right)\right]\cup\left[\overline{A}\cap\left((B\cap\overline{C})\cup(\overline{B}\cap C)\right)\right]\text{ d'après les lois de De Morgan}\\
+					&=\left[A\cap\left((\overline{B}\cap\overline{C})\cup(B\cap C\right)\right]\cup(\overline{A}\cap B\cap\overline{C})\cup(\overline{A}\cap\overline{B}\cap C)\text{ d'après $(3)$}\\
+					&=(A\cap\overline{B}\cap\overline{C})\cup(A\cap B\cap C)\cup(\overline{A}\cap B\cap\overline{C})\cup(\overline{A}\cap\overline{B}\cap C)\text{ d'après la distributivité}\\
+					&=(A\cap\overline{B}\cap\overline{C})\cup(\overline{A}\cap B\cap\overline{C})\cup(\overline{A}\cap\overline{B}\cap C)\cup(A\cap B\cap C)\text{ d'après la commutativité de l'union}
+				\end{align*}
+				\begin{center}
+					\begin{tikzpicture}[scale=0.75]
+						\draw[ultra thick](0,0)circle(4cm);
+						\draw[ultra thick,fill=rouge!50,even odd rule](-1,1)circle(2cm)(1,1)circle(2cm)(0,-1)circle(2cm);
+					\end{tikzpicture}
+				\end{center}
+			\end{correction}
+		    \item Existe-t-il un élément neutre ?
+		    \begin{correction}
+				$\vide\in\parties{E}$ est l'élément neutre, car $A\Delta\varnothing=A$.
+			\end{correction}
+		    \item Existe-t-il un élément absorbant ?
+		    \begin{correction}
+				Il n'existe pas d'élément absorbant $Z$, car $A\Delta Z=Z\implies A=\varnothing$.
+			\end{correction}
+		    \item Quels sont les éléments qui possèdent un inverse ?
+		    \begin{correction}
+				L'inverse de $A$ est $A$, car $A\Delta A=\vide$.\\
+				Tous les éléments de $\parties{E}$ sont inversibles et leur inverse est eux-mêmes.
+			\end{correction}
+		    \item Dans $E=\{1,2,3,4\}$, résoudre en $X$ l'équation $\{1,2\}\Delta X=\{1,3\}$.
+		    \begin{correction}
+		    	$A\Delta B=C\iff B=A\Delta C$, car $A^{-1}=A$.
+		    	Donc $X=\{1,2\}\Delta\{1,3\}=\{2,3\}$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Dans $\Q\times\Q$, on considère l'opération $(a,b)\top(a',b')=(aa'-bb',ab'+ba')$.
+		\begin{questions}
+			\item Calculer $(-3,+2)\top(+7,-5)$ et $(+13,-4)\top(1,0)$.
+			\begin{correction}
+				$(-3,2)\top(7,-5)=(-3\times 7-2\times(-5),-3\times(-5)+2\times 7)=(-21+10,15+14)=(-11,29)$\\
+				$(13,-4)\top(1,0)=(13\times 1-(-4)\times 0,13\times 0+(-4)\times 1)=(13,-4)$
+			\end{correction}
+			\item Est-ce une loi de composition interne ?
+			\begin{correction}
+				L'opération est un loi interne dans $\Q\times\Q$, car l'addition et la multiplication est une loi interne dans \Q. 
+			\end{correction}
+		    \item Est-elle commutative ?
+		    \begin{correction}
+				L'opération est commutative, car :\\
+				$(a',b')\top(a,b)=(a'a-b'b,a'b+b'a)=(aa'-bb',ab'+ba')=(a,b)\top(a',b')$, car l'addition et la multiplication sur \Q est commutative.
+			\end{correction}
+			\item Est-elle associative ?
+			\begin{correction}
+				
+			\end{correction}
+		    \item Existe-t-il un élément neutre ?
+		    \begin{correction}
+				$(1,0)$ est l'élément neutre, car $(a,b)\top(1,0)=(a\times 1-b\times 0,a\times 0+b\times 1)=(a,b)$
+			\end{correction}
+    		\item Existe-t-il un élément absorbant ?
+    		\begin{correction}
+				$(0,0)$ est l'élément absorbant, car $(a,b)\top(0,0)=(a\times 0-b\times 0,a\times 0+b\times 0)=(0,0)$.
+			\end{correction}
+		    \item Quels sont les éléments qui possèdent un inverse ?
+		    \begin{correction}
+				L'inverse de $(a,b)$ est $(a,b)^{-1}=\left(\frac{a}{a^2+b^2},\frac{-b}{a^2+b^2}\right)$, pour tout $(a,b)\neq(0,0)$, car :\\
+				$a\times\frac{a}{a^2+b^2}-b\times\frac{-b}{a^2+b^2}=1$\\
+				$a\times\frac{-b}{a^2+b^2}+b\times\frac{a}{a^2+b^2}=0$
+			\end{correction}
+			\item Résoudre l'équation en $(x,y) : (-5, 3)\top(x,y)=(-7,+11)$.
+			\begin{correction}
+				$(-5,3)\top(x,y)=(-7,11)\implies\begin{cases}-5x-3y=-7\\-5y+3x=11\end{cases}\implies x=1,y=-2$
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		On définit dans $\N$ la loi notée $\star$ définie par :
+		$a\star b=\left\{\begin{array}{c@{\qquad\text{ si }}l}a&a\pgq b\\b&a<b\end{array}\right.$
+		\begin{questions}
+		    \item $\star$ est-elle une loi de composition interne ?
+		    \begin{correction}
+				Cette opération $a\star b$ est bien définie et interne dans \N.
+			\end{correction}
+		    \item $\star$ est-elle commutative ?
+		    \begin{correction}
+				L'opération est commutative, car $\max(a,b)=\max(b,a)$.
+			\end{correction}
+		    \item $\star$ est-elle associative ?
+		    \begin{correction}
+				L'opération est associative, car $\max(a,\max(b,c))=\max(\max(a,b),c)$
+			\end{correction}
+		    \item $\star$ possède-t-elle un élément neutre ?
+		    \begin{correction}
+				$0$ est l'élément neutre, car $\max(a,0)=a$ sur \N.
+			\end{correction}
+		    \item $\star$ possède-t-elle un élément absorbant ?
+		    \begin{correction}
+				Il n'existe pas d'élément absorbant, car $\forall a\in\N a\star z\neq z$.
+			\end{correction}
+		    \item Résoudre en $x$ dans $\N$ :
+		    \begin{lettre}
+		    	\item $5\star x=2$
+		    	\item $5\star x=5$
+		    	\item (bonus) En fonction des paramètres $a$ et $c$, $a\star x=c$.
+	        \end{lettre}
+	        \begin{correction}
+				\vspace*{-8mm}\begin{lettre}
+					\item $5\star x=2\implies\max(5,x)=2$, donc il n'y a pas de solution.
+					\item $5\star x=5\implies x\ppq 5$.
+					\item $a\star x=c\implies\max(a,x)=c$, donc si $a\ppq c, a\ppq x\ppq c$ et si $a>c$, pas de solution.
+				\end{lettre}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+\end{document}

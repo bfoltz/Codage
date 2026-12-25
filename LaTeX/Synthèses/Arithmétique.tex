@@ -1,0 +1,258 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{L'ARITHMÉTIQUE}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[115mm]{Diviseurs et multiples}{bleu}
+            Un entier $a$ est un \textbf{diviseur} d'un entier $b$ non nul si la division euclidienne de $b$ par $a$ a un reste nul.\\[2mm]
+            Le nombre $b$ est un \textbf{multiple} de $a$.\\[5mm]
+            \textbf{Exemple :}
+            \[24=4\times6\]
+            \begin{itemize}
+                \item 4 et 6 sont des diviseurs de 24.
+                \item 24 est un multiple de 4 et de 6.
+            \end{itemize}\vspace*{5mm}
+            \begin{bloc}[40mm]{Critères de divisibilité}{bleu}
+                \begin{itemize}
+                    \item Par 2 : le chiffre des unités est pair.
+                    \item Par 3 : la somme des chiffres est divisible par 3.
+                    \item Par 5 : le chiffre des unités est 0 ou 5.
+                    \item Par 9 : la somme des chiffres est divisible par 9.
+                    \item Par 10 : le chiffre des unités est 0.
+                \end{itemize}
+            \end{bloc}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[115mm]{Nombres premiers}{rose}
+            Un \textbf{nombre premier} est un entier supérieur ou égal à 2 qui possède exactement deux diviseurs 1 et lui-même.\\
+            \begin{bloc}[60mm]{Crible d'Ératosthène}{rose}
+                \begin{center}
+                    \begin{tikzpicture}[x=0.6cm,y=0.5cm,every node/.style={font=\small}]
+                        \foreach \n in {1,...,100} {
+                            \pgfmathtruncatemacro{\col}{mod(\n-1,10)}
+                            \pgfmathtruncatemacro{\lig}{9-floor((\n-1)/10)}
+                            \pgfmathtruncatemacro{\premier}{
+                                (\n==2)||(\n==3)||(\n==5)||(\n==7)||
+                                (\n==11)||(\n==13)||(\n==17)||(\n==19)||
+                                (\n==23)||(\n==29)||(\n==31)||(\n==37)||
+                                (\n==41)||(\n==43)||(\n==47)||(\n==53)||
+                                (\n==59)||(\n==61)||(\n==67)||(\n==71)||
+                                (\n==73)||(\n==79)||(\n==83)||(\n==89)||
+                                (\n==97)
+                            }
+                            \node(\n)at(\col,\lig){\n};
+                            \ifnum\n=1
+                                \node[fill=gray!20,rounded corners=1pt,minimum width=4mm,minimum height=4mm]at(\col,\lig){\n};
+                            \else
+                                \ifnum\premier=1
+                                    \draw[vert,line width=0.9pt](\col,\lig)circle(0.19cm);
+                                \else
+                                    \draw[rouge,line width=0.8pt]([xshift=-0.13cm,yshift=-0.13cm]\n.center)--([xshift=0.13cm,yshift=0.13cm]\n.center);
+                                \fi
+                            \fi
+                        }
+                    \end{tikzpicture}
+                \end{center}
+            \end{bloc}
+            \textbf{À retenir :}
+            \begin{itemize}
+                \item 1 n'est pas un nombre premier.
+                \item 2 est le seul nombre premier pair.
+                \item 2,\ 3,\ 5,\ 7,\ 11,\ 13,\ 17 et 19 sont les nombres premiers inférieurs à 20.
+                \item Il existe 25 nombres premiers inférieurs à 100.
+            \end{itemize}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[100mm]{Décomposition en produit de facteurs premiers}{vert}
+            Tout entier supérieur à 1 peut s'écrire de manière unique comme un produit de nombres premiers.\\[5mm]
+            \textbf{Exemple :}\\
+            Décomposer 360 :
+            \[\begin{aligned}
+                360&=2\times180\\
+                   &=2\times2\times90\\
+                   &=2\times2\times2\times45\\
+                   &=2\times2\times2\times3\times15\\
+                   &=2\times2\times2\times3\times3\times5\\
+                   &=2^3\times3^2\times5
+            \end{aligned}\]
+            \[\boxed{360=2^3\times3^2\times5}\]
+            \textbf{Remarque :}
+            \begin{itemize}
+                \item Les facteurs premiers sont 2, 3 et 5.
+                \item Les exposants indiquent combien de fois chaque facteur apparaît.
+            \end{itemize}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[100mm]{Nombre de diviseurs\\Liste des diviseurs}{violet}
+            À partir de la décomposition en facteurs premiers, on peut déterminer le nombre de diviseurs d'un entier.\\
+            Si $N=a^n\times b^p\times c^q$ alors le nombre de diviseurs positifs de $N$ est $(n+1)(p+1)(q+1)$.\\[5mm]
+            \textbf{Exemple :}\\
+            360 a $(3+1)(2+1)(1+1)=24$ diviseurs.\\[5mm]
+            Liste des diviseurs de 360 :
+            \[\begin{array}{rr@{\qquad}|@{\qquad}rr}
+                1 & 360 & 8  & 45\\
+                2 & 180 & 9  & 40\\
+                3 & 120 & 10 & 36\\
+                4 & 90  & 12 & 30\\
+                5 & 72  & 15 & 24\\
+                6 & 60  & 18 & 20\\
+            \end{array}\]
+        \end{bloc}
+    \end{minipage}
+    \newpage
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[65mm]{PGCD}{jaune}
+            Le PGCD de deux entiers est leur \textbf{plus grand diviseur commun}.\\[5mm]
+            Pour le calculer par décomposition :
+            \begin{itemize}
+                \item On conserve les facteurs premiers communs.
+                \item On retient le plus petit exposant.
+            \end{itemize}
+            \vspace*{5mm}
+            \textbf{Exemple :}
+            \[\begin{aligned}
+                60 &= 2^2\times3\times5\\
+                90 &= 2\times3^2\times5
+            \end{aligned}\]
+            \[\boxed{PGCD(60;90)=2\times3\times5=30}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[65mm]{PPCM}{orange}
+            Le PPCM de deux entiers est leur \textbf{plus petit multiple commun} strictement positif.\\[5mm]
+            Pour le calculer par décomposition :
+            \begin{itemize}
+                \item On conserve tous les facteurs premiers.
+                \item On retient le plus grand exposant.
+            \end{itemize}
+            \vspace*{5mm}
+            \textbf{Exemple :}
+            \[\begin{aligned}
+                60 &= 2^2\times3\times5\\
+                90 &= 2\times3^2\times5
+            \end{aligned}\]
+            \[\boxed{PPCM(60;90)=2^2\times3^2\times5=180}\]
+        \end{bloc}
+    \end{minipage}
+    \[PGCD(a,b)\times PPCM(a,b)=a\times b\]
+    Pour le PGCD, on conserve les facteurs communs avec leur plus petit exposant ; pour le PPCM, on conserve tous les facteurs avec leur plus grand exposant.\\
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm,
+            facteur/.style={
+                circle,
+                minimum size=0.78cm,
+                inner sep=0pt,
+                text=white,
+                font=\sffamily\bfseries\small
+            },
+            commun/.style={facteur,fill=bleu},
+            propreA/.style={facteur,fill=violet},
+            propreB/.style={facteur,fill=vert},
+            etiquette/.style={
+                font=\sffamily\small,
+                text=gray!80!black
+            },
+            carte/.style={
+                rounded corners=0.28cm,
+                draw=vert,
+                fill=gray!2,
+                line width=0.6pt
+            }
+        ]
+            % Décompositions en facteurs premiers
+            \node[etiquette]at(0.55,4.85){A=60};
+            \node[etiquette]at(0.55,3.80){B=90};
+            % Ligne A : 60 = 2 x 2 x 3 x 5
+            \node[commun]at(2.25,4.85){2};
+            \node[propreA]at(3.30,4.85){2};
+            \node[commun]at(4.35,4.85){3};
+            \node[commun]at(5.40,4.85){5};
+            \node[etiquette]at(2.78,4.85){$\times$};
+            \node[etiquette]at(3.83,4.85){$\times$};
+            \node[etiquette]at(4.88,4.85){$\times$};
+            % Ligne B : 90 = 2 x 3 x 3 x 5
+            \node[commun]at(2.25,3.80){2};
+            \node[commun]at(3.30,3.80){3};
+            \node[propreB]at(4.35,3.80){3};
+            \node[commun]at(5.40,3.80){5};
+            \node[etiquette]at(2.78,3.80){$\times$};
+            \node[etiquette]at(3.83,3.80){$\times$};
+            \node[etiquette]at(4.88,3.80){$\times$};
+            % Cartes du bas
+            \node[carte,minimum width=3cm,minimum height=2.65cm]at(1.50,1.55){};
+            \node[
+                rounded corners=0.28cm,
+                draw=bleu,
+                fill=bleu!10,
+                line width=0.8pt,
+                minimum width=3cm,
+                minimum height=2.65cm
+            ]at(4.6,1.55){};
+            \node[carte,minimum width=3cm,minimum height=2.65cm]at(7.7,1.55){};
+            % Titres des cartes
+            \node[etiquette]at(1.50,2.55){Seulement dans A};
+            \node[etiquette]at(4.6,2.55){En commun};
+            \node[etiquette]at(7.65,2.55){Seulement dans B};
+            % Facteurs propres à A
+            \node[propreA]at(1.50,1.55){2};
+            % Facteurs communs
+            \node[commun]at(4.15,1.95){2};
+            \node[commun]at(5.050,1.95){3};
+            \node[commun]at(4.6,1.05){5};
+            % Facteurs propres à B
+            \node[propreB]at(7.7,1.55){3};
+        \end{tikzpicture}
+    \end{center}
+    \vspace*{5mm}
+    \begin{bloc}[90mm]{Applications aux fractions}{marron} 
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{bloc}[80mm]{Simplifier une fraction}{bleu}
+                Pour simplifier une fraction, on divise son numérateur et son dénominateur par leur PGCD.\\[5mm]
+                \textbf{Exemple :}\\
+                Simplifier la fraction $\frac{84}{126}$ :\\
+                On divise le numérateur et le dénominateur par le $PGCD(84;126)=42$ :
+                \[\begin{aligned}
+                    \frac{84}{126}&=\frac{84\div42}{126\div42}\\
+                                  &=\boxed{\frac23}
+                \end{aligned}\]
+                La fraction obtenue est irréductible.
+            \end{bloc}
+        \end{minipage}
+        \hfil
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{bloc}[80mm]{Additionner ou soustraire des fractions}{rose}
+                Pour additionner ou soustraire deux fractions, on les écrit avec le même dénominateur. Le PPCM des dénominateurs donne le plus petit dénominateur commun possible.\\[5mm]
+                \textbf{Exemple :}\\
+                Additionner les fractions $\frac5{12}+\frac7{18}$ :\\
+                Le dénominateur commun est le PPCM des dénominateurs.
+                \[PPCM(12;18)=36\]
+                \[\begin{aligned}
+                    \frac5{12}+\frac7{18}&=\frac{15}{36}+\frac{14}{36}\\
+                                         &=\boxed{\frac{29}{36}}
+                \end{aligned}\]
+            \end{bloc}
+        \end{minipage}
+    \end{bloc}
+\end{document}

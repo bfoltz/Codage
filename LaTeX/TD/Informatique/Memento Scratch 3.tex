@@ -1,0 +1,133 @@
+	\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \Titre[]{Scratch 3}[]
+    Scratch est un logiciel libre de programmation par blocs fonctionnant sur le principe du glisser-déposer-aimanter inventé par le MIT et servant de support à l’apprentissage de l’algorithmique et de la programmation en cycle 3 et en cycle 4.\\
+    En anglais l’expression « Start from Scratch » signifie « partir de zéro ».
+    \section{Algorithme}
+    Un algorithme est une liste ordonnée et logique d’instructions permettant de réaliser une tâche de manière automatisée.\\
+    Un algorithme se compose essentiellement de 3 parties :
+    \begin{itemize}
+        \item les données de départ (les entrées),
+        \item la liste d’instructions (le traitement),
+        \item le résultat (la sortie).
+    \end{itemize}
+    Sur Scratch, chaque programme début par un élément déclencheur, en voici trois exemples ci-dessous :\\
+    \begin{minipage}{60mm}
+        \begin{scratch}
+            \blockinit{Quand la touche \selectmenu{espace} est pressée}
+        \end{scratch}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{40mm}
+        \begin{scratch}
+            \blockinit{quand \greenflag est cliqué}
+        \end{scratch}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{40mm}
+        \begin{scratch}
+            \blockinit{quand ce sprite est cliqué}
+        \end{scratch}
+    \end{minipage}
+    \section{Boucle}
+    Une boucle est une instruction (une action) que l’on répète plusieurs fois.\\
+    Sur Scratch on a 3 types de boucles :
+    \begin{itemize}
+        \item une qui va répéter un nombre de fois indiqué par l’utilisateur,
+        \item une qui va répéter à l’infini,
+        \item une qui répète jusqu’à l’exécution d’une autre instruction.
+    \end{itemize}
+    \begin{minipage}{40mm}
+        \begin{scratch}
+            \blockrepeat{répéter \ovalnum{10} fois}{
+                \blockspace[0.5]
+            }
+        \end{scratch}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{40mm}
+        \begin{scratch}
+            \blockrepeat{répéter indéfiniment}{
+                \blockspace[0.5]
+            }
+        \end{scratch}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{50mm}
+        \begin{scratch}
+            \blockrepeat{répéter jusqu'à ce que \boolempty[5mm]}{
+                \blockspace[0.5]
+            }
+        \end{scratch}
+    \end{minipage}
+    \section{Variable}
+    Une variable de type nombre est un espace de stockage désigné pour recevoir une valeur numérique (un nombre), valeur que l’on peut modifier à la demande ou qui peut être modifié par l’exécution d’une liste d’instructions.
+    \begin{center}
+        \begin{minipage}{85mm}
+            \begin{scratch}
+                \blockinit{quand \greenflag est cliqué}
+                \blocksensing{demander \ovalnum{Choisissez un nombre} et attendre}
+                \blockifelse{si \booloperator{\ovalsensing{réponse} < \ovalnum{10}} alors}{
+                    \blockvariable{mettre \selectmenu{résultat} à \ovaloperator{\ovalnum{5} * \ovalsensing{réponse} + \ovalnum{3}}}
+                }{
+                    \blockvariable{mettre \selectmenu{résultat} à \ovaloperator{\ovalnum{2} * \ovalsensing{réponse} - \ovalnum{7}}}
+                }
+                \blocklook{dire \ovaloperator{regrouper \ovalnum{Le nombre obtenu est } et \ovalvariable{total}}}
+            \end{scratch}
+        \end{minipage}
+        \begin{minipage}{85mm}
+            \begin{cadre}{80mm}
+                La variable \ovalsensing{réponse} est une variable créée automatiquement,en association avec le bloc \begin{scratch}\blocksensing{demander \ovalnum{} et attendre}\end{scratch}, qui stocke la réponse tapée par l'utilisateur.\\
+            \end{cadre}
+            \begin{cadre}{80mm}
+                La variable \ovalvariable{\selectmenu{résultat}} est une variable qui a été créée par le concepteur du programme (il en a notamment choisi le nom).\\
+                Dans ce programme, selon la situation, la variable \ovalvariable{\selectmenu{résultat}} stockera le résultat de $5\times\text{réponse}+3$ si la réponse est inférieure à 10 et stockera le résultat de $2\times\text{réponse}-7$ si la réponse est supérieure ou égale à 10.
+            \end{cadre}
+        \end{minipage}
+    \end{center}
+    Ci-dessous un exemple de variables en géométrie : nombre de côtés, longueur et angle sont trois variables créées par le concepteur du programme.
+    \begin{center}
+        \includegraphics{geometrie.png}
+    \end{center}
+    \section{Quelques particularités à Scratch}
+    \begin{itemize}
+        \item La scène est l’endroit où s’exécute le programme, c’est la partie droite de l’écran où se trouve le personnage Scratch (petit chat orange).
+        \item La fenêtre de script est l’endroit où s’agence les blocs que vous glisser-déposer-aimanter.
+        \item Le personnage principal est appelé « Lutin » ou « Sprite » et c’est lui qui exécute le programme.
+    \end{itemize}
+    \begin{minipage}{85mm}
+        \includegraphics[scale=0.225]{ecran.png}
+    \end{minipage}
+    \begin{minipage}{85mm}
+        \begin{itemize}
+            \item La scène a une dimension horizontale de 480 pas/pixels (l'abscisse x varie -240 à 240) et une dimension verticale de 360 pas/pixels (l'ordonnée y varie de -180 à 180).
+            \item Un sprite s'oriente ainsi :
+            \begin{itemize}
+                \item[] 0 = vers le haut
+                \item[] 90 = vers la droite
+                \item[] 180 = vers le bas
+                \item[] -90 = vers la gauche
+            \end{itemize} 
+        \end{itemize}
+    \end{minipage}
+    \begin{center}
+        \begin{tikzpicture}
+            \draw[fill=bleu!20](-2.4,-1.8)rectangle(2.4,1.8);
+            \draw[pointeF](-2.35,0)node[left]{-240}--(2.35,0)node[right]{240};
+            \draw[pointeF](0,-1.75)node[below]{-180}--(0,1.75)node[above]{180};
+            \node at (0,-2.5){\large\bf Dimension de l'écran};
+            \draw[fill=bleu!20](8,0)circle(19mm);
+            \draw[pointeDF](6.15,0)node[left]{-90}--(9.85,0)node[right]{90};
+            \draw[pointeDF](8,-1.85)node[below]{180}--(8,1.85)node[above]{0};
+            \node at (8,-2.5){\large\bf Direction d'un objet};
+        \end{tikzpicture}
+    \end{center}
+\end{document}

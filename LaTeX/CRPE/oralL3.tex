@@ -1,0 +1,128 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/article/exercices.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+
+    \newcommand{\txtbarre}[1]{%
+        \begin{tikzpicture}[baseline=(textnode.base)]
+            \node[inner sep=0pt](textnode){#1};
+            \draw[thick,line width=1pt]([yshift=2pt]textnode.west)--([yshift=2pt]textnode.east);
+        \end{tikzpicture}%
+    }
+
+    \tikzset{
+        plateauA/.pic={
+            \draw(0.5,0)--(1.3,0)--(1.15,0.7)--(0.65,0.7)--cycle;\draw(0.9,0.8)circle(0.1 cm);
+            \node at (0.9,0.4){A};
+            \draw(1.7,0)--(2.5,0)--(2.35,0.7)--(1.85,0.7)--cycle;\draw(2.1,0.8)circle(0.1 cm);
+            \node at (2.1,0.4){2};
+        },
+        plateauB/.pic={
+            \draw(0.2,0)--(1,0)--(0.85,0.7)--(0.35,0.7)--cycle;\draw(0.6,0.8)circle(0.1 cm);
+            \node at (0.6,0.35){B};
+            \draw(1.1,0)--(1.9,0)--(1.75,0.7)--(1.25,0.7)--cycle;\draw(1.5,0.8)circle(0.1 cm);
+            \node at (1.5,0.35){B};
+            \draw(2,0)--(2.8,0)--(2.65,0.7)--(2.15,0.7)--cycle;\draw(2.4,0.8)circle(0.1 cm);
+            \node at (2.4,0.35){B};
+        },
+        plateauC/.pic={
+            \draw(0.5,0)--(1.3,0)--(1.15,0.7)--(0.65,0.7)--cycle;\draw(0.9,0.8)circle(0.1 cm);
+            \node at (0.9,0.35){C};
+            \draw(1.7,0)--(2.5,0)--(2.35,0.7)--(1.85,0.7)--cycle;\draw(2.1,0.8)circle(0.1 cm);
+            \node at (2.1,0.35){1};
+        },
+        plateauD/.pic={
+            \draw(0.5,0)--(1.3,0)--(1.15,0.7)--(0.65,0.7)--cycle;\draw(0.9,0.8)circle(0.1 cm);
+            \node at (0.9,0.35){B};
+            \draw(1.7,0)--(2.5,0)--(2.35,0.7)--(1.85,0.7)--cycle;\draw(2.1,0.8)circle(0.1 cm);
+            \node at (2.1,0.35){5};
+        },
+        plateauE/.pic={
+            \draw(0.2,0)--(1,0)--(0.85,0.7)--(0.35,0.7)--cycle;\draw(0.6,0.8)circle(0.1 cm);
+            \node at (0.6,0.35){A};
+            \draw(1.1,0)--(1.9,0)--(1.75,0.7)--(1.25,0.7)--cycle;\draw(1.5,0.8)circle(0.1 cm);
+            \node at (1.5,0.35){B};
+            \draw(2,0)--(2.8,0)--(2.65,0.7)--(2.15,0.7)--cycle;\draw(2.4,0.8)circle(0.1 cm);
+            \node at (2.4,0.35){C};
+        },
+        plateauF/.pic={
+            \draw(1.0,0)--(2,0)--(1.85,0.7)--(1.15,0.7)--cycle;\draw(1.5,0.8)circle(0.1 cm);
+            \node at (1.5,0.35){22};
+        }
+    }
+
+\begin{document}
+    \section{Nombre à la maternelle}
+    \input{sujet 2.tex}
+    \section{Nombres entiers}
+    \input{sujet 1.tex}
+    \pagebreak
+    \input{sujet 20.tex}
+    \section{Arithmétique}
+    \input{sujet 3.tex}
+    \pagebreak
+    \section{Fractions}
+    \input{sujet 4.tex}
+    \input{sujet 31.tex}
+    \section{Décimaux}
+    \input{sujet 6.tex}
+    \section{Opérations}
+    \input{sujet 7.tex}
+    \pagebreak
+    \input{sujet 21.tex}
+    \pagebreak
+    \input{sujet 22.tex}
+    \pagebreak
+    \section{Calcul mental}
+    \input{sujet 17.tex}
+    \section{Résolution de problèmes}
+    \input{sujet 19.tex}
+    \pagebreak
+    \input{sujet 23.tex}
+    \pagebreak
+    \input{sujet 5.tex}
+    \pagebreak
+    \section{Géométrie}
+    \input{sujet 8.tex}
+    \input{sujet 9.tex}
+    \input{sujet 18.tex}
+    \pagebreak
+    \input{sujet 25.tex}
+    \pagebreak
+    \section{Espace}
+    \input{sujet 15.tex}
+    \input{sujet 26.tex}
+    \section{Suites}
+    \input{sujet 16.tex}
+    \pagebreak
+    \section{Fonctions}
+    \input{sujet 13.tex}
+    \pagebreak
+    \section{Grandeurs et mesures}
+    \input{sujet 24.tex}
+    \pagebreak
+    \input{sujet 10.tex}
+    \pagebreak
+    \input{sujet 28.tex}
+    \pagebreak
+    \section{Organisation et gestion de données}
+    \input{sujet 12.tex}
+    \pagebreak
+    \input{sujet 27.tex}
+    \pagebreak
+    \section{Probabilités}
+    \input{sujet 11.tex}
+    \pagebreak
+    \input{sujet 30.tex}
+    \pagebreak
+    \section{Pensée informatique}
+    \input{sujet 14.tex}
+    \pagebreak
+    \input{sujet 29.tex}
+\end{document}

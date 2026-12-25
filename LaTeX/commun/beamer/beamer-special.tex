@@ -1,0 +1,63 @@
+% =====================================================
+% Spécificités des diaporamas
+% =====================================================
+
+\usepackage{animate}
+
+% -----------------------------------------------------
+% Encadrements pour diapositives
+% -----------------------------------------------------
+
+\tcbset{
+	stylecadre/.style={
+		colframe=couleur1!80,colback=couleur1!5!white,coltitle=white,fonttitle=\bfseries,arc=2mm,boxrule=0.5pt
+	}
+}
+\newtcolorbox{cadre}[1][]{stylecadre,title=#1}
+
+% -----------------------------------------------------
+% Exercices pour diapositives
+% -----------------------------------------------------
+
+\newcounter{exocount}
+\AtBeginDocument{\setcounter{exocount}{1}}
+\newenvironment{exercice}[1][]{
+    \medbreak\noindent
+	\tikz\node[rounded corners,fill=orange,inner sep=6pt,anchor=base]{\bfseries\color{white}Exercice~\theexocount};\par
+}{
+	\smallskip\par
+}
+
+% -----------------------------------------------------
+% Gestion des listes
+% -----------------------------------------------------
+
+\beamerdefaultoverlayspecification{<+->}				% Apparition au fur et à mesure
+
+% Listes non numérotées (puces en forme de triangle)
+\setbeamertemplate{itemize items}[triangle]
+% Listes numérotées (numéros en forme de sphère)
+\newcommand{\sphere}[1]{%
+	\tikz[baseline=(char.base)]{
+		\node[circle,ball color=couleur1!80,text=white,minimum size=12pt,inner sep=0pt](char){\scriptsize #1};
+	}%
+}
+\setbeamertemplate{enumerate item}{\sphere{\insertenumlabel}}
+
+% -----------------------------------------------------
+% Liens internet
+% -----------------------------------------------------
+
+\newcommand{\linkbtn}[2][Lien]{%
+	\href{#2}{%
+		\tcbox[on line,colback=couleur1,colframe=couleur1,arc=2mm,boxsep=2pt,left=5pt,right=5pt,top=1pt,bottom=1pt,fontupper=\color{white}\sffamily\footnotesize]{\faPlay\;#1}%
+	}%
+}
+
+% -----------------------------------------------------
+% Redéfinition des espaces pour beamer
+% -----------------------------------------------------
+
+\renewcommand{\smallskip}{\vspace{2.5mm}}
+\renewcommand{\medskip}{\vspace{5mm}}
+\renewcommand{\bigskip}{\vspace{10mm}}

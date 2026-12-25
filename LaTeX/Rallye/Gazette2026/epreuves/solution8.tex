@@ -1,0 +1,43 @@
+\epreuve{Puzzle de Pythagore}
+\question{1}
+Assemble les quatre pièces A, B, C et D de manière à obtenir la figure ci-dessous.\\
+\textbf{Les pièces ne doivent pas être retournées (le côté gris doit être visible).}
+\vspace*{-5mm}\begin{center}
+	\begin{tikzpicture}[scale=1]
+		\draw[rotate around={10:(5,5)}](0,0)rectangle(10,10);
+		\pic[rotate around={10:(5,5)}]{pieceA};
+  		\pic[rotate around={10:(5,5)}]{pieceB};
+  		\pic[rotate around={10:(5,5)}]{pieceC};
+		\pic[rotate around={10:(5,5)}]{pieceD};
+	\end{tikzpicture}
+\end{center}
+\sautpage
+\vspace*{-5mm}\question{2}
+Assemble les quatre pièces A, B, C et D de manière à obtenir la figure ci-dessous.\\
+\textbf{Les pièces ne doivent pas être retournées (le côté gris doit être visible).}
+\vspace*{-3mm}\begin{center}
+	\begin{tikzpicture}[scale=1]
+		\tkzDefPoint(0,0){A}
+		\tkzDefPoint(10,0){B}
+		\tkzDefPoint(7,10){C}
+		\tkzDefParallelogram(A,B,C)\tkzGetPoint{D}
+		\tkzDrawPolygon(A,B,C,D)
+		\pic{pieceA};
+  		\pic{pieceB};
+  		\pic[xshift=-10cm]{pieceC};
+		\pic[xshift=-10cm]{pieceD};
+	\end{tikzpicture}
+\end{center}
+\vspace*{-7mm}\question{3}
+Assemble les cinq pièces A, B, C, D et E de manière à obtenir la figure ci-dessous.\\
+\textbf{Les pièces ne doivent pas être retournées (le côté gris doit être visible).}
+\vspace*{-7mm}\begin{center}
+	\begin{tikzpicture}[scale=1]
+		\draw[rotate around={17:(5.25,5.25)}](0,0)rectangle(10.5,10.5);
+		\pic[shift={(3.7cm,-4.65cm)}]{pieceA};
+  		\pic[shift={(0.7cm,5.35cm)}]{pieceB};
+  		\pic[shift={(-6.3cm,-7.7cm)}]{pieceC};
+		\pic[shift={(-9.35cm,2.3cm)}]{pieceD};
+		\pic[rotate=-17,shift={(-0.5cm,2.8cm)}]{pieceE};
+	\end{tikzpicture}
+\end{center}

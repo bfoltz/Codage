@@ -1,0 +1,107 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/article/exercices.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            CRPE BAC + 3\\
+        \end{Large}
+        \bigskip
+        Sujet 5 / Première épreuve d’admission\\
+        \bigskip
+        \begin{large}
+            \textbf{Notion : Arithmétique}
+        \end{large}
+    \end{center}
+    \textbf{Questions :}
+    \begin{questions}
+        \item Un enseignant a proposé le problème ci-dessous (Document A) à des élèves de cours moyen.\\
+        Analyser la réponse de l'élève (Document B) en termes de réussites et d'erreurs.
+        \item Résoudre le problème présenté dans le document A à l'aide d'une procédure experte.
+        \item Un enseignant souhaite travailler la notion \enquote{diviseur d'un nombre} avec des élèves de cours moyen.\\
+        À cette fin, il propose les deux problèmes présentés dans le document C.\\
+        Résoudre ces problèmes et identifier, pour chacun d'eux, l'intérêt disciplinaire qu'ils présentent pour travailler cette notion.
+    \end{questions}
+    \textbf{Documents :}
+    \begin{enumerate}[label=Document~\Alph*~:,leftmargin=25mm]
+        \item ~
+        \begin{cadre}{14 cm}
+            Un enseignant a 72 crayons rouges, 90 crayons bleus et 54 crayons verts.\\
+            Il veut créer des paquets identiques de crayons de couleur, sans crayon restant.\\
+            \begin{questions}
+                \item Quel est le plus grand nombre de paquets que l'on peut faire ?
+                \item Combien de crayons rouges, bleus et verts y aura-t-1l dans chaque paquet ?
+            \end{questions}
+        \end{cadre}
+        \bigskip
+        \item Réponse de deux élèves
+        \begin{cadre}{14 cm}
+            \begin{cadre}{12 cm}
+                \textbf{Élève A :}
+                \begin{questions}
+                    \item Pour faire le plus grand nombre de paquets, je cherche un nombre qui divise 72, 90 et 54.\\
+                    Je vois que 9 divise les trois nombres car la somme des chiffres de chaque nombre est égale à 9, donc on peut faire 9 paquets.
+                    \item Crayons rouges : $72\div 9=8$\\
+                    Crayons bleus : $90\div 9=10$\\
+                    Crayons verts: $54\div 9=6$\\
+
+                    Il y aura donc 8 crayons rouges, 10 crayons bleus et 6 crayons verts dans chaque paquet.
+                \end{questions}
+            \end{cadre}
+            \begin{cadre}{12 cm}
+                \textbf{Élève B :}
+                \begin{questions}
+                    \item J'essaie différents nombres de paquets pour voir si cela marche avec toutes les couleurs.\\
+                    \begin{itemize}
+                        \item Avec 10 paquets :\\
+                        $72\div 10=7,2$. Cela ne marche pas.
+                        \item Avec 8 paquets :\\
+                        $72\div 8=9$\\
+                        $90\div 8=11,25$. Cela ne marche pas.
+                        \item Avec 6 paquets :\\
+                        $72\div 6=12$\\
+                        $90\div 6=15$\\
+                        $54\div 6=9$\\
+                        Donc on peut faire 6 paquets.
+                    \end{itemize}
+                    \item Dans chaque paquet, il y aura 12 crayons rouges, 15 crayons bleus, 9 crayons verts.
+                \end{questions}
+            \end{cadre}
+        \end{cadre}
+        \item ~
+        \begin{cadre}{14 cm}
+            \begin{enumerate}[label=Problème~\arabic*~:,leftmargin=25mm]
+                \item ~
+                \medskip
+                \begin{questions}
+                    \item Indique si les affirmations sont vraies ou fausses. Justifie tes réponses.
+                    \begin{questions}
+                        \item 4 est un diviseur de 20.
+                        \item 6 est un diviseur de 30.
+                        \item 7 est un diviseur de 28.
+                        \item 9 est un diviseur de 45.
+                    \end{questions}
+                    \item Trouve tous les diviseurs de 18.
+                \end{questions}
+                \item Une école a préparé 42 biscuits au chocolat et 63 biscuits à la vanille pour une fête.\\
+                On veut préparer des boîtes identiques contenant :
+                \begin{itemize}
+                    \item Le même nombre de biscuits au chocolat dans chaque boîte,
+                    \item Le même nombre de biscuits à la vanille dans chaque boite,
+                    \item Sans qu'il reste de biscuits.
+                \end{itemize}
+                \medskip
+                \begin{questions}
+                    \item Quel est le plus grand nombre de boites que l'on peut préparer ?
+                    \item Combien de biscuits au chocolat et à la vanille y aura-t-il dans chaque boite ?
+                \end{questions}
+            \end{enumerate}
+        \end{cadre}
+    \end{enumerate}
+\end{document}

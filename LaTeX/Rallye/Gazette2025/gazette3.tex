@@ -1,0 +1,291 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+    \input{D:/Codage/LateX/commun/personnalisation/IREM.tex}
+    \input{2025.tex}
+
+    % Feuille-réponse
+    \newboolean{rallye}
+    \setboolean{rallye}{false}
+    \newcommand{\FeuilleReponse}{
+        \setboolean{rallye}{true}
+    }
+
+    \renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+    \pagestyle{fancy}
+    % *****************
+    % * PAGE DE GARDE *
+    % *****************
+    \fancyhead{}
+    \fancyfoot[C]{}
+    % *****************
+    \entetegazette{3}{\premierjour\annee}
+    \begin{center}
+        \begin{Large}
+            \couleur{blue}{LE RALLYE : CONSIGNES ET ÉPREUVES}
+        \end{Large}
+    \end{center}
+    \bigskip
+    \begin{enumerate}
+        \item Ce Rallye comporte huit épreuves qui s'adressent {\bf à la classe}. Durant {\bf une heure}, celle-ci s'organise pour résoudre un maximum d'épreuves et reporter les réponses sur la feuille-réponse. À la fin de l'heure, la feuille-réponse remplie par la classe est remise à l'enseignant·e.
+        \item Ce rallye n'est pas une épreuve individuelle, chaque classe n’envoie qu'une seule feuille-réponse.
+        \item L'enseignant·e s'organise pour faire passer les épreuves à sa classe pendant la semaine des mathématiques ou les deux suivantes :
+        \begin{center}
+            \begin{Large}
+                \textbf{entre le \couleur{vertfonce}{\premierjour} et le \couleur{vertfonce}{\dernierjour\annee}}
+            \end{Large}
+        \end{center}
+        \item On peut associer une classe de 6\up{e} et une classe de CM2 pour faire \couleur{red}{ deux groupes mixtes avec \underline{deux feuilles-réponses}}.
+        \item Tous les outils sont autorisés : calculette, compas, papier calque, ciseaux, crayons de couleurs, jeu de cubes, etc.
+        \item Chaque épreuve comporte trois niveaux, indiqués par les symboles :\\
+        \smallskip
+        \null\hfill{\niv1(facile)}\hfill{\niv2(moyen)}\hfill{\niv3(difficile)}\hfill\null
+        
+        Les élèves chercheront à répondre aux trois niveaux de chaque épreuve. L'enseignant·e pourra les aider à résoudre le premier niveau de chaque épreuve, mais les laissera en revanche résoudre seul·es les autres niveaux.
+        \item Pour les épreuves de dessin géométrique, vous pourrez coller sur la feuille-réponse ce qui a été réalisé sur la feuille d'énoncés.
+        \item Le sujet pourra être reproduit par photocopie autant que nécessaire. Il est conçu pour une impression A4 recto-verso (avec des pages blanches pour les découpages).
+        \item L’enseignant·e \couleur{red}{ peut inciter les élèves à proposer des commentaires} (des lignes sont prévues à cet effet sur la feuille-réponse).
+        \item Un exemple de tableau pour aider la classe dans l'organisation est proposé en page suivante.
+        \item L’enseignant·e responsable doit envoyer la feuille-réponse \couleur{red}{ par la poste} avant :
+        \begin{center}
+            \begin{minipage}[t]{15cm}
+                \begin{encadrement}{green}{15}{}
+                    \huge le \couleur{red}{\datelimite\,\annee} dernier délai.
+                    
+                    \vspace{2cm}\couleur{blue}{\small\bf Pensez, s’il vous plait, à agrafer le tout.}
+                \end{encadrement}
+                \vspace{-3cm}
+                \begin{flushright}
+                    \rotatebox{-20}{
+                        \fcolorbox{black}{white}{
+                            \small\begin{minipage}{5cm}
+                                \hspace{4cm}\includegraphics[width=0.8cm]{../images/timbre.png}\\
+                                Université Paris 13\\
+                                Institut Galilée - IREM\\
+                                Rallye {\bf cycle 3} - \annee\\
+                                \smallskip
+                                99, av. J.-B. Clément\\
+                                93430 Villetaneuse
+                            \end{minipage}
+                        }
+                    }
+                \end{flushright}
+            \end{minipage}
+        \end{center}
+        \item Les réponses aux épreuves seront publiées dans la gazette \no4 qui sera disponible sur notre site le \datelimite. La correction détaillée et le tableau d'honneur seront publiés dans le courant du mois de mai avec la gazette \no 5.
+    \end{enumerate}
+    \medskip
+    \hrule
+    \begin{center}
+        \textbf{Pages suivantes, les énoncés des épreuves suivis de la feuille réponse paginée de 1/\TotalPagesPartie~ à \TotalPagesPartie/\TotalPagesPartie}
+    \end{center}
+    % **********************
+    % TABLEAU D'AVANCEMENT *
+    % **********************
+    \clearpage
+    \begin{landscape}
+        \begin{center}
+            \begin{huge}
+                \couleur{blue}{Tableau de suivi des recherches}
+            \end{huge}\\
+            \vspace*{10mm}
+            \begin{tblr}{hlines,vlines,colspec={Q[c,20mm]Q[c,100mm]Q[c,20mm]*{3}{Q[c,35mm]}},rows={m},cell{2,5,8,11,14,17,20,23}{1,2}={r=3}{}}
+                Épreuve&Recherche en cours (noms des groupes)&Niveau&Épreuve résolue (oui/non)&Épreuve vérifiée (oui/non)&Feuille-réponse complétée (oui/non)\\
+                Épreuve 1&&\niv1&&&\\
+                &&\niv2&&&\\
+                &&\niv3&&&\\
+                Épreuve 2&&\niv1&&&\\
+                &&\niv2&&&\\
+                &&\niv3&&&\\
+                Épreuve 3&&\niv1&&&\\
+                &&\niv2&&&\\
+                &&\niv3&&&\\
+                Épreuve 4&&\niv1&&&\\
+                &&\niv2&&&\\
+                &&\niv3&&&\\
+                Épreuve 5&&\niv1&&&\\
+                &&\niv2&&&\\
+                &&\niv3&&&\\
+                Épreuve 6&&\niv1&&&\\
+                &&\niv2&&&\\
+                &&\niv3&&&\\
+                Épreuve 7&&\niv1&&&\\
+                &&\niv2&&&\\
+                &&\niv3&&&\\
+                Épreuve 8&&\niv1&&&\\
+                &&\niv2&&&\\
+                &&\niv3&&&\\
+            \end{tblr}
+        \end{center}
+    \end{landscape}
+    \clearpage
+    % ************
+    % * ÉPREUVES *
+    % ************
+    \setcounter{numepreuve}{0}
+    \hypersetup{pageanchor=false}
+        \setcounter{page}{1}
+    \hypersetup{pageanchor=true}
+    \fancyhf{}
+    \fancyhead{%
+        \small\couleur{gris}{Rallye cycle 3 - ÉNONCÉS~\hrulefill~Épreuve~\arabic{numepreuve}}
+    }
+    \fancyfoot[C]{\thepage}
+    \input{epreuves/commandes.tex}
+    % ***********
+    \input{epreuves/enonce1.tex}
+    \input{epreuves/reponse1.tex}
+    \pagebreak
+    \input{epreuves/enonce2.tex}
+    \input{epreuves/reponse2.tex}
+    \echelle{1.4}
+    \input{epreuves/enonce3.tex}
+    \input{epreuves/reponse3.tex}
+    \pagebreak
+    \echelle{1}
+    \input{epreuves/enonce4.tex}
+    \input{epreuves/reponse4.tex}
+    \pagebreak
+    \input{epreuves/enonce5.tex}
+    \input{epreuves/reponse5.tex}
+    \pagebreak
+    \input{epreuves/enonce6.tex}
+    \input{epreuves/reponse6.tex}
+    \pagebreak
+    \echelle{0.6}
+    \input{epreuves/enonce7.tex}
+    \input{epreuves/reponse7.tex}
+    \pagebreak
+    \input{epreuves/enonce8.tex}
+    \input{epreuves/reponse8.tex}
+    \input{epreuves/bandes.tex}
+    \newpage
+    \null\fancyhead{}\fancyfoot{}
+    \newpage
+    % ***********************
+    % FORMULAIRE DE RÉPONSE *
+    % ***********************
+    \fancyhf{}
+    \fancyhead{}
+    \fancyfoot[C]{}
+    % ***********************
+    \begin{center}
+        \begin{huge}
+            \textsc{Feuille-réponse}
+        \end{huge}
+        
+        \vspace{15mm}\begin{Large}
+            \textsc{Rallye cycle 3 - \annee\hfill IREM Paris-Nord}
+        \end{Large}
+        \begin{minipage}[t]{18cm}
+            \begin{tcolorbox}[colback=white,colframe=darkgray,title=Cadre à remplir par l'enseignant$\cdot$e]
+                Numéro d'inscription du groupe \couleur{gray}{\begin{scriptsize}(reçu par mail lors de l'inscription)\end{scriptsize}}\hfill\fbox{\phantom{\Huge AAAAAAAAAAAAA}}\null
+                
+                \bigskip
+                Nom du groupe {\color{gray}\scriptsize (Ex : "6ème3" ou "CM2A" ou "Euclide")~\hrulefill}
+                
+                medskip\begin{tblr}{colspec={*{3}{Q[l,6cm]}}}
+                    $\square$ CM1 ou CM2&$\square$ Mixte école-collège&$\square$ 6\up{ème}
+                \end{tblr}
+                
+                \medskip
+                Constitution du groupe {\color{gray}\scriptsize(pour les groupes de niveaux variés, par exemple : \og{}10 élèves de CM1, 12 élèves de CM2\fg{})} :
+                
+                \vspace{5mm}\hrule\vspace{5mm}\hrule\vspace{5mm}
+                
+                \fbox{
+                    \begin{minipage}{8cm}
+                        \begin{center}
+                            \begin{large}
+                               \sc École
+                            \end{large}
+                        \end{center}
+                        \smallskip\baselineskip=16pt
+                        Classe : {\color{gray}\rule{2cm}{0.4pt}}~Nombre d'élèves\up{\large *} : {\color{gray}\hrulefill}\\
+                        Nom de l'enseignant$\cdot$e : {\color{gray}\hrulefill}\\
+                        Adresse : École {\color{gray}\hrulefill}\\
+                        {\color{gray}\hrulefill}\\
+                        {\color{gray}\hrulefill}\\
+                        Code postal : {\color{gray}\hrulefill}\\
+                        Ville : {\color{gray}\hrulefill}\\
+                        E-mail : {\color{gray}\hrulefill}
+                    \end{minipage}
+                }
+                \fbox{
+                    \begin{minipage}{8cm}
+                        \begin{center}
+                            \begin{large}
+                                \sc Collège
+                            \end{large}
+                        \end{center}
+                        \smallskip\baselineskip=16pt
+                        Classe : {\color{gray}\rule{2cm}{0.4pt}}~Nombre d'élèves\up{\large *} : {\color{gray}\hrulefill}\\
+                        Nom de l'enseignant$\cdot$e : {\color{gray}\hrulefill}\\
+                        Adresse : Collège {\color{gray}\hrulefill}\\
+                        {\color{gray}\hrulefill}\\
+                        {\color{gray}\hrulefill}\\
+                        Code postal : {\color{gray}\hrulefill}\\
+                        Ville : {\color{gray}\hrulefill}\\
+                        E-mail : {\color{gray}\hrulefill}
+                    \end{minipage}
+                }
+            \end{tcolorbox}
+            \begin{scriptsize}
+                \up{\large *} Pour les groupes mixtes, indiquer le nombre d'élèves de la classe qui font partie de ce groupe (en général, moins de 15).
+            \end{scriptsize}
+        \end{minipage}
+    \end{center}
+    \begin{minipage}{18cm}
+        \commentaires[Commentaires éventuels de l'enseignant$\cdot$e]{5}
+
+        \medskip
+        \commentaires[Commentaires éventuels de la classe]{5}
+    \end{minipage}
+    \newpage
+    \null\fancyhead{}\fancyfoot{}
+    \newpage
+    % *******************
+    % * FEUILLE-RÉPONSE *
+    % *******************
+    \FeuilleReponse
+    \setcounter{numepreuve}{0}
+    \fancyhead{\couleur{gris}{\small Rallye cycle 3 - FEUILLE-RÉPONSE~\hrulefill~Épreuve~\arabic{numepreuve}}}
+    \begin{sousdocument}
+        \epreuve{Deux pommes trois pains}
+        \input{epreuves/reponse1.tex}
+        \pagebreak
+        \epreuve{Tétonor}
+        \input{epreuves/reponse2.tex}
+        \pagebreak
+        \epreuve{Labyrinthes numériques}
+        \echelle{1.4}
+        \input{epreuves/reponse3.tex}
+        \pagebreak
+        \epreuve{Quatre mots}
+        \echelle{0.9}
+        \input{epreuves/reponse4.tex}
+        \pagebreak
+        \epreuve{Mannelés}
+        \input{epreuves/reponse5.tex}
+        \begin{center}
+            \feuilleSeyes{5}
+        \end{center}
+        \vspace{5cm}\commentaires{2}
+        \pagebreak
+        \epreuve{Escaliers}
+        \input{epreuves/reponse6.tex}
+        \pagebreak
+        \epreuve{Dessins sur trames}
+        \echelle{0.6}
+        \input{epreuves/reponse7.tex}
+        \pagebreak
+        \epreuve{Pliages}
+        \input{epreuves/reponse8.tex}
+    \end{sousdocument}
+\end{document}

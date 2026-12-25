@@ -1,0 +1,100 @@
+\begin{exercice}
+    \begin{questions}
+        \item On s'intéresse au calcul du produit $347\times 26$.
+        \begin{questions}
+            \item Poser la multiplication
+            \item Quatre élèves ont posé la multiplication $347\times 26$, mais ils ont fait des erreurs.
+            \begin{center}
+                \begin{tblr}{colspec={Q[c,2cm]Q[c,2cm]Q[c,2cm]Q[c,2cm]}}
+                    Élève 1&Élève 2&Élève 3&Élève 4\\
+                    {\begin{tikzpicture}
+                        \node at (1,2.5){347};
+                        \node at (0.85,2){$\times$ 26};
+                        \draw(0.25,1.75)--(1.3,1.75);
+                        \node at (0.85,1.5){2082};
+                        \node at (0.95,1){694};
+                        \draw(0.25,0.75)--(1.3,0.75);
+                        \node at (0.85,0.5){2776};
+                    \end{tikzpicture}}
+                    &
+                    {\begin{tikzpicture}
+                        \node at (1,2.5){347};
+                        \node at (0.85,2){$\times$ 26};
+                        \draw(0.25,1.75)--(1.3,1.75);
+                        \node at (0.85,1.5){1882};
+                        \node at (0.85,1){6940};
+                        \draw(0.25,0.75)--(1.3,0.75);
+                        \node at (0.85,0.5){8822};
+                    \end{tikzpicture}}
+                    &
+                    {\begin{tikzpicture}
+                        \node at (1,2.5){347};
+                        \node at (0.85,2){$\times$ 26};
+                        \draw(0.25,1.75)--(1.3,1.75);
+                        \node at (0.85,1.5){2082};
+                        \node at (0.85,1){6940};
+                        \draw(0.25,0.75)--(1.3,0.75);
+                        \node at (0.75,0.5){37760};
+                    \end{tikzpicture}}
+                    &
+                    {\begin{tikzpicture}
+                        \node at (1,2.5){347};
+                        \node at (0.85,2){$\times$ 26};
+                        \draw(0.25,1.75)--(1.3,1.75);
+                        \node at (1,1.5){733};
+                        \node at (0.75,0.4){};
+                    \end{tikzpicture}}\\
+                \end{tblr}
+            \end{center}
+        \end{questions}
+        \item Méthode italienne :
+        \begin{cadre}{14 cm}
+            \begin{center}
+                \begin{tikzpicture}
+                    \draw(0,0)rectangle(3,2);
+                    \draw(1,0)--(1,2);\draw(2,0)--(2,2);\draw(0,1)--(3,1);
+                    \draw(-1.5,-0.5)--(1,2);\draw(-0.5,-0.5)--(2,2);\draw(0.5,-0.5)--(3,2);\draw(1.5,-0.5)--(3,1);
+                    \node at (0.5,2.25){3};\node at (1.5,2.25){4};\node at (2.5,2.25){7};
+                    \node at (3.25,1.5){2};\node at (3.25,0.5){6};
+                    \node at (0.25,1.75){0};\node at (0.75,1.25){6};
+                    \node at (1.25,1.75){0};\node at (1.75,1.25){8};
+                    \node at (2.25,1.75){1};\node at (2.75,1.25){4};
+                    \node at (0.25,0.75){1};\node at (0.75,0.25){8};
+                    \node at (1.25,0.75){2};\node at (1.75,0.25){4};
+                    \node at (2.25,0.75){4};\node at (2.75,0.25){2};
+                    \node at (-0.8,-0.2){\small\textbf{+1}};\node at (0.2,-0.2){\small\textbf{+1}};
+                    \node at (-1,-0.5){9};\node at (0,-0.5){0};\node at (1,-0.5){2};\node at (2,-0.5){2};
+                \end{tikzpicture}\\
+                \medskip
+                $347\times 26=\np{9022}$
+            \end{center}
+        \end{cadre}
+        \begin{questions}
+            \item Écrire en langage naturel l'algorithme de la multiplication à l'italienne.
+            \item Utiliser cette méthode pour effectuer la multiplication $37\times 24$.
+        \end{questions}
+        \item Méthode russe :
+        \begin{cadre}{14cm}
+            \begin{center}
+                \begin{tblr}{vline{2},colspec={Q[c,4cm]Q[c,4cm]}}
+                    Divisions par 2&Multiplication par 2\\
+                    \textbf{347}&\textbf{26}\\
+                    173&52\\
+                    \cancel{86}&\cancel{104}\\
+                    43&208\\
+                    21&416\\
+                    \cancel{10}&\cancel{832}\\
+                    5&\np{1664}\\
+                    \cancel{2}&\cancel{\np{3328}}\\
+                    1&\np{6656}\\
+                \end{tblr}\\
+                \medskip
+                $347\times 26=26+52+208+416+\np{1164}+\np{6656}=\np{9022}$
+            \end{center}
+        \end{cadre}
+        \begin{questions}
+            \item Écrire en langage naturel l'algorithme de la multiplication à la russe.
+            \item Utiliser cette méthode pour effectuer la multiplication $245\times 14$.
+        \end{questions}
+    \end{questions}
+\end{exercice}

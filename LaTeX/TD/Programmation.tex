@@ -1,0 +1,89 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+
+    \usepackage{pgfgantt}
+
+\begin{document}
+    \filigrane{Document de travail}
+    \fond
+    \begin{ganttchart}[
+        vgrid={*3{draw=none},dotted},
+        y unit title=6mm,
+        title/.style={fill=bleu!60,draw=black},
+        title label font=\bfseries\color{white},
+        title height=1,
+        y unit chart=5mm,
+        group/.append style={fill=violet!50,draw=black},
+        group peaks height=0,
+        group label font=\color{violet}\bfseries,
+        group height=0.6,
+        group left shift=0,
+        group right shift=0,
+        bar/.append style={fill=rouge,rounded corners=3pt},
+        bar height=0.5
+    ]{1}{24}
+        \gantttitle{Licence}{24} \\
+        \gantttitle{L1}{8}
+        \gantttitle{L2}{8}
+        \gantttitle{L3}{8} \\
+        \gantttitle{S1}{4}
+        \gantttitle{S2}{4}
+        \gantttitle{S3}{4}
+        \gantttitle{S4}{4}
+        \gantttitle{S5}{4}
+        \gantttitle{S6}{4} \\
+        \ganttgroup{Nombres}{1}{24} \\
+        \ganttbar{Numération décimale}{1}{6} \\
+        \ganttbar{Nombres entiers}{5}{10} \\
+        \ganttbar{Multiples et diviseurs}{11}{16} \\
+        \ganttbar{Nombres rationnels}{9}{16} \\
+        \ganttbar{Nombres réels}{17}{20} \\
+        \ganttgroup{Calculs posés et calcul mental}{1}{24} \\
+        \ganttbar{Résolution de problèmes}{1}{8} \\
+        \ganttbar{Additions}{5}{8} \\
+        \ganttbar{Soustractions et relatifs}{5}{8} \\
+        \ganttbar{Multiplications}{9}{16} \\
+        \ganttbar{Divisions}{9}{16} \\
+        \ganttgroup{Calcul littéral et algèbrique}{1}{24} \\
+        \ganttbar{Introduction}{1}{6} \\
+        \ganttbar{Développements et factorisations simples}{5}{12} \\
+        \ganttbar{Équations simples}{5}{12} \\
+        \ganttbar{Développements et factiorisations doubles}{13}{20} \\
+        \ganttbar{Équations produits}{13}{20} \\
+        \ganttgroup{Grandeurs et mesures}{1}{24} \\
+        \ganttbar{Grandeurs simples}{1}{4} \\
+        \ganttbar{Aires}{5}{8} \\
+        \ganttbar{Volumes}{13}{16} \\
+        \ganttbar{Durées}{9}{12} \\
+        \ganttbar{Vitesses}{17}{20} \\
+        \ganttbar{Repérage sur une droite}{3}{8} \\
+        \ganttbar{Repérage dans un plan}{9}{14} \\
+        \ganttbar{Repérage dans l'espace}{15}{20} \\
+        \ganttgroup{Espace et géométrie}{1}{24} \\
+        \ganttbar{Figures planes et solides}{1}{8} \\
+        \ganttbar{Triangles et théorème de Pythagore}{5}{12} \\
+        \ganttbar{Quadrilatères et théorème de Thalès}{9}{16} \\
+        \ganttbar{Angles}{17}{20} \\
+        \ganttbar{Symétries}{1}{8} \\
+        \ganttbar{Translations et vecteurs}{9}{12} \\
+        \ganttbar{Rotations}{13}{16} \\
+        \ganttbar{Agrandissements et réductions}{17}{20} \\
+        \ganttgroup{Organisation et gestion de données}{1}{24} \\
+        \ganttbar{Statistiques}{1}{6} \\
+        \ganttbar{Moyennes et médianes}{7}{12} \\
+        \ganttbar{Probabilités}{13}{20} \\
+        \ganttgroup{Algorithmique et programmation}{1}{24} \\
+        \ganttbar{Variables}{1}{6} \\
+        \ganttbar{Tests}{5}{12} \\
+        \ganttbar{Boucles}{13}{20} \\
+        \ganttgroup{Fonctions}{1}{24} \\
+        \ganttbar{Suites}{1}{8}
+        \ganttbar{Linéarité additive et multiplicative}{1}{8} \\
+        \ganttbar{Proportionnalité}{9}{16} \\
+        \ganttbar{Fonctions}{17}{20}
+    \end{ganttchart}
+    Lorsque la notion est au programme de l'école primaire, sa didactique est étudiée.
+\end{document}

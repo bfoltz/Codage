@@ -1,0 +1,287 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[Cours]{Théorèmes de Pythagore et de Thalès}[Master 2]
+	\section{Théorème de Pythagore}
+	\subsection{L'égalité de Pythagore}
+	\begin{definition}
+		Dans un triangle rectangle, \textbf{l'hypoténuse} est le côté opposé à l'angle droit.
+	\end{definition}
+	\begin{remarque}
+		L'hypoténuse est le côté de plus long des trois côtés du triangle rectangle.
+	\end{remarque}
+	\begin{theoreme}[Égalité de Pythagore]
+		Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égale à la somme des carrés des longueurs des deux autres côtés.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(0,0)--(3,0)node[midway,below]{$b$}--(3,1.5)node[midway,right]{$c$}--cycle node[midway,above]{$a$};
+				\draw[fill=gris!20](2.75,0)rectangle(3,0.25);
+			\end{tikzpicture}
+		\end{center}
+		$$a^2=b^2+c^2$$
+	\end{theoreme}
+	\subsection{Calculer une longueur}
+	\begin{theoreme}[Théorème de Pythagore]
+		Si un triangle $ABC$ est rectangle en $A$, alors on a : $BC^2=AB^2+AC^2$.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoints{0/0/A,3/0/B,0/1.5/C}
+				\tkzLabelPoints(A,B)\tkzLabelPoints[above](C)
+				\tkzDrawPolygon(A,B,C)
+				\tkzMarkRightAngle[size=.25,fill=gris!20](B,A,C)
+			\end{tikzpicture}
+		\end{center}
+	\end{theoreme}
+	\begin{methode}[Calculer la longueur de l'hypoténuse]
+		Calculer $BC$, sachant que $ABC$ est un triangle rectangle en $A$ tel que $AB=\np[cm]{6}$ et $AC=\np[cm]{9}$C.\\
+		
+		Je sais que le triangle $ABC$ est rectangle en $A$, donc son hypoténuse est le côté $[BC]$.\\
+		D'après le théorème de Pythagore, on a :
+		\begin{align*}
+			BC^2&=AB^2+AC^2\\
+			&=6^2+9^2\\
+			&=36+81\\
+			&=117\\			
+			BC&=\sqrt{117}\text{ cm \leftarrow Valeur exacte}\\
+			BC&\approx 10,8\text{ cm \leftarrow Valeur arrondie au dixième}
+		\end{align*}
+		\video{Calculer la longueur de l'hypoténuse}{https://youtu.be/M9sceJ8gzNc}
+	\end{methode}
+	\begin{definition}
+		La \textbf{racine carrée} de $a$, notée $\sqrt{a}$, est le nombre positif dont le carré est $a$.
+	\end{definition}
+	\begin{methode}[Calculer la longueur d'un côté de l'angle droit]
+		Calculer $CD$, sachant que $CDE$ est un triangle rectangle en $C$ tel que $CE=\np[cm]{5}$ et $ED=\np[cm]{8}$C.\\
+		
+		Je sais que le triangle $CDE$ est rectangle en $C$, donc son hypoténuse est le côté $[ED]$.\\
+		D'après le théorème de Pythagore, on a : $ED^2=CE^2+CD^2$
+		\begin{align*}
+			CD^2&=ED^2-CE^2\\
+			&=8^2-5^2\\
+			&=64-25\\
+			&=39\\			
+			CD&=\sqrt{39}\text{ cm \leftarrow Valeur exacte}\\
+			CD&\approx 6,24\text{ cm \leftarrow Valeur arrondie au centième}
+		\end{align*}
+		\video{Calculer la longueur d'un côté de l'angle droit}{https://youtu.be/9CIh6GGVu_w}
+	\end{methode}
+	\subsection{Réciproque du théorème de Pythagore}
+	\begin{theoreme}[Réciproque du théorème de Pythagore]
+		Si, dans un triangle $ABC$, on a $BC^2=AB^2+AC^2$, alors le triangle est rectangle en $A$.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoints{0/0/A,3/0/B,0/1.5/C}
+				\tkzLabelPoints(A,B)\tkzLabelPoints[above](C)
+				\tkzDrawPolygon(A,B,C)
+				\tkzMarkRightAngle[size=.25,fill=gris!20](B,A,C)
+			\end{tikzpicture}
+		\end{center}
+	\end{theoreme}
+	\begin{methode}[Démontrer qu'un triangle est rectangle]
+		Démontrer que le triangle $ABC$, tel que $AB=12, AC=5\text{ et }BC=13$, est rectangle.\\
+		
+		Si le triangle était rectangle, alors nécessairement son hypoténuse serait $[BC]$ le plus grand côté.
+		\begin{itemize}
+			\item D'une part, $BC^2=13^2=169$.
+			\item D'autre part, $AB^2+AC^2=12^2+5^2=144+25=169$.
+		\end{itemize}
+		Comme $BC^2=AB^2+AC^2$, le triangle $ABC$ est rectangle en $A$, d'après la réciproque du théorème de Pythagore.\\
+		
+		\video{Démontrer qu'un triangle est rectangle}{https://youtu.be/puXyHcU5Awg}
+	\end{methode}
+	\begin{methode}[Démontrer qu'un triangle n'est pas rectangle]
+		Démontrer que le triangle $CDE$, tel que $DE=12, CE=7\text{ et }DC=15$, n'est pas rectangle.\\
+		
+		Si le triangle était rectangle, alors nécessairement son hypoténuse serait $[DC]$ le plus grand côté.
+		\begin{itemize}
+			\item D'une part, $DC^2=15^2=225$.
+			\item D'autre part, $DE^2+CE^2=12^2+7^2=144+49=193$.
+		\end{itemize}
+		Comme $DC^2\neq DE^2+CE^2$, le triangle $CDE$ n'est pas rectangle, car l'égalité de Pythagore n'est pas vérifiée.\\
+		
+		\video{Démontrer qu'un triangle n'est pas rectangle}{https://youtu.be/8vexpFayTbI}
+	\end{methode}
+	\section{Théorème de Thalès}
+	\subsection{Le théorème de Thalès}
+	\begin{theoreme}[Théorème de Thalès]
+		Soit deux triangles $ABC$ et $AB'C'$, tels que $A, B, B'$ et $A,C,C'$ sont alignés.
+		Si $(B'C')//(BC)$, alors\\
+		$\dfrac{AB'}{AB}=\dfrac{AC'}{AC}=\dfrac{B'C'}{BC}$.
+		\begin{enumerate}[label=\bf Cas \no\arabic*~:~,leftmargin=25mm]
+			\begin{minipage}{85mm}
+				\item Triangles emboîtés\\
+				\hspace*{-10mm}\begin{tikzpicture}
+					\tkzDefPoints{0/0/A,4/0/C,3/2.5/B,3/0/C'}
+					\tkzDefLine[parallel=through C'](C,B)\tkzGetPoint{c}
+					\tkzInterLL(A,B)(C',c)\tkzGetPoint{B'}
+					\tkzDrawSegments(A,C A,B)
+					\tkzDrawPolygon[fill=bleu](A,B,C)
+					\tkzDrawPolygon[fill=vert](A,B',C')
+					\tkzDrawLines[rouge,add=0.5 and 0.5](B,C)
+					\tkzDrawLines[rouge,add=0.5 and 0.5](B',C')
+					\tkzLabelPoints(A)
+					\tkzLabelPoints[above right](B)
+					\tkzLabelPoints[left](B')
+					\tkzLabelPoints[below left](C,C')
+				\end{tikzpicture}
+			\end{minipage}
+			\begin{minipage}{85mm}
+				\item Papillon\\
+				\hspace*{-10mm}\begin{tikzpicture}
+					\tkzDefPoints{0/0/A,4/0/C,3/2.5/B,-1.5/0/C'}
+					\tkzDefLine[parallel=through C'](C,B)\tkzGetPoint{c}
+					\tkzInterLL(A,B)(C',c)\tkzGetPoint{B'}
+					\tkzDrawSegments(A,C A,B)
+					\tkzDrawPolygon[fill=bleu](A,B,C)
+					\tkzDrawPolygon[fill=vert](A,B',C')
+					\tkzDrawLines[rouge,add=0.5 and 0.5](B,C)
+					\tkzDrawLines[rouge,add=0.5 and 0.5](B',C')
+					\tkzLabelPoints(A)
+					\tkzLabelPoints[above right](B)
+					\tkzLabelPoints[left](B')
+					\tkzLabelPoints[below left](C,C')
+				\end{tikzpicture}
+			\end{minipage}
+		\end{enumerate}
+	\end{theoreme}
+	\begin{methode}[Calculer une longueur à l'aide du théorème de Thalès]
+		\begin{minipage}[t]{110mm}
+			\vspace*{-55mm}Les triangles $BAE$ et $BDC$ sont tels que les droites $(AE)$ et $(CD)$ sont parallèles.\\
+			Calculer $AE$, sachant que $BE=\np[cm]{2}, BD=\np[cm]{5}\text{ et }CD=\np[cm]{6}$.\\
+			
+			Les triangles $BAE$ et $BDC$ sont en situation de Thalès car $(AE)$ et $(CD)$ sont parallèles.\\
+			D'après le théorème de Thalès, on a
+			\begin{align*}
+				\dfrac{BA}{BC}&=\dfrac{BE}{BD}=\dfrac{AE}{CD}\\
+				\dfrac{BA}{BC}&=\dfrac{2}{5}=\dfrac{AE}{6}\\
+				\dfrac{2}{5}&=\dfrac{AE}{6}
+			\end{align*}
+			Donc $AE=\dfrac{6\times 2}{5}=2,4$ cm.
+		\end{minipage}
+		\begin{minipage}[t]{60mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoints{0/0/B,1/1.5/A,-1/1.5/E,-2/-3/C}
+					\tkzDefLine[parallel=through C](A,E)\tkzGetPoint{c}
+					\tkzInterLL(E,B)(C,c)\tkzGetPoint{D}
+					\tkzDrawPolygon(B,A,E)
+					\tkzDrawPolygon(B,D,C)
+					\tkzLabelPoints[left](B)
+					\tkzLabelPoints[above](A,E)
+					\tkzLabelPoints[below](C,D)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}\\
+		
+		\video{Calculer une longueur à l'aide du théorème de Thalès}{https://youtu.be/cq3wBbXYB4A}
+	\end{methode}
+	\subsection{La réciproque du théorème de Thalès}
+	\begin{theoreme}[La réciproque du théorème de Thalès]
+		Si les points $A, B, B'$ sont alignés dans le même ordre que les points $A, C, C'$ et $\dfrac{AB'}{AB}=\dfrac{AC'}{AC}$, alors $(B'C')//(BC)$.
+		\begin{enumerate}[label=\bf Cas \no\arabic*~:~,leftmargin=25mm]
+			\begin{minipage}{85mm}
+				\item Triangles emboîtés\\
+				\hspace*{-10mm}\begin{tikzpicture}
+					\tkzDefPoints{0/0/A,4/0/C,3/2.5/B,3/0/C'}
+					\tkzDefLine[parallel=through C'](C,B)\tkzGetPoint{c}
+					\tkzInterLL(A,B)(C',c)\tkzGetPoint{B'}
+					\tkzDrawSegments(A,C A,B)
+					\tkzDrawPolygon[fill=bleu](A,B,C)
+					\tkzDrawPolygon[fill=vert](A,B',C')
+					\tkzLabelPoints(A)
+					\tkzLabelPoints[above right](B)
+					\tkzLabelPoints[left](B')
+					\tkzLabelPoints[below left](C,C')
+				\end{tikzpicture}
+			\end{minipage}
+			\begin{minipage}{85mm}
+				\item Papillon\\
+				\hspace*{-10mm}\begin{tikzpicture}
+					\tkzDefPoints{0/0/A,4/0/C,3/2.5/B,-1.5/0/C'}
+					\tkzDefLine[parallel=through C'](C,B)\tkzGetPoint{c}
+					\tkzInterLL(A,B)(C',c)\tkzGetPoint{B'}
+					\tkzDrawSegments(A,C A,B)
+					\tkzDrawPolygon[fill=bleu](A,B,C)
+					\tkzDrawPolygon[fill=vert](A,B',C')
+					\tkzLabelPoints(A)
+					\tkzLabelPoints[above right](B)
+					\tkzLabelPoints[left](B')
+					\tkzLabelPoints[below left](C,C')
+				\end{tikzpicture}
+			\end{minipage}
+		\end{enumerate}
+	\end{theoreme}
+	\begin{methode}[Démontrer que deux droites sont parallèles]
+		\begin{minipage}[t]{110mm}
+			\vspace*{-50mm} Démontrer que les droites $(AB)$ et $(DE)$ sont parallèles.\\
+			
+			\begin{itemize}
+				\item D'une part, $\dfrac{CA}{CE}=\dfrac{3}{4}=0,75$.
+				\item D'autre part, $\dfrac{CB}{CD}=\dfrac{4,5}{6}=0,75$.
+			\end{itemize}
+			
+			Comme $\dfrac{CA}{CE}=\dfrac{CB}{CD}$ et les points $A, C, E$ sont alignés et les points $B, C, D$ sont également alignés dans le même ordre, alors les droites $(AB)$ et $(DE)$ sont parallèles, d'après la réciproque du théorème de Thalès.
+		\end{minipage}
+		\begin{minipage}[t]{60mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoints{0/0/C,1/2/B,-1/1.5/A,-1.25/-2.5/D}
+					\tkzDefLine[parallel=through D](A,B)\tkzGetPoint{d}
+					\tkzInterLL(A,C)(D,d)\tkzGetPoint{E}
+					\tkzDrawPolygon(C,A,B)
+					\tkzDrawPolygon(C,D,E)
+					\tkzLabelPoints[left](C)
+					\tkzLabelPoints[above](A,B)
+					\tkzLabelPoints[below](D,E)
+					\node[left] at ($(A)!0.5!(C)$){3};
+					\node[right] at ($(B)!0.5!(C)$){4,5};
+					\node[left] at ($(C)!0.5!(D)$){6};
+					\node[right] at ($(E)!0.5!(C)$){4};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}\\
+		
+		\video{Démontrer que deux droites sont parallèles}{https://youtu.be/uaPicwUSQz0}
+	\end{methode}
+	\begin{methode}[Démontrer que deux droites ne sont pas parallèles]
+		\begin{minipage}[t]{110mm}
+			\vspace*{-35mm} Démontrer que les droites $(PR)$ et $(DE)$ ne sont pas parallèles.\\
+			
+			\begin{itemize}
+				\item D'une part, $\dfrac{CP}{CD}=\dfrac{4}{6}\approx 0,67$.
+				\item D'autre part, $\dfrac{CR}{CE}=\dfrac{2,5}{4}=0,625$.
+			\end{itemize}
+			
+			Comme $\dfrac{CP}{CD}\neq\dfrac{CR}{CE}$, alors les droites $(PR)$ et $(DE)$ ne sont pas parallèles, d'après la contraposée du théorème de Thalès.
+		\end{minipage}
+		\begin{minipage}[t]{60mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoints{1/3/C,0/0/D,3/1/E,0.333/1/P}
+					\tkzDefLine[parallel=through P](D,E)\tkzGetPoint{p}
+					\tkzInterLL(C,E)(P,p)\tkzGetPoint{R}
+					\tkzDrawPolygon(C,D,E)
+					\tkzDrawPolygon(C,P,R)
+					\tkzLabelPoints[above](C)
+					\tkzLabelPoints[right](R,E)
+					\tkzLabelPoints[left](P,D)
+					\node[right] at ($(C)!0.5!(R)$){2,5};
+					\node[right] at ($(R)!0.5!(E)$){1,5};
+					\node[left] at ($(C)!0.5!(P)$){4};
+					\node[left] at ($(P)!0.5!(D)$){2};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}\\
+		
+		\vspace*{5mm}\video{Démontrer que deux droites ne sont pas parallèles}{https://youtu.be/ovlhagzONlw}
+	\end{methode}
+\end{document}

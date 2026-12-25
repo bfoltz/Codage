@@ -1,0 +1,521 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/personnalisation/MathAlea.tex}
+
+\begin{document}
+
+% @see : https://coopmaths.fr/alea?uuid=9f711&id=5G11b&n=1&d=10&s=7&alea=2b5Z&cd=1&cols=1
+\begin{EXO}{}{5G11b}
+
+ \textbf {a.}  Donner le numéro de l'image du point $54$ par la symétrie de centre O.
+
+\medskip
+\textbf {b.}  Donner le numéro de l'image du point $67$ par la symétrie de centre O.
+
+\medskip
+\textbf {c.}  Donner le numéro de l'image du point $40$ par la symétrie de centre O.
+
+\medskip
+\begin{tikzpicture}[baseline,every node/.style={scale=0.6},scale = 0.8]
+
+    \tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-4.5,-4.5) rectangle (5.8,5.3);
+    	\draw[color ={gray},line width = 0.625] (-4.13,-3.88)--(-3.88,-4.13);\draw[color ={gray},line width = 0.625] (-4.13,-4.13)--(-3.88,-3.88);
+	\draw  (-4.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {0};
+	\draw[color ={gray},line width = 0.625] (-3.13,-3.88)--(-2.88,-4.13);\draw[color ={gray},line width = 0.625] (-3.13,-4.13)--(-2.88,-3.88);
+	\draw  (-3.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {1};
+	\draw[color ={gray},line width = 0.625] (-2.13,-3.88)--(-1.88,-4.13);\draw[color ={gray},line width = 0.625] (-2.13,-4.13)--(-1.88,-3.88);
+	\draw  (-2.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {2};
+	\draw[color ={gray},line width = 0.625] (-1.13,-3.88)--(-0.88,-4.13);\draw[color ={gray},line width = 0.625] (-1.13,-4.13)--(-0.88,-3.88);
+	\draw  (-1.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {3};
+	\draw[color ={gray},line width = 0.625] (-0.13,-3.88)--(0.13,-4.13);\draw[color ={gray},line width = 0.625] (-0.13,-4.13)--(0.13,-3.88);
+	\draw  (-0.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {4};
+	\draw[color ={gray},line width = 0.625] (0.88,-3.88)--(1.13,-4.13);\draw[color ={gray},line width = 0.625] (0.88,-4.13)--(1.13,-3.88);
+	\draw  (0.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {5};
+	\draw[color ={gray},line width = 0.625] (1.88,-3.88)--(2.13,-4.13);\draw[color ={gray},line width = 0.625] (1.88,-4.13)--(2.13,-3.88);
+	\draw  (1.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {6};
+	\draw[color ={gray},line width = 0.625] (2.88,-3.88)--(3.13,-4.13);\draw[color ={gray},line width = 0.625] (2.88,-4.13)--(3.13,-3.88);
+	\draw  (2.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {7};
+	\draw[color ={gray},line width = 0.625] (3.88,-3.88)--(4.13,-4.13);\draw[color ={gray},line width = 0.625] (3.88,-4.13)--(4.13,-3.88);
+	\draw  (3.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {8};
+	\draw[color ={gray},line width = 0.625] (4.88,-3.88)--(5.13,-4.13);\draw[color ={gray},line width = 0.625] (4.88,-4.13)--(5.13,-3.88);
+	\draw  (4.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {9};
+	\draw[color ={gray},line width = 0.625] (-4.13,-2.88)--(-3.88,-3.13);\draw[color ={gray},line width = 0.625] (-4.13,-3.13)--(-3.88,-2.88);
+	\draw  (-4.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {10};
+	\draw[color ={gray},line width = 0.625] (-3.13,-2.88)--(-2.88,-3.13);\draw[color ={gray},line width = 0.625] (-3.13,-3.13)--(-2.88,-2.88);
+	\draw  (-3.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {11};
+	\draw[color ={gray},line width = 0.625] (-2.13,-2.88)--(-1.88,-3.13);\draw[color ={gray},line width = 0.625] (-2.13,-3.13)--(-1.88,-2.88);
+	\draw  (-2.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {12};
+	\draw[color ={gray},line width = 0.625] (-1.13,-2.88)--(-0.88,-3.13);\draw[color ={gray},line width = 0.625] (-1.13,-3.13)--(-0.88,-2.88);
+	\draw  (-1.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {13};
+	\draw[color ={gray},line width = 0.625] (-0.13,-2.88)--(0.13,-3.13);\draw[color ={gray},line width = 0.625] (-0.13,-3.13)--(0.13,-2.88);
+	\draw  (-0.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {14};
+	\draw[color ={gray},line width = 0.625] (0.88,-2.88)--(1.13,-3.13);\draw[color ={gray},line width = 0.625] (0.88,-3.13)--(1.13,-2.88);
+	\draw  (0.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {15};
+	\draw[color ={gray},line width = 0.625] (1.88,-2.88)--(2.13,-3.13);\draw[color ={gray},line width = 0.625] (1.88,-3.13)--(2.13,-2.88);
+	\draw  (1.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {16};
+	\draw[color ={gray},line width = 0.625] (2.88,-2.88)--(3.13,-3.13);\draw[color ={gray},line width = 0.625] (2.88,-3.13)--(3.13,-2.88);
+	\draw  (2.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {17};
+	\draw[color ={gray},line width = 0.625] (3.88,-2.88)--(4.13,-3.13);\draw[color ={gray},line width = 0.625] (3.88,-3.13)--(4.13,-2.88);
+	\draw  (3.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {18};
+	\draw[color ={gray},line width = 0.625] (4.88,-2.88)--(5.13,-3.13);\draw[color ={gray},line width = 0.625] (4.88,-3.13)--(5.13,-2.88);
+	\draw  (4.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {19};
+	\draw[color ={gray},line width = 0.625] (-4.13,-1.88)--(-3.88,-2.13);\draw[color ={gray},line width = 0.625] (-4.13,-2.13)--(-3.88,-1.88);
+	\draw  (-4.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {20};
+	\draw[color ={gray},line width = 0.625] (-3.13,-1.88)--(-2.88,-2.13);\draw[color ={gray},line width = 0.625] (-3.13,-2.13)--(-2.88,-1.88);
+	\draw  (-3.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {21};
+	\draw[color ={gray},line width = 0.625] (-2.13,-1.88)--(-1.88,-2.13);\draw[color ={gray},line width = 0.625] (-2.13,-2.13)--(-1.88,-1.88);
+	\draw  (-2.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {22};
+	\draw[color ={gray},line width = 0.625] (-1.13,-1.88)--(-0.88,-2.13);\draw[color ={gray},line width = 0.625] (-1.13,-2.13)--(-0.88,-1.88);
+	\draw  (-1.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {23};
+	\draw[color ={gray},line width = 0.625] (-0.13,-1.88)--(0.13,-2.13);\draw[color ={gray},line width = 0.625] (-0.13,-2.13)--(0.13,-1.88);
+	\draw  (-0.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {24};
+	\draw[color ={gray},line width = 0.625] (0.88,-1.88)--(1.13,-2.13);\draw[color ={gray},line width = 0.625] (0.88,-2.13)--(1.13,-1.88);
+	\draw  (0.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {25};
+	\draw[color ={gray},line width = 0.625] (1.88,-1.88)--(2.13,-2.13);\draw[color ={gray},line width = 0.625] (1.88,-2.13)--(2.13,-1.88);
+	\draw  (1.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {26};
+	\draw[color ={gray},line width = 0.625] (2.88,-1.88)--(3.13,-2.13);\draw[color ={gray},line width = 0.625] (2.88,-2.13)--(3.13,-1.88);
+	\draw  (2.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {27};
+	\draw[color ={gray},line width = 0.625] (3.88,-1.88)--(4.13,-2.13);\draw[color ={gray},line width = 0.625] (3.88,-2.13)--(4.13,-1.88);
+	\draw  (3.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {28};
+	\draw[color ={gray},line width = 0.625] (4.88,-1.88)--(5.13,-2.13);\draw[color ={gray},line width = 0.625] (4.88,-2.13)--(5.13,-1.88);
+	\draw  (4.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {29};
+	\draw[color ={gray},line width = 0.625] (-4.13,-0.88)--(-3.88,-1.13);\draw[color ={gray},line width = 0.625] (-4.13,-1.13)--(-3.88,-0.88);
+	\draw  (-4.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {30};
+	\draw[color ={gray},line width = 0.625] (-3.13,-0.88)--(-2.88,-1.13);\draw[color ={gray},line width = 0.625] (-3.13,-1.13)--(-2.88,-0.88);
+	\draw  (-3.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {31};
+	\draw[color ={gray},line width = 0.625] (-2.13,-0.88)--(-1.88,-1.13);\draw[color ={gray},line width = 0.625] (-2.13,-1.13)--(-1.88,-0.88);
+	\draw  (-2.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {32};
+	\draw[color ={gray},line width = 0.625] (-1.13,-0.88)--(-0.88,-1.13);\draw[color ={gray},line width = 0.625] (-1.13,-1.13)--(-0.88,-0.88);
+	\draw  (-1.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {33};
+	\draw[color ={gray},line width = 0.625] (-0.13,-0.88)--(0.13,-1.13);\draw[color ={gray},line width = 0.625] (-0.13,-1.13)--(0.13,-0.88);
+	\draw  (-0.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {34};
+	\draw[color ={gray},line width = 0.625] (0.88,-0.88)--(1.13,-1.13);\draw[color ={gray},line width = 0.625] (0.88,-1.13)--(1.13,-0.88);
+	\draw  (0.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {35};
+	\draw[color ={gray},line width = 0.625] (1.88,-0.88)--(2.13,-1.13);\draw[color ={gray},line width = 0.625] (1.88,-1.13)--(2.13,-0.88);
+	\draw  (1.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {36};
+	\draw[color ={gray},line width = 0.625] (2.88,-0.88)--(3.13,-1.13);\draw[color ={gray},line width = 0.625] (2.88,-1.13)--(3.13,-0.88);
+	\draw  (2.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {37};
+	\draw[color ={gray},line width = 0.625] (3.88,-0.88)--(4.13,-1.13);\draw[color ={gray},line width = 0.625] (3.88,-1.13)--(4.13,-0.88);
+	\draw  (3.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {38};
+	\draw[color ={gray},line width = 0.625] (4.88,-0.88)--(5.13,-1.13);\draw[color ={gray},line width = 0.625] (4.88,-1.13)--(5.13,-0.88);
+	\draw  (4.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {39};
+	\draw[color ={gray},line width = 0.625] (-4.13,0.13)--(-3.88,-0.13);\draw[color ={gray},line width = 0.625] (-4.13,-0.13)--(-3.88,0.13);
+	\draw  (-4.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {40};
+	\draw[color ={gray},line width = 0.625] (-3.13,0.13)--(-2.88,-0.13);\draw[color ={gray},line width = 0.625] (-3.13,-0.13)--(-2.88,0.13);
+	\draw  (-3.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {41};
+	\draw[color ={gray},line width = 0.625] (-2.13,0.13)--(-1.88,-0.13);\draw[color ={gray},line width = 0.625] (-2.13,-0.13)--(-1.88,0.13);
+	\draw  (-2.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {42};
+	\draw[color ={gray},line width = 0.625] (-1.13,0.13)--(-0.88,-0.13);\draw[color ={gray},line width = 0.625] (-1.13,-0.13)--(-0.88,0.13);
+	\draw  (-1.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {43};
+	\draw[color ={gray},line width = 0.625] (-0.13,0.13)--(0.13,-0.13);\draw[color ={gray},line width = 0.625] (-0.13,-0.13)--(0.13,0.13);
+	\draw  (-0.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {44};
+	\draw[color ={gray},line width = 0.625] (0.88,0.13)--(1.13,-0.13);\draw[color ={gray},line width = 0.625] (0.88,-0.13)--(1.13,0.13);
+	\draw  (0.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {45};
+	\draw[color ={gray},line width = 0.625] (1.88,0.13)--(2.13,-0.13);\draw[color ={gray},line width = 0.625] (1.88,-0.13)--(2.13,0.13);
+	\draw  (1.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {46};
+	\draw[color ={gray},line width = 0.625] (2.88,0.13)--(3.13,-0.13);\draw[color ={gray},line width = 0.625] (2.88,-0.13)--(3.13,0.13);
+	\draw  (2.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {47};
+	\draw[color ={gray},line width = 0.625] (3.88,0.13)--(4.13,-0.13);\draw[color ={gray},line width = 0.625] (3.88,-0.13)--(4.13,0.13);
+	\draw  (3.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {48};
+	\draw[color ={gray},line width = 0.625] (4.88,0.13)--(5.13,-0.13);\draw[color ={gray},line width = 0.625] (4.88,-0.13)--(5.13,0.13);
+	\draw  (4.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {49};
+	\draw[color ={gray},line width = 0.625] (-4.13,1.13)--(-3.88,0.88);\draw[color ={gray},line width = 0.625] (-4.13,0.88)--(-3.88,1.13);
+	\draw  (-4.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {50};
+	\draw[color ={gray},line width = 0.625] (-3.13,1.13)--(-2.88,0.88);\draw[color ={gray},line width = 0.625] (-3.13,0.88)--(-2.88,1.13);
+	\draw  (-3.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {51};
+	\draw[color ={gray},line width = 0.625] (-2.13,1.13)--(-1.88,0.88);\draw[color ={gray},line width = 0.625] (-2.13,0.88)--(-1.88,1.13);
+	\draw  (-2.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {52};
+	\draw[color ={gray},line width = 0.625] (-1.13,1.13)--(-0.88,0.88);\draw[color ={gray},line width = 0.625] (-1.13,0.88)--(-0.88,1.13);
+	\draw  (-1.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {53};
+	\draw[color ={gray},line width = 0.625] (-0.13,1.13)--(0.13,0.88);\draw[color ={gray},line width = 0.625] (-0.13,0.88)--(0.13,1.13);
+	\draw  (-0.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {54};
+	\draw[color ={gray},line width = 0.625] (0.88,1.13)--(1.13,0.88);\draw[color ={gray},line width = 0.625] (0.88,0.88)--(1.13,1.13);
+	\draw  (0.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {55};
+	\draw[color ={gray},line width = 0.625] (1.88,1.13)--(2.13,0.88);\draw[color ={gray},line width = 0.625] (1.88,0.88)--(2.13,1.13);
+	\draw  (1.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {56};
+	\draw[color ={gray},line width = 0.625] (2.88,1.13)--(3.13,0.88);\draw[color ={gray},line width = 0.625] (2.88,0.88)--(3.13,1.13);
+	\draw  (2.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {57};
+	\draw[color ={gray},line width = 0.625] (3.88,1.13)--(4.13,0.88);\draw[color ={gray},line width = 0.625] (3.88,0.88)--(4.13,1.13);
+	\draw  (3.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {58};
+	\draw[color ={gray},line width = 0.625] (4.88,1.13)--(5.13,0.88);\draw[color ={gray},line width = 0.625] (4.88,0.88)--(5.13,1.13);
+	\draw  (4.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {59};
+	\draw[color ={gray},line width = 0.625] (-4.13,2.13)--(-3.88,1.88);\draw[color ={gray},line width = 0.625] (-4.13,1.88)--(-3.88,2.13);
+	\draw  (-4.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {60};
+	\draw[color ={gray},line width = 0.625] (-3.13,2.13)--(-2.88,1.88);\draw[color ={gray},line width = 0.625] (-3.13,1.88)--(-2.88,2.13);
+	\draw  (-3.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {61};
+	\draw[color ={gray},line width = 0.625] (-2.13,2.13)--(-1.88,1.88);\draw[color ={gray},line width = 0.625] (-2.13,1.88)--(-1.88,2.13);
+	\draw  (-2.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {62};
+	\draw[color ={gray},line width = 0.625] (-1.13,2.13)--(-0.88,1.88);\draw[color ={gray},line width = 0.625] (-1.13,1.88)--(-0.88,2.13);
+	\draw  (-1.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {63};
+	\draw[color ={gray},line width = 0.625] (-0.13,2.13)--(0.13,1.88);\draw[color ={gray},line width = 0.625] (-0.13,1.88)--(0.13,2.13);
+	\draw  (-0.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {64};
+	\draw[color ={gray},line width = 0.625] (0.88,2.13)--(1.13,1.88);\draw[color ={gray},line width = 0.625] (0.88,1.88)--(1.13,2.13);
+	\draw  (0.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {65};
+	\draw[color ={gray},line width = 0.625] (1.88,2.13)--(2.13,1.88);\draw[color ={gray},line width = 0.625] (1.88,1.88)--(2.13,2.13);
+	\draw  (1.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {66};
+	\draw[color ={gray},line width = 0.625] (2.88,2.13)--(3.13,1.88);\draw[color ={gray},line width = 0.625] (2.88,1.88)--(3.13,2.13);
+	\draw  (2.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {67};
+	\draw[color ={gray},line width = 0.625] (3.88,2.13)--(4.13,1.88);\draw[color ={gray},line width = 0.625] (3.88,1.88)--(4.13,2.13);
+	\draw  (3.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {68};
+	\draw[color ={gray},line width = 0.625] (4.88,2.13)--(5.13,1.88);\draw[color ={gray},line width = 0.625] (4.88,1.88)--(5.13,2.13);
+	\draw  (4.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {69};
+	\draw[color ={gray},line width = 0.625] (-4.13,3.13)--(-3.88,2.88);\draw[color ={gray},line width = 0.625] (-4.13,2.88)--(-3.88,3.13);
+	\draw  (-4.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {70};
+	\draw[color ={gray},line width = 0.625] (-3.13,3.13)--(-2.88,2.88);\draw[color ={gray},line width = 0.625] (-3.13,2.88)--(-2.88,3.13);
+	\draw  (-3.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {71};
+	\draw[color ={gray},line width = 0.625] (-2.13,3.13)--(-1.88,2.88);\draw[color ={gray},line width = 0.625] (-2.13,2.88)--(-1.88,3.13);
+	\draw  (-2.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {72};
+	\draw[color ={gray},line width = 0.625] (-1.13,3.13)--(-0.88,2.88);\draw[color ={gray},line width = 0.625] (-1.13,2.88)--(-0.88,3.13);
+	\draw  (-1.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {73};
+	\draw[color ={gray},line width = 0.625] (-0.13,3.13)--(0.13,2.88);\draw[color ={gray},line width = 0.625] (-0.13,2.88)--(0.13,3.13);
+	\draw  (-0.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {74};
+	\draw[color ={gray},line width = 0.625] (0.88,3.13)--(1.13,2.88);\draw[color ={gray},line width = 0.625] (0.88,2.88)--(1.13,3.13);
+	\draw  (0.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {75};
+	\draw[color ={gray},line width = 0.625] (1.88,3.13)--(2.13,2.88);\draw[color ={gray},line width = 0.625] (1.88,2.88)--(2.13,3.13);
+	\draw  (1.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {76};
+	\draw[color ={gray},line width = 0.625] (2.88,3.13)--(3.13,2.88);\draw[color ={gray},line width = 0.625] (2.88,2.88)--(3.13,3.13);
+	\draw  (2.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {77};
+	\draw[color ={gray},line width = 0.625] (3.88,3.13)--(4.13,2.88);\draw[color ={gray},line width = 0.625] (3.88,2.88)--(4.13,3.13);
+	\draw  (3.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {78};
+	\draw[color ={gray},line width = 0.625] (4.88,3.13)--(5.13,2.88);\draw[color ={gray},line width = 0.625] (4.88,2.88)--(5.13,3.13);
+	\draw  (4.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {79};
+	\draw[color ={gray},line width = 0.625] (-4.13,4.13)--(-3.88,3.88);\draw[color ={gray},line width = 0.625] (-4.13,3.88)--(-3.88,4.13);
+	\draw  (-4.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {80};
+	\draw[color ={gray},line width = 0.625] (-3.13,4.13)--(-2.88,3.88);\draw[color ={gray},line width = 0.625] (-3.13,3.88)--(-2.88,4.13);
+	\draw  (-3.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {81};
+	\draw[color ={gray},line width = 0.625] (-2.13,4.13)--(-1.88,3.88);\draw[color ={gray},line width = 0.625] (-2.13,3.88)--(-1.88,4.13);
+	\draw  (-2.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {82};
+	\draw[color ={gray},line width = 0.625] (-1.13,4.13)--(-0.88,3.88);\draw[color ={gray},line width = 0.625] (-1.13,3.88)--(-0.88,4.13);
+	\draw  (-1.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {83};
+	\draw[color ={gray},line width = 0.625] (-0.13,4.13)--(0.13,3.88);\draw[color ={gray},line width = 0.625] (-0.13,3.88)--(0.13,4.13);
+	\draw  (-0.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {84};
+	\draw[color ={gray},line width = 0.625] (0.88,4.13)--(1.13,3.88);\draw[color ={gray},line width = 0.625] (0.88,3.88)--(1.13,4.13);
+	\draw  (0.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {85};
+	\draw[color ={gray},line width = 0.625] (1.88,4.13)--(2.13,3.88);\draw[color ={gray},line width = 0.625] (1.88,3.88)--(2.13,4.13);
+	\draw  (1.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {86};
+	\draw[color ={gray},line width = 0.625] (2.88,4.13)--(3.13,3.88);\draw[color ={gray},line width = 0.625] (2.88,3.88)--(3.13,4.13);
+	\draw  (2.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {87};
+	\draw[color ={gray},line width = 0.625] (3.88,4.13)--(4.13,3.88);\draw[color ={gray},line width = 0.625] (3.88,3.88)--(4.13,4.13);
+	\draw  (3.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {88};
+	\draw[color ={gray},line width = 0.625] (4.88,4.13)--(5.13,3.88);\draw[color ={gray},line width = 0.625] (4.88,3.88)--(5.13,4.13);
+	\draw  (4.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {89};
+	\draw[color ={gray},line width = 0.625] (-4.13,5.13)--(-3.88,4.88);\draw[color ={gray},line width = 0.625] (-4.13,4.88)--(-3.88,5.13);
+	\draw  (-4.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {90};
+	\draw[color ={gray},line width = 0.625] (-3.13,5.13)--(-2.88,4.88);\draw[color ={gray},line width = 0.625] (-3.13,4.88)--(-2.88,5.13);
+	\draw  (-3.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {91};
+	\draw[color ={gray},line width = 0.625] (-2.13,5.13)--(-1.88,4.88);\draw[color ={gray},line width = 0.625] (-2.13,4.88)--(-1.88,5.13);
+	\draw  (-2.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {92};
+	\draw[color ={gray},line width = 0.625] (-1.13,5.13)--(-0.88,4.88);\draw[color ={gray},line width = 0.625] (-1.13,4.88)--(-0.88,5.13);
+	\draw  (-1.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {93};
+	\draw[color ={gray},line width = 0.625] (-0.13,5.13)--(0.13,4.88);\draw[color ={gray},line width = 0.625] (-0.13,4.88)--(0.13,5.13);
+	\draw  (-0.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {94};
+	\draw[color ={gray},line width = 0.625] (0.88,5.13)--(1.13,4.88);\draw[color ={gray},line width = 0.625] (0.88,4.88)--(1.13,5.13);
+	\draw  (0.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {95};
+	\draw[color ={gray},line width = 0.625] (1.88,5.13)--(2.13,4.88);\draw[color ={gray},line width = 0.625] (1.88,4.88)--(2.13,5.13);
+	\draw  (1.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {96};
+	\draw[color ={gray},line width = 0.625] (2.88,5.13)--(3.13,4.88);\draw[color ={gray},line width = 0.625] (2.88,4.88)--(3.13,5.13);
+	\draw  (2.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {97};
+	\draw[color ={gray},line width = 0.625] (3.88,5.13)--(4.13,4.88);\draw[color ={gray},line width = 0.625] (3.88,4.88)--(4.13,5.13);
+	\draw  (3.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {98};
+	\draw[color ={gray},line width = 0.625] (4.88,5.13)--(5.13,4.88);\draw[color ={gray},line width = 0.625] (4.88,4.88)--(5.13,5.13);
+	\draw  (4.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {99};
+	\draw[color ={black},line width = 1.25] (-0.19,1.19)--(0.19,0.81);\draw[color ={black},line width = 1.25] (-0.19,0.81)--(0.19,1.19);
+	\draw[color ={black},line width = 1.25] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 1.25] (-0.19,-0.19)--(0.19,0.19);
+	\draw (0.25,0.25) node[anchor = center] {\normalsize \color{red}{$O$}};
+	\draw[color ={black},line width = 1.25] (2.81,2.19)--(3.19,1.81);\draw[color ={black},line width = 1.25] (2.81,1.81)--(3.19,2.19);
+	\draw[color ={black},line width = 1.25] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 1.25] (-0.19,-0.19)--(0.19,0.19);
+	\draw (0.25,0.25) node[anchor = center] {\normalsize \color{red}{$O$}};
+	\draw[color ={black},line width = 1.25] (-4.19,0.19)--(-3.81,-0.19);\draw[color ={black},line width = 1.25] (-4.19,-0.19)--(-3.81,0.19);
+	\draw[color ={black},line width = 1.25] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 1.25] (-0.19,-0.19)--(0.19,0.19);
+	\draw (0.25,0.25) node[anchor = center] {\normalsize \color{red}{$O$}};
+
+\end{tikzpicture}\\
+
+\end{EXO}
+
+
+\clearpage
+
+\begin{Correction}
+\begin{EXO}{}{}
+
+ \textbf {a.}  L'image du point $54$ par la symétrie de centre $O$ est le point ${\color[HTML]{F15929}\boldsymbol{34}}$.
+
+\medskip
+\textbf {b.}  L'image du point $67$ par la symétrie de centre $O$ est le point ${\color[HTML]{F15929}\boldsymbol{21}}$.
+
+\medskip
+\textbf {c.}  L'image du point $40$ par la symétrie de centre $O$ est le point ${\color[HTML]{F15929}\boldsymbol{48}}$.
+
+\medskip
+\begin{tikzpicture}[baseline,every node/.style={scale=0.6},scale = 0.8]
+
+    \tikzset{
+      point/.style={
+        thick,
+        draw,
+        cross out,
+        inner sep=0pt,
+        minimum width=5pt,
+        minimum height=5pt,
+      },
+    }
+    \clip (-4.5,-4.5) rectangle (5.8,5.3);
+    	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,-3.81)--(-3.81,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,-4.19)--(-3.81,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {0};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,-3.81)--(-2.81,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,-4.19)--(-2.81,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {1};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,-3.81)--(-1.81,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,-4.19)--(-1.81,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {2};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,-3.81)--(-0.81,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,-4.19)--(-0.81,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {3};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,-3.81)--(0.19,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,-4.19)--(0.19,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,-4.2) node[anchor = center, rotate = 0, scale=0.80] {4};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,-3.81)--(1.19,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,-4.19)--(1.19,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {5};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,-3.81)--(2.19,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,-4.19)--(2.19,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {6};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,-3.81)--(3.19,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,-4.19)--(3.19,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {7};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,-3.81)--(4.19,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,-4.19)--(4.19,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {8};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,-3.81)--(5.19,-4.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,-4.19)--(5.19,-3.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,-4.2) node[anchor = center, rotate = 0, scale=0.80] {9};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,-2.81)--(-3.81,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,-3.19)--(-3.81,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {10};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,-2.81)--(-2.81,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,-3.19)--(-2.81,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {11};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,-2.81)--(-1.81,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,-3.19)--(-1.81,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {12};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,-2.81)--(-0.81,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,-3.19)--(-0.81,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {13};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,-2.81)--(0.19,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,-3.19)--(0.19,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,-3.2) node[anchor = center, rotate = 0, scale=0.80] {14};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,-2.81)--(1.19,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,-3.19)--(1.19,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {15};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,-2.81)--(2.19,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,-3.19)--(2.19,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {16};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,-2.81)--(3.19,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,-3.19)--(3.19,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {17};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,-2.81)--(4.19,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,-3.19)--(4.19,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {18};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,-2.81)--(5.19,-3.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,-3.19)--(5.19,-2.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,-3.2) node[anchor = center, rotate = 0, scale=0.80] {19};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,-1.81)--(-3.81,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,-2.19)--(-3.81,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {20};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,-1.81)--(-2.81,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,-2.19)--(-2.81,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {21};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,-1.81)--(-1.81,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,-2.19)--(-1.81,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {22};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,-1.81)--(-0.81,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,-2.19)--(-0.81,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {23};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,-1.81)--(0.19,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,-2.19)--(0.19,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,-2.2) node[anchor = center, rotate = 0, scale=0.80] {24};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,-1.81)--(1.19,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,-2.19)--(1.19,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {25};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,-1.81)--(2.19,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,-2.19)--(2.19,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {26};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,-1.81)--(3.19,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,-2.19)--(3.19,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {27};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,-1.81)--(4.19,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,-2.19)--(4.19,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {28};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,-1.81)--(5.19,-2.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,-2.19)--(5.19,-1.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,-2.2) node[anchor = center, rotate = 0, scale=0.80] {29};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,-0.81)--(-3.81,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,-1.19)--(-3.81,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {30};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,-0.81)--(-2.81,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,-1.19)--(-2.81,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {31};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,-0.81)--(-1.81,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,-1.19)--(-1.81,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {32};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,-0.81)--(-0.81,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,-1.19)--(-0.81,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {33};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,-0.81)--(0.19,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,-1.19)--(0.19,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,-1.2) node[anchor = center, rotate = 0, scale=0.80] {34};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,-0.81)--(1.19,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,-1.19)--(1.19,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {35};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,-0.81)--(2.19,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,-1.19)--(2.19,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {36};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,-0.81)--(3.19,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,-1.19)--(3.19,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {37};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,-0.81)--(4.19,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,-1.19)--(4.19,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {38};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,-0.81)--(5.19,-1.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,-1.19)--(5.19,-0.81);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,-1.2) node[anchor = center, rotate = 0, scale=0.80] {39};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,0.19)--(-3.81,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,-0.19)--(-3.81,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {40};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,0.19)--(-2.81,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,-0.19)--(-2.81,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {41};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,0.19)--(-1.81,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,-0.19)--(-1.81,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {42};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,0.19)--(-0.81,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,-0.19)--(-0.81,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {43};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,0.19)--(0.19,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,-0.19)--(0.19,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,-0.2) node[anchor = center, rotate = 0, scale=0.80] {44};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,0.19)--(1.19,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,-0.19)--(1.19,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {45};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,0.19)--(2.19,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,-0.19)--(2.19,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {46};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,0.19)--(3.19,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,-0.19)--(3.19,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {47};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,0.19)--(4.19,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,-0.19)--(4.19,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {48};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,0.19)--(5.19,-0.19);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,-0.19)--(5.19,0.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,-0.2) node[anchor = center, rotate = 0, scale=0.80] {49};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,1.19)--(-3.81,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,0.81)--(-3.81,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {50};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,1.19)--(-2.81,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,0.81)--(-2.81,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {51};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,1.19)--(-1.81,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,0.81)--(-1.81,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {52};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,1.19)--(-0.81,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,0.81)--(-0.81,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {53};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,1.19)--(0.19,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,0.81)--(0.19,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,0.8) node[anchor = center, rotate = 0, scale=0.80] {54};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,1.19)--(1.19,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,0.81)--(1.19,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {55};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,1.19)--(2.19,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,0.81)--(2.19,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {56};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,1.19)--(3.19,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,0.81)--(3.19,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {57};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,1.19)--(4.19,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,0.81)--(4.19,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {58};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,1.19)--(5.19,0.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,0.81)--(5.19,1.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,0.8) node[anchor = center, rotate = 0, scale=0.80] {59};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,2.19)--(-3.81,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,1.81)--(-3.81,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {60};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,2.19)--(-2.81,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,1.81)--(-2.81,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {61};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,2.19)--(-1.81,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,1.81)--(-1.81,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {62};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,2.19)--(-0.81,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,1.81)--(-0.81,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {63};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,2.19)--(0.19,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,1.81)--(0.19,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,1.8) node[anchor = center, rotate = 0, scale=0.80] {64};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,2.19)--(1.19,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,1.81)--(1.19,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {65};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,2.19)--(2.19,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,1.81)--(2.19,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {66};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,2.19)--(3.19,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,1.81)--(3.19,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {67};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,2.19)--(4.19,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,1.81)--(4.19,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {68};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,2.19)--(5.19,1.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,1.81)--(5.19,2.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,1.8) node[anchor = center, rotate = 0, scale=0.80] {69};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,3.19)--(-3.81,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,2.81)--(-3.81,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {70};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,3.19)--(-2.81,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,2.81)--(-2.81,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {71};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,3.19)--(-1.81,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,2.81)--(-1.81,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {72};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,3.19)--(-0.81,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,2.81)--(-0.81,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {73};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,3.19)--(0.19,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,2.81)--(0.19,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,2.8) node[anchor = center, rotate = 0, scale=0.80] {74};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,3.19)--(1.19,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,2.81)--(1.19,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {75};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,3.19)--(2.19,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,2.81)--(2.19,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {76};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,3.19)--(3.19,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,2.81)--(3.19,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {77};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,3.19)--(4.19,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,2.81)--(4.19,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {78};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,3.19)--(5.19,2.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,2.81)--(5.19,3.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,2.8) node[anchor = center, rotate = 0, scale=0.80] {79};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,4.19)--(-3.81,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,3.81)--(-3.81,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {80};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,4.19)--(-2.81,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,3.81)--(-2.81,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {81};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,4.19)--(-1.81,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,3.81)--(-1.81,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {82};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,4.19)--(-0.81,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,3.81)--(-0.81,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {83};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,4.19)--(0.19,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,3.81)--(0.19,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,3.8) node[anchor = center, rotate = 0, scale=0.80] {84};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,4.19)--(1.19,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,3.81)--(1.19,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {85};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,4.19)--(2.19,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,3.81)--(2.19,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {86};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,4.19)--(3.19,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,3.81)--(3.19,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {87};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,4.19)--(4.19,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,3.81)--(4.19,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {88};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,4.19)--(5.19,3.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,3.81)--(5.19,4.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,3.8) node[anchor = center, rotate = 0, scale=0.80] {89};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,5.19)--(-3.81,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-4.19,4.81)--(-3.81,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-4.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {90};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,5.19)--(-2.81,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-3.19,4.81)--(-2.81,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-3.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {91};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,5.19)--(-1.81,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-2.19,4.81)--(-1.81,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-2.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {92};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,5.19)--(-0.81,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-1.19,4.81)--(-0.81,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-1.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {93};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,5.19)--(0.19,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (-0.19,4.81)--(0.19,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (-0.2,4.8) node[anchor = center, rotate = 0, scale=0.80] {94};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,5.19)--(1.19,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (0.81,4.81)--(1.19,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (0.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {95};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,5.19)--(2.19,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (1.81,4.81)--(2.19,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (1.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {96};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,5.19)--(3.19,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (2.81,4.81)--(3.19,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (2.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {97};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,5.19)--(4.19,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (3.81,4.81)--(4.19,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (3.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {98};
+	\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,5.19)--(5.19,4.81);\draw[color ={rgb,255:red,178;green,178;blue,178},line width = 0.625,opacity = 0.8] (4.81,4.81)--(5.19,5.19);
+	\draw [color={rgb,255:red,178;green,178;blue,178}] (4.8,4.8) node[anchor = center, rotate = 0, scale=0.80] {99};
+	\draw[color ={black},line width = 1.25] (-0.19,1.19)--(0.19,0.81);\draw[color ={black},line width = 1.25] (-0.19,0.81)--(0.19,1.19);
+	\draw[color ={rgb,255:red,241;green,89;blue,41},line width = 1.25] (-0.19,-0.81)--(0.19,-1.19);\draw[color ={rgb,255:red,241;green,89;blue,41},line width = 1.25] (-0.19,-1.19)--(0.19,-0.81);
+	\draw[color ={black},line width = 1.25] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 1.25] (-0.19,-0.19)--(0.19,0.19);
+	\draw (0.25,0.25) node[anchor = center] {\normalsize \color{red}{$O$}};
+	\draw[color ={brown}] (0,1)--(0,0);
+	\draw[color ={brown}] (0,-1)--(0,0);
+	\draw [color={brown}] (0,0.5) node[anchor = center,scale=1, rotate = -270] {OOO};
+\draw [color={brown}] (0,-0.5) node[anchor = center,scale=1, rotate = -270] {OOO};
+
+	\draw [color={rgb,255:red,241;green,89;blue,41}] (-0.2,-1.2) node[anchor = center, rotate = 0, scale=1.00] {34};
+	\draw [color={brown}] (-0.2,0.8) node[anchor = center, rotate = 0, scale=1.00] {54};
+	\draw[color ={black},line width = 1.25] (2.81,2.19)--(3.19,1.81);\draw[color ={black},line width = 1.25] (2.81,1.81)--(3.19,2.19);
+	\draw[color ={rgb,255:red,241;green,89;blue,41},line width = 1.25] (-3.19,-1.81)--(-2.81,-2.19);\draw[color ={rgb,255:red,241;green,89;blue,41},line width = 1.25] (-3.19,-2.19)--(-2.81,-1.81);
+	\draw[color ={black},line width = 1.25] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 1.25] (-0.19,-0.19)--(0.19,0.19);
+	\draw (0.25,0.25) node[anchor = center] {\normalsize \color{red}{$O$}};
+	\draw[color ={green}] (3,2)--(0,0);
+	\draw[color ={green}] (-3,-2)--(0,0);
+	\draw [color={green}] (1.5,1) node[anchor = center,scale=1, rotate = -326] {OOO};
+\draw [color={green}] (-1.5,-1) node[anchor = center,scale=1, rotate = -326] {OOO};
+
+	\draw [color={rgb,255:red,241;green,89;blue,41}] (-3.2,-2.2) node[anchor = center, rotate = 0, scale=1.00] {21};
+	\draw [color={green}] (2.8,1.8) node[anchor = center, rotate = 0, scale=1.00] {67};
+	\draw[color ={black},line width = 1.25] (-4.19,0.19)--(-3.81,-0.19);\draw[color ={black},line width = 1.25] (-4.19,-0.19)--(-3.81,0.19);
+	\draw[color ={rgb,255:red,241;green,89;blue,41},line width = 1.25] (3.81,0.19)--(4.19,-0.19);\draw[color ={rgb,255:red,241;green,89;blue,41},line width = 1.25] (3.81,-0.19)--(4.19,0.19);
+	\draw[color ={black},line width = 1.25] (-0.19,0.19)--(0.19,-0.19);\draw[color ={black},line width = 1.25] (-0.19,-0.19)--(0.19,0.19);
+	\draw (0.25,0.25) node[anchor = center] {\normalsize \color{red}{$O$}};
+	\draw[color ={rgb,255:red,33;green,109;blue,154}] (-4,0)--(0,0);
+	\draw[color ={rgb,255:red,33;green,109;blue,154}] (4,0)--(0,0);
+	\draw [color={rgb,255:red,33;green,109;blue,154}] (-2,0) node[anchor = center,scale=1, rotate = 0] {OOO};
+\draw [color={rgb,255:red,33;green,109;blue,154}] (2,0) node[anchor = center,scale=1, rotate = 0] {OOO};
+
+	\draw [color={rgb,255:red,241;green,89;blue,41}] (3.8,-0.2) node[anchor = center, rotate = 0, scale=1.00] {48};
+	\draw [color={rgb,255:red,33;green,109;blue,154}] (-4.2,-0.2) node[anchor = center, rotate = 0, scale=1.00] {40};
+
+\end{tikzpicture}\\
+
+\end{EXO}
+
+\clearpage
+\end{Correction}
+\end{document}
+
+% Local Variables:
+% TeX-engine: luatex
+% End:

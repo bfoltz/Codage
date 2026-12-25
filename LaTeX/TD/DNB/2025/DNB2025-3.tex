@@ -1,0 +1,62 @@
+\begin{exercice}[(20 points)]
+	On considère les deux programmes de calcul suivants :
+	\begin{center}
+		\begin{tblr}{
+			colspec={*{2}{Q[80mm,c]}},
+			hlines,vlines,
+		}
+			\textbf{Programme A}&\textbf{Programme B}\\
+			{%
+				\begin{minipage}{78mm}
+					\begin{itemize}
+						\item Choisir un nombre
+						\item Multiplier par 3
+						\item Ajouter 15
+						\item Diviser par 3
+						\item Soustraire le nombre de départ
+					\end{itemize}
+				\end{minipage}
+			}&{%
+				\begin{minipage}{78mm}
+					\begin{tikzpicture}[scale=0.8]
+						\draw(-1.9,5.4)rectangle(1.9,4.6)node[midway]{\small Choisir un nombre};
+						\draw[pointeF](-1.9,5)--(-2.6,5)--(-2.6,4.1);
+						\draw(-3.8,4.1)rectangle(-1.4,3.3)node[midway]{\small Soustraire 1};
+						\draw[pointeF](-1.4,3.7)--(-0.6,3.7)--(-0.6,2.3);
+						\draw[pointeF](1.9,5)--(2.6,5)--(2.6,4.1);
+						\draw(1.4,4.1)rectangle(3.8,3.3)node[midway]{\small Soustraire 6};
+						\draw[->,pointeF](1.4,3.7)--(0.6,3.7)--(0.6,2.3);
+						\draw(-3.3,2.3)rectangle(3.3,1.5)node[midway]{\small Multiplier les deux résultats obtenus};
+						\draw[pointeF](0,1.5)--(0,0.8);
+						\draw(-1,0.8)rectangle(1,0.2)node[midway]{\small Ajouter 5};
+					\end{tikzpicture}
+				\end{minipage}
+			}\\
+		\end{tblr}
+	\end{center}
+	
+	\begin{enumerate}
+		\item Montrer que, lorsque le nombre choisi est 4, le résultat obtenu avec le programme A est 5.
+		\item Montrer que, lorsque le nombre choisi est $- 2$, le résultat obtenu avec le programme A est 5.
+		\item Justifier que l'affirmation suivante est vraie :
+		\begin{center}\enquote{Le programme A donne toujours le même résultat.}\end{center}
+		\item Lorsque le nombre choisi est 10, quel résultat obtient-on avec le programme B ?
+		\item Il existe exactement deux nombres pour lesquels les programmes A et B fournissent à chaque fois des résultats identiques.
+		Quels sont ces deux nombres ?
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\begin{enumerate}
+		\item On obtient successivement :\\
+		$4\overset{\times 3}{\longmapsto}\quad 12\quad\overset{+15}{\longmapsto}\quad 27\quad\overset{\div 3}{\longmapsto}\quad 9\quad\overset{-4}{\longmapsto}\quad 5$
+		\item $-2\overset{\times 3}{\longmapsto}\quad -6\quad\overset{+15}{\longmapsto}\quad 9\quad\overset{\div 3}{\longmapsto}\quad 3\quad\overset{-(-2)}{\longmapsto}\quad 5$
+		\item Le programme A donne toujours le même résultat, car :\\
+		$a\overset{\times 3}{\longmapsto}\quad 3a\quad\overset{+15}{\longmapsto}\quad 3a+15=3(a+5)\quad \overset{\div 3}{\longmapsto}\quad a+5\quad\overset{-a}{\longmapsto}\quad 5$.\\
+		Quel que soit le nombre de départ $a$, le nombre trouvé à la fin est 5.
+		\item On calcule d'une part $10-1=9$, de l'autre $10-6=4$ ; le produit de ces deux nombres est égal à $9\times 4=36$ et enfin $36+5=41$.
+		\item En partant de $x$ le programme A donne le résultat 5 et avec le programme B, on obtient le nombre $(x-1)(x-6)+5$.\\
+		Les résultats sont identiques si $5=(x-1)(x-6)+5$, autrement dit si $(x-1)(x-6)=0$.\\
+		Cette équation produit a pour solution 1 et 6.\\
+		1 et 6 sont bien les deux seuls nombres qui donnent comme résultat 5 par les deux programmes.
+	\end{enumerate}
+\end{correction}

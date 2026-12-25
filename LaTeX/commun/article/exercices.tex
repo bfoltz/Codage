@@ -1,0 +1,164 @@
+% =====================================================
+% Environnement des exercices avec barème automatique
+% =====================================================
+
+% --------------------------------------------------
+% Environnement exercice
+% --------------------------------------------------
+
+\makeatletter
+	% --------------------------------------------------
+	% Compteur principal de exercice
+	% --------------------------------------------------
+	\newcount\exo@cnt
+	\exo@cnt=0
+	% --------------------------------------------------
+	% Modification de la numérotation d’exercice
+	% --------------------------------------------------
+	\let\exo@forced\relax
+	\newcommand{\numeroexo}[1]{%
+		\def\exo@forced{#1}%
+	}
+	% --------------------------------------------------
+	% Gestion du barème
+	% --------------------------------------------------
+	\newif\if@Bareme
+	\newif\if@BaremeDetail
+	\@Baremefalse
+	\@BaremeDetailfalse
+
+	\newcommand{\bareme}{\@Baremetrue}
+	\newcommand{\nobareme}{\@Baremefalse\@BaremeDetailfalse}
+
+	\let\detail\@BaremeDetailtrue
+	\let\nodetail\@BaremeDetailfalse
+
+	\reversemarginpar
+	\renewcommand*{\marginfont}{\color{gris}}             % Texte du barème dans la marge
+
+	\newlength{\brmlen}
+	\setlength{\brmlen}{29mm}
+
+	\newcommand*\@s[1]{\ifdim#1pt<2pt \else s\fi}
+
+	\newcommand*\brm[1]{%
+		\g@addto@macro\exo@total{+#1}%
+		\if@BaremeDetail
+			\marginnote{\hspace*{-7.5mm}\makebox[\brmlen][r]{#1~pt\@s{#1}}}[-\baselineskip]
+		\fi
+		\ignorespaces
+	}
+	% --------------------------------------------------
+	% Corps d'exercice
+	% --------------------------------------------------
+	\newenvironment{exercice}[1][]{
+		\medbreak\noindent
+		\ifx\exo@forced\relax
+			\global\advance\exo@cnt1
+		\else
+			\global\exo@cnt=\numexpr\exo@forced-1\relax
+			\global\advance\exo@cnt1
+			\global\let\exo@forced\relax
+		\fi
+		% Récupération du total précédent
+		\edef\exo@total{%
+		\ifcsname exo@total@\number\exo@cnt\endcsname
+			\@nameuse{exo@total@\number\exo@cnt}%
+		\else
+			0%
+		\fi
+		}
+		% Titre
+		\tikz\node[rounded corners,fill=orange,inner sep=6pt,anchor=base]{\bfseries Exercice~\number\exo@cnt};
+		\tikz[baseline=-8.5pt]\node{%
+			\textit{#1}%
+			\if@Bareme
+				\textbf{\textcolor{gris}{\space\exo@total\space point\@s{\exo@total}}}
+			\fi
+		};
+		\par\nobreak
+		\let\exo@total\@empty
+	}{
+		% Sauvegarde du total dans le .aux
+		\immediate\write\@auxout{%
+			\global\string\@namedef{exo@total@\number\exo@cnt}{\fpeval{\exo@total}}%
+		}
+		\vspace{2.5mm}
+	}
+	% --------------------------------------------------
+	% Total général
+	% --------------------------------------------------
+	\newcommand{\totalgal}{%
+		\begingroup
+		\edef\temp{0}%
+		\count@=1
+		\loop
+			\ifcsname exo@total@\the\count@\endcsname
+			\edef\temp{\fpeval{\temp+\@nameuse{exo@total@\the\count@}}}%
+			\advance\count@ by 1
+		\repeat
+		\temp\space
+		\endgroup
+	}
+\makeatother
+
+% --------------------------------------------------
+% Questions des exercices
+% --------------------------------------------------
+
+\newlist{questions}{enumerate}{2}
+\newcommand\boxitem[1]{%
+	\tikz[baseline=-0.75ex]{%
+		\node[fill=orange!80,minimum size=1.2em,inner sep=0]{#1};
+	}%
+}
+\newcommand\circitem[1]{%
+	\tikz[baseline=-0.65ex]{%
+		\node[circle,fill=orange!40,minimum size=1.2em,inner sep=0]{#1};
+	}%
+}
+\setlist[questions,1]{label=\protect\boxitem{\bfseries\arabic*},leftmargin=10mm}
+\setlist[questions,2]{label=\protect\circitem{\bfseries\alph*},leftmargin=10mm}
+
+% --------------------------------------------------
+% Parties dans un exercice
+% --------------------------------------------------
+
+\newcounter{exopart}
+\newcommand{\partie}[1]{%
+	\stepcounter{exopart}
+	\par\smallskip
+	\textbf{\textsf{Partie~\Alph{exopart} : #1}}
+	\par\smallskip
+}
+
+% --------------------------------------------------
+% Correction conditionnelle
+% --------------------------------------------------
+
+\NewEnviron{correction}{%
+	\ifcorrection
+		\begin{tcolorbox}[colback=orange!10,colframe=orange,title=Correction,fonttitle=\bfseries,breakable]
+			\BODY
+		\end{tcolorbox}
+	\fi
+}
+
+% =====================================================
+% Gestion globale de la correction
+% =====================================================
+
+\newif\ifcorrection
+\correctionfalse
+
+\newcommand{\corrige}{\correctiontrue}
+\newcommand{\nocorrige}{\correctionfalse}
+
+% Activation automatique si compilé en mode correction
+\ifdefined\correctionmode
+    \correctiontrue
+\fi
+
+% Détection de l'option de compilation "correction"
+\DeclareOption{correction}{\correctiontrue}
+\ProcessOptions\relax

@@ -1,0 +1,103 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES FRACTIONS}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[80mm]{Définitions}{bleu}
+            Une \textbf{fraction} est le quotient d'un nombre entier $a$ par un entier non nul $b$.\\[5mm]
+            La \textbf{fraction} $\frac{a}{b}$ est le nombre qui multiplié par $b$ donne $a$.\\[5mm]
+            \textbf{Vocabulaire :}
+            \[\dfrac{a}{b}\rightarrow\dfrac{\text{numérateur}}{\text{dénominateur}}\]
+            \medskip\\
+            Une \textbf{fraction décimale} est une fraction dont le dénominateur est une puissance de 10.
+            \[\frac{a}{10^n}\text{ où }a\in\Z\text{ et }n\in\N\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[80mm]{Fractions égales et simplification}{rose}
+            On ne change pas la valeur d'une fraction en multipliant ou en divisant son numérateur et son dénominateur par un même nombre non nul.
+            \[\frac{a}{b}=\frac{a\times k}{b\times k}\]
+            \textbf{Exemples :}\\
+            \[\frac{12}{18}=\frac{12\div6}{18\div6}=\frac{2}{3}\]
+            \medskip
+            \begin{bloc}[20mm]{Simplifier une fraction}{rose}
+                 C'est écrire une fraction égale avec des nombres entiers plus petits.
+            \end{bloc}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{4mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Comparer des fractions}{vert}
+            \textbf{Même dénominateur :}\\
+            La fraction qui a le plus grand numérateur est la plus grande.
+            \[\frac{3}{7}<\frac{5}{7}\]
+            \textbf{Même numérateur :}\\
+            Pour des dénominateurs positifs, la fraction, qui a le plus petit dénominateur, est la plus grande.
+            \[\frac{3}{4}>\frac{3}{5}\qquad\frac{3}{-4}>\frac{3}{-2}\]
+            \textbf{Dénominateurs différents :}
+            On peut les mettre au même dénominateur.
+            \[\left\{\begin{aligned}
+                \frac{2}{3}&=\frac{8}{12}\\
+                \frac{3}{4}&=\frac{9}{12}
+            \end{aligned}\right.\qquad\text{donc}\qquad\frac{2}{3}<\frac{3}{4}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Additionner et soustraire}{violet}
+            \textbf{Même dénominateur :}\\
+            On additionne ou on soustrait les numérateurs et on conserve le dénominateur.
+            \[\frac{a}{c}+\frac{b}{c}=\frac{a+b}{c}\]
+            \textbf{Exemple :}
+            \[\frac{2}{7}+\frac{3}{7}=\frac{5}{7}\]
+            \medskip\\
+            \textbf{Dénominateurs différents :}
+            On commence par mettre les fractions au même dénominateur.
+            \[\frac{1}{3}+\frac{1}{4}=\frac{4}{12}+\frac{3}{12}=\frac{7}{12}\]
+            \couleur{rouge}{\textbf{Attention :} on n'additionne pas les dénominateurs !}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{4mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[70mm]{Multiplier des fractions}{jaune}
+            Pour multiplier deux fractions, on multiplie les numérateurs entre eux et les dénominateurs entre eux.
+            \[\frac{a}{b}\times\frac{c}{d}=\frac{a\times c}{b\times d}\]
+            \textbf{Exemple :}
+            \[\begin{aligned}
+                \frac{2}{3}\times\frac{5}{4}&=\frac{2\times5}{3\times4}\\
+                &=\frac{5}{3\times2}\\
+                &=\frac{5}{6}
+            \end{aligned}\]
+            \textbf{À retenir :}\\
+            Simplifier les produits avant leur calcul.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[70mm]{Diviser des fractions}{orange}
+            Diviser par une fraction non nulle revient à multiplier par son inverse.
+            \[\frac{a}{b}\div\frac{c}{d}=\frac{a}{b}\times\frac{d}{c}\]
+            \textbf{Exemple :}
+            \[\frac{2}{3}\div\frac{5}{4}=\frac{2}{3}\times\frac{4}{5}=\frac{8}{15}\]
+            \begin{bloc}[20mm]{Inverse d'une fraction}{orange}
+                L'inverse de $\dfrac{a}{b}$ est $\dfrac{b}{a}$, si $a$ et $b$ sont non nuls.
+            \end{bloc}
+        \end{bloc}
+    \end{minipage}
+\end{document}

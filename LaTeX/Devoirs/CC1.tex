@@ -1,0 +1,99 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LaTeX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/article/pagination.tex}
+	\input{D:/Codage/LaTeX/commun/article/structure.tex}
+	\input{D:/Codage/LaTeX/commun/article/exercices.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LaTeX/commun/personnalisation/UPEC.tex}
+
+\begin{document}
+    \vspace*{5mm}\Controle{PC 93}
+	\begin{exercice}
+		\begin{questions}
+			\item 
+			\begin{questions}
+				\item Écrire le nombre rationnel $\dfrac{1}{4}-\dfrac{1}{5}+\dfrac{1}{20}$ sous la forme d’une fraction irréductible.
+				\feuillePtKRo[32]{6}
+
+				\item Donner le plus petit ensemble de nombres auquel appartient ce nombre. Justifier.
+				\feuillePtKRo[32]{3}
+			\end{questions}
+			\item On demande à un élève d’écrire le nombre $\dfrac{14}{4}$ sous la forme d’une somme d’un nombre entier et d’un nombre rationnel inférieur à 1.\\[2mm]
+			Il propose l’écriture $2+\dfrac{6}{4}$. Qu’en pensez-vous ?
+			\feuillePtKRo[34]{4}
+			\item Donner un nombre décimal compris entre 4,009 et 4,1. Justifier votre réponse.
+			\feuillePtKRo[34]{3}
+			\item Vrai ou faux ? \enquote{$\dfrac{3}{20}$ est un nombre décimal}.
+			\feuillePtKRo[34]{2}
+			\item Décomposer 320 est produit de facteurs premiers.
+			\feuillePtKRo[34]{6} 
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		\begin{minipage}[t]{8cm}
+			La course automobile des 24 heures du Mans consiste à effectuer en 24 heures le plus grand nombre de tours d'un circuit.\\
+			Le diagramme en bâtons ci-contre donne la répartition du nombre de tours effectués par les 25 premiers coureurs automobiles du rallye.
+		\end{minipage}
+		\hspace*{5mm}
+		\begin{minipage}[t]{8cm}
+			\begin{center}
+				\begin{tikzpicture}[x=1.25cm, y=0.8cm] 
+    				\draw[pointeF](0,0)--(0,8.5);
+					\node[anchor=south] at (0,8.5){Effectifs};
+					\foreach \y in {1,2,...,8}{
+					 	\draw(2pt,\y)--(-2pt,\y)node[left]{\y};
+					 	\draw[dotted](0,\y)--(7,\y);
+					}
+					\node[left]at(0,0){0};
+					\node[below=18pt] at (5,0){Nombre de tours de circuit};
+					\foreach \x/\label/\h in {1/310/4,2/320/4,3/330/5,4/340/7,5/350/3,6/360/2}{
+					 	\draw[rouge,fill=rouge!30](\x-0.4, 0)rectangle(\x+0.4,\h);
+					 	\draw(\x,2pt)--(\x,-2pt)node[below=3pt]{\label};
+					}
+					\draw[pointeF](0,0)--(7,0);
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+		\begin{questions}
+			\item Compléter le tableau suivant à l'aide de cette série statistique.
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[l,5cm]*{6}{Q[c,1cm]}},rowspec={*{3}{Q[1cm]}}}
+					Nombre de tours effectués&310&320&330&340&350&360\\
+					Effectifs&&&&&&\\
+					Effectifs cumulés croissants&&&&&&\\
+				\end{tblr}
+			\end{center}
+			\item Déterminer la médiane de cette série. Justifier.
+			\feuillePtKRo[34]{6}
+			\item Calculer la moyenne de cette série. (On donnera la valeur arrondie à l'unité près).
+			\feuillePtKRo[34]{6}
+			\item Déterminer l’étendue de cette série. 
+			\feuillePtKRo[34]{4}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		On lance simultanément deux dés bien équilibrés à six faces, un rouge et un vert.\\
+		On appelle \enquote{score} la somme des numéros obtenus sur chaque dé.
+		\begin{questions}
+			\item Quelle est la probabilité de l’événement C : \enquote{le score est 13} ? Justifier.
+			\feuillePtKRo[34]{6}
+			\item Réaliser le tableau (à double entrée) des possibles de cette expérience.
+			\feuillePtKRo[34]{14}
+			\item Répondre aux questions suivantes à l’aide du tableau en explicitant succinctement votre raisonnement :
+			\begin{questions}
+				\item Déterminer la probabilité de l’événement E : \enquote{le score est 10}.
+				\feuillePtKRo[32]{4}
+				\item Vrai ou Faux ? \enquote{La probabilité d’obtenir une somme paire est la même que celle d’obtenir une somme impaire}.
+				\feuillePtKRo[32]{4}
+				\item Déterminer la probabilité de l’événement F : \enquote{le score est un multiple de 4}.
+				\feuillePtKRo[32]{4}
+				\item Déterminer la probabilité de l’évènement G : « le nombre obtenu est un diviseur de 24 ».
+				\feuillePtKRo[32]{4}
+			\end{questions}
+		\end{questions}
+	\end{exercice}
+\end{document}

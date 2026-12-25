@@ -1,0 +1,98 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \section{Graphique de la masse corporelle de Selma et Hugo de 1 à 15 ans}
+    \begin{GraphiqueTikz}%
+        [x=1cm,y=0.2cm,Xmin=0,Xmax=15,Xgrille=1,Xgrilles=0,Ymin=0,Ymax=60,Ygrille=5,Ygrilles=5]
+        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{0,1,...,15}{0,5,...,60}
+        \PlacerTexte[Position=right]{(axeox-ee)}{Âge}
+        \PlacerTexte[Position=above]{(axeoy-nn)}{Masse (en kg)}
+        \TracerNuage%
+            [CouleurNuage=rouge]{1,2,3,6,7,8,9,10,11,12,13,14,15}{10,14,16,21,23,26,28,32,35,42,48,52,55}
+        \TracerNuage%
+            [CouleurNuage=vert]{1,2,3,6,7,8,9,10,11,12,13,14,15}{9,13,15,22,24,27,29,33,36,41,45,52,59}
+    \end{GraphiqueTikz}
+
+    En rouge, les valeurs de Selma et en vert, les valeurs d'Hugo
+    \section{Les profils de croissance}
+    \subsection{Enfant A}
+    \begin{GraphiqueTikz}%
+        [x=1cm,y=0.15cm,Origx=5,Xmin=5,Xmax=18,Xgrille=1,Xgrilles=1,Origy=10,Ymin=10,Ymax=80,Ygrille=5,Ygrilles=5]
+        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{5,6,...,18}{10,15,...,80}
+        \PlacerTexte[Position=right]{(axeox-ee)}{Âge}
+        \PlacerTexte[Position=above]{(axeoy-nn)}{Masse (en kg)}
+        \TracerNuage%
+            [CouleurNuage=rouge]{6,7,8,9,10,11,12,13,14,15,16,17,18}{22,24,26,29,33,37,43,47,52,54,55,55,55}
+    \end{GraphiqueTikz}
+    
+    \begin{GraphiqueTikz}%
+        [x=1cm,y=0.15cm,Origx=5,Xmin=5,Xmax=18,Xgrille=1,Xgrilles=1,Origy=110,Ymin=110,Ymax=180,Ygrille=5,Ygrilles=5]
+        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{5,6,...,18}{110,115,...,180}
+        \PlacerTexte[Position=right]{(axeox-ee)}{Âge}
+        \PlacerTexte[Position=above]{(axeoy-nn)}{Taille (en cm)}
+        \TracerNuage%
+            [CouleurNuage=vert]{6,7,8,9,10,11,12,13,14,15,16,17,18}{123,128,133,138,144,150,159,164,168,170,173,173,173}
+    \end{GraphiqueTikz}
+    
+    \subsection{Enfant B}
+    \begin{GraphiqueTikz}%
+        [x=1cm,y=0.15cm,Origx=5,Xmin=5,Xmax=18,Xgrille=1,Xgrilles=1,Origy=10,Ymin=10,Ymax=80,Ygrille=5,Ygrilles=5]
+        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{5,6,...,18}{10,15,...,80}
+        \PlacerTexte[Position=right]{(axeox-ee)}{Âge}
+        \PlacerTexte[Position=above]{(axeoy-nn)}{Masse (en kg)}
+        \TracerNuage%
+            [CouleurNuage=rouge]{6,7,8,9,10,11,12,13,14,15,16,17,18}{22,23,25,27,30,32,35,40,45,52,54,55,56}
+    \end{GraphiqueTikz}
+    
+    \begin{GraphiqueTikz}%
+        [x=1cm,y=0.15cm,Origx=5,Xmin=5,Xmax=18,Xgrille=1,Xgrilles=1,Origy=110,Ymin=110,Ymax=180,Ygrille=5,Ygrilles=5]
+        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{5,6,...,18}{110,115,...,180}
+        \PlacerTexte[Position=right]{(axeox-ee)}{Âge}
+        \PlacerTexte[Position=above]{(axeoy-nn)}{Taille (en cm)}
+        \TracerNuage%
+            [CouleurNuage=vert]{6,7,8,9,10,11,12,13,14,15,16,17,18}{118,120,124,127,130,134,138,142,148,155,159,161,162}
+    \end{GraphiqueTikz}
+    
+    \subsection{Enfant C}
+    \begin{GraphiqueTikz}%
+        [x=1cm,y=0.15cm,Origx=5,Xmin=5,Xmax=18,Xgrille=1,Xgrilles=1,Origy=10,Ymin=10,Ymax=80,Ygrille=5,Ygrilles=5]
+        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{5,6,...,18}{10,15,...,80}
+        \PlacerTexte[Position=right]{(axeox-ee)}{Âge}
+        \PlacerTexte[Position=above]{(axeoy-nn)}{Masse (en kg)}
+        \TracerNuage%
+            [CouleurNuage=rouge]{6,7,8,9,10,11,12,13,14,15,16,17,18}{17,19,21,23,26,29,33,37,42,47,51,54,55}
+    \end{GraphiqueTikz}
+    
+    \begin{GraphiqueTikz}%
+        [x=1cm,y=0.15cm,Origx=5,Xmin=5,Xmax=18,Xgrille=1,Xgrilles=1,Origy=110,Ymin=110,Ymax=180,Ygrille=5,Ygrilles=5]
+        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{5,6,...,18}{110,115,...,180}
+        \PlacerTexte[Position=right]{(axeox-ee)}{Âge}
+        \PlacerTexte[Position=above]{(axeoy-nn)}{Taille (en cm)}
+        \TracerNuage%
+            [CouleurNuage=vert]{6,7,8,9,10,11,12,13,14,15,16,17,18}{110,115,120,125,130,135,140,145,151,156,166,172,174}
+    \end{GraphiqueTikz}
+    
+    \subsection{Enfant D}
+    \begin{GraphiqueTikz}%
+        [x=1cm,y=0.15cm,Origx=5,Xmin=5,Xmax=18,Xgrille=1,Xgrilles=1,Origy=10,Ymin=10,Ymax=80,Ygrille=5,Ygrilles=5]
+        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{5,6,...,18}{10,15,...,80}
+        \PlacerTexte[Position=right]{(axeox-ee)}{Âge}
+        \PlacerTexte[Position=above]{(axeoy-nn)}{Masse (en kg)}
+        \TracerNuage%
+            [CouleurNuage=rouge]{6,7,8,9,10,11,12,13,14,15,16,17,18}{25,28,31,35,40,45,50,55,60,70,74,76,79}
+    \end{GraphiqueTikz}
+    
+    \begin{GraphiqueTikz}%
+        [x=1cm,y=0.15cm,Origx=5,Xmin=5,Xmax=18,Xgrille=1,Xgrilles=1,Origy=110,Ymin=110,Ymax=180,Ygrille=5,Ygrilles=5]
+        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{5,6,...,18}{110,115,...,180}
+        \PlacerTexte[Position=right]{(axeox-ee)}{Âge}
+        \PlacerTexte[Position=above]{(axeoy-nn)}{Taille (en cm)}
+        \TracerNuage%
+            [CouleurNuage=vert]{6,7,8,9,10,11,12,13,14,15,16,17,18}{120,125,130,135,138,142,146,152,159,169,175,177,179}
+    \end{GraphiqueTikz}
+\end{document}

@@ -1,0 +1,187 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES NOMBRES ET LES OPÉRATIONS}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[90mm]{Les ensembles de nombres}{bleu}
+            \begin{center}
+                \begin{tikzpicture}[scale=0.82,every node/.style={font=\small}]
+                    \draw[red!70!black,thick](5.5,0)ellipse(5.0 and 3.0);
+                    \fill[red!10](5.5,0)ellipse(5.0 and 3.0);
+                    \node[red!70!black,font=\bfseries]at(5.5,2.7){$\R$};
+                    \draw[violet!70!black,thick](5.5,0)ellipse(4.2 and 2.4);
+                    \fill[violet!12](5.5,0)ellipse(4.2 and 2.4);
+                    \node[violet!70!black,font=\bfseries]at(5.5,2.1){$\Q$};
+                    \draw[orange!70!black,thick](5.5,0)ellipse(3.4 and 1.8);
+                    \fill[orange!12](5.5,0)ellipse(3.4 and 1.8);
+                    \node[orange!70!black,font=\bfseries]at(5.5,1.5){$\mathbb{D}$};
+                    \draw[green!70!black,thick](5.5,0)ellipse(2.6 and 1.2);
+                    \fill[green!12](5.5,0)ellipse(2.6 and 1.2);
+                    \node[green!70!black,font=\bfseries]at(5.5,0.9){$\Z$};
+                    \draw[blue!70!black,thick](5.5,0)ellipse(1.8 and 0.6);
+                    \fill[blue!12](5.5,0)ellipse(1.8 and 0.6);
+                    \node[blue!70!black,font=\bfseries]at(5.5,0){$\N$};
+                    \node at (4.5,0){$0$};
+                    \node at (6.5,0){$5$};
+                    \node at (4.2,0.8){$-3$};
+                    \node at (6.7,0.8){$-8$};
+                    \node at (3.2,-1){$2,75$};
+                    \node at (7.4,-1.1){$-0,4$};
+                    \node at (1.75,0){$\frac13$};
+                    \node at (9.25,0){$-\frac79$};
+                    \node at (2.0,-1.75){$\sqrt2$};
+                    \node at (9.0,-1.75){$\pi$};
+                \end{tikzpicture}
+            \end{center}
+            \textbf{À retenir :}
+            \[\N\subset\Z\subset\mathbb D\subset\Q\subset\R\]
+            Un nombre peut donc appartenir à plusieurs ensembles.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[90mm]{Stabilité des opérations}{rose}
+            Le résultat d'une opération appartient-il toujours au même ensemble ?
+            \begin{center}
+                \begin{tblr}{colspec={c|cccc},rows=5mm,hline{2}}
+                    & $+$ & $-$ & $\times$ & $\div$\\
+                    $\N$ & Oui & Non & Oui & Non\\
+                    $\Z$ & Oui & Oui & Oui & Non\\
+                    $\mathbb{D}$ & Oui & Oui & Oui & Non\\
+                    $\Q$ & Oui & Oui & Oui & Oui\\
+                    $\R$ & Oui & Oui & Oui & Oui
+                \end{tblr}
+            \end{center}
+            \vspace*{5mm}
+            \textbf{Attention :}\\
+            \couleur{rouge}{Pour la division, le diviseur doit être non nul.}\\[5mm]
+            \textbf{Exemples :}
+            \[3-5=-2\notin\mathbb N\hspace*{15mm}1\div3=\frac13\notin\mathbb D\]
+        \end{bloc}
+    \end{minipage}
+    \vspace*{10mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[75mm]{Addition}{vert}
+            \[a+b=c\]
+            \textbf{Vocabulaire :}
+            \begin{itemize}
+                \item $a$ et $b$ sont les \textbf{termes} ;
+                \item $c$ est la \textbf{somme}.
+            \end{itemize}
+            \vspace*{5mm}
+            \textbf{Propriétés :}
+            \[\begin{aligned}
+                \text{Commutativité}  &: a+b=b+a\\
+                \text{Associativité}  &: (a+b)+c=a+(b+c)\\
+                \text{Élément neutre} &: 0, \text{\small car }a+0=a\\
+                \text{Opposé de }a    &: -a, \text{\small car }a+(-a)=0
+            \end{aligned}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[75mm]{Multiplication}{violet}
+            \[a\times b=c\]
+            \textbf{Vocabulaire :}
+            \begin{itemize}
+                \item $a$ et $b$ sont les \textbf{facteurs} ;
+                \item $c$ est le \textbf{produit}.
+            \end{itemize}
+            \vspace*{5mm}
+            \textbf{Propriétés :}
+            \[\begin{aligned}
+                \text{Commutativité}     &: a\times b=b\times a\\
+                \text{Associativité}     &: (a\times b)\times c=a\times (b\times c)\\
+                \text{Élément neutre}    &: 1, \text{\small car }a\times 1=a\\
+                \text{Inverse de }a      &: \frac1a, \text{\small car }a\times\frac1a=1\\
+                \text{Élément absorbant} &: 0, \text{\small car }a\times 0=0
+            \end{aligned}\]
+        \end{bloc}
+    \end{minipage}
+    \newpage
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[145mm]{Soustraction}{jaune}
+            Soustraire un nombre revient à ajouter son opposé :
+            \[a-b=a+(-b)\]
+            \textbf{Attention :}\\
+            \couleur{rouge}{La soustraction n'est ni commutative ni associative.}\\[5mm]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                7-3   &=7+(-3)=4\\
+                5-(-2)&=5+2=7\\
+                -4-6  &=-4+(-6)=-10
+            \end{aligned}\]
+            \vspace*{5mm}\\
+            \textbf{Vocabulaire :}
+            \[a-b=c\]\begin{itemize}
+                \item $a$ et $b$ sont les \textbf{termes} ;
+                \item $c$ est la \textbf{différence}.
+            \end{itemize}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[145mm]{Division}{orange}
+            Diviser par un nombre non nul revient à multiplier par son inverse :
+            \[a\div b=\frac ab=a\times\frac1b\text{\,avec b}\neq0\]
+            \textbf{Attention :}\\
+            \couleur{rouge}{La division n'est ni commutative ni associative.}\\[5mm]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                12\div3     &=4\\
+                5\div2      &=2,5\\
+                3\div\frac12&=3\times2=6
+            \end{aligned}\]
+            \begin{bloc}[70mm]{Division euclidienne}{orange}
+                La division euclidienne de $a$ par $b$ permet de partager la quantité $a$ en $b$ parts égales.
+                \[a=b\times q+r\text{\,avec 0\ppq r<b}\]
+                \textbf{Vocabulaire :}
+                \begin{itemize}
+                    \item $a$ est le \textbf{dividende} ;
+                    \item $b$ est le \textbf{diviseur} ;
+                    \item $q$ est le \textbf{quotient} ;
+                    \item $r$ est le \textbf{reste}.
+                \end{itemize}
+                \vspace*{5mm}
+                \textbf{Exemple :}
+                \[37=5\times 7+2\]
+                Le quotient est $7$ et le reste est $2$.
+            \end{bloc}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{bloc}[90mm]{Priorités de calcul}{marron}
+        \begin{enumerate}
+            \item Parenthèses
+            \item Puissances
+            \item Multiplications et divisions
+            \item Additions et soustractions
+        \end{enumerate}
+        \vspace*{5mm}
+        \textbf{À retenir :}\\
+        Les multiplications et divisions ont la même priorité.\\[2mm]
+        Les additions et soustractions ont la même priorité.\\[2mm]
+        Lorsque les opérations ont la même priorité, on calcule de gauche à droite.\\[5mm]
+        \textbf{Exemples :}
+        \[\begin{aligned}
+            8-2\times3     &=8-6=2\\
+            20\div5\times2 &=4\times2=8\\
+            18-(4+2)\times2&=18-12=6
+        \end{aligned}\]
+    \end{bloc}
+\end{document}

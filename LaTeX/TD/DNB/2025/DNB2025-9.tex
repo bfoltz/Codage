@@ -1,0 +1,104 @@
+\begin{exercice}[(21 points)]
+	Un agriculteur souhaite cultiver un champ représenté par le triangle ABC ci-contre.\\
+	Sur la figure qui n'est pas à l'échelle, on a les informations suivantes :\\
+	\begin{minipage}{9cm}
+		\begin{itemize}
+			\item le triangle $ABC$ est rectangle en $B$ ;
+			\item les points $C$, $E$ et $A$ sont alignés ;
+			\item les points $C$, $D$ et $B$ sont alignés ;
+			\item $AB=\np[m]{600}$ ; $BC=\np[m]{450}$ ; $CD=\np[m]{270}$.
+		\end{itemize}
+	\end{minipage}
+	\begin{minipage}{9cm}
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoints{0/0/A,6/0/B,6/4.5/C,6/1.8/D}
+				\tkzDrawPolygon(A,B,C)
+				\tkzMarkRightAngle(A,B,C)
+				\tkzDefLine[orthogonal=through D](B,C)\tkzGetPoint{e}
+				\tkzInterLL(A,C)(D,e)\tkzGetPoint{E}
+				\tkzDrawSegment(D,E)
+				\tkzMarkRightAngle(E,D,C)
+				\tkzLabelPoint[left](A){$A$}
+				\tkzLabelPoint[right](B){$B$}
+				\tkzLabelPoint[right](C){$C$}
+				\tkzLabelPoint[right](D){$D$}
+				\tkzLabelPoint[above left](E){$E$}
+				\draw[pointeDF](6.5,1.8)--(6.5,4.5)node[midway,rotate=90,below]{270 m};
+				\draw[pointeDF](7,0)--(7,4.5)node[midway,rotate=90,below]{450 m};
+				\draw[pointeDF](0,-0.25)--(6,-0.25)node[midway,below]{600 m};
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}\\
+	
+	\emph{Les parties A et B sont indépendantes}\\
+	
+	\textbf{Partie A : étude géométrique du terrain}\\
+	
+	\begin{enumerate}
+		\item Montrer que le segment $[AC]$ mesure 750 mètres.
+		\item 
+		\begin{lettre}
+			\item Montrer que les droites $(ED)$ et $(AB)$ sont parallèles.
+			\item Montrer que le segment $[DE]$ mesure 360 mètres.
+		\end{lettre}
+		\item Montrer que l'aire du triangle $CDE$ est \np[m^2]{48600}.\\
+	\end{enumerate}
+	
+	\textbf{Partie B : étude du prix du mélange de graines}\\
+	
+	L'agriculteur souhaite semer un mélange de graines (blé, seigle et pois) en respectant les indications suivantes.
+	\begin{center}
+		\begin{tblr}{colspec={Q[l,60mm]Q[c,10mm]Q[l,60mm]}}
+			Indication 1 : prix au kilo pour chaque type de graine&&Indication 2 : répartition du type de graines pour une surface de \np[m^2]{10000}\\
+			\vspace*{-2mm}\begin{cadre}{55mm}
+				\begin{itemize}
+					\item Blé : 1,40 \euro{}/kg
+					\item Seigle : 1,30 \euro{}/kg
+					\item Pois : 2,10 \euro{}/kg
+				\end{itemize}
+			\end{cadre}
+			&&
+			\vspace*{-2mm}\begin{cadre}{55mm}
+				\begin{itemize}
+					\item Blé : 80 kg
+					\item Seigle : 60 kg
+					\item Pois : 50 kg
+				\end{itemize}
+			\end{cadre}\\
+		\end{tblr}
+	\end{center}
+	
+	\vspace*{5mm}\begin{enumerate}
+		\item Un vendeur lui propose des sacs contenant un mélange de blé, seigle, et pois selon le ratio 16 : 12 : 8. Montrer que la composition de ce sac ne respecte pas l'indication 2.
+		\item L'agriculteur souhaite semer le mélange de graines sur la partie du champ représentée par le triangle $CDE$ dont l'aire mesure \np[m^2]{48600}. Il a calculé qu'il doit prévoir 388,80 kg de blé pour respecter la répartition indiquée dans l'énoncé.\\
+		Justifier le calcul de l'agriculteur.
+		\item L'agriculteur dispose d'un budget de \np{1500} \euro{} pour semer le mélange de graines sur la totalité des \np[m^2]{48600} de terrain.\\
+		Il a calculé qu'il doit acheter 388,80 kg de blé, 291,6 kg de seigle et 243 kg de pois pour respecter la répartition indiquée dans l'énoncé.\\
+		L'agriculteur dispose-t-il d'un budget suffisant ?
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\textbf{Partie A}
+	\begin{enumerate}
+		\item Dans le triangle $ABC$ rectangle en $B$, le théorème de Pythagore permet d'écrire $AC^2=AB^2+BC^2=600^2+450^2=\np{360000}+\np{202500}=\np{562500}=750^2$, d'où $AC=750$~m.
+		\item 
+		\begin{lettre}
+			\item Les droites $(DE)$ et $(AB)$ étant perpendiculaires à la même droite $(BC)$ sont parallèles.
+			\item D'après le résultat précédent et les points $A$, $E$, $C$ d'une part, $B$, $D$, $C$ d'autre part sont alignés, donc le théorème de Thalès permet d'écrire l'égalité des rapports\\
+			$\dfrac{CD}{CB}=\dfrac{CE}{CA}=\dfrac{ED}{AB}$.\\
+			En particulier $\dfrac{CD}{CB}= \dfrac{ED}{AB}$ soit $\dfrac{270}{450}=\dfrac{ED}{600}$.\\
+			Or $\dfrac{270}{450}=\dfrac{90\times 3}{90\times 5}=\dfrac35$.\\
+			On a donc $\dfrac{3}{5}=\dfrac{ED}{600}$, d'où en multipliant par 600, $ED=\dfrac{3}{5}\times 600=\dfrac{3\times 600}{5}=3\times 120=360$~m.
+		\end{lettre}
+		\item L'aire du triangle $CDE$ est égale à $\dfrac{DE\times DC}{2}=\dfrac{360\times 270}{2}=180 \times 270=\np[m^2]{48600}$.
+	\end{enumerate}
+	\textbf{Partie B}
+	\begin{enumerate}
+		\item On a $\dfrac{80}{16}=5 ; \dfrac{60}{12}=5$ et $\dfrac{50}{8}=6,25$, donc le ratio n'est pas respecté.
+		\item Il faut 80 kg de blé pour \np[m^2]{10000}, soit $\dfrac{80}{\np{10000}}$~kg pour 1 $\text{m}^2$ et enfin $\dfrac{80}{\np{10000}}\times\np{48600}=80\times 4,86=388,8$~kg pour le terrain $CDE$.
+		\item Pour le seigle, il aura besoin de la même façon de $\dfrac{60}{\np{10000}}\times\np{48600}=60\times 4,86=291,6$~kg.\\
+		Pour les pois, il lui faudra acheter $\dfrac{50}{\np{10000}}\times\np{48600}=50\times 4,86=243$~kg.\\
+		Tout ceci lui coûtera, $388,8\times 1,4+291,6\times 1,3+243\times 2,1=\np{1433,7}$, soit \np{1433,70}~\euro : son budget est suffisant.
+	\end{enumerate}
+\end{correction}

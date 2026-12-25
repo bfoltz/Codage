@@ -1,0 +1,41 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+    \input{D:/Codage/LateX/commun/personnalisation/IREM.tex}
+    \input{2026.tex}
+
+    \renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+    \pagestyle{fancy}
+    % *****************
+    % * PAGE DE GARDE *
+    % *****************
+    \fancyhead{}
+    \fancyfoot[C]{}
+    % *****************
+    \entetegazette{5}{20 mai 2026}
+    Pour sa \edition édition, notre rallye a rassemblé \textbf{402} classes de tout le cycle 3.\\
+    Nous félicitons toutes les classes ayant participé et remercions leurs enseignant·es d'avoir organisé la préparation et la passation des épreuves.\\
+    \input{palmares/palmares}
+    \pagebreak
+    Une nouvelle Gazette \no 4 est déposée sur le site \liensite{509}[La gazette du rallye 2026 (cycle 3)].\\
+    Elle corrige deux erreurs :
+    \begin{itemize}
+        \item Le codage du \niv{2} 5 de l'épreuve 7 : Rubans bicolores (DVDV au lieu de DDDD)
+        \item L'interversion des \niv{1} et le \niv{2} de l'épreuve 8 : Puzzle de Pythagore.
+    \end{itemize}
+    \bigskip
+    \textbf{Vous trouverez dans les pages suivantes le classement des groupes par catégorie.}\\
+    \textbf{Si vous ne trouvez pas votre groupe dans les tableaux ci-dessous}, c'est peut-être que vous avez envoyé votre feuille-réponse sans respecter les consignes indispensables à la prise en compte de votre participation : envoyer une seule version de chaque épreuve (choisie par la classe) et renseigner le numéro d'inscription (obtenu lors de l'inscription en ligne).\\
+    Il est également très utile d'agrafer (c'est plus sûr qu'un trombone) l'ensemble des réponses dans l'ordre, pour éviter qu'une feuille soit perdue ou attribuée à un autre groupe.\\
+
+    \bigskip
+    Chaque classe recevra un diplôme à imprimer qui sera envoyé par courriel à l'enseignant·e.
+    \pagebreak
+    \input{palmares/classement}
+\end{document}

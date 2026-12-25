@@ -1,0 +1,103 @@
+\begin{exercice}[(20 points)]
+	Cet exercice est un questionnaire à choix multiple (QCM).\\
+	Pour chaque question, quatre réponses sont proposées. \textbf{Une seule réponse est exacte.}\\
+	Recopier sur la copie le numéro de la question et la réponse choisie. Aucune justification n'est demandée.\\
+	
+	\textbf{Question 1}\\
+	La décomposition en produit de facteurs premiers de 120 est :
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={*{4}{Q[c,25mm]}}}
+			\textbf{Réponse A}&\textbf{Réponse B}&\textbf{Réponse C}&\textbf{Réponse D}\\
+			$2\times 3\times 4\times  5$&$15\times 2\times 2\times 2$&$23\times 3\times 5$&$53+67$\\
+		\end{tblr}
+	\end{center}
+	
+	\textbf{Question 2}\\
+	\begin{minipage}{8cm}
+		Dans la cellule A2, la formule \enquote{= −4 * A1 - 12} a été saisie.\\
+		On l'étire jusqu'à la cellule B2.\\
+		La valeur obtenue dans la cellule B2 est :
+	\end{minipage}
+	\begin{minipage}{8cm}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,5mm]*{2}{Q[c,15mm]}},column{1}={bg=gris!40, font=fseries},row{1}={bg=gris!40, font=fseries},row{2-Z}={valign=m}}
+				\raggedleft\Excel & A & B \\
+				1 & 2 & 5\\
+				2 & -20 &\\
+			\end{tblr}
+		\end{center}
+	\end{minipage}
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={*{4}{Q[c,25mm]}}}
+			\textbf{Réponse A}&\textbf{Réponse B}&\textbf{Réponse C}&\textbf{Réponse D}\\
+			-32&-20&8&68\\
+		\end{tblr}
+	\end{center}
+	
+	\textbf{Question 3}\\
+	\begin{minipage}{12cm}
+		Sur la figure ci-contre, le rapport de l'homothétie de centre $O$ qui transforme le carré A en le carré B est :
+	\end{minipage}
+	\begin{minipage}{6cm}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.5]
+				\draw[gris](0,0)grid(9,4);
+				\draw(4,1)--(5,2)--(4,3)--(3,2)--cycle;
+				\draw(7,0)--(9,2)--(7,4)--(5,2)--cycle;
+				\path(1,2)node{\Large$\times$};
+				\path(1,2)node[below]{$O$};
+				\path(4,2)node{A};
+				\path(7,2)node{B};
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={*{4}{Q[c,25mm]}}}
+			\textbf{Réponse A}&\textbf{Réponse B}&\textbf{Réponse C}&\textbf{Réponse D}\\
+			-2&-0,5&0,5&2\\
+		\end{tblr}
+	\end{center}
+	
+	\textbf{Question 4}\\
+	Une écriture factorisée de $4x^2-1$ est :
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={*{4}{Q[c,25mm]}}}
+			\textbf{Réponse A}&\textbf{Réponse B}&\textbf{Réponse C}&\textbf{Réponse D}\\
+			$-(2x-1)(2x+1)$&$(4x−1)(4x+1)$&$4(x−1)(x+1)$&$(2x−1)^2$\\
+		\end{tblr}
+	\end{center}
+	
+	\textbf{Question 5}\\
+	\begin{minipage}{8cm}
+		Dans le triangle $TER$ ci-contre, la mesure de la longueur $RE$ arrondie au centième de cm est :
+	\end{minipage}
+	\begin{minipage}{8cm}
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoints{0/0/R,3/2/E,-2/2/T}
+				\tkzLabelPoint[below](R){R}
+				\tkzLabelPoint[right](E){E}
+				\tkzLabelPoint[left](T){T}
+				\tkzDrawPolygon(T,E,R)
+				\tkzMarkRightAngle(T,R,E)
+				\tkzMarkAngle(T,E,R)\tkzLabelAngles[pos=1.5](T,E,R){39 \degre}
+				\draw[pointeDF](-2,2.25)--(3,2.25)node[midway,above]{7,4 cm};
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={*{4}{Q[c,25mm]}}}
+			\textbf{Réponse A}&\textbf{Réponse B}&\textbf{Réponse C}&\textbf{Réponse D}\\
+			4,66 cm&5,75 cm&9,52 cm&11,76 cm\\
+		\end{tblr}
+	\end{center}
+\end{exercice}
+\begin{correction}
+	\begin{enumerate}[label=\bf Question~\arabic*,leftmargin=25mm]
+		\item Réponse C, car $120=12\times 10=4\times 3\times 2\times 5=2\times 2\times 3\times 2\times 5= 2^3\times 3\times 5$
+		\item Réponse A, car $(-4)\times 5-12=-20-12=-32$
+		\item Réponse D, car les dimensions du carré B sont le double de celles du carré A (Rapport d'homothétie de centre de centre O égal à 2).
+		\item Réponse A, car $4x^2-1=(2x)^2-1^2$ identité de la forme $a^2-b^2$, donc $4x^2-1=(2x+1)(2x-1)$.
+		\item Réponse B, car, dans le triangle $TER$ rectangle en $R$, par définition du cosinus, $\cos\widehat{RET}=\dfrac{ER}{ET}$, soit $\cos 39=\dfrac{ER}{7,4}$, donc $ER=7,4\times\cos 39\approx 5,751$, soit 5,75~cm au centième. 
+	\end{enumerate}
+\end{correction}

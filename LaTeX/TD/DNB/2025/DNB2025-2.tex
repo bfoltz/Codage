@@ -1,0 +1,70 @@
+\begin{exercice}[(20 points)]
+	\emph{La figure ci-dessous n'est pas en vraie grandeur}.\\
+	
+	\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\tkzDefPoints{9/0/B,9/-2.7/C,0/4/D,0/0/E,2.3/0/M}
+			\tkzDrawPolygon(B,C,D,E)
+			\tkzDrawSegment(D,M)
+			\tkzInterLL(E,B)(C,D)\tkzGetPoint{A}
+			\tkzMarkAngle(D,M,E)\tkzLabelAngle[pos=1.5](D,M,E){$60\,\degres$}
+			\tkzMarkRightAngle(A,B,C)\tkzMarkRightAngle(D,E,M)
+			\tkzLabelPoint[below](A){$A$}
+			\tkzLabelPoint[above](B){$B$}
+			\tkzLabelPoint[below](C){$C$}
+			\tkzLabelPoint[above](D){$D$}
+			\tkzLabelPoint[below](E){$E$}
+			\tkzLabelPoint[below](M){$M$}
+			\path(3.25,2.25)node{70 m};
+			\path(9.75,-1.25)node{30 m};
+			\path(6.75,-1.5)node{50 m};
+		\end{tikzpicture}
+	\end{center}
+	
+	On a les données suivantes :
+	\begin{itemize}
+		\item Les points $A$, $B$, $E$ et $M$ sont alignés
+		\item Les points $A$, $C$ et $D$ sont alignés
+		\item $ADE$ est un triangle rectangle en $E$
+		\item $ABC$ est un triangle rectangle en $B$
+		\item $AD=70$~m
+		\item $BC=30$~m
+		\item $AC=50$~m
+		\item $\angles{DME}=60\degres$
+	\end{itemize}
+	
+	\medskip
+	\begin{enumerate}
+		\item Calculer la longueur $AB$.
+		\item Montrer que les droites $(DE)$ et $(BC)$ sont parallèles.
+		\item Montrer que la longueur $DE$ est égale à $42$~m.
+		\item Montrer que la longueur $EM$ est environ égale à $24,2$~m.
+		\item En déduire l'aire du triangle $AMD$.
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\begin{enumerate}
+		\item Dans le triangle $ABC$ rectangle en $B$, le théorème de Pythagore permet d'écrire :\\
+		$AC^2=AB^2+BC^2$, soit $50^2=AB^2+40^2$, d'où $AB^2=50^2-30^2=(50+30)(50-30)=80\times 20=\np{1600} =40^2$.\\
+		Conclusion $AB=40$~m.
+		\item Les droites $(DE)$ et $(BC)$ sont parallèles, car elles sont perpendiculaires à la droite $(AB)$.
+		\item
+		\begin{itemize}
+			\item Les points $B$, $A$ et $E$ sont alignés ;
+			\item Les points $C$, $A$ et $D$ sont alignés ;
+			\item Les droites $(DE)$ et $(BC)$ sont parallèles ;
+		\end{itemize}
+		On a donc une configuration de Thalès qui permet d'écrire que :\\
+		$\dfrac{AB}{AE}=\dfrac{BC}{DE}=\dfrac{AC}{AD}$.\\
+		En particulier $\dfrac{AB}{AE}=\dfrac{BC}{DE}$ soit $\dfrac{50}{70}=\dfrac{30}{DE}$, d'où $50DE=30\times 70$, soit $DE=\dfrac{30\times 70}{50}=42$~m.
+		\item Le triangle $DME$ rectangle en $E$ a un angle en $M$ de $60\degres$, donc en $D$ de $30\degres$ : c'est un demi-triangle équilatéral et donc $ME=\dfrac{12}{DM}$.\\
+		On sait qu'alors $DE=DM\dfrac{\sqrt{3}}{2}$ soit $42=DM\dfrac{\sqrt{3}}{2}$ d'où $DM=\dfrac{84}{\sqrt{3}}$ et donc $ME=\dfrac{42}{\sqrt{3}}\approx 24,2$~m.\\
+		(On peut aussi utiliser le théorème de Pythagore dans le triangle $DME$).
+		\item L'aire du triangle $DME$ est donc égale à :\\
+		$\mathcal{A}(DME)=\dfrac{DE\times EM}{2}=\dfrac{42\times\frac{42}{\sqrt{3}}}{2}\approx 509,3\text{m}^2$.\\
+		D'après les égalités de Thalès on a $\dfrac{AB}{AE}=\dfrac{BC}{DE}$, soit $\dfrac{40}{AE}=\dfrac{30}{42}$, d'où $30\text{AE}=40\times 42$ et $AE=\dfrac{40\times 42}{30}=56$~m.\\
+		L'aire du triangle $ADE$ est donc égale à :\\
+		$\mathcal{A}(ADE)=\dfrac{AE\times DE}{2}=\dfrac{42\times 56}{2}=21\times 56=\np{1176}~\text{m}^2$.\\
+		Finalement $\mathcal{A}(DME)=\mathcal{A}(ADE)-\mathcal{A}(DME)\approx\np{1176}-509,2$, soit $\mathcal{A}(DME)\approx 666,8~\text{m}^2$.
+	\end{enumerate}
+\end{correction}

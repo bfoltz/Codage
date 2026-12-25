@@ -1,0 +1,85 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+
+    \fancyfoot[L]{Éric Mounier, Inspé Créteil}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            Différentes facettes des fractions
+        \end{Large}
+    \end{center}
+    \textbf{Travail individuel puis collectif}\\
+
+    Remplir le tableau ci-dessous par une lettre indiquant l'exercice pouvant évoquer ou faire travailler une facette.\\
+    Certains exercices peuvent ne pas être reliés à une facette - case \enquote{autre} - ou être reliés à plusieurs facettes.
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[c]*{6}{Q[c,25mm]}},row{1}={ht=2.5cm,valign=m,font=\small},row{2}={ht=3cm,valign=m}}
+            \rotatebox[origin=c]{90}{Les facettes}
+            & 1. Proportion
+            & 2. Nombre (d’unités)
+            & 3. Morceau d’un tout
+            & 4. Division (opération réciproque de la multiplication)
+            & 5. Opérateur (prendre une fraction d’une mesure, d’un nombre)
+            & 6. Autre\\
+            \rotatebox[origin=c]{90}{Les exercices} &  &  &  &  &  & \\
+        \end{tblr}
+    \end{center}
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[c,10mm]Q[l,165mm]},row{2,5}={ht=20mm},row{7}={ht=14mm}}
+            A & En 2029, les femmes représentent plus de 51 \% de la population en France. On recensait la naissance de 104,5 garçons pour 100 filles.\\
+            B & {Colorie en rouge les $\frac{4}{5}$ de ce disque.
+            \vspace*{-8mm}\begin{center}
+                \begin{tikzpicture}
+                    \draw(0,0)circle(8mm);
+                    \foreach\i in{0,36,...,360}\draw(0,0)--(\i:0.8);
+                \end{tikzpicture}
+            \end{center}}\\
+            C & Idriss a 4 fois l'âge de son frère. Idriss a 12 ans. Quel est l'âge de son frère ?\\
+            D & En 2023, plus des $\frac{3}{4}$ de la population en France a plus de 20 ans.\\
+            E & {Indique le nombre de disque(s) colorié(s) en gris :
+            \vspace*{-1mm}\begin{center}
+                \begin{tikzpicture}
+                    \draw[fill=gris!60](0,0)circle(8mm);
+                    \foreach\i in{0,60,...,360}\draw(0,0)--(\i:0.8);
+                    \draw(3,0)circle(8mm);
+                    \begin{scope}[xshift=3cm]
+                        \fill[gris!60](0,0)--(180:0.8)arc(180:420:0.8)--cycle;
+                        \foreach\i in{0,60,180,240,300,360}\draw(0,0)--(\i:0.8);
+                    \end{scope}
+                \end{tikzpicture}
+            \end{center}}\\
+            F & {En 2020, en France, environ $\frac{3}{4}$ des enfants de 2 à 5 ans et 98 \% des enfants de 11 à 14 ans étaient scolarisés.
+            Sachant que la France comptait 68 millions d'habitants en 2020, donner un ordre de grandeur de ces deux populations.}\\
+            G & {Quelle fraction de cette bande est-elle coloriée ?
+            \begin{center}
+                \begin{tikzpicture}
+                    \draw(0,0)rectangle(10,0.5);
+                    \draw[fill=gris!60](0,0)rectangle(3,0.5);
+                    \foreach\i in{1,2,...,9}
+                        \draw(\i,0)rectangle(\i,0.5);
+                    \draw(1.5,0)--(1.5,0.5);
+                \end{tikzpicture}
+            \end{center}}\\
+            H & {5 enfants se partagent 15 barres de céréales. Ils doivent avoir le même nombre de barres. Combien chaque enfant en aura-t-il ?\\
+            Ils donnent deux barres à un autre enfant. Il ne leur reste plus que 13 barres. Combien chacun des 5 enfants en aura-t-il ?}\\
+            I & {Voici 8 carrés.
+            \begin{center}
+                \begin{tikzpicture}
+                    \draw(0,2)rectangle(1.5,3.5);
+                    \draw(2,2)rectangle(3.5,3.5);\draw(2.75,2)--(2.75,3.5);
+                    \draw(4,2)rectangle(5.5,3.5);\draw(4.5,2)--(4.5,3.5);\draw(5,2)--(5,3.5);
+                    \draw(6,2)rectangle(7.5,3.5);\draw(6.5,2)--(6.5,3.5);\draw(7,2)--(7,3.5);\draw(6,2.75)--(7.5,2.75);
+                    \draw(0,0)rectangle(1.5,1.5);\draw(0.75,0)--(0.75,1.5);\draw(0,0.75)--(1.5,0.75);
+                    \draw(2,0)rectangle(3.5,1.5);\draw(2.75,0)--(2.75,1.5);\draw(2,0.75)--(3.5,0.75);\draw(2,0)--(3.5,1.5);\draw(2,1.5)--(3.5,0);
+                    \draw(4,0)rectangle(5.5,1.5);\draw(4.5,0)--(4.5,1.5);\draw(5,0)--(5,1.5);\draw(4,0.5)--(5.5,0.5);\draw(4,1)--(5.5,1);
+                    \draw(6,0)rectangle(7.5,1.5);\draw(6.5,0)--(6.5,1.5);\draw(7,0)--(7,1.5);\draw(6,0.75)--(7.5,0.75);
+                \end{tikzpicture}
+            \end{center}
+            En colorier 2 en rouge et $\frac{10}{3}$ en vert. Y a-t-il plus de carrés rouges ou de carrés verts ?}\\
+        \end{tblr}
+    \end{center}
+\end{document}

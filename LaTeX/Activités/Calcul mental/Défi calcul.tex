@@ -1,0 +1,218 @@
+\documentclass[10pt]{beamer}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/beamer/beamer-base.tex}
+	\input{D:/Codage/LateX/commun/beamer/beamer-special.tex}
+	\input{D:/Codage/LateX/commun/beamer/beamer-metadata.tex}
+
+\title{Défi calcul}
+
+\begin{document}
+	\maketitle
+	\begin{frame}{Présentation du dispositif}
+		Reproduire le tableau suivant :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,column{1}={c},column{2}={c,wd=65mm},column{3}={c,wd=15mm},column{4}={c},rows={m,10mm},cell{1}{1}={c=2}{c}}
+				Calculs&&Forme (M{\tiny ental} ou I{\tiny nstrumenté})&Résultats\\
+				1&&&\\
+				2&&&\\
+				3&&&\\
+				4&&&\\
+			\end{tblr}
+		\end{center}
+	\end{frame}
+	\begin{frame}{Barème}
+		\vspace*{15mm}
+		\begin{itemize}
+			\item\textbf{+4 points} pour un résultat en calcul mental juste,
+			\item\textbf{+2 points} pour un résultat à la calculatrice juste,
+			\item\textbf{0 point} en cas d'absence de réponse,
+			\item\textbf{-1 point} pour un résultat faux.
+		\end{itemize}
+	\end{frame}
+	\begin{frame}{Mise en situation}
+		Dans un premier temps ne remplissez que la colonne FORME, avec un \enquote{M} si vous projetez de faire le calcul mentalement ou \enquote{I} si vous projetez de faire le calcul avec votre calculatrice.
+		\begin{center}
+			{\large\textbf{NE FAITES PAS LES CALCULS}}
+			\vspace*{5mm}\pause
+			\begin{tblr}{hlines,vlines,column{1}={c},column{2}={c,wd=65mm},column{3}={c,wd=15mm},column{4}={c},rows={m,10mm},cell{1}{1}={c=2}{c}}
+				Calculs&&Forme (M{\tiny ental} ou I{\tiny nstrumenté})&Résultats\\
+				1&$15\times 28$&&\\
+				2&$36,1+36,2+36,3+(7\times 36,2)$&&\\
+				3&$\np{62474}\times\np{9587}$&&\\
+				4&$\np{564758}-\np{4700}$&&\\
+			\end{tblr}
+		\end{center}
+	\end{frame}
+	\begin{frame}{Mise en situation}
+		Maintenant ne faites que les calculs  qui correspondent à un calcul instrumenté (Forme I) et mettez le résultat dans la troisième colonne.
+		\begin{center}
+			{\large\textbf{NE FAITES PAS LES AUTRES CALCULS}}
+			\vspace*{5mm}\\
+			\begin{tblr}{hlines,vlines,column{1}={c},column{2}={c,wd=65mm},column{3}={c,wd=15mm},column{4}={c},rows={m,10mm},cell{1}{1}={c=2}{c}}
+				Calculs&&Forme (M{\tiny ental} ou I{\tiny nstrumenté})&Résultats\\
+				1&$15\times 28$&&\\
+				2&$36,1+36,2+36,3+(7\times 36,2)$&&\\
+				3&$\np{62474}\times\np{9587}$&&\\
+				4&$\np{564758}-\np{4700}$&&\\
+			\end{tblr}
+		\end{center}
+	\end{frame}
+	\begin{frame}{Mise en situation}
+		Désormais n'utilisez plus votre calculatrice et effectuez les calculs restants mentalement.
+		\begin{center}			
+			\begin{tblr}{hlines,vlines,column{1}={c},column{2}={c,wd=65mm},column{3}={c,wd=15mm},column{4}={c},rows={m,10mm},cell{1}{1}={c=2}{c}}
+				Calculs&&Forme (M{\tiny ental} ou I{\tiny nstrumenté})&Résultats\\
+				1&$15\times 28$&&\\
+				2&$36,1+36,2+36,3+(7\times 36,2)$&&\\
+				3&$\np{62474}\times\np{9587}$&&\\
+				4&$\np{564758}-\np{4700}$&&\\
+			\end{tblr}
+		\end{center}
+	\end{frame}
+	\begin{frame}{Solutions}
+		\begin{center}
+			$15\times 28$ : \textbf{Calcul mental}\\Première procédure
+		\end{center}
+		\begin{columns}[t]
+  			\begin{column}{5cm}
+  				\begin{itemize}
+  					\item<1->[=]$(10+5)\times 28$
+					\item<3->[=]$(10\times 28)+(5\times 28)$
+					\item<5->[=]$280+280:2$
+					\vspace*{5mm}
+					\item<7->[=]$280+140$
+					\item<9->[=]$420$
+				\end{itemize}
+			\end{column}
+			\begin{column}{10cm}
+				\begin{itemize}
+					\item<2-> Décomposition de 15 {\scriptsize (numération)}
+					\item<4-> Distributivité de la multiplication
+					\item<6-> Multiplier par 10 {\scriptsize (numération)}\\Multiplier par 5 {\scriptsize (multiplier par 10 puis diviser par 2)}
+					\item<8-> Moitié d'un nombre
+					\item<10> Répertoire additif 
+				\end{itemize}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	\begin{frame}{Solutions}
+		\begin{center}
+			$15\times 28$ : \textbf{Calcul mental}\\Seconde procédure
+		\end{center}
+		\begin{columns}[t]
+  			\begin{column}{5cm}
+  				\begin{itemize}
+  					\item<1->[=]$15\times 4\times 7$
+					\item<3->[=]$60\times 7$
+					\item<5->[=]$6\times 10\times 7$
+					\item<7->[=]$42\times 10$
+					\vspace*{5mm}
+					\item<9->[=]$420$
+				\end{itemize}
+			\end{column}
+			\begin{column}{10cm}
+				\begin{itemize}
+					\item<2-> Décomposition multiplicative de 28
+					\item<4-> Multiples de 15
+					\item<6-> Décomposition de 60 {\scriptsize (numération)}
+					\item<8-> Commutativité de la multiplication\\Tables de multiplication
+					\item<10> Multiplier par 10 {\scriptsize (numération)}
+				\end{itemize}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	\begin{frame}{Solutions}
+		\begin{center}
+			$15\times 28$ : \textbf{Calcul mental}\\Seconde procédure
+		\end{center}
+		\begin{columns}[t]
+  			\begin{column}{5cm}
+  				\begin{itemize}
+  					\item<1->[=]$15\times(30-2)$
+					\item<3->[=]$(15\times 30)-(15\times 2)$
+					\item<5->[=]$(15\times 3\times 10)-30$
+					\vspace*{5mm}
+					\item<7->[=]$45\times 10-30$
+					\vspace*{5mm}
+					\item<9->[=]$450-30$
+					\item<11->[=]$420$
+				\end{itemize}
+			\end{column}
+			\begin{column}{10cm}
+				\begin{itemize}
+					\item<2-> Décomposition soustractive de 28
+					\item<4-> Distributivité de la multiplication
+					\item<6-> Décomposition de 30 {\scriptsize (numération)}\\Multiples de 15
+					\item<8-> Associativité de la multiplication\\Tables de multiplication
+					\item<10-> Multiplier par 10 {\scriptsize (numération)}
+					\item<12> Répertoire additif
+				\end{itemize}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	\begin{frame}{Solutions}
+		\begin{center}
+			$36,1+36,2+36,3+(7\times 36,2)$ : \textbf{Calcul mental}
+		\end{center}
+		\begin{columns}[t]
+  			\begin{column}{5cm}
+  				\begin{itemize}
+  					\item<1->[=]$(36,1\textcolor{rouge}{+0,1})+36,2+(36,3\textcolor{rouge}{-0,1}+(7\times 36,2)$
+					\item<3->[=]$(3\times 36,2)+(7\times 36,2)$
+					\item<5->[=]$36,2\times 10$
+					\item<7->[=]$362$
+				\end{itemize}
+			\end{column}
+			\begin{column}{10cm}
+				\begin{itemize}
+					\item<2-> Compensation additive
+					\vspace*{5mm}
+					\item<4-> Associativité de l'addition
+					\item<6-> Distributivité de la multiplication
+					\item<8> Multiplier par 10 {\scriptsize (numération)}
+				\end{itemize}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	\begin{frame}{Solutions}
+		\begin{center}
+			$\np{62474}\times\np{9587}$ : \textbf{Calculatrice}
+		\end{center}
+		\vspace*{10mm}
+		\begin{center}
+			$\np{62474}\times\np{9587}=\np{598938238}$
+		\end{center}
+	\end{frame}
+	\begin{frame}{Solutions}
+		\begin{center}
+			$\np{564758}-\np{4700}$ : \textbf{Calcul mental}
+		\end{center}
+		\begin{columns}[t]
+  			\begin{column}{5cm}
+  				\begin{itemize}
+  					\item<1->[=]$56\textcolor{rouge}{4~7}38-\textcolor{rouge}{4~7}00$
+  					\item<2->[=]$\np{564738}-\np{4000}-700$
+					\item<5->[=]$\np{564738}-4\text{ milliers}-7\text{ centaines}$
+					\item<5->[=]$\np{56038}$
+				\end{itemize}
+			\end{column}
+			\begin{column}{10cm}
+				\begin{itemize}
+					\vspace*{6mm}
+					\item<3-> Décomposition canonique de $\np{4700}$
+					\item<4-> Numération
+					\vspace*{5mm}
+					\item<6> Soustraction
+				\end{itemize}
+			\end{column}
+		\end{columns}
+	\end{frame}
+	\begin{frame}{Conclusion}
+		\begin{itemize}
+			\item Cet exemple comporte des calculs choisis pour des adultes mais il peut être adapté à un public scolaire d'école élémentaire, en modifiant les calculs proposés.\pause
+			\vspace{5mm}
+			\item L'idée ici est de \textbf{ritualiser l'entraînement} et de proposer des calculs que l'on ne pense pas immédiatement à faire mentalement en apportant des stratégies pour les réaliser de tête (\textbf{progressivité de l'apprentissage}).  
+		\end{itemize}
+	\end{frame}
+\end{document}

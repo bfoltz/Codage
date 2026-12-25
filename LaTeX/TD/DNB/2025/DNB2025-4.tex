@@ -1,0 +1,49 @@
+\begin{exercice}[(20 points)]
+	À l'approche d'une course organisée par son collège, Malo s'entraîne sur un parcours de $13,5$~km.\\
+	La courbe ci-dessous représente la distance parcourue par Malo (en kilomètres) en fonction du temps écoulé (en minutes).
+	\begin{center}
+		\begin{tikzpicture}[xscale=0.1,yscale=0.5]
+			\def\dx{0.75};
+			\def\dy{0.15};
+			\draw[very thin,gris](0,0)grid[xstep=5,ystep=0.5](90,15);
+			\draw[pointeF](-3,0)--(93,0)node[right]{Temps (en min)};
+			\foreach\x in {10,20,...,90}\draw(\x,0)node[below]{$\x$}+(0,-\dy)--+(0,\dy);
+			\draw[pointeF](0,-0.5)--(0,15.5)node[above]{Distance (en km)};
+			\foreach\y in {1,2,...,15}\draw(0,\y)node[left]{$\y$}+(-\dx,0)--+(\dx,0);
+			\Origine
+			\draw[rouge,line width=1pt](0,0)--(10,2)--(20,4.5)--(30,6.5)--(40,6.5)--(50,9)--(60,11)--(80,13.5);
+		\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Le temps et la distance parcourue par Malo sont-ils proportionnels ?
+		\item Quelle distance Malo a-t-il parcourue au bout de 20 minutes ?\\
+		\emph{Aucune justification n'est attendue.}
+		\item Combien de temps a-t-il mis pour faire les 9 premiers kilomètres ?\\
+		\emph{Aucune justification n'est attendue.}
+		\item Quelle est la vitesse moyenne de Malo lors de cette course? Exprimer le résultat au dixième de km/h près.
+		\item Louise et Hillal ont couru sur le même parcours de $13,5$ km. Louise à une vitesse régulière égale à $12$~km/h et Hillal a une vitesse régulière égale à $10$ km/h.
+		\begin{lettre}
+			\item Sachant que Louise et Hillal sont partis en même temps, qui a été le premier à franchir la ligne d'arrivée ?
+			\item Quelle distance sépare Louise et Hillal, lorsque le premier des deux franchit la ligne d'arrivée ?
+		\end{lettre}
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\begin{enumerate}
+		\item La représentation graphique de la distance parcourue en fonction du temps n'est pas un segment contenant l'origine : la distance parcourue par Malo n'est pas  proportionnelle au temps de course.
+		\item On lit sur la courbe qu'au bout de 20 minutes, Malo a parcouru 4,5 km.
+		\item Malo a parcouru le 9 premiers kilomètres en 50 minutes.
+		\item Malo a parcouru les 13,5 km en 80 minutes :
+		\begin{itemize}
+			\item Sans compter son arrêt de 10 minutes, sa vitesse moyenne a été de $v_1=\dfrac{13,5}{\frac{70}{60}}=13,5\times\dfrac{60}{70}=\dfrac{81}{7}\approx 11,6$~km/h ;
+			\item Avec son arrêt de 10 minutes, sa vitesse moyenne a été de $v_2=\dfrac{13,5}{\frac{80}{60}}=13,5\times\dfrac{60}{80}=\dfrac{81}{8}\approx 10,1$~km/h.
+		\end{itemize}
+		\item
+		\begin{lettre}
+			\item Louise courant plus vite qu'Hillal est arrivée la première !
+			\item Louise  a parcouru les 13,5 km à la vitesse de 12~km/h en un temps $t$ tel que $t=\dfrac{13,5}{12}$.\\
+			Au bout de ce temps Hillal a parcouru $10\times\dfrac{13,5}{12}=\dfrac{135}{12}=11,25$~km.\\
+			Hillal est donc à ce moment à $13,5-11,25=2,25$~km de l'arrivée donc de Louise.
+		\end{lettre}
+	\end{enumerate}
+\end{correction}

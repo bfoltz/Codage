@@ -1,0 +1,206 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES FONCTIONS}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[60mm]{Notion de fonction}{bleu}
+            Une \textbf{fonction} associe à chaque nombre $x$ de son ensemble de définition un unique nombre, son \textbf{image}.\\[5mm]
+            \textbf{Exemple :}
+            \[\boxed{f:x\mapsto x^2-1}\]
+            Dans cette écriture, $f$ désigne la fonction et $x$ un nombre auquel elle associe $x^2-1$.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[60mm]{Images et antécédents}{rose}
+            Une \textbf{image} se lit sur l'axe des ordonnées.\\
+            Un \textbf{antécédent} se lit sur l'axe des abscisses.\\[5mm]
+            \couleur{rouge}{Un nombre peut avoir plusieurs antécédents, un seul ou aucun.}\\[5mm]
+            \textbf{Exemple :}
+            \[\boxed{f(2)=2^2-1=3}\]
+            \begin{itemize}
+                \item $2$ est un antécédent de $3$.
+                \item $3$ est l'image de $2$.
+            \end{itemize}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[110mm]{Déterminer une image}{vert}
+            \textbf{Lecture graphique de l'image de $2$ par $f$ :}
+            \begin{center}
+                \begin{tikzpicture}[x=0.78cm,y=0.62cm,>=stealth]
+                    \draw[pointeF](-3.0,0)--(3.1,0)node[below right]{$x$};
+                    \draw[pointeF](0,-1.6)--(0,4.7)node[left]{$y$};
+                    \node[below left] at (0,0){$O$};
+                    \draw(1,0.06)--(1,-0.06)node[below=2pt]{\scriptsize $1$};
+                    \draw (0.06,1)--(-0.06,1)node[left=2pt]{\scriptsize $1$};
+                    \draw[thick,domain=-2.35:2.35,samples=80,smooth]plot(\x,{\x*\x-1});
+                    \draw[dashed,thick,rouge,pointeF](2,0)--(2,3)--(0,3);
+                    \fill[rouge](2,3)circle(2pt);
+                    \node[below=2pt] at (2,0){\scriptsize $2$};
+                    \node[left] at (0,3){\scriptsize $3$};
+                \end{tikzpicture}
+            \end{center}
+            {\small Partir de $2$ sur l'axe des abscisses, rejoindre la courbe verticalement, puis lire l'ordonnée.}\\[5mm]
+            \textbf{Calculer l'image de $2$ par $f$ :}
+            \[\begin{aligned}
+                f(2)&=2^2-1\\
+                    &=4-1\\
+                    &=3
+            \end{aligned}\]
+            \vspace*{5mm}\\
+            \textbf{On écrit :}$f(2)=3$.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[110mm]{Déterminer les éventuels antécédents}{violet}
+            \textbf{Lecture graphique des antécédents de $3$ par $f$ :}
+            \begin{center}
+                \begin{tikzpicture}[x=0.78cm,y=0.62cm,>=stealth]
+                    \draw[pointeF](-3.0,0)--(3.1,0)node[below right]{$x$};
+                    \draw[pointeF](0,-1.6)--(0,4.7)node[left]{$y$};
+                    \node[below left] at (0,0){$O$};
+                    \draw(1,0.06)--(1,-0.06)node[below=2pt]{\scriptsize $1$};
+                    \draw (0.06,1)--(-0.06,1)node[left=2pt]{\scriptsize $1$};
+                    \draw[thick,domain=-2.35:2.35,samples=80,smooth]plot(\x,{\x*\x-1});
+                    \draw[dashed,thick,rouge](-2,3)--(2,3);
+                    \draw[dashed,thick,rouge,pointeD](-2,0)--(-2,3);
+                    \draw[dashed,thick,rouge,pointeD](2,0)--(2,3);
+                    \fill[rouge](2,3)circle(2pt);
+                    \fill[rouge](-2,3)circle(2pt);
+                    \node[below=2pt] at (2,0){\scriptsize $2$};
+                    \node[left] at (0,3){\scriptsize $3$};
+                \end{tikzpicture}
+            \end{center}
+            {\small Partir de $3$ sur l'axe des ordonnées, rejoindre la courbe horizontalement, puis lire les abscisses des points d'intersection.}\\[3mm]
+            \textbf{Calculer les éventuels antécédents de $3$ par $f$ :}
+            \[\begin{aligned}
+                f(x)=3&\iff x^2-1=3\\
+                      &\iff x^2=4\\
+                      &\iff x=-2\ \text{ou}\ x=2
+            \end{aligned}\]
+            \vspace*{5mm}\\
+            \textbf{On écrit :}$f(2)=3\text{ et }f(-2)=3$.
+        \end{bloc}
+    \end{minipage}
+    \newpage
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[260mm]{Fonction linéaire}{jaune}
+            Une \textbf{fonction linéaire} est une fonction qui s'écrit sous la forme :
+            \[\boxed{f(x)=ax}\]
+            $a$ est le \textbf{coefficient de proportionnalité}.\\[5mm]
+            \textbf{Remarque :}\\
+            Une fonction linéaire modélise une situation de proportionnalité.\\[5mm]
+            Le sens de variation dépend du signe de $a$ :
+            \begin{itemize}
+                \setlength{\itemsep}{1pt}
+                \item $a>0$ : fonction croissante ;
+                \item $a<0$ : fonction décroissante ;
+                \item $a=0$ : fonction constante.
+            \end{itemize}
+            \vspace*{5mm}
+            \textbf{Exemple :}
+            \[f(x)=3x\]
+            \begin{bloc}[40mm]{Tableau de valeurs}{jaune}
+                Pour calculer une image, on multiplie l'antécédent par $3$.
+                \[\renewcommand{\arraystretch}{1.8}\begin{array}{c|rrrrr}
+                    x   &-2&-1&0&1&2\\
+                    \hline
+                    f(x)&-6&-3&0&3&6
+                \end{array}\]
+            \end{bloc}
+            \begin{bloc}[60mm]{Représentation graphique}{jaune}
+                La représentation graphique d'une fonction linéaire est une \textbf{droite passant par l'origine du repère}.
+                \begin{center}
+                    \begin{tikzpicture}[scale=0.5]
+                        \draw[step=1,black!25,very thin](-3,-3)grid(3,3);
+                        \draw[pointeF](-3,0)--(3,0)node[below right]{$x$};
+                        \draw[pointeF](0,-3)--(0,3)node[above]{$y$};
+                        \node[below left] at (0,0){$O$};
+                        \draw[thick,rouge,domain=-1:1]plot(\x,{3*\x});
+                        \fill[rouge](0,0)circle(2pt);
+                        \fill[rouge](1,3)circle(2pt);
+                        \node[below=2pt] at (1,0){\scriptsize $1$};
+                        \node[left] at (0,3){\scriptsize $3$};
+                    \end{tikzpicture}
+                \end{center}
+            \end{bloc}
+            \vspace*{8mm}
+            \begin{bloc}[35mm]{Déterminer l'expression d'une fonction par le calcul}{jaune}
+                Pour une fonction linéaire $f(x)=ax$, il suffit de connaître un nombre non nul et son image :
+                \[a=\frac{f(x)}{x}\]
+            \end{bloc}
+            \vspace*{5mm}
+            \couleur{rouge}{Une fonction linéaire est un cas particulier de fonction affine pour lequel $𝑏=0$.}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[260mm]{Fonction affine}{orange}
+            Une fonction affine est une fonction qui s'écrit sous la forme :
+            \[\boxed{f(x)=ax+b}\]
+            \vspace*{3mm}
+            $a$ est le \textbf{coefficient directeur}.\\
+            $b$ l'\textbf{ordonnée à l'origine}.\\[10mm]
+            Le sens de variation dépend du signe de $a$ :
+            \begin{itemize}
+                \setlength{\itemsep}{1pt}
+                \item $a>0$ : fonction croissante ;
+                \item $a<0$ : fonction décroissante ;
+                \item $a=0$ : fonction constante.
+            \end{itemize}
+            \vspace*{5mm}
+            \textbf{Exemple :}
+            \[f(x)=2x+3\]
+            \begin{bloc}[40mm]{Tableau de valeurs}{orange}
+                Pour calculer une image, on multiplie $x$ par $2$, puis on ajoute $3$.
+                \[\renewcommand{\arraystretch}{1.8}\begin{array}{c|rrrrr}
+                    x&-2&-1&0&1&2\\ \hline
+                    f(x)&-1&1&3&5&7
+                \end{array}\]
+            \end{bloc}
+            \begin{bloc}[70mm]{Représentation graphique}{orange}
+                La représentation graphique d'une fonction affine est une \textbf{droite}.
+                \begin{center}
+                    \begin{tikzpicture}[scale=0.5]
+                        \draw[step=1,black!25,very thin](-2,-2)grid(2,5);
+                        \draw[pointeF](-2,0)--(2,0)node[below right]{$x$};
+                        \draw[pointeF](0,-2)--(0,5)node[above]{$y$};
+                        \node[below left] at (0,0){$O$};
+                        \draw[thick,rouge,domain=-2:1]plot(\x,{2*\x+3});
+                        \fill[rouge](0,3)circle(2pt);
+                        \fill[rouge](1,5)circle(2pt);
+                        \node[left] at (0,3){\scriptsize $3$};
+                        \node[below=2pt] at (1,0){\scriptsize $1$};
+                        \node[left] at (0,5){\scriptsize $5$};
+                    \end{tikzpicture}
+                \end{center}
+                $b=3$ donne l'ordonnée du point où la droite coupe l'axe des ordonnées.\\
+                $a=2$ détermine son inclinaison.
+            \end{bloc}
+            \begin{bloc}[60mm]{Déterminer l'expression d'une fonction par le calcul}{orange}
+                Pour une fonction affine $f(x)=ax+b$, on calcule d'abord le coefficient directeur $a$ à partir de deux valeurs distinctes $x_{1}$ et $x_{2}$ :
+                \[a=\frac{f(x_{2})-f(x_{1})}{x_{2}-x_{1}}\]
+                On détermine ensuite $b$ en résolvant une équation avec l'une des deux valeurs :
+                \[b=f(x_{1})-a\times x_{1}\]
+            \end{bloc}
+        \end{bloc}
+    \end{minipage}
+\end{document}

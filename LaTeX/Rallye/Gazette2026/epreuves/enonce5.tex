@@ -1,0 +1,215 @@
+\epreuve{Transformations et déformations}
+Une figure peut être transformée ou déformée ou les deux à la fois.\\
+\begin{center}
+    \begin{tikzpicture}[scale=0.65]
+        \lettreF
+        \node[anchor=center] at (2,-0.5){Modèle sans};
+        \node[anchor=center] at (2,-1.25){transformation et};
+        \node[anchor=center] at (2,-2){sans déformation};
+        \draw[line width=3pt,pointeF](4.5,2)--(7,4.5);
+        \draw[line width=3pt,pointeF](4.5,2)--(7,-0.5);
+        \draw(8,-4)rectangle(28,1.75);
+        \node[below] at (18,1.75){Exemples de transformations};
+        \begin{scope}[xshift=13cm,yshift=-3.5cm,xscale=-1,yscale=1]
+            \lettreF
+        \end{scope}
+        \begin{scope}[xshift=16cm,yshift=0.5cm,xscale=1,yscale=-1]
+            \lettreF
+        \end{scope}
+        \begin{scope}[xshift=23cm,yshift=-3.5cm,rotate around={180:(2,2)}]
+            \lettreF
+        \end{scope}
+        \draw(8,2.25)rectangle(28,8);
+        \node[below] at (18,7.75){Exemples de déformations};
+        \node[anchor=south,inner sep=0](image)at(17.75,2.5){\includegraphics[scale=0.65]{e5-1.png}};
+    \end{tikzpicture}
+\end{center}
+\couleur{rouge}{ATTENTION :} Observe les symboles placés aux 4 coins de l'image.
+\question{1}
+Complète les déformations et les transformations du modèle ci-dessous, en utilisant 3 couleurs :\\
+
+\begin{minipage}{60mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \fill[gris](1.5,3.5)--(2.5,3.5)--(2.5,3)--(3,3)--(3,2.5)--(2,2.5)--(2,3)--(1.5,3)--cycle;
+            \fill(0.5,1.5)--(0.5,2)--(1,2)--(1,2.5)--(1.5,2.5)--(1.5,1)--(1,1)--(1,1.5)--cycle;
+            \fill[gris!40](1.5,1)rectangle(2,2.5);
+            \fill(2,1)rectangle(2.5,2.5);
+            \fill[gris!40](2.5,1)rectangle(4,2.5);
+            \fill(3,1.5)rectangle(3.5,2);
+            \draw[step=5mm](0,0)grid(4.5,4.5);
+            \fill(0.25,0.25)circle(0.15);
+            \fill[gris!40](0.25,4.25)circle(0.15);
+            \fill(4.1,0.1)rectangle(4.4,0.4);
+            \fill[gris!40](4.1,4.1)rectangle(4.4,4.4);
+        \end{tikzpicture}
+        
+        Modèle
+    \end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \def\n{9}
+            \def\k{0.2}
+            \pgfmathtruncatemacro{\p}{\n-1}
+            \def\xa{0}\def\ya{0}
+            \def\xb{5}\def\yb{0}
+            \def\xc{4}\def\yc{3.5}
+            \def\xd{1}\def\yd{3.5}
+            \draw(\xa,\ya)--(\xb,\yb)--(\xc,\yc)--(\xd,\yd)--cycle;
+            \foreach\i in {1,...,\p} {
+                \coordinate(a\i) at ({(\i/\n)*\xb+(1-\i/\n)*\xa},{(\i/\n)*\yb+(1-\i/\n)*\ya});
+                \coordinate(c\i) at ({(\i/\n)*\xc+(1-\i/\n)*\xd},{(\i/\n)*\yc+(1-\i/\n)*\yd});
+            }
+            \foreach\i in {1,...,\p} {
+                t=ln(1+k*i)/ln(1+k*n)
+                \pgfmathsetmacro{\t}{ln(1+\k*\i)/ln(1+\k*\n)}
+                \coordinate(b\i) at ({(1-\t)*\xb+\t*\xc},{(1-\t)*\yb+\t*\yc});
+                \coordinate(d\i) at ({(1-\t)*\xa+\t*\xd},{(1-\t)*\ya+\t*\yd});
+            }
+            \foreach\i in {1,...,\p}{
+                \foreach\j in {1,...,\p}{
+                    \path[name path global={ac\i}](a\i)--(c\i);
+                    \path[name path global={bd\j}](b\j)--(d\j);
+                    \path[name intersections={of={ac\i} and {bd\j},by={e\i\j}}];
+                }
+            }
+            \foreach\i in {1,...,\p}{
+                \draw(a\i)--(c\i);
+                \draw(b\i)--(d\i);
+            }
+            \fill($(a8)+(0.08,0.15)$)--(\xb-0.15,\yb+0.15)--($(b1)-(0.08,0.15)$)--($(e81)+(0.15,-0.15)$)--cycle;
+            \fill($(\xa,\ya)!0.5!(e11)$)circle(0.15);
+            \fill[gris!40]($(b8)+(-0.08,0.05)$)--(\xc-0.05,\yc-0.05)--($(c8)+(0.08,-0.05)$)--($(e88)+(0.05,0.05)$)--cycle;
+            \fill[gris!40]($(\xd,\yd)!0.5!(e18)$)circle(0.08);
+        \end{tikzpicture}
+        
+        Transformation \no 1
+    \end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \def\n{9}
+            \def\k{0.2}
+            \pgfmathtruncatemacro{\p}{\n-1}
+            \def\xa{3.5}\def\ya{0}
+            \def\xb{3.5}\def\yb{5}
+            \def\xc{0}\def\yc{4}
+            \def\xd{0}\def\yd{1}
+            \draw(\xa,\ya)--(\xb,\yb)--(\xc,\yc)--(\xd,\yd)--cycle;
+            \foreach\i in {1,...,\p} {
+                \coordinate(a\i) at ({(\i/\n)*\xb+(1-\i/\n)*\xa},{(\i/\n)*\yb+(1-\i/\n)*\ya});
+                \coordinate(c\i) at ({(\i/\n)*\xc+(1-\i/\n)*\xd},{(\i/\n)*\yc+(1-\i/\n)*\yd});
+            }
+            \foreach\i in {1,...,\p} {
+                t=ln(1+k*i)/ln(1+k*n)
+                \pgfmathsetmacro{\t}{ln(1+\k*\i)/ln(1+\k*\n)}
+                \coordinate(b\i) at ({(1-\t)*\xb+\t*\xc},{(1-\t)*\yb+\t*\yc});
+                \coordinate(d\i) at ({(1-\t)*\xa+\t*\xd},{(1-\t)*\ya+\t*\yd});
+            }
+            \foreach\i in {1,...,\p}{
+                \foreach\j in {1,...,\p}{
+                    \path[name path global={ac\i}](a\i)--(c\i);
+                    \path[name path global={bd\j}](b\j)--(d\j);
+                    \path[name intersections={of={ac\i} and {bd\j},by={e\i\j}}];
+                }
+            }
+            \foreach\i in {1,...,\p}{
+                \draw(a\i)--(c\i);
+                \draw(b\i)--(d\i);
+            }
+            \fill($(a1)-(0.15,0.08)$)--(\xa-0.15,\ya+0.15)--($(d1)+(0.15,0.08)$)--($(e11)+(0.15,-0.15)$)--cycle;
+            \fill($(\xd,\yd)!0.5!(e18)$)circle(0.08);
+            \fill[gris!40]($(b1)+(0.15,-0.08)$)--(\xb-0.15,\yb-0.15)--($(a8)+(-0.15,+0.08)$)--($(e81)+(0.15,0.15)$)--cycle;
+            \fill[gris!40]($(\xc,\yc)!0.5!(e88)$)circle(0.08);
+        \end{tikzpicture}
+        
+        Transformation \no 2
+    \end{center}
+\end{minipage}\\
+
+\vspace*{5mm}
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}[rotate=90,scale=\scale]
+            \grilleA
+        \end{tikzpicture}
+        
+        Transformation \no 1
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}[rotate=180,scale=\scale]
+            \grilleA
+        \end{tikzpicture}
+        
+        Transformation \no 2
+    \end{center}
+\end{minipage}
+\pagebreak
+\question{2}
+Complète les figures ci-dessous en utilisant 3 couleurs :\\
+
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}
+            \GrilleTriangulaire{8}{6}
+            \fill(0.5,0.3)circle(0.25);
+            \fill[gris!40](0.5,5.7)circle(0.25);
+            \fill(7.25,0.2)--(7.75,0.2)--(7.5,0.7)--cycle;
+            \fill[gris!40](7.25,5.8)--(7.75,5.8)--(7.5,5.3)--cycle;
+            \fill(1.85,4.75)circle(0.1);
+        \end{tikzpicture}
+        
+        Modèle
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \includegraphics[scale=1.1]{e5-2.png}
+        
+        Transformation \no 1
+    \end{center}
+\end{minipage}
+\begin{center}
+    \includegraphics[scale=0.9]{e5-3.png}
+    
+    Transformation \no 2
+\end{center}
+\question{3}
+Complète les figures ci-dessous en utilisant 3 couleurs :\\
+
+\begin{minipage}{60mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \fill[gris](0.5,0.5)rectangle(1,1.5);
+            \fill[gris](3,0.5)rectangle(4,1);
+            \fill(2,2)rectangle(2.5,3);
+            \fill(1.5,5)--(1.5,6.5)--(2.5,6.5)--(2.5,6)--(2,6)--(2,5)--cycle;
+            \draw[step=5mm](0,0)grid(4.5,7);
+            \fill(0.25,0.25)circle(0.15);
+            \fill[gris!40](0.25,6.75)circle(0.15);
+            \fill(4.1,0.1)rectangle(4.4,0.4);
+            \fill[gris!40](4.1,6.6)rectangle(4.4,6.9);
+        \end{tikzpicture}
+        
+        Modèle
+    \end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+    \begin{center}
+        \includegraphics[scale=0.5]{e5-4.png}
+        
+        Transformation \no 1
+    \end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+    \begin{center}
+        \includegraphics[scale=0.5]{e5-5.png}
+        
+        Transformation \no 2
+    \end{center}
+\end{minipage}

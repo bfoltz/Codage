@@ -1,0 +1,99 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\usepackage[a4paper,margin=15mm,footskip=10mm]{geometry}
+
+\begin{document}
+	\begin{center}
+		\begin{Large}
+			Memento tkz-euclide
+		\end{Large}\\
+		
+		\begin{tblr}{hline{2},vline{2},colspec={Q[c,70mm]Q[c,100mm,cmd=\detokenize]},rowsep=1pt}
+			Géométrie&Code\\
+			Point de coordonnées cartésiennes&\tkzDefPoint(0,0){A}\\
+			Point de coordonnées polaires&\tkzDefPoint(25:2cm){A}\\
+			Nom du point&\tkzLabelPoint[left,right,above,below](A){$A$}\\
+			Marquage du point&\tkzDrawPoint(A)\\
+			\hline
+			Axe des abscisse&\tkzDrawX[>=latex]\\
+			Axe des ordonnée&\tkzDrawY[>=latex]\\
+			Grille&\tkzGrid[sub]\\
+			Point de coordonnées&\tkzShowPointCoord[xlabel=$x$,ylabel=$y$](A)\\
+			Valeur d'une longueur&\tkzCalcLength(A,B)\tkzGetLength{AB}\\
+			\hline
+			Angle&\tkzFillAngle[opacity=.5](A,O,B)\\
+			Nom de l'angle&\tkzLabelAngles[pos=1.5](A,O,B){$\alpha$}\\
+			Marquage de l'angle&\tkzMarkAngle(A,O,B)\\
+			Marquage de l'angle droit&\tkzMarkRightAngle[size=.5,fill=gris!20,opacity=.5](A,O,B)\\
+			Rapporteur&\tkzProtractor[scale=1](A,B)\\
+			Rapporteur retourné&\tkzProtractor[return](A,B)\\
+			\hline
+			Arc de cercle&\tkzDrawArc(O,A)(B)\\
+			Arc de cercle (centre \& rayon)&\tkzDrawArc[R](O,3)(270,360)\\
+			Cercle&\tkzDrawCircle(O,A)\\
+			Cercle (centre \& rayon)&\tkzDefCircle[R](O,r)\tkzGetPoint{A}\\
+			Demi-cercle&\tkzDrawSemiCircle(O,A)\\
+			Disque&\tkzFillCircle[rouge!20](O,A)\\
+			Ellipse&\tkzDrawEllipse[blue](O,4,2,45)\\
+			Secteur angulaire&\tkzDrawSector[rotate](O,A)(20)\\
+			Tangente au cercle (point sur le cercle)&\tkzDefLine[tangent at=T](O)\tkzGetPoint{t}\\		
+			Tangentes au cercle (point hors du cercle)&\tkzDefLine[tangent from=P](O,A)\\
+			&\tkzGetPoints{X}{Y}\\
+			Traits de compas&\tkzCompass[dashed,delta=20](O,A)\\
+			\hline
+			Bissectrice&\tkzDefLine[bisector](A,O,B) \tkzGetPoint{x}\\
+			Bissectrice (traits de construction)&\tkzShowLine[bisector,size=2,gap=3,blue](B,A,C)\\
+			Demi-droite&\tkzDrawLines[add=0 and 1](A,B)\\
+			Droite&\tkzDrawLines(A,B)\\
+			Médiatrice&\tkzDefLine[mediator](A,B)\tkzGetPoints{X}{Y}\\
+			Médiatrice (traits de construction)&\tkzShowLine[mediator,color=orange,length=1](A,B)\\
+			Parallèle&\tkzDefLine[parallel=through P](A,B)\tkzGetPoint{p}\\
+			Parallèle (traits de construction)&\tkzShowLine[parallel=through C](A,B)\\
+			Perpendiculaire&\tkzDefLine[orthogonal=through P](A,B)\tkzGetPoint{p}\\
+			Perpendiculaire (traits de construction)&\tkzShowLine[perpendicular=through C,K=-.5,gap=3](A,B)\\
+			\hline
+			Segment&\tkzDrawSegment(A,B)\\
+			Marquage de segment&\tkzMarkSegment[mark=~](A,B)\\
+			Longueur d'un segment&\tkzDrawSegment[dim={$2$,2cm,left=8pt}](A,B)\\
+			Milieu&\tkzDefMidPoint(A,B)\tkzGetPoint{X}\\
+			Parallélogramme&\tkzDefParallelogram(A,B,C)\tkzGetPoint{D}\\
+			Polygone&\tkzDrawPolygon(A,B,C)\\
+			Polygone régulier&\tkzDefRegPolygon[side,sides=5,name=P](A,B)\\
+			&\tkzDrawPolygon[thick](P1,P...,P5)\\
+			\hline
+			Point colinéaire&\tkzDefPointWith[colinear=at C](A,B)\tkzGetPoint{P}\\
+			Point linéaire&\tkzDefPointWith[linear,k=2](A,B)\tkzGetPoint{P}\\
+			Point orthogonal&\tkzDefPointWith[orthogonal](A,B)\tkzGetPoint{P}\\		
+			Point d'intersection de deux droites&\tkzInterLL(A,B)(C,D) \tkzGetPoint{X}\\
+			Points d'intersections d'une droite et d'un cercle&\tkzInterLC(A,B)(O,A)\tkzGetPoints{X}{Y}\\
+			Points d'intersection de deux cercles&\tkzInterCC(O,A)(I,B)\tkzGetPoints{X}{Y}\\
+			\hline
+		\end{tblr}
+		\begin{tblr}{hline{2},vline{2},colspec={Q[c,70mm]Q[c,100mm,cmd=\detokenize]},rowsep=1pt}
+			Géométrie&Code\\
+			Triangle 2 angles&\tkzDefTriangle[two angles=50 and 70](A,B)\tkzGetPoint{C}\\
+			Triangle équilatéral&\tkzDefTriangle[equilateral](A,B)\tkzGetPoint{C}\\
+			Triangle isocèle rectangle&\tkzDefTriangle[isosceles right](A,B)\tkzGetPoint{C}\\
+			Centre de gravité&\tkzDefTriangleCenter[centroid](A,B,C)\tkzGetPoint{G}\\
+			Centre du cercle circonscrit&\tkzDefTriangleCenter[circum](A,B,C)\tkzGetPoint{O}\\
+			Centre du cercle inscrit&\tkzDefCircle[in](A,B,C) \tkzGetPoints{I}{i}\\
+			Orthocentre&\tkzDefTriangleCenter[ortho](A,B,C)\tkzGetPoint{H}\\
+			\hline
+			Homothétie&\tkzDefPointBy[homothety=center O ratio 10 ](P)\\
+			&\tkzGetPoint{P'}\\
+			Projection orthogonale&\tkzDefPointBy[projection=onto A--B](P)\\
+			&\tkzGetPoint{P'}\\
+			Rotation&\tkzDefPointBy[rotation=center O angle 36](P)\\
+			&\tkzGetPoint{P'}\\
+			Symétrie axiale&\tkzDefPointBy[reflection=over A--B](P)\\
+			&\tkzGetPoint{P'}\\
+			Symétrie centrale&\tkzDefPointBy[symmetry=center A](P)\\
+			&\tkzGetPoint{P'}\\
+			Translation&\tkzDefPointBy[translation=from A to B](P)\\
+			&\tkzGetPoint{P'}\\
+			\hline
+		\end{tblr}
+	\end{center}
+\end{document}

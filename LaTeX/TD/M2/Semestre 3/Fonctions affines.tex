@@ -1,0 +1,240 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[Cours]{Fonctions affines}[Master 2]
+	\section{Fonction affine, fonction linéaire, fonction constante}
+	\begin{exemple}
+		Voici les tarifs d'entrée pour un théâtre :
+		\begin{puce}{228}
+			\item Tarif 1 : 8 € l'entrée.
+			\item Tarif 2 : 4 € l'entrée avec la carte demi-tarif qui coûte 40 €.
+			\item Tarif 3 : l'abonnement pour la saison qui coûte 92 €.
+		\end{puce}
+		
+		Soit $x$ le nombre d'entrées.\\
+		On a calculé pour chaque tarif, la dépense pour $x=6$ entrées.
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c},column{1}={font=\bf},row{1}={font=\bf}}
+				Nombre d'entrées ($x$) & 6\\
+				Tarif 1 & $8\times 6=48$ €\\
+				Tarif 2 & $4\times 6+40=64$ €\\
+				Tarif 3 & $92$ €\\
+			\end{tblr}
+		\end{center}
+		On exprime en fonction de $x$ la dépense pour chaque tarif.
+		\begin{puce}{228}
+			\item Tarif 1 : $8\times x$\\
+			On a défini une fonction qu'on appelle $f$ et on note $f(x)=8x$.\\
+			\item Tarif 2 : $4\times x+40$\\
+			On a défini une fonction qu'on appelle $g$ et on note $g(x)=4x+40$.\\
+			\item Tarif 3 : 92\\
+			On a défini une fonction qu'on appelle $h$ et on note $h(x)=92$.
+		\end{puce}
+	\end{exemple}
+	\begin{definition}
+		Une fonction de la forme :\\
+		$x\donne ax+b$ est appelée une \textbf{fonction affine}.\\
+		$x\donne ax$ est appelée une \textbf{fonction linéaire}.\\
+		$x\donne b$ est appelée une \textbf{fonction constante}.
+	\end{definition}
+	\begin{exemple}
+		On reprend l'exemple précédent :
+		\begin{puce}{228}
+			\item Tarif 1 : $f:x\donne 8x$ est une fonction linéaire.
+			\begin{remarque}
+				Le prix est \textbf{proportionnel} au nombre d'entrées.\\
+				\textbf{Une fonction linéaire traduit une situation de proportionnalité}.
+			\end{remarque}
+			\item Tarif 2 : $g:x\donne 4x+40$ est une fonction affine.
+			\item Tarif 3 : $h:x\donne 92$ est une fonction constante.
+			\begin{remarque}
+				Le prix est constant quel que soit le nombre d'entrées.
+			\end{remarque}
+		\end{puce}
+	\end{exemple}
+	\begin{theoreme}
+		Une fonction \textbf{linéaire} est une fonction \textbf{affine} telle que $b=0$.
+	\end{theoreme}
+	\begin{methode}[Comment reconnaître une fonction affine ?]
+		Justifier que les fonctions suivantes sont affines en donnant la valeur de $a$ et de $b$ dans l'écriture $x\donne ax+b$.\\
+		\begin{tblr}{hlines,vlines,colspec={Q[l,50mm]Q[c,20mm]Q[c,20mm]Q[c,20mm]},rows={m}}
+			$f(x)=2x+1$ & \couleur{rouge}{2}x+\couleur{vert}{1} & \couleur{rouge}{$a=2$} & \couleur{vert}{$b=1$}\\
+			{$g(x)=x$\\La fonction est aussi \textbf{linéaire}} & \couleur{rouge}{1}x+\couleur{vert}{0} & \couleur{rouge}{$a=1$} & \couleur{vert}{$b=0$}\\
+			$h(x)=2-x$ & \couleur{rouge}{-1}x+\couleur{vert}{2} & \couleur{rouge}{$a=-1$} & \couleur{vert}{$b=2$}\\
+			{$k(x)=3$\\La fonction est aussi constante} & \couleur{rouge}{0}x+\couleur{vert}{3} & \couleur{rouge}{$a=0$} & \couleur{vert}{$b=3$}\\
+			$l(x)=3(x-1)$ & \couleur{rouge}{3}x+\couleur{vert}{-3} & \couleur{rouge}{$a=3$} & \couleur{vert}{$b=-3$}\\
+		\end{tblr}
+	\end{methode}
+	\section{Images et antécédents par une fonction affine}
+	\begin{exemple}
+		On reprend l'exemple précédent :\\
+		
+		\textbf{Avec le tarif 2, on calcule le prix dépensé pour 18 entrées.}\\		
+		On a $x=18$ et on calcule $g(18)=4\times 18+40=112$.\\
+		Avec le tarif 2, 18 entrées coûtent 112 €. On dit que 112 est l'\textbf{image} de 18 par $g$ et on note $g(18)=112$.\\
+		
+		\textbf{Avec le tarif 2, on cherche maintenant $x$ tel que $g(x)=84$.}\\
+		Résolvons l'équation $4x+40=84$.
+		\begin{align*}
+			4x+40&=84\\
+			4x&=44\\
+			x&=11
+		\end{align*}
+		Avec le tarif 2, 11 entrées coûtent 84 €. On dit que 11 est un \textbf{antécédent} de 84.
+	\end{exemple}
+	\section{Représentation graphique d'une fonction affine}
+	\begin{exemple}
+		Pour chaque tarif, on souhaite représenter sur un même graphique la dépense en fonction du nombre d'entrées.\\
+		Pour construire ces représentations graphiques, on utilise le tableau de valeurs suivant :
+		\begin{minipage}[t]{70mm}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,40mm]*{3}{Q[c,5mm]}},column{1}={font=\bf},row{1}={font=\bf}}
+				$x$ & 6 & 11 & 15\\
+				Tarif 1 : $f(x)=8x$ & 48 & 88 & 120\\
+				Tarif 2 : $g(x)=4x+40$ & 64 & 84 & 100\\
+				Tarif 3 : $h(x)=92$ & 92 & 92 & 92\\
+			\end{tblr}\\
+			
+			Les représentations graphiques sont des droites.
+		\end{minipage}
+		\hspace*{5mm}\begin{minipage}[t]{70mm}
+			\begin{center}
+				\vspace*{-10mm}\begin{tikzpicture}[scale=0.5]
+					\axeX{-0.5}{15.5}\node[right] at (16.5,0){Nombre};\node[right] at (16.5,-0.75){d'entrées};
+ 					\foreach\x in {1,2,...,15}\draw(\x,0)node[below]{$\x$}+(0,-0.1)--+(0,0.1);
+					\axeY{-0.5}{12.5}\node[above] at (2.75,12.5){Dépense (en €)};
+					\foreach\y in {10,20,...,120}\draw(0,\y/10)node[left]{$\y$}+(-0.1,0)--+(0.1,0);
+					\draw(0,0)node[below left]{$0$};
+					\draw[rouge,domain=0:15]plot(\x,{8*\x/10});
+					\node[below] at (8,7.2){\small\couleur{rouge}{\rotatebox{45}{Tarif 1}}};
+					\draw[vert,domain=0:15]plot(\x,{(4*\x+40)/10});
+					\node[above] at (8,6.7){\small\couleur{vert}{\rotatebox{22.5}{Tarif 2}}};
+					\draw[bleu,domain=0:15]plot(\x,9.2);
+					\node[above] at (8,9.2){\small\couleur{bleu}{Tarif 3}};
+					\draw[dashed](6,0)--(6,9.2);
+					\draw[dashed](0,4.8)--(6,4.8);\draw[dashed](0,6.4)--(6,6.4);
+					\draw[dashed](11,0)--(11,9.2);
+					\draw[dashed](0,8.4)--(11,8.4);\draw[dashed](0,8.8)--(11,8.8);
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exemple}
+	\begin{theoreme}
+		Une fonction \textbf{affine} est représentée par une droite.\\
+		
+		Une fonction \textbf{linéaire} est représentée par une droite passant par l'origine.\\
+		
+		Une fonction \textbf{constante} est représentée par une droite parallèle à l'axe des abscisses.
+	\end{theoreme}
+	\begin{methode}[Comment représenter graphiquement une fonction affine ?]
+		Une fonction affine est représentée par une droite.\\
+		Pour tracer une droite, il suffit de déterminer deux points.\\
+		Afin d'être certain de son tracé, déterminer  un troisième point.
+	\end{methode}
+	\begin{exemple}[Cas d'une fonction linéaire : $f(x)=4x$]
+		\begin{minipage}[t]{110mm}
+			$f$ est une fonction linéaire, donc sa droite représentative passe par l'origine.\\
+			
+			Déterminons un deuxième point appartenant à la droite :\\
+			Par exemple, si $x=2$, alors $f(2)=4\times 2=8$, donc le point de coordonnées $(2~;~8)$ appartient à la droite.\\
+			Déterminons un troisième point appartenant à la droite :\\
+			Par exemple, si $x=1$, alors $f(1)=4\times 1=4$, donc le point de coordonnées $(1~;~4)$ appartient à la droite.\\
+			
+			On trace la droite passant par l'origine et le point de coordonnées \couleur{rouge}{$(2~;~8)$} et on vérifie qu'elle passe bien par le point de coordonnées \couleur{bleu}{$(1~;~4)$}.
+		\end{minipage}
+		\hspace*{5mm}\begin{minipage}[t]{60mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[gris!40](-1,-1)grid(5,9);
+					\axeX{-1}{5}
+					\axeY{-1}{9}
+					\Origine
+					\foreach\x in {1,2,3,4}\draw(\x,0)node[below]{$\x$};
+					\foreach\y in {1,2,...,8}\draw(0,\y)node[left]{$\y$};
+					\draw[bleu,domain=-0.25:2.25]plot(\x,{4*\x});
+					\draw(0,0)node{\couleur{vert}{\Large\bf +}};
+					\draw(2,8)node{\couleur{rouge}{\Large\bf +}};\node[right] at (2.1,8){\couleur{rouge}{(2~;~8)}};
+					\draw[dashed](1,0)--(1,4)--(0,4);
+					\draw(1,4)node{\couleur{bleu}{\Large\bf +}};\node[right] at (1.1,4){\couleur{bleu}{(1~;~4)}};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exemple}
+	\begin{exemple}[Cas d'une fonction affine non linéaire : $g(x)=2x-5$]
+		\begin{minipage}[t]{110mm}
+			\vspace*{-85mm}$g$ est une fonction affine, déterminons trois points appartenant à sa droite représentative.\\
+			
+			Déterminons un premier point, appartenant à la droite :\\
+			Par exemple, si $x=0$, alors $g(0)=2\times 0-5=-5$, donc le point de coordonnées $(0~;~-5)$ appartient à la droite.\\
+			Déterminons un deuxième point appartenant à la droite :\\
+			Par exemple, si $x=2$, alors $g(2)=2\times 2-5=4-5=-1$, donc le point de coordonnées $(2~;~-1)$ appartient à la droite.\\
+			Déterminons un troisième point appartenant à la droite :\\
+			Par exemple, si $x=1$, alors $g(1)=2\times 1-5=-3$, donc le point de coordonnées $(1~;~-3)$ appartient à la droite.\\
+			
+			On trace la droite passant par les points de coordonnées \couleur{vert}{$(0~;~-5)$} et \couleur{rouge}{$(2~;~-1)$} et on vérifie qu'elle passe bien par le point de coordonnées \couleur{bleu}{$(1~;~-3)$}.
+		\end{minipage}
+		\hspace*{5mm}\begin{minipage}[t]{60mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[gris!40](-1,-6)grid(4,2);
+					\axeX{-1}{4}
+					\axeY{-6}{2}
+					\Origine
+					\foreach\x in {1,2,3}\draw(\x,0)node[below]{$\x$};
+					\foreach\y in {-5,-4,-3,-2,-1,1}\draw(0,\y)node[left]{$\y$};
+					\draw[bleu,domain=-0.5:3.5]plot(\x,{2*\x-5});
+					\draw(0,-5)node{\couleur{vert}{\Large\bf +}};\node[right] at (0.1,-5){\couleur{vert}{(0~;~-5)}};
+					\draw(2,-1)node{\couleur{rouge}{\Large\bf +}};\node[right] at (2.1,-1){\couleur{rouge}{(2~;~-1)}};
+					\draw[dashed](1,0)--(1,-3)--(0,-3);
+					\draw(1,-3)node{\couleur{bleu}{\Large\bf +}};\node[right] at (1.1,-3){\couleur{bleu}{(1~;~-3)}};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exemple}
+	\section{Coefficient directeur et ordonnée à l'origine}
+	\begin{definition}
+		Soit la fonction affine $f$ définie par $f(x)=ax+b$.\\
+		$a$ s'appelle \textbf{le coefficient directeur}.\\
+		$b$ s'appelle \textbf{l'ordonnée à l'origine}.
+	\end{definition}
+	\begin{methode}[Comment déterminer une fonction affine à l'aide de son coefficient directeur et de son ordonnée à l'origine ?]
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[gris!40](-3,-3)grid(4,3);
+				\axeX{-3}{4}
+				\axeY{-3}{3}
+				\Origine
+				\foreach\x in {-2,-1,1,2,3,4}\draw(\x,0)node[below]{$\x$};
+				\foreach\y in {1,2}\draw(0,\y)node[left]{$\y$};
+				\node at (0,-2){\couleur{vert}{\Large\bf +}};\node at (-0.5,-2){\couleur{vert}{-2}};
+				\node at (0,-1){\couleur{vert}{\Large\bf +}};\node at (-0.5,-1){\couleur{vert}{-1}};
+				\draw[bleu,domain=-0.5:2.5]plot(\x,{2*\x-2});\node at (-0.75,-2.75){\couleur{bleu}{$(d)$}};
+				\draw[bleu,domain=-3:4]plot(\x,{-0.5*\x-1});\node at (-2.25,0.5){\couleur{bleu}{$(d')$}};
+				\draw[line width=2pt,rouge](1,0)--(2,0)--(2,2);\node at (1.5,-0.25){\couleur{rouge}{1}};\node at (2.25,1){\couleur{rouge}{2}};
+				\draw[line width=1.5pt,bleu,domain=-3:4]plot(\x,{-0.5*\x-1});\node at (-2.25,0.5){\couleur{bleu}{$(d')$}};
+				\draw[line width=2pt,rouge](2,-2)--(3,-2)--(3,-2.5);\node at (2.5,-1.75){\couleur{rouge}{1}};\node at (3.5,-2.25){\couleur{rouge}{0.5}};
+			\end{tikzpicture}
+		\end{center}
+		\textbf{Pour la droite} $(d)$ : le \couleur{rouge}{coefficient directeur est 2} et l'\couleur{vert}{ordonnée à l'origine est -2}.\\
+		L'expression de la fonction $f$, représentée par la droite $(d)$, est $f(x)=\couleur{rouge}{2}x\couleur{vert}{-2}$.\\
+		
+		\textbf{Pour la droite} $(d')$ : le \couleur{rouge}{coefficient directeur est -0,5} et l'\couleur{vert}{ordonnée à l'origine est -1}.\\
+		L'expression de la fonction $g$, représentée par la droite $(d')$, est $g(x)=\couleur{rouge}{-0,5}x\couleur{vert}{-1}$.
+	\end{methode}
+	\begin{remarque}
+		\begin{itemize}
+			\item Si le coefficient directeur est positif, alors on \enquote{monte} sur la droite, en la parcourant de gauche à droite.\\
+			On dit que la fonction affine associée est \textbf{croissante}.
+			\item Si le coefficient directeur est négatif, alors on \enquote{descend} sur la droite, en la parcourant de gauche à droite.\\
+			 On dit que la fonction affine associée est \textbf{décroissante}.
+		\end{itemize}
+	\end{remarque}
+\end{document}

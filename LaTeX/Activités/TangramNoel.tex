@@ -1,0 +1,62 @@
+\documentclass[a4paper,10pt]{article}
+	
+	\input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+	\input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\usepackage{TangramTikz}
+
+\begin{document}
+	\Titre[]{Tangram de Noël}
+	Réalise les modèles suivants :
+	\begin{center}
+		\begin{tblr}{colspec={*{3}{Q[60mm,c,m]}}}
+			{\TangramTikz{Sapin}}
+			&
+			{\TangramTikz{Bougie}}
+			&
+			{\TangramTikz{Cadeau}}
+		\end{tblr}
+	\end{center}
+	\begin{center}
+		\begin{tblr}{colspec={*{3}{Q[60mm,c,m]}}}
+			{\begin{EnvTangramTikz}
+				\PieceTangram[TangPuzz]({0},{0}){TangCar}
+				\PieceTangram[TangPuzz]({-1},{1}){TangPetTri}
+				\PieceTangram[TangPuzz]<rotate=-90>({0},{2}){TangPetTri}
+				\PieceTangram[TangPuzz]<xscale=-1,rotate=0>({2},{1}){TangPara}
+				\PieceTangram[TangPuzz]<rotate=135>({2},{2}){TangGrandTri}
+				\PieceTangram[TangPuzz]<rotate=135>({2},{3.414}){TangGrandTri}
+				\PieceTangram[TangPuzz]({-0.5},{4.828}){TangMoyTri}
+			\end{EnvTangramTikz}}
+			&&\\
+		\end{tblr}
+	\end{center}
+	\newpage
+	\begin{Large}
+		\textbf{Correction :}
+	\end{Large}
+	\begin{center}
+		\begin{tblr}{colspec={*{3}{Q[60mm,c,m]}}}
+			{\TangramTikz[CorrectionCouleur]{Sapin}}
+			&
+			{\TangramTikz[CorrectionCouleur]{Bougie}}
+			&
+			{\TangramTikz[CorrectionCouleur]{Cadeau}}
+		\end{tblr}
+	\end{center}
+	\begin{center}
+		\begin{tblr}{colspec={*{3}{Q[60mm,c,m]}}}
+			{\begin{EnvTangramTikz}
+				\PieceTangram[TangSol=green]({0},{0}){TangCar}
+				\PieceTangram[TangSol=blue]({-1},{1}){TangPetTri}
+				\PieceTangram[TangSol=blue]<rotate=-90>({0},{2}){TangPetTri}
+				\PieceTangram[TangSol=purple]<xscale=-1,rotate=0>({2},{1}){TangPara}
+				\PieceTangram[TangSol=red]<rotate=135>({2},{2}){TangGrandTri}
+				\PieceTangram[TangSol=red]<rotate=135>({2},{3.414}){TangGrandTri}
+				\PieceTangram[TangSol=orange]({-0.5},{4.828}){TangMoyTri}
+			\end{EnvTangramTikz}}
+			&&\\
+		\end{tblr}
+	\end{center}
+\end{document}

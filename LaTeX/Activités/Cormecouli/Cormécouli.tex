@@ -1,0 +1,104 @@
+\documentclass[10pt]{beamer}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/beamer/beamer-base.tex}
+	\input{D:/Codage/LateX/commun/beamer/beamer-special.tex}
+	\input{D:/Codage/LateX/commun/beamer/beamer-metadata.tex}
+
+% Numération Égyptienne
+	\usepackage{hieroglf}
+		\newcommand{\hun}{{\LARGE\pmglyph{\Hone}}}
+		\newcommand{\hdix}{{\LARGE\pmglyph{\Hten}}}
+		\newcommand{\hcent}{{\LARGE\pmglyph{\Hhundred}}}
+		\newcommand{\hmil}{{\LARGE\pmglyph{\Hthousand}}}
+		\newcommand{\hdixmil}{{\LARGE\pmglyph{\HXthousand}}}
+		\newcommand{\hcentmil}{{\LARGE\pmglyph{\HCthousand}}}
+		\newcommand{\hmillion}{{\LARGE\pmglyph{\Hmillion}}}
+
+\title{Représentation des nombres et calculs à l'aide des abaques à jetons}
+\subtitle{Du cycle 3 à l'université}
+\begin{document}
+	\maketitle
+	\begin{frame}{Plan}
+		\tableofcontents
+	\end{frame}
+	\section{Systèmes de numération}
+	\begin{frame}{Système de numération égyptienne}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c},rows={m}}
+				\hun		&		     1 & Symbole de l'unité, un bâton					  \\
+				\hdix 		&		    10 & Symbole de la dizaine, une anse				  \\
+				\hcent  	&		   100 & Symbole de la centaine , un rouleau de papyrus	  \\
+				\hmil		&    \np{1000} & Symbole du millier, une fleur de lotus			  \\
+				\hdixmil	&   \np{10000} & Symbole de la dizaine de milliers, un doigt levé \\
+				\hcentmil	&  \np{100000} & Symbole de la centaine de milliers, un têtard 	  \\
+				\hmillion	& \np{1000000} & Symbole du million, le Dieu Heh				  \\
+			\end{tblr}
+		\end{center}
+	\end{frame}
+	\begin{frame}{Systèmes de numération étrusque et romain}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c,20mm},rows={m,5mm},row{1}={gris!40}}
+				Symboles étrusques & Symboles romains & Valeur décimale\\
+				I				   & I				  & 	    1 \\
+				$\wedge$		   & V				  &		    5 \\
+				X				   & X				  & 	   10 \\
+				$\uparrow$		   & L				  & 	   50 \\
+				Ж				   & C				  & 	  100 \\
+				D				   & D				  & 	  500 \\
+				$\Large\oplus$		   & M				  & \np{1000} \\
+			\end{tblr}
+		\end{center}
+	\end{frame}
+	\section{Abaque Cormécouli}
+	\begin{frame}{Abaque Cormécouli}
+		\begin{center}
+			\href{https://www.centre-sciences.org/ressources/cormecouli-corpus-medieval-des-comptabilites-urbaines-ligeriennes}{\includegraphics[scale=0.325]{cormecouli.png}}
+		\end{center}
+	\end{frame}
+	\section{Abaque}
+	\begin{frame}{Abaque}
+		\centering\includegraphics[page=1,scale=0.275]{Abaque IREM.pdf}
+	\end{frame}
+	\section{Les opérations}
+	\begin{frame}{Les opérations}
+		Revisiter les méthodes de calcul :\medskip
+		\begin{enumerate}
+	        \item Comparaison\smallskip
+	        \item Addition\smallskip
+	        \item Soustraction\smallskip
+	        \item Duplication\smallskip
+	        \item Médiation\smallskip
+	        \item Multiplication\smallskip
+	        \item Division\smallskip
+	    \end{enumerate}
+	\end{frame}
+	\section{Exercices}
+	\begin{frame}{Les valeurs}
+		1 livre = 20 sous\\
+		\bigskip
+		1 sou = 12 deniers\\
+		\bigskip
+		1 denier = 2 oboles
+	\end{frame}
+	\begin{frame}[t]{Calculs avec des jetons}
+		\begin{cadre}{Informations}
+			Vous avez avancé les sommes suivantes :
+			 \begin{itemize}[<*>]
+	            \item Alice : 123 livres 17 sous 9 deniers
+	            \item Ben : 534 livres 18 sous et 7 deniers
+	            \item Camille : 507 livres 11 sous et 5 deniers
+	            \item Dan : \np{1278} livres 13 sous et 6 deniers
+	        \end{itemize}
+		\end{cadre}
+		\begin{enumerate}
+			\item Comparer les dettes.
+			\item Combien avez-vous prêté en tout ?
+			\item Dan a remboursé sa dette. Calculer ce qu'il vous reste à recouvrir.
+	        \item Dupliquer la dette de Ben.
+	        \item Médier la dette de Camille.
+	        \item Multiplier la dette d'Alice par 10, par 5, par 6.
+	        \item 7 personnes doivent se partager \np{1716} livres, combien reçoivent-elles chacune ?
+		\end{enumerate}
+	\end{frame}
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[12pt]{lettre}
+
+	\input{D:/Codage/LateX/commun/base.tex}
+
+\begin{document}
+	\begin{letter}{
+		Nom du destinataire\\
+		Adresse destinataire
+	}
+		\newcommand{\politesse}{Madame, Monsieur}
+		\date{date envoi}	% \nodate pour pas de date.
+		\conc{
+			Objet du courrier\medskip\\
+			%\hspace*{-14mm}LETTRE RECOMMANDÉE AVEC ACCUSÉ DE RÉCEPTION
+		}
+	   	% ***** EXPÉDITEUR *****
+	   	\name{Benoît FOLTZ}
+	   	\address{
+	   		\centering
+	   		\textbf{\textsc{Benoît FOLTZ}}\\
+	   		{\small 37, Avenue du Président Vincent Auriol}\\
+	   		02300 CHAUNY
+	   	}
+	   	\telephone{06 95 54 79 01}
+	   	\nofax
+	   	\email{benoit.foltz@gmail.com}
+	   	\lieu{Chauny}
+	   	\signature{\includegraphics[scale=0.3]{"D:/FOLTZ/Documents personnels/Signature.png"}\\Benoît \textsc{FOLTZ}}
+	   	% ***** CORPS DE LA LETTRE *****
+	   	\opening{\politesse,}
+	    	On écrit le contenu de la lettre ici.
+	    \closing{Je vous prie d'agréer, \politesse, l'expression de mes salutations distinguées.}
+	    %\ps{Pièce jointe :}{}
+	\end{letter}
+\end{document}

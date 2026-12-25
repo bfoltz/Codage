@@ -1,0 +1,200 @@
+\begin{exercice}
+    \begin{center}
+        \textit{Les parties A, B, C et D peuvent être traitées de façon indépendante}
+    \end{center}
+    \partie{Installation d'un ordinateur dans une bibliothèque d'école}
+    \begin{minipage}[t]{110mm}
+        À la bibliothèque de l'école, il y a deux étagères rectangulaires identiques, de 50 cm sur 1,50 m, placées dans un angle de la pièce, comme le montre le schéma ci-contre.
+    \end{minipage}
+    \hspace*{10mm}
+    \begin{minipage}[t]{50mm}
+        \begin{center}
+            \begin{tikzpicture}
+                \tkzDefPoints{0/0/A,1/0/B,1/-1/C,0/-1/D}
+                \tkzLabelPoints[above left](A,C)
+                \tkzLabelPoints[above](B)
+                \tkzLabelPoints[left](D)
+                \tkzMarkRightAngle(B,A,D)
+                \draw(A)--(6,0);
+                \draw[fill=gris!40](B)rectangle(5,-1)node[midway]{Étagère \no 1};
+                \draw(A)--(0,-6);
+                \draw[fill=gris!40](D)rectangle(1,-5)node[midway,rotate=90]{Étagère \no 2};
+            \end{tikzpicture}
+        \end{center}
+    \end{minipage}
+
+    \medskip
+    \begin{minipage}[t]{110mm}
+        Pour installer un ordinateur, on déplace les deux étagères \textbf{d'une même distance de 1 m} afin de placer une table ayant la forme $AEFGH$ comme sur le schéma ci-dessous qui est donné à titre indicatif :
+    \end{minipage}
+    \hspace*{10mm}
+    \begin{minipage}[t]{50mm}
+        \begin{center}
+            \begin{tikzpicture}
+                \tkzDefPoints{0/0/A,1/0/B,1/-1/C,0/-1/D,1.75/0/E,1.75/-1/F,1/-1.75/G,0/-1.75/H}
+                \tkzLabelPoints[above left](A,C)
+                \tkzLabelPoints[above](B,E)
+                \tkzLabelPoints[below](F)
+                \tkzLabelPoints[left](D,H)
+                \tkzLabelPoints[right](G)
+                \tkzMarkRightAngle(B,A,D)
+                \draw(A)--(6,0);
+                \draw[fill=gris!40](E)rectangle(5.75,-1)node[midway]{Étagère \no 1};
+                \draw(A)--(0,-6);
+                \draw[fill=gris!40](H)rectangle(1,-5.75)node[midway,rotate=90]{Étagère \no 2};
+                \draw[dashed](B)--(G);\draw[dashed](D)--(F);
+                \tkzMarkRightAngle(F,C,G)
+                \draw(F)--(G);
+                \draw[ultra thick,pointeF](1,-0.5)--(1.75,-0.5);
+                \draw[ultra thick,pointeF](0.5,-1)--(0.5,-1.75);
+            \end{tikzpicture}
+        \end{center}
+    \end{minipage}
+    \begin{itemize}
+        \item $ABCD$ est un carré et que $BE=CF=CG=DH$.
+        \item $GCF$ est un triangle rectangle et isocèle en $C$.
+    \end{itemize}
+    \begin{questions}
+        \item Combien mesure la longueur $GF$ ? On donnera la valeur arrondie au cm près.
+        \item Quelle est l'aire du pentagone $AHGFE$ ?
+    \end{questions}
+    \partie{Achat d'un logiciel de gestion de bibliothèque}
+    L'école décide de tester un nouveau logiciel de gestion pour sa bibliothèque. Ce logiciel s'obtient par téléchargement sur internet.
+    \begin{questions}
+        \item Le fichier a une taille de 4,2 Mo (mégaoctets) et le téléchargement s'effectue en 6 secondes.\\
+        Quel est le débit de la connexion internet ? On donnera le résultat en Mo/s.
+        \item Après une période d'essai d'un mois, l'école décide d'acheter le logiciel.\\
+        Trois tarifs sont proposés :
+        \begin{itemize}
+            \item Tarif A : Forfait de 23 €.
+            \item Tarif B : 10 centimes par élèves.
+            \item Tarif C : Forfait de 9 € auquel s'ajoute 5 centimes par élève.
+        \end{itemize}
+        Recopier et compléter le tableau suivant : (\textit{aucune justification n'est demandée})
+        \begin{center}
+            \begin{tblr}{hlines,vlines,colspec={Q[l,30mm]*{3}{Q[c,15mm]}},rows={m,8mm}}
+                Nombres d'élèves & 100 & 200 & 300 \\
+                Tarif A & 23,00 € &  &  \\
+                Tarif B &  &  & 30,00 € \\
+                Tarif C &  & 19,00 € &  \\
+            \end{tblr}
+        \end{center}
+        \item Si $x$ représente le nombre d'élèves, exprimer en fonction de $x$, $a(x)$, $b(x)$ et $c(x)$ correspondant respectivement aux prix payés, en €, avec les tarifs A, B et C.
+        \item Sur le graphique, ci-dessous, ont été représentés chacun des trois tarifs.
+        Par lecture graphique, déterminer à partir de combien d'élèves le tarif C est plus rentable que le tarif B. On justifiera sa réponse.
+        \begin{center}
+            \begin{tikzpicture}[scale=1.25]
+                \tkzInit[xmin=0,xmax=450,xstep=50,ymin=0,ymax=37,ystep=5]
+                \draw[gris!40,step=0.2,line width=0.2pt](0,0)grid(9,7);
+                \draw[gris,step=1,line width=0.6pt](0,0)grid(9,7);
+                \draw[thick,pointeF](0,0)--(9.5,0)node[below right]{Nombre d'élèves};
+                \foreach\x in {1,2,...,9}{
+                    \pgfmathtruncatemacro{\label}{\x*50}
+                    \draw(\x,0)node[below]{\label}+(0,-0.1)--+(0,0.1);
+                }
+                \draw[thick,pointeF](0,0)--(0,8)node[below left]{Prix payé (en €)};
+                \foreach\y in {1,2,...,7}{
+                    \pgfmathtruncatemacro{\label}{\y*5}
+                    \draw(0,\y)node[left]{\label}+(-0.1,0)--+(0.1,0);
+                }
+                \Origine
+                \draw[ultra thick,rouge](0,0)--(7,7)node[above right]{$(d_1)$};
+                \draw[ultra thick,bleu](0,1.9)--(9,6.3)node[right]{$(d_2)$};
+                \draw[ultra thick,vert](0,4.6)--(9,4.6)node[right]{$(d_3)$};
+            \end{tikzpicture}
+        \end{center}
+        \begin{questions}
+            \item Sans justifier, déterminer par lecture graphique le nombre d'élèves à partit duquel le tarif A est plus avantageux.
+            \item Vérifier votre résultat en posant une inéquation qu'on résoudra.
+        \end{questions}
+    \end{questions}
+    \partie{Fonctionnement de la bibliothèque}
+    Grâce au logiciel, on peut obtenir des informations précises sur les emprunts effectués par les 213 élèves de l'école.\\
+    On a, par exemple, récolté les données suivantes :
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[l,60mm]*{7}{Q[c,8mm]}},rows={m,8mm}}
+            Nombre d'emprunt réalisés en janvier & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+            Nombre d'élèves & 42 & 34 & 27 & 36 & 33 & 18 & 23 \\
+        \end{tblr}
+    \end{center}
+    \begin{questions}
+        \item Quel est le nombre moyen d'emprunts par élèves ? Arrondir le résultat à l'unité près.
+        \item Quel est la médiane de cette série ?
+    \end{questions}
+    \partie{Fête de fin d'année}
+    À la fin de l'année scolaire, l'école décide d'offrir des colis de livres aux élèves.
+    \begin{questions}
+        \item Yoan a reçu un colis qui contient 4 bande-dessinées et 3 romans.\\
+        Il sort, au hasard, un premier livre du colis, sans le regarder.\\
+        Quelle est la probabilité que ce soit une bande dessinée ?
+        \item Yoan a sorti un roman au premier tirage.\\
+        Souhaitant lire une bande-dessinée, il sort, au hasard, un deuxième livre du colis, sans le regarder.
+        Quelle est la probabilité que ce soit une bande-dessinée, au 2\ieme tirage ?
+    \end{questions}
+\end{exercice}
+\begin{correction}
+    \setcounter{exopart}{0}
+    \partie{Installation d'un ordinateur dans une bibliothèque d'école}
+    \begin{questions}
+        \item $CFG$ est un triangle rectangle en $C$.\\
+        D’après le théorème de Pythagore, on a $FG^2=CF^2+CG^2=1^2+1^2=2$.\\
+        D’où $FG=\sqrt{2}$ m (valeur exacte) et $FG\approx 1,41$ m (valeur arrondie au cm près).
+        \item Le pentagone est composé d’un carré d’aire $0,5^2=0,25$ m², de deux rectangles d’aire totale $2\times 0,5\times 1=1$ m² et d’un triangle rectangle d’aire $\dfrac{1\times 1}{2}$.\\
+        L’aire du pentagone est donc de 1,75 m².
+    \end{questions}
+    \partie{Achat d'un logiciel de gestion de bibliothèque}
+    \begin{questions}
+        \item Le débit est de $4,2/6=0,7$ Mo/s.
+        \item~ 
+        \begin{center}
+            \begin{tblr}{hlines,vlines,colspec={Q[l,30mm]*{3}{Q[c,15mm]}},rows={m,8mm}}
+                Nombres d'élèves & 100 & 200 & 300 \\
+                Tarif A & 23,00 € & \couleur{rouge}{23,00 €} & \couleur{rouge}{23,00 €} \\
+                Tarif B & \couleur{rouge}{10,00 €} & \couleur{rouge}{20,00 €} & 30,00 € \\
+                Tarif C & \couleur{rouge}{14,00 €} & 19,00 € & \couleur{rouge}{24,00 €} \\
+            \end{tblr}
+        \end{center}
+        \item Soit $x$ le nombre d’élèves.\\
+        On a $a(x)=23$ ; $b(x)=0,10x$ et $c(x)=9+0,05x$.
+        \item La fonction $b$ est une fonction linéaire dont la représentation graphique est la droite $(d1)$ passant par l’origine du repère.\\
+        La fonction $c$ est une fonction affine dont la représentation graphique est la droite $(d2)$ passant par le point ayant pour coordonnées $(0~;~9)$.\\
+        D’après le graphique, les deux droites se rencontrent au point de cordonnées $(180~;~18)$.\\
+        Le tarif C est donc plus avantageux à partir de 180 élèves.
+        \item 
+        \begin{questions}
+            \item Par lecture graphique, on s’aperçoit qu’à partir de 280 élèves, le tarif A est plus avantageux.
+            \item Soit $x$ le nombre d’élèves.\\
+            On souhaite donc résoudre l’inéquation :
+            \begin{align*}
+                a(x)&\ppq c(x)\\
+                23&\ppq 9+0,05x\\
+                23\couleur{rouge}{ - 9}&\ppq 9\couleur{rouge}{ - 9}+0,05x\\
+                14&\ppq 0,05x\\
+                \dfrac{14}{0,05}&\ppq x\\
+                280&\ppq x
+            \end{align*}
+        \end{questions}
+    \end{questions}
+    \partie{Fonctionnement de la bibliothèque}
+    \begin{questions}
+        \item Le nombre moyen d'emprunts est :\\
+        $\dfrac{42\times 0+34\times 1+27\times 2+36\times 3+33\times 4+18\times 5+23\times 6}{213}=\dfrac{\np{556}}{213}\approx 3$ livres (valeur arrondie à l’unité près).
+        \item Comme il y a 213 élèves (nombre impair), la valeur médiane correspond au nombre d’emprunts du 107\ieme élèves.\\
+        Les valeurs étant rangées dans l’ordre croissant, on peut cumuler les effectifs pour trouver cette valeur :
+        \begin{center}
+            \begin{tblr}{hlines,vlines,colspec={Q[l,60mm]*{7}{Q[c,8mm]}},rows={m,8mm},row{3}={fg=rouge}}
+                Nombre d'emprunt réalisés en janvier & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+                Nombre d'élèves & 42 & 34 & 27 & 36 & 33 & 18 & 23 \\
+                Effectifs cumulés croissants & 42 & 76 & 103 & 139 & 172 & 190 & 213 \\
+            \end{tblr}
+        \end{center}
+        D’après le tableau, on s’aperçoit que 103 élèves ont au maximum emprunté 2 livres et que 139 élèves ont au maximum emprunté 3 livres.\\
+        Donc, le 107\ieme élève a emprunté 3 livres.
+    \end{questions}
+    \partie{Fête de fin d'année}
+    \begin{questions}
+        \item La probabilité d'obtenir une bande dessinée est de $\dfrac{4}{7}$.
+        \item Comme il a sorti un roman au premier tirage, il reste donc 6 livres.\\
+        La probabilité d’obtenir une bande dessinée au second tirage est de $\dfrac{4}{6}$.
+    \end{questions}
+\end{correction}

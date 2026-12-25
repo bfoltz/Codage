@@ -1,0 +1,170 @@
+% =====================================================
+% Utilitaires génériques
+% =====================================================
+
+% -----------------------------------------------------
+% Attention
+% -----------------------------------------------------
+
+\newcommand{\logodanger}{%
+    \begin{tikzpicture}[scale=0.25,baseline=-0.5ex]
+        \fill[rounded corners=2.5pt,red](0,0)--(3.6,0)--(1.8,3.2)--cycle;
+        \fill[rounded corners=3.75pt,white](0.35,0.25)--(3.25,0.25)--(1.8,2.8)--cycle;
+        \fill(1.8,0.65)circle(0.2);
+        \fill[rounded corners=0.75pt](1.7,0.95)--(1.9,0.95)--(2,2.2)--(1.6,2.2)--cycle;
+    \end{tikzpicture}
+}
+\NewDocumentEnvironment{attention}{+b}{%
+    \begin{tblr}{colspec={Q[m]X[m]},colsep=2pt,rowsep=0pt}
+        \raisebox{-0.4\height}{\logodanger}
+        &
+        \textcolor{rouge}{\bfseries #1}
+}{%
+    \end{tblr}\par
+}
+
+% -----------------------------------------------------
+% Bandeau séparateur
+% -----------------------------------------------------
+
+\newcommand{\bandeau}[1]{%
+    % #1 : Titre
+    \par%
+    \fcolorbox{magenta}{magenta!20}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+            \centering\textcolor{magenta}{\textbf{#1}}%
+        }%
+    }%
+    \par%
+}
+
+% -----------------------------------------------------
+% Dialogue entre deux personnes
+% -----------------------------------------------------
+
+\newlength{\nomwidth}
+\newcounter{dialoguecounter}
+\newenvironment{dialogue}[2]{%
+    % #1 : Nom du premier interlocuteur
+    % #2 : Nom du second interlocuteur
+    \setcounter{dialoguecounter}{0}%
+    \settowidth{\nomwidth}{\textbf{#1}}%
+    \settowidth{\dimen0}{\textbf{#2}}%
+    \ifdim\dimen0>\nomwidth%
+        \setlength{\nomwidth}{\dimen0}%
+    \fi%
+    \begin{itemize}[leftmargin=*, labelsep=0em, label={}]%
+        \def\nomA{#1}%
+        \def\nomB{#2}%
+        \def\dialogueitem{%
+            \stepcounter{dialoguecounter}%
+            \ifodd\value{dialoguecounter}%
+                \item \makebox[\nomwidth][l]{\textbf{\nomA}} : %
+            \else%
+                \item \makebox[\nomwidth][l]{\textbf{\nomB}} : %
+            \fi%
+        }%
+}{%
+    \end{itemize}
+}
+
+% -----------------------------------------------------
+% Encadrements simples (fcolorbox)
+% -----------------------------------------------------
+
+\usepackage{fancybox}
+    \newsavebox{\maboite}
+
+    \NewDocumentEnvironment{cadre}{O{black} O{white} m}{%
+    % #1 : couleur du cadre
+    % #2 : couleur du fond
+    % #3 : largeur du cadre
+    \begin{center}
+        \begin{lrbox}{\maboite}
+        \begin{minipage}{#3}
+    }{%
+        \end{minipage}
+        \end{lrbox}
+        \fcolorbox{#1}{#2}{\usebox{\maboite}}
+    \end{center}
+    }
+
+% -----------------------------------------------------
+% Bloc générique avec couleur, titre et hauteur
+% -----------------------------------------------------
+
+\newtcolorbox{bloc}[3][]{
+    enhanced,
+    colback=#3!7!white,
+    colframe=#3,
+    coltitle=black,
+    fonttitle=\bfseries,
+    colbacktitle=#3!50!white,
+    title=#2,
+    boxrule=0.8pt,
+    arc=3mm,
+    left=2mm,
+    right=2mm,
+    top=1.5mm,
+    bottom=1.5mm,
+    height=#1,
+    valign=top,
+    before upper={%
+        \setlist[itemize]{
+            leftmargin=4mm,
+            nosep,
+            topsep=2pt
+        }
+    },
+    before skip=2mm,
+    after skip=2mm
+}
+
+% -----------------------------------------------------
+% Ligne de découpe avec ciseaux
+% -----------------------------------------------------
+
+\newcommand{\ciseaux}{\raisebox{-0.6ex}{\ding{34}}\dotfill\par}
+
+% -----------------------------------------------------
+% Ligne de pointillés
+% -----------------------------------------------------
+
+\newcommand{\reponse}[1]{%
+    % #1 : 0 pour une ligne complète OU une longueur.
+	\ifthenelse{\equal{#1}{0}}{%
+		\par\dotfill\vspace*{8pt}\par
+	}{%
+		\makebox[#1]{\dotfill}
+	}
+}
+
+% -----------------------------------------------------
+% Piège
+% -----------------------------------------------------
+
+\newtcolorbox{piege}{
+    colback=rouge!20,
+    colframe=rouge!70!black,
+    title=\textbf{Piège fréquent},
+    fonttitle=\bfseries,
+    breakable
+}
+
+% -----------------------------------------------------
+% Signalement d'une vidéo
+% -----------------------------------------------------
+
+\newcommand{\logovideo}{
+    \begin{tikzpicture}[scale=0.25,baseline=-0.5em]
+        \fill[rounded corners=6.25pt,red!70](0,0)rectangle(4.8,3.42);
+        \fill[white](1.8,0.9)--(3.15,1.7)--(1.8,2.5)--cycle;
+    \end{tikzpicture}
+}
+\newcommand{\video}[2]{
+    % #1 : Titre de la vidéo
+    % #2 : Adresse internet de la vidéo
+    \begin{tblr}{colspec={Q[m]X[m]},colsep=2pt,rowsep=0pt}
+        \raisebox{-0.5\height}{\logovideo} & \href{#2}{#1}
+    \end{tblr}
+}

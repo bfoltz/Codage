@@ -1,0 +1,297 @@
+
+\question1
+
+\begin{minipage}{1cm}
+    \begin{tikzpicture}[scale=1]
+        \draw[fill=white](0,7.5)rectangle(1,8.5)node[midway]{\LARGE 1};
+        \draw[fill=white](0,0)rectangle(1,1)node[midway]{\LARGE 2};
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{8cm}
+    \begin{tikzpicture}[scale=1]
+        \foreach\n[count=\i] in {90,162,...,450}{
+    		\tkzDefPoint(\n:4){A\i}
+    	}
+    	\tkzDefPoint(0,0){O}
+    	\tkzDefMidPoint(A1,A2)\tkzGetPoint{B1}
+        \tkzDefMidPoint(A2,A3)\tkzGetPoint{B2}
+        \tkzDefMidPoint(A3,A4)\tkzGetPoint{B3}
+        \tkzDefMidPoint(A4,A5)\tkzGetPoint{B4}
+        \tkzDefMidPoint(A5,A1)\tkzGetPoint{B5}
+        \tkzInterLL(A1,A3)(A2,B4)\tkzGetPoint{C1}
+        \tkzDrawPolygon[fill=black!25](A1,C1,O)
+        \tkzInterLL(A2,A4)(A3,B5)\tkzGetPoint{C2}
+        \tkzDrawPolygon[fill=black!25](A2,C2,O)
+        \tkzInterLL(A3,A5)(A4,B1)\tkzGetPoint{C3}
+        \tkzDrawPolygon[fill=black!25](A3,C3,O)
+        \tkzInterLL(A4,A1)(A5,B2)\tkzGetPoint{C4}
+        \tkzDrawPolygon[fill=black!25](A4,C4,O)
+        \tkzInterLL(A5,A2)(A1,B3)\tkzGetPoint{C5}
+        \tkzDrawPolygon[fill=black!25](A5,C5,O)
+    	\tkzDrawPolygon(A1,A2,A3,A4,A5)
+        \tkzDrawSegments(A1,A3 A1,A4 A2,A4 A2,A5 A3,A5)
+        \tkzDrawSegments(B1,B2 B2,B3 B3,B4 B4,B5 B5,B1)
+        \tkzDrawSegments(B1,A4 B2,A5 B3,A1 B4,A2 B5,A3)
+    \end{tikzpicture}
+    
+    \vspace{5mm}\begin{tikzpicture}[scale=1]
+        \foreach\n[count=\i] in {90,162,...,450}{
+    		\tkzDefPoint(\n:4){A\i}
+    	}
+    	\tkzDefPoint(0,0){O}
+    	\tkzDefMidPoint(A1,A2)\tkzGetPoint{B1}
+        \tkzDefMidPoint(A2,A3)\tkzGetPoint{B2}
+        \tkzDefMidPoint(A3,A4)\tkzGetPoint{B3}
+        \tkzDefMidPoint(A4,A5)\tkzGetPoint{B4}
+        \tkzDefMidPoint(A5,A1)\tkzGetPoint{B5}
+        \tkzInterLL(A1,B3)(B1,B5)\tkzGetPoint{C1}
+        \tkzDrawPolygon[fill=black!75](B5,C1,O)
+        \tkzInterLL(A2,B4)(B2,B1)\tkzGetPoint{C2}
+        \tkzDrawPolygon[fill=black!75](B1,C2,O)
+        \tkzInterLL(A3,B5)(B3,B2)\tkzGetPoint{C3}
+        \tkzDrawPolygon[fill=black!75](B2,C3,O)
+        \tkzInterLL(A4,B1)(B4,B3)\tkzGetPoint{C4}
+        \tkzDrawPolygon[fill=black!75](B3,C4,O)
+        \tkzInterLL(A5,B2)(B5,B4)\tkzGetPoint{C5}
+        \tkzDrawPolygon[fill=black!75](B4,C5,O)
+    	\tkzDrawPolygon(A1,A2,A3,A4,A5)
+        \tkzDrawSegments(A1,A3 A1,A4 A2,A4 A2,A5 A3,A5)
+        \tkzDrawSegments(B1,B2 B2,B3 B3,B4 B4,B5 B5,B1)
+        \tkzDrawSegments(B1,A4 B2,A5 B3,A1 B4,A2 B5,A3)
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{1.5cm}
+    \begin{tikzpicture}[scale=1]
+        \begin{scope}[shift={(0.25,2.9)}]
+            \draw[fill=white](0,1)rectangle(1,2)node[midway]{\LARGE 2};
+        \end{scope}
+        \draw[fill=white](0,4.5)rectangle(1,5.5)node[midway]{\LARGE 1};
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{7cm}
+    \begin{LARGE}Résultat :\end{LARGE}\\
+    \begin{tikzpicture}[scale=1]
+        \foreach\n[count=\i] in {90,162,...,450}{
+    		\tkzDefPoint(\n:4){A\i}
+    	}
+    	\tkzDrawPolygon(A1,A2,A3,A4,A5)
+    	\tkzDefMidPoint(A1,A2)\tkzGetPoint{B1}
+        \tkzDefMidPoint(A2,A3)\tkzGetPoint{B2}
+        \tkzDefMidPoint(A3,A4)\tkzGetPoint{B3}
+        \tkzDefMidPoint(A4,A5)\tkzGetPoint{B4}
+        \tkzDefMidPoint(A5,A1)\tkzGetPoint{B5}
+        \tkzDrawSegments(A1,A3 A1,A4 A2,A4 A2,A5 A3,A5)
+        \tkzDrawSegments(B1,B2 B2,B3 B3,B4 B4,B5 B5,B1)
+        \tkzDrawSegments(B1,A4 B2,A5 B3,A1 B4,A2 B5,A3)
+    \end{tikzpicture}
+\end{minipage}
+
+\ifthenelse{\boolean{rallye}}{\vspace{4cm}\commentaires{2}}{}
+\pagebreak
+\question2
+
+\begin{minipage}{1cm}
+    \begin{tikzpicture}[scale=\scale]
+        \draw[fill=white](0,7.5)rectangle(1,8.5)node[midway]{\LARGE 1};
+        \draw[fill=white](0,0)rectangle(1,1)node[midway]{\LARGE 2};
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{8cm}
+    \begin{tikzpicture}[scale=\scale]
+     	\foreach\n[count=\i] in {-90,-18,...,270}{
+     		\tkzDefPoint(\n:4){A\i}
+     	}
+     	\tkzDefPoint(0,0){O}
+     	\tkzDefPoint(0,2.25){O'}
+     	\tkzDefMidPoint(A1,A2)\tkzGetPoint{B1}
+        \tkzDefMidPoint(A2,A3)\tkzGetPoint{B2}
+        \tkzDefMidPoint(A3,A4)\tkzGetPoint{B3}
+        \tkzDefMidPoint(A4,A5)\tkzGetPoint{B4}
+        \tkzDefMidPoint(A5,A1)\tkzGetPoint{B5}
+        \tkzInterLC(A1,B3)(O,O')\tkzGetPoints{C1}{C6}
+        \tkzInterLC(A2,B4)(O,O')\tkzGetPoints{C3}{C8}
+        \tkzInterLC(A3,B5)(O,O')\tkzGetPoints{C5}{C10}
+        \tkzInterLC(A4,B1)(O,O')\tkzGetPoints{C2}{C7}
+        \tkzInterLC(A5,B2)(O,O')\tkzGetPoints{C4}{C9}
+        \tkzDrawPolygon[fill=black!25](A1,C2,A2,C3,C1)
+        \tkzDrawPolygon[fill=black!25](A2,C4,A3,C5,C3)
+        \tkzDrawPolygon[fill=black!25](A3,C6,A4,C7,C5)
+        \tkzDrawPolygon[fill=black!25](A4,C8,A5,C9,C7)
+        \tkzDrawPolygon[fill=black!25](A5,C10,A6,C1,C9)
+     	\tkzDrawPolygon(A1,A2,A3,A4,A5)
+        \tkzDrawCircle(O,O')
+        \tkzDrawSegments(B1,A4 B2,A5 B3,A1 B4,A2 B5,A3)
+    \end{tikzpicture}
+    
+    \vspace{5mm}
+    \begin{tikzpicture}[scale=\scale]
+    	\foreach\n[count=\i] in {90,162,...,450}{
+    		\tkzDefPoint(\n:4){A\i}
+    	}
+    	\tkzDefPoint(0,0){O}
+    	\tkzDefMidPoint(A1,A2)\tkzGetPoint{B1}
+        \tkzDefMidPoint(A2,A3)\tkzGetPoint{B2}
+        \tkzDefMidPoint(A3,A4)\tkzGetPoint{B3}
+        \tkzDefMidPoint(A4,A5)\tkzGetPoint{B4}
+        \tkzDefMidPoint(A5,A1)\tkzGetPoint{B5}
+        \tkzInterLL(A1,A3)(A2,A5)\tkzGetPoint{C1}
+        \tkzInterLL(A2,A4)(A3,A1)\tkzGetPoint{C2}
+        \tkzInterLL(A3,A5)(A4,A2)\tkzGetPoint{C3}
+        \tkzInterLL(A4,A1)(A5,A3)\tkzGetPoint{C4}
+        \tkzInterLL(A5,A2)(A1,A4)\tkzGetPoint{C5}
+        \tkzDrawPolygon[fill=black!75](A1,C1,A2,C2,A3,C3,A4,C4,A5,C5)
+    	\tkzDrawPolygon(A1,A2,A3,A4,A5)
+    	\tkzDrawSegments(A1,A3 A1,A4 A2,A4 A2,A5 A3,A5)
+        \tkzDrawSegments(B1,A4 B2,A5 B3,A1 B4,A2 B5,A3)
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{1.5cm}
+    \begin{tikzpicture}[scale=\scale]
+        \begin{scope}[shift={(0.25,2.9)}]
+            \draw[fill=white](0,1)rectangle(1,2)node[midway]{\LARGE 2};
+        \end{scope}
+        \draw[fill=white](0,4.5)rectangle(1,5.5)node[midway]{\LARGE 1};
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{7cm}
+    \begin{LARGE}Résultat :\end{LARGE}\\
+    \begin{tikzpicture}[scale=\scale]
+        \foreach\n[count=\i] in {-90,-18,...,270}{
+    		\tkzDefPoint(\n:4){A\i}
+    	}
+    	\foreach\n[count=\i] in {90,162,...,450}{
+    		\tkzDefPoint(\n:4){A'\i}
+    	}
+    	\tkzDefPoint(0,0){O}
+    	\tkzDefMidPoint(A1,A2)\tkzGetPoint{B1}
+        \tkzDefMidPoint(A2,A3)\tkzGetPoint{B2}
+        \tkzDefMidPoint(A3,A4)\tkzGetPoint{B3}
+        \tkzDefMidPoint(A4,A5)\tkzGetPoint{B4}
+        \tkzDefMidPoint(A5,A1)\tkzGetPoint{B5}
+    	\tkzInterLL(A1,A3)(A2,A5)\tkzGetPoint{C1}
+        \tkzInterLL(A2,A4)(A3,A1)\tkzGetPoint{C2}
+        \tkzInterLL(A3,A5)(A4,A2)\tkzGetPoint{C3}
+        \tkzInterLL(A4,A1)(A5,A3)\tkzGetPoint{C4}
+        \tkzInterLL(A5,A2)(A1,A4)\tkzGetPoint{C5}
+        \tkzDrawPolygon(A1,A2,A3,A4,A5)
+        \tkzDrawPolygon(A'1,A'2,A'3,A'4,A'5)
+    	\tkzDefPoint(0,2.25){O'}
+        \tkzInterLC(A1,B3)(O,O')\tkzGetPoints{C1}{C6}
+        \tkzInterLC(A2,B4)(O,O')\tkzGetPoints{C3}{C8}
+        \tkzInterLC(A3,B5)(O,O')\tkzGetPoints{C5}{C10}
+        \tkzInterLC(A4,B1)(O,O')\tkzGetPoints{C2}{C7}
+        \tkzInterLC(A5,B2)(O,O')\tkzGetPoints{C4}{C9}
+        \tkzDefMidPoint(A'1,A'2)\tkzGetPoint{B'1}
+        \tkzDefMidPoint(A'2,A'3)\tkzGetPoint{B'2}
+        \tkzDefMidPoint(A'3,A'4)\tkzGetPoint{B'3}
+        \tkzDefMidPoint(A'4,A'5)\tkzGetPoint{B'4}
+        \tkzDefMidPoint(A'5,A'1)\tkzGetPoint{B'5}
+        \tkzInterLL(A'1,A'3)(A'2,A'5)\tkzGetPoint{C'1}
+        \tkzInterLL(A'2,A'4)(A'3,A'1)\tkzGetPoint{C'2}
+        \tkzInterLL(A'3,A'5)(A'4,A'2)\tkzGetPoint{C'3}
+        \tkzInterLL(A'4,A'1)(A'5,A'3)\tkzGetPoint{C'4}
+        \tkzInterLL(A'5,A'2)(A'1,A'4)\tkzGetPoint{C'5}
+        \tkzDrawCircle(O,O')
+        \tkzDrawPolygon(C1,C3,C5,C7,C9)    	
+        \tkzDrawPolygon(A1,C2,A2,C4,A3,C6,A4,C8,A5,C10)
+        \tkzDrawSegments(A1,A'1 A2,A'2 A3,A'3 A4,A'4 A5,A'5)
+    	\tkzDrawSegments(A'1,A'3 A'1,A'4 A'2,A'4 A'2,A'5 A'3,A'5)
+    \end{tikzpicture}
+\end{minipage}
+
+\question3
+
+\begin{minipage}{1cm}
+    \begin{tikzpicture}[scale=\scale]
+        \draw[fill=white](0,15)rectangle(1,16)node[midway]{\LARGE 1};
+        \draw[fill=white](0,7.5)rectangle(1,8.5)node[midway]{\LARGE 2};
+        \draw[fill=white](0,0)rectangle(1,1)node[midway]{\LARGE 3};
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{8cm}
+    \begin{tikzpicture}[scale=\scale]
+		\draw(0,0)rectangle(8,8);
+		\draw(0,0)--(8,8);
+		\draw(0,8)--(8,0);
+		\draw(4,0)--(4,8);
+		\draw(0,4)--(8,4);
+		\draw(0,0)--(4,8);
+		\draw(0,8)--(4,0);
+		\draw(4,0)--(8,8);
+		\draw(4,8)--(8,0);
+		\draw(0,0)--(8,4);
+		\draw(0,4)--(8,0);
+		\draw(0,4)--(8,8);
+		\draw(0,8)--(8,4);
+	\end{tikzpicture}
+	
+	\vspace{5mm}
+	\begin{tikzpicture}[scale=\scale]
+		\draw(0,0)rectangle(8,8);
+		\foreach\i in {2,4,6}{
+			\draw(\i,0)--(\i,8);
+			\draw(0,\i)--(8,\i);
+		}
+		\draw(0,0)--(4,8);
+		\draw(0,8)--(4,0);
+		\draw(4,0)--(8,8);
+		\draw(4,8)--(8,0);
+		\draw(0,0)--(8,4);
+		\draw(0,4)--(8,0);
+		\draw(0,4)--(8,8);
+		\draw(0,8)--(8,4);
+	\end{tikzpicture}
+	
+	\vspace{2mm}
+	\begin{tikzpicture}[scale=\scale]
+		\draw(0,0)rectangle(8,8);
+		\foreach\i in {2,4,6}{
+			\draw(\i,0)--(\i,8);
+			\draw(0,\i)--(8,\i);
+		}
+		\foreach\i in {2,4,6,8}{
+			\draw(0,\i)--(\i,0);
+			\draw(0,8-\i)--(\i,8);
+			\draw(8-\i,8)--(8,8-\i);
+			\draw(8,\i)--(8-\i,0);
+		}
+	\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{1.5cm}
+    \begin{tikzpicture}[scale=\scale]
+        \begin{scope}[shift={(0.5,2.3)}]
+            \draw[fill=white](0,1)rectangle(1,2)node[midway]{\LARGE 3};
+        \end{scope}
+        \begin{scope}[shift={(0.25,2.9)}]
+            \draw[fill=white](0,1)rectangle(1,2)node[midway]{\LARGE 2};
+        \end{scope}
+        \draw[fill=white](0,4.5)rectangle(1,5.5)node[midway]{\LARGE 1};
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{7cm}
+    \begin{LARGE}Résultat :\end{LARGE}\\
+    
+    \begin{tikzpicture}[scale=\scale]
+		\foreach\i in {0,1,...,4}{
+			\foreach\j in {0,1,...,4}{
+				\tkzDefPoint(2*\i,2*\j){P\i\j}
+			}
+		}
+		\tkzDrawPolygon[fill=black!50](P10,P21,P30,P41,P32,P43,P34,P23,P14,P03,P12,P01)
+		\tkzInterLL(P30,P34)(P02,P40)\tkzGetPoint{I1}
+		\tkzInterLL(P01,P41)(P24,P40)\tkzGetPoint{I2}
+		\tkzInterLL(P10,P14)(P04,P42)\tkzGetPoint{I3}
+		\tkzInterLL(P03,P43)(P20,P04)\tkzGetPoint{I4}
+		\tkzDrawPolygon[fill=black!25](P00,P21,I1,P31,I2,P32,P44,P23,I3,P13,I4,P12)
+		\tkzInterLL(P20,P44)(P04,P40)\tkzGetPoint{J1}
+		\tkzInterLL(P24,P40)(P00,P44)\tkzGetPoint{J2}
+		\tkzInterLL(P02,P44)(P04,P40)\tkzGetPoint{J3}
+		\tkzInterLL(P04,P20)(P00,P44)\tkzGetPoint{J4}
+		\tkzDrawPolygon[fill=black!75](P20,J1,P42,J2,P24,J3,P02,J4)
+		\tkzDrawPolygon(P00,P04,P44,P40)
+		\tkzDrawSegments(P00,P42 P40,P02 P02,P44 P04,P42 P04,P20 P00,P24 P20,P44 P40,P24)
+		\tkzDrawSegments(P03,P14 P02,P24 P01,P34 P00,P44 P10,P43 P20,P42 P30,P41)
+		\tkzDrawSegments(P04,P40 P01,P10 P02,P20 P03,P30 P14,P41 P24,P42 P34,P43)
+		\tkzDrawSegments(P01,P41 P02,P42 P03,P43 P10,P14 P20,P24 P30,P34)
+	\end{tikzpicture}
+\end{minipage}

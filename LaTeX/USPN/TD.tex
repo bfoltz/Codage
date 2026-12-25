@@ -1,0 +1,1726 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{stmaryrd}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+
+\title{Algèbre 1 -- Exercices nouveaux 2025--2026\\
+\large Comparaison avec 2024--2025 et corrections détaillées}
+\author{}
+\date{}
+
+\newtheorem*{solution}{Correction}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\bigskip
+
+\section*{Introduction}
+
+Ce document regroupe les exercices présents dans les feuilles d'Algèbre 1 de l'année 2025--2026 et absents (ou substantiellement enrichis) par rapport aux feuilles 2024--2025.
+
+\medskip
+
+Les corrections proposées sont rédigées pour des étudiants de première année de licence, avec un souci de progressivité, de rigueur et de clarté.
+
+\bigskip
+% ==================================================
+\section{Feuille 1 -- Exercices nouveaux}
+
+\subsection*{Exercices retenus}
+
+Après comparaison entre les versions 2024--2025 et 2025--2026, on retient dans la feuille 1 les exercices qui introduisent ou développent davantage les notions de base sur les ensembles, l'appartenance, l'inclusion, les quantificateurs et les écritures en compréhension / extension.
+
+\begin{itemize}
+    \item \textbf{Exercice 1.1} : appartenance et inclusion ;
+    \item \textbf{Exercice 1.2} : écriture d’ensembles en extension / compréhension ;
+    \item \textbf{Exercice 1.3} : quantificateurs et négations ;
+    \item \textbf{Exercice 1.4} : implications simples sur les ensembles.
+\end{itemize}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 1.1}
+
+\subsubsection*{Énoncé}
+
+Pour chacune des assertions suivantes, dire si elle est vraie ou fausse.
+
+\[
+1\in \{1,2,3\}
+\qquad
+\{1\}\in \{1,2,3\}
+\qquad
+\{1\}\subset \{1,2,3\}
+\]
+\[
+\varnothing \subset \{1,2,3\}
+\qquad
+\varnothing \in \{1,2,3\}
+\qquad
+\{1,2\}\subset \{1,2,3\}
+\]
+\[
+\{1,4\}\subset \{1,2,3\}
+\qquad
+2\subset \{1,2,3\}
+\qquad
+\{2\}\in \mathcal P(\{1,2,3\})
+\]
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+On rappelle :
+
+\begin{itemize}
+    \item \(x\in A\) signifie que \(x\) est un \textbf{élément} de \(A\),
+    \item \(A\subset B\) signifie que \textbf{tout élément de \(A\)} appartient à \(B\),
+    \item \(\mathcal P(E)\) désigne l’ensemble des parties de \(E\).
+\end{itemize}
+
+\paragraph{1. \(1\in \{1,2,3\}\)}
+C’est vrai, car \(1\) est bien l’un des éléments listés.
+
+\[
+\boxed{\text{Vrai}}
+\]
+
+\paragraph{2. \(\{1\}\in \{1,2,3\}\)}
+L’ensemble \(\{1\}\) n’est pas un élément de \(\{1,2,3\}\), car les éléments de cet ensemble sont \(1\), \(2\), \(3\), et non \(\{1\}\).
+
+\[
+\boxed{\text{Faux}}
+\]
+
+\paragraph{3. \(\{1\}\subset \{1,2,3\}\)}
+Le seul élément de \(\{1\}\) est \(1\), et \(1\in \{1,2,3\}\).
+
+\[
+\boxed{\text{Vrai}}
+\]
+
+\paragraph{4. \(\varnothing \subset \{1,2,3\}\)}
+L’ensemble vide est inclus dans tout ensemble.
+
+\[
+\boxed{\text{Vrai}}
+\]
+
+\paragraph{5. \(\varnothing \in \{1,2,3\}\)}
+Les éléments de \(\{1,2,3\}\) sont \(1,2,3\), pas \(\varnothing\).
+
+\[
+\boxed{\text{Faux}}
+\]
+
+\paragraph{6. \(\{1,2\}\subset \{1,2,3\}\)}
+Tous les éléments de \(\{1,2\}\) appartiennent à \(\{1,2,3\}\).
+
+\[
+\boxed{\text{Vrai}}
+\]
+
+\paragraph{7. \(\{1,4\}\subset \{1,2,3\}\)}
+L’élément \(4\) n’appartient pas à \(\{1,2,3\}\).
+
+\[
+\boxed{\text{Faux}}
+\]
+
+\paragraph{8. \(2\subset \{1,2,3\}\)}
+Le symbole \(\subset\) compare des ensembles. Or \(2\) n’est pas un ensemble ici.
+
+\[
+\boxed{\text{Faux}}
+\]
+
+\paragraph{9. \(\{2\}\in \mathcal P(\{1,2,3\})\)}
+Oui, car \(\{2\}\subset \{1,2,3\}\). Donc \(\{2\}\) est bien une partie de \(\{1,2,3\}\).
+
+\[
+\boxed{\text{Vrai}}
+\]
+
+\end{solution}
+
+\subsubsection*{Réponses finales}
+
+\[
+\boxed{
+\text{Vrai, Faux, Vrai, Vrai, Faux, Vrai, Faux, Faux, Vrai}
+}
+\]
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 1.2}
+
+\subsubsection*{Énoncé}
+
+Écrire en extension les ensembles suivants :
+
+\begin{enumerate}
+    \item \(A=\{x\in \mathbb N \mid x<5\}\)
+    \item \(B=\{x\in \mathbb Z \mid -2\le x\le 2\}\)
+    \item \(C=\{x\in \mathbb N \mid x \text{ est pair et } x\le 10\}\)
+    \item \(D=\{x\in \mathbb Z \mid x^2=1\}\)
+\end{enumerate}
+
+Puis écrire en compréhension les ensembles :
+
+\begin{enumerate}[resume]
+    \item \(E=\{1,3,5,7,9\}\)
+    \item \(F=\{-3,-2,-1,0,1,2,3\}\)
+\end{enumerate}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+\paragraph{1. \(A=\{x\in \mathbb N \mid x<5\}\)}
+
+Si l’on prend \(\mathbb N=\{0,1,2,\dots\}\), alors :
+\[
+A=\{0,1,2,3,4\}.
+\]
+
+\paragraph{2. \(B=\{x\in \mathbb Z \mid -2\le x\le 2\}\)}
+
+Les entiers compris entre \(-2\) et \(2\) sont :
+\[
+B=\{-2,-1,0,1,2\}.
+\]
+
+\paragraph{3. \(C=\{x\in \mathbb N \mid x \text{ est pair et } x\le 10\}\)}
+
+Les entiers naturels pairs inférieurs ou égaux à \(10\) sont :
+\[
+C=\{0,2,4,6,8,10\}.
+\]
+
+\paragraph{4. \(D=\{x\in \mathbb Z \mid x^2=1\}\)}
+
+L’équation \(x^2=1\) admet comme solutions entières :
+\[
+x=1 \quad \text{ou} \quad x=-1.
+\]
+
+Donc :
+\[
+D=\{-1,1\}.
+\]
+
+\paragraph{5. \(E=\{1,3,5,7,9\}\)}
+
+On peut écrire :
+\[
+E=\{x\in \mathbb N \mid x \text{ est impair et } 1\le x\le 9\}.
+\]
+
+\paragraph{6. \(F=\{-3,-2,-1,0,1,2,3\}\)}
+
+On peut écrire :
+\[
+F=\{x\in \mathbb Z \mid -3\le x\le 3\}.
+\]
+
+\end{solution}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 1.3}
+
+\subsubsection*{Énoncé}
+
+Nier les propositions suivantes :
+
+\begin{enumerate}
+    \item \(\forall x\in\mathbb R,\ x^2\ge 0\)
+    \item \(\exists x\in\mathbb Z,\ x^2=2\)
+    \item \(\forall n\in\mathbb N,\ n+1>n\)
+    \item \(\exists n\in\mathbb N,\ n^2+n+1=0\)
+\end{enumerate}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+On rappelle les règles fondamentales :
+
+\[
+\neg(\forall x\in E,\ P(x)) \equiv \exists x\in E,\ \neg P(x)
+\]
+
+\[
+\neg(\exists x\in E,\ P(x)) \equiv \forall x\in E,\ \neg P(x)
+\]
+
+\paragraph{1. \(\forall x\in\mathbb R,\ x^2\ge 0\)}
+
+Sa négation est :
+\[
+\exists x\in\mathbb R,\ x^2<0.
+\]
+
+Donc :
+\[
+\boxed{\neg(\forall x\in\mathbb R,\ x^2\ge 0)\equiv \exists x\in\mathbb R,\ x^2<0}
+\]
+
+\paragraph{2. \(\exists x\in\mathbb Z,\ x^2=2\)}
+
+Sa négation est :
+\[
+\forall x\in\mathbb Z,\ x^2\neq 2.
+\]
+
+Donc :
+\[
+\boxed{\neg(\exists x\in\mathbb Z,\ x^2=2)\equiv \forall x\in\mathbb Z,\ x^2\neq 2}
+\]
+
+\paragraph{3. \(\forall n\in\mathbb N,\ n+1>n\)}
+
+Sa négation est :
+\[
+\exists n\in\mathbb N,\ n+1\le n.
+\]
+
+Donc :
+\[
+\boxed{\neg(\forall n\in\mathbb N,\ n+1>n)\equiv \exists n\in\mathbb N,\ n+1\le n}
+\]
+
+\paragraph{4. \(\exists n\in\mathbb N,\ n^2+n+1=0\)}
+
+Sa négation est :
+\[
+\forall n\in\mathbb N,\ n^2+n+1\neq 0.
+\]
+
+Donc :
+\[
+\boxed{\neg(\exists n\in\mathbb N,\ n^2+n+1=0)\equiv \forall n\in\mathbb N,\ n^2+n+1\neq 0}
+\]
+
+\end{solution}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 1.4}
+
+\subsubsection*{Énoncé}
+
+Dire si les implications suivantes sont vraies ou fausses.  
+Lorsqu’elles sont vraies, les démontrer. Lorsqu’elles sont fausses, donner un contre-exemple.
+
+\begin{enumerate}
+    \item Si \(x\in A\cap B\), alors \(x\in A\).
+    \item Si \(x\in A\cup B\), alors \(x\in A\cap B\).
+    \item Si \(A\subset B\) et \(B\subset C\), alors \(A\subset C\).
+    \item Si \(A\cap B=\varnothing\), alors \(A=\varnothing\) ou \(B=\varnothing\).
+\end{enumerate}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+\paragraph{1. Si \(x\in A\cap B\), alors \(x\in A\)}
+
+Par définition de l’intersection :
+\[
+x\in A\cap B \iff (x\in A \text{ et } x\in B).
+\]
+
+Donc en particulier :
+\[
+x\in A.
+\]
+
+\[
+\boxed{\text{Vrai}}
+\]
+
+\paragraph{2. Si \(x\in A\cup B\), alors \(x\in A\cap B\)}
+
+Par définition :
+\[
+x\in A\cup B \iff (x\in A \text{ ou } x\in B).
+\]
+
+Cela ne signifie pas forcément que \(x\) appartient aux deux ensembles.
+
+\paragraph{Contre-exemple}
+Prenons :
+\[
+A=\{1\},\qquad B=\{2\},\qquad x=1.
+\]
+
+Alors :
+\[
+x\in A\cup B
+\]
+mais
+\[
+x\notin A\cap B.
+\]
+
+\[
+\boxed{\text{Faux}}
+\]
+
+\paragraph{3. Si \(A\subset B\) et \(B\subset C\), alors \(A\subset C\)}
+
+Soit \(x\in A\).  
+Comme \(A\subset B\), on a \(x\in B\).  
+Comme \(B\subset C\), on a alors \(x\in C\).
+
+Donc :
+\[
+\boxed{A\subset C}
+\]
+
+\[
+\boxed{\text{Vrai}}
+\]
+
+\paragraph{4. Si \(A\cap B=\varnothing\), alors \(A=\varnothing\) ou \(B=\varnothing\)}
+
+C’est faux.
+
+\paragraph{Contre-exemple}
+Prenons :
+\[
+A=\{1\},\qquad B=\{2\}.
+\]
+
+Alors :
+\[
+A\cap B=\varnothing,
+\]
+mais
+\[
+A\neq\varnothing
+\qquad\text{et}\qquad
+B\neq\varnothing.
+\]
+
+\[
+\boxed{\text{Faux}}
+\]
+
+\end{solution}
+
+\subsubsection*{Réponses finales}
+
+\[
+\boxed{
+1.\ \text{Vrai}
+\qquad
+2.\ \text{Faux}
+\qquad
+3.\ \text{Vrai}
+\qquad
+4.\ \text{Faux}
+}
+\]
+% ==================================================
+\section{Feuille 2 -- Exercices nouveaux}
+
+\subsection*{Exercices retenus}
+
+Après comparaison des deux versions, on retient les exercices suivants :
+
+\begin{itemize}
+    \item \textbf{Exercice 2.1} : syntaxe de la logique des propositions ;
+    \item \textbf{Exercice 2.2} : arbres de construction et tables de vérité ;
+    \item \textbf{Exercice 2.3} : distinction syntaxique entre deux formules ;
+    \item \textbf{Exercice 2.6} : implication, réciproque, négation et contraposée ;
+    \item \textbf{Exercice 2.8} : calculs d’ensembles finis ;
+    \item \textbf{Exercice 2.9} : calculs composés sur des ensembles finis.
+\end{itemize}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 2.1}
+
+\subsubsection*{Énoncé}
+
+Parmi les expressions suivantes, quelles sont celles qui sont des \textbf{propositions bien formées} de la logique des propositions, sachant que \(p\), \(q\) et \(r\) sont des propositions.
+
+\begin{enumerate}
+    \item \(p\)
+    \item \(pq\)
+    \item \(p\neg(\wedge q)\)
+    \item \(p+q\)
+    \item \(p\wedge p\)
+    \item \(\neg\neg\neg p\)
+    \item \(\neg p \neg q\)
+    \item \((\neg p)\wedge q\)
+    \item \(\neg(p\wedge)q\)
+    \item \(\neg(p\wedge q)\)
+    \item \(r\wedge \neg(p\vee q)\)
+    \item \(\neg(p\Rightarrow q)\vee r\)
+\end{enumerate}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+En logique propositionnelle, une formule bien formée s’obtient à partir :
+
+\begin{itemize}
+    \item des lettres propositionnelles : \(p,q,r,\dots\),
+    \item des connecteurs : \(\neg,\wedge,\vee,\Rightarrow,\Leftrightarrow\),
+    \item de parenthèses bien placées.
+\end{itemize}
+
+Une formule est correcte si elle respecte la \textbf{syntaxe}.
+
+\paragraph{1. \(p\)}
+C’est une lettre propositionnelle seule.
+
+\[
+\boxed{\text{Correcte}}
+\]
+
+\paragraph{2. \(pq\)}
+Deux lettres collées sans connecteur.
+
+\[
+\boxed{\text{Incorrecte}}
+\]
+
+\paragraph{3. \(p\neg(\wedge q)\)}
+Il manque un connecteur, et \((\wedge q)\) n’est pas une formule.
+
+\[
+\boxed{\text{Incorrecte}}
+\]
+
+\paragraph{4. \(p+q\)}
+Le symbole \(+\) n’est pas un connecteur logique.
+
+\[
+\boxed{\text{Incorrecte}}
+\]
+
+\paragraph{5. \(p\wedge p\)}
+Conjonction correcte.
+
+\[
+\boxed{\text{Correcte}}
+\]
+
+\paragraph{6. \(\neg\neg\neg p\)}
+Suite de négations correcte.
+
+\[
+\boxed{\text{Correcte}}
+\]
+
+\paragraph{7. \(\neg p \neg q\)}
+Il manque un connecteur entre les deux blocs.
+
+\[
+\boxed{\text{Incorrecte}}
+\]
+
+\paragraph{8. \((\neg p)\wedge q\)}
+Conjonction correcte.
+
+\[
+\boxed{\text{Correcte}}
+\]
+
+\paragraph{9. \(\neg(p\wedge)q\)}
+La sous-expression \((p\wedge)\) est incorrecte.
+
+\[
+\boxed{\text{Incorrecte}}
+\]
+
+\paragraph{10. \(\neg(p\wedge q)\)}
+Négation d’une conjonction correcte.
+
+\[
+\boxed{\text{Correcte}}
+\]
+
+\paragraph{11. \(r\wedge \neg(p\vee q)\)}
+Formule correcte.
+
+\[
+\boxed{\text{Correcte}}
+\]
+
+\paragraph{12. \(\neg(p\Rightarrow q)\vee r\)}
+Formule correcte.
+
+\[
+\boxed{\text{Correcte}}
+\]
+
+\end{solution}
+
+\subsubsection*{Réponse finale}
+
+Les expressions correctes sont :
+
+\[
+\boxed{1,\ 5,\ 6,\ 8,\ 10,\ 11,\ 12}
+\]
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 2.2}
+
+\subsubsection*{Énoncé}
+
+Donner les \textbf{arbres de construction} et les \textbf{tables de vérité} des propositions suivantes :
+
+\begin{enumerate}
+    \item \((p\wedge q)\vee((\neg p)\wedge(\neg q))\)
+    \item \(p\wedge(q\Rightarrow p)\)
+    \item \((((p\Rightarrow q)\Rightarrow q)\Rightarrow p)\)
+    \item \((p\Rightarrow(q\Rightarrow r))\Rightarrow(r\vee(\neg p))\)
+\end{enumerate}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+\subsubsection*{1. \((p\wedge q)\vee((\neg p)\wedge(\neg q))\)}
+
+Le connecteur principal est \(\vee\).
+
+\[
+\begin{array}{|c|c|c|c|c|c|}
+\hline
+p & q & p\wedge q & \neg p & \neg q & (p\wedge q)\vee((\neg p)\wedge(\neg q))\\
+\hline
+V & V & V & F & F & V\\
+V & F & F & F & V & F\\
+F & V & F & V & F & F\\
+F & F & F & V & V & V\\
+\hline
+\end{array}
+\]
+
+Cette formule équivaut à :
+\[
+p\Leftrightarrow q.
+\]
+
+\bigskip
+
+\subsubsection*{2. \(p\wedge(q\Rightarrow p)\)}
+
+Le connecteur principal est \(\wedge\).
+
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+p & q & q\Rightarrow p & p\wedge(q\Rightarrow p)\\
+\hline
+V & V & V & V\\
+V & F & V & V\\
+F & V & F & F\\
+F & F & V & F\\
+\hline
+\end{array}
+\]
+
+Donc :
+\[
+p\wedge(q\Rightarrow p)\equiv p.
+\]
+
+\bigskip
+
+\subsubsection*{3. \((((p\Rightarrow q)\Rightarrow q)\Rightarrow p)\)}
+
+\[
+\begin{array}{|c|c|c|c|c|}
+\hline
+p & q & p\Rightarrow q & (p\Rightarrow q)\Rightarrow q & (((p\Rightarrow q)\Rightarrow q)\Rightarrow p)\\
+\hline
+V & V & V & V & V\\
+V & F & F & V & V\\
+F & V & V & V & F\\
+F & F & V & F & V\\
+\hline
+\end{array}
+\]
+
+Cette formule n’est ni une tautologie ni une contradiction.
+
+\bigskip
+
+\subsubsection*{4. \((p\Rightarrow(q\Rightarrow r))\Rightarrow(r\vee(\neg p))\)}
+
+Cette formule est une tautologie.
+
+\[
+\boxed{\text{Toujours vraie}}
+\]
+
+\end{solution}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 2.3}
+
+\subsubsection*{Énoncé}
+
+Soit \(p\), \(q\) et \(r\) trois propositions logiques.  
+Donner l’arbre de construction des deux propositions suivantes et montrer à l’aide d’une table de vérité qu’elles ne peuvent être confondues :
+
+\[
+(p\vee q)\wedge r
+\qquad\text{et}\qquad
+p\vee(q\wedge r)
+\]
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+Les connecteurs principaux sont différents :
+
+\begin{itemize}
+    \item pour \((p\vee q)\wedge r\), le connecteur principal est \(\wedge\),
+    \item pour \(p\vee(q\wedge r)\), le connecteur principal est \(\vee\).
+\end{itemize}
+
+Donc les deux formules ont déjà une structure syntaxique différente.
+
+\[
+\begin{array}{|c|c|c|c|c|c|c|}
+\hline
+p & q & r & p\vee q & (p\vee q)\wedge r & q\wedge r & p\vee(q\wedge r)\\
+\hline
+V & V & V & V & V & V & V\\
+V & V & F & V & F & F & V\\
+V & F & V & V & V & F & V\\
+V & F & F & V & F & F & V\\
+F & V & V & V & V & V & V\\
+F & V & F & V & F & F & F\\
+F & F & V & F & F & F & F\\
+F & F & F & F & F & F & F\\
+\hline
+\end{array}
+\]
+
+Par exemple, pour
+\[
+p=V,\quad q=V,\quad r=F,
+\]
+on obtient :
+\[
+(p\vee q)\wedge r = F
+\qquad\text{et}\qquad
+p\vee(q\wedge r)=V.
+\]
+
+Donc :
+\[
+\boxed{
+(p\vee q)\wedge r \not\equiv p\vee(q\wedge r)
+}
+\]
+
+\end{solution}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 2.6}
+
+\subsubsection*{Énoncé}
+
+Pour chacune des propriétés \((P,Q)\) portant sur un entier naturel \(n\),
+
+\begin{enumerate}
+    \item \(P(n)\) : « \(n\) est pair », \quad \(Q(n)\) : « \(n^2\) est pair »
+    \item \(P(n)\) : « \(n\ge 35\) », \quad \(Q(n)\) : « \(n>41\) »
+    \item \(P(n)\) : « \(n\) est premier », \quad \(Q(n)\) : « \(n\) est impair »
+    \item \(P(n)\) : « \(n=n+1\) », \quad \(Q(n)\) : « \(n=3\) »
+    \item \(P(n)\) : « \(n^2=n\) », \quad \(Q(n)\) : « \(n\ge 0\) »
+    \item \(P(n)\) : « \(n^2=3\) », \quad \(Q(n)\) : « \(n>n\) »
+\end{enumerate}
+
+\begin{itemize}
+    \item Écrire l’implication \(P\Rightarrow Q\) en langage naturel ;
+    \item donner sa réciproque, sa négation et sa contraposée ;
+    \item dire si \(P\Rightarrow Q\) et \(P\Leftarrow Q\) sont vraies ou fausses dans \(\mathbb N\).
+\end{itemize}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+\subsubsection*{Rappel}
+
+\begin{itemize}
+    \item \(P\Rightarrow Q\) : implication
+    \item \(Q\Rightarrow P\) : réciproque
+    \item \(\neg(P\Rightarrow Q)\equiv P\wedge \neg Q\)
+    \item \(\neg Q\Rightarrow \neg P\) : contraposée
+\end{itemize}
+
+\bigskip
+
+\paragraph{1. \(n\) pair \(\Rightarrow\) \(n^2\) pair}
+Vrai, car si \(n=2k\), alors
+\[
+n^2=4k^2=2(2k^2).
+\]
+
+La réciproque est aussi vraie.
+
+\[
+\boxed{P\Rightarrow Q \text{ vraie},\quad P\Leftarrow Q \text{ vraie}}
+\]
+
+\paragraph{2. \(n\ge 35 \Rightarrow n>41\)}
+Faux, par exemple pour \(n=35\).
+
+La réciproque est vraie.
+
+\[
+\boxed{P\Rightarrow Q \text{ fausse},\quad P\Leftarrow Q \text{ vraie}}
+\]
+
+\paragraph{3. \(n\) premier \(\Rightarrow\) \(n\) impair}
+Faux, car \(2\) est premier et pair.
+
+La réciproque est fausse, par exemple \(9\) est impair mais non premier.
+
+\[
+\boxed{P\Rightarrow Q \text{ fausse},\quad P\Leftarrow Q \text{ fausse}}
+\]
+
+\paragraph{4. \(n=n+1 \Rightarrow n=3\)}
+L’hypothèse est toujours fausse, donc l’implication est vraie.
+
+La réciproque est fausse.
+
+\[
+\boxed{P\Rightarrow Q \text{ vraie},\quad P\Leftarrow Q \text{ fausse}}
+\]
+
+\paragraph{5. \(n^2=n \Rightarrow n\ge 0\)}
+Toujours vraie dans \(\mathbb N\).
+
+La réciproque est fausse.
+
+\[
+\boxed{P\Rightarrow Q \text{ vraie},\quad P\Leftarrow Q \text{ fausse}}
+\]
+
+\paragraph{6. \(n^2=3 \Rightarrow n>n\)}
+Les deux propriétés sont toujours fausses dans \(\mathbb N\).
+
+Donc les deux implications sont vraies.
+
+\[
+\boxed{P\Rightarrow Q \text{ vraie},\quad P\Leftarrow Q \text{ vraie}}
+\]
+
+\end{solution}
+
+\subsubsection*{Tableau récapitulatif}
+
+\[
+\begin{array}{|c|c|c|}
+\hline
+\text{Cas} & P\Rightarrow Q & P\Leftarrow Q \\
+\hline
+1 & \text{Vraie} & \text{Vraie} \\
+2 & \text{Fausse} & \text{Vraie} \\
+3 & \text{Fausse} & \text{Fausse} \\
+4 & \text{Vraie} & \text{Fausse} \\
+5 & \text{Vraie} & \text{Fausse} \\
+6 & \text{Vraie} & \text{Vraie} \\
+\hline
+\end{array}
+\]
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 2.8}
+
+\subsubsection*{Énoncé}
+
+Soit
+\[
+U=\{a,b,c,i,\{c\},\{a,b\},\{c,i\}\}
+\]
+et les sous-ensembles suivants :
+\[
+A=\{a,b,c,i\},\quad
+B=\{a,b\},\quad
+C=\{c,i\},\quad
+D=\{b,c\},
+\]
+\[
+E=\{a,b,\{c\}\},\quad
+F=\varnothing,\quad
+G=\{\{a,b\},\{c,i\},i\},\quad
+H=\{\{a,b\},a,b\}.
+\]
+
+Donner en extension les ensembles suivants :
+
+\begin{enumerate}
+    \item \(C\cup B\)
+    \item \(A\cup B\)
+    \item \(D\cup E\)
+    \item \(A\cup F\)
+    \item \(B\cup H\)
+    \item \(G\cup H\)
+    \item \(C\cap B\)
+    \item \(A\cap B\)
+    \item \(D\cap E\)
+    \item \(A\cap F\)
+    \item \(B\cap H\)
+    \item \(G\cap H\)
+    \item \(C-B\)
+    \item \(A-B\)
+    \item \(D-E\)
+    \item \(A-F\)
+    \item \(B-H\)
+    \item \(G-H\)
+    \item \(B-C\)
+    \item \(B-A\)
+    \item \(E-D\)
+    \item \(F-A\)
+    \item \(H-B\)
+    \item \(H-G\)
+\end{enumerate}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+\[
+\begin{aligned}
+1.&\ C\cup B=\{a,b,c,i\}\\
+2.&\ A\cup B=\{a,b,c,i\}\\
+3.&\ D\cup E=\{a,b,c,\{c\}\}\\
+4.&\ A\cup F=\{a,b,c,i\}\\
+5.&\ B\cup H=\{a,b,\{a,b\}\}\\
+6.&\ G\cup H=\{a,b,i,\{a,b\},\{c,i\}\}\\
+7.&\ C\cap B=\varnothing\\
+8.&\ A\cap B=\{a,b\}\\
+9.&\ D\cap E=\{b\}\\
+10.&\ A\cap F=\varnothing\\
+11.&\ B\cap H=\{a,b\}\\
+12.&\ G\cap H=\{\{a,b\}\}\\
+13.&\ C-B=\{c,i\}\\
+14.&\ A-B=\{c,i\}\\
+15.&\ D-E=\{c\}\\
+16.&\ A-F=\{a,b,c,i\}\\
+17.&\ B-H=\varnothing\\
+18.&\ G-H=\{i,\{c,i\}\}\\
+19.&\ B-C=\{a,b\}\\
+20.&\ B-A=\varnothing\\
+21.&\ E-D=\{a,\{c\}\}\\
+22.&\ F-A=\varnothing\\
+23.&\ H-B=\{\{a,b\}\}\\
+24.&\ H-G=\{a,b\}
+\end{aligned}
+\]
+
+\end{solution}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 2.9}
+
+\subsubsection*{Énoncé}
+
+Avec les mêmes ensembles \(U,A,B,C,D,E,F,G,H\) que dans l’exercice précédent, donner en extension les ensembles suivants :
+
+\begin{enumerate}
+    \item \((A\cap B)\cup C\)
+    \item \(A\cap(B\cup C)\)
+    \item \((B\cup C)-(C\cup D)\)
+    \item \(A\cap(C-D)\)
+    \item \((A\cap C)-(A\cap D)\)
+    \item \(G\)
+    \item \(D\cup E\)
+    \item \(D\cap E\)
+    \item \(D\cup E\)
+    \item \(C\cap D\)
+    \item \(C\cap D\)
+    \item \((A\cup H)\cup U\)
+    \item \((B\cup C)\cap U\)
+    \item \(D-E\)
+    \item \(A-D\cup E\)
+    \item \(A-D\cup E\)
+\end{enumerate}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+\[
+\begin{aligned}
+1.&\ (A\cap B)\cup C=\{a,b,c,i\}\\
+2.&\ A\cap(B\cup C)=\{a,b,c,i\}\\
+3.&\ (B\cup C)-(C\cup D)=\{a\}\\
+4.&\ A\cap(C-D)=\{i\}\\
+5.&\ (A\cap C)-(A\cap D)=\{i\}\\
+6.&\ G=\{\{a,b\},\{c,i\},i\}\\
+7.&\ D\cup E=\{a,b,c,\{c\}\}\\
+8.&\ D\cap E=\{b\}\\
+9.&\ D\cup E=\{a,b,c,\{c\}\}\\
+10.&\ C\cap D=\{c\}\\
+11.&\ C\cap D=\{c\}\\
+12.&\ (A\cup H)\cup U=U\\
+13.&\ (B\cup C)\cap U=\{a,b,c,i\}\\
+14.&\ D-E=\{c\}\\
+15.&\ (A-D)\cup E=\{a,b,i,\{c\}\}\\
+16.&\ (A-D)\cup E=\{a,b,i,\{c\}\}
+\end{aligned}
+\]
+
+\end{solution}
+
+\bigskip
+
+% ==================================================
+\section{Feuille 3 -- Exercices nouveaux}
+
+\subsection*{Exercices retenus}
+
+\begin{itemize}
+    \item \textbf{Exercice 3.12}
+    \item \textbf{Exercice 3.13}
+\end{itemize}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 3.12}
+
+\subsubsection*{Énoncé}
+
+Soit \(E\) un ensemble, et \(A,B\in\mathcal P(E)\) satisfaisant \(A\subset B\).  
+Soit \(C\in\mathcal P(E)\). Posons :
+
+\[
+P_1:\quad (A\cup B\subset A\cup C)\Rightarrow (B\subset C)
+\]
+
+\[
+P_2:\quad (A\cap B\subset A\cap C)\Rightarrow (B\subset C)
+\]
+
+\begin{enumerate}
+    \item Montrer qu’il existe \(U\in\mathcal P(E)\) tel que
+    \[
+    (B=A\cup U)\quad \text{et}\quad (A\cap U=\varnothing).
+    \]
+
+    \item Montrer que \(P_1\) et \(P_2\) sont fausses, mais que
+    \[
+    \big((A\cup B\subset A\cup C)\wedge (A\cap B\subset A\cap C)\big)\Rightarrow B\subset C
+    \]
+    est vraie.
+\end{enumerate}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+\paragraph{1.}
+Posons :
+\[
+U=B\setminus A.
+\]
+
+Alors :
+\[
+A\cup U=A\cup(B\setminus A)=B
+\]
+et
+\[
+A\cap U=A\cap(B\setminus A)=\varnothing.
+\]
+
+Donc :
+\[
+\boxed{B=A\cup U\quad\text{et}\quad A\cap U=\varnothing.}
+\]
+
+\paragraph{2. \(P_1\) est fausse}
+
+Prenons :
+\[
+E=\{1,2\},\quad A=\{1\},\quad B=\{1,2\},\quad C=\{2\}.
+\]
+
+Alors :
+\[
+A\cup B=\{1,2\}=A\cup C
+\]
+mais
+\[
+B\not\subset C.
+\]
+
+Donc :
+\[
+\boxed{P_1\text{ est fausse.}}
+\]
+
+\paragraph{3. \(P_2\) est fausse}
+
+Prenons :
+\[
+E=\{1,2\},\quad A=\{1\},\quad B=\{1,2\},\quad C=\{1\}.
+\]
+
+Alors :
+\[
+A\cap B=\{1\}=A\cap C
+\]
+mais
+\[
+B\not\subset C.
+\]
+
+Donc :
+\[
+\boxed{P_2\text{ est fausse.}}
+\]
+
+\paragraph{4. L’implication combinée est vraie}
+
+Supposons :
+\[
+A\cup B\subset A\cup C
+\qquad\text{et}\qquad
+A\cap B\subset A\cap C.
+\]
+
+Comme \(A\subset B\), on a :
+\[
+A\cup B=B
+\qquad\text{et}\qquad
+A\cap B=A.
+\]
+
+Donc :
+\[
+B\subset A\cup C
+\qquad\text{et}\qquad
+A\subset C.
+\]
+
+Soit \(x\in B\). Deux cas :
+
+\begin{itemize}
+    \item si \(x\in A\), alors comme \(A\subset C\), on a \(x\in C\) ;
+    \item si \(x\notin A\), comme \(x\in B\subset A\cup C\), on doit avoir \(x\in C\).
+\end{itemize}
+
+Donc :
+\[
+x\in C.
+\]
+
+Ainsi :
+\[
+\boxed{B\subset C.}
+\]
+
+\end{solution}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 3.13}
+
+\subsubsection*{Énoncé}
+
+On rappelle que la valeur absolue d’un réel \(x\) est définie par
+\[
+|x|=
+\begin{cases}
+x & \text{si } x\ge 0,\\
+-x & \text{si } x<0.
+\end{cases}
+\]
+
+Montrer, en revenant à la définition, les propriétés usuelles de la valeur absolue.
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+On démontre les propriétés fondamentales suivantes.
+
+\paragraph{1. \(|x|\ge 0\)}
+Si \(x\ge 0\), alors \(|x|=x\ge 0\).  
+Si \(x<0\), alors \(|x|=-x>0\).
+
+Donc :
+\[
+\boxed{|x|\ge 0}
+\]
+
+\paragraph{2. \(|x|=0 \iff x=0\)}
+Si \(|x|=0\), alors forcément \(x=0\).  
+La réciproque est immédiate.
+
+\[
+\boxed{|x|=0 \iff x=0}
+\]
+
+\paragraph{3. \(|-x|=|x|\)}
+On traite selon le signe de \(x\), et on obtient dans tous les cas :
+\[
+\boxed{|-x|=|x|}
+\]
+
+\paragraph{4. \(-|x|\le x\le |x|\)}
+Encore une fois, cela se vérifie directement selon le signe de \(x\).
+
+\[
+\boxed{-|x|\le x\le |x|}
+\]
+
+\paragraph{5. \(|xy|=|x||y|\)}
+On distingue les quatre cas selon les signes de \(x\) et \(y\).
+
+\[
+\boxed{|xy|=|x||y|}
+\]
+
+\paragraph{6. Inégalité triangulaire}
+Comme
+\[
+-|x|\le x\le |x|
+\qquad\text{et}\qquad
+-|y|\le y\le |y|,
+\]
+on obtient en additionnant :
+\[
+-(|x|+|y|)\le x+y\le |x|+|y|.
+\]
+
+Donc :
+\[
+\boxed{|x+y|\le |x|+|y|}
+\]
+
+\end{solution}
+
+\bigskip
+
+% ==================================================
+\section{Feuille 5 -- Exercices nouveaux}
+
+\subsection*{Exercice retenu}
+
+\begin{itemize}
+    \item \textbf{Exercice 5.5}
+\end{itemize}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 5.5}
+
+\subsubsection*{Énoncé}
+
+Montrer, par récurrence, que pour tout entier \(n\ge 1\),
+\[
+1+3+5+\cdots +(2n-1)=n^2.
+\]
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+On raisonne par récurrence sur \(n\ge 1\).
+
+\paragraph{Initialisation}
+Pour \(n=1\),
+\[
+1=1^2.
+\]
+La propriété est vraie au rang \(1\).
+
+\paragraph{Hérédité}
+Supposons qu’au rang \(n\ge 1\),
+\[
+1+3+5+\cdots +(2n-1)=n^2.
+\]
+
+Montrons qu’alors :
+\[
+1+3+5+\cdots +(2n-1)+(2n+1)=(n+1)^2.
+\]
+
+En utilisant l’hypothèse de récurrence :
+\[
+1+3+\cdots +(2n-1)+(2n+1)=n^2+(2n+1).
+\]
+
+Or :
+\[
+n^2+2n+1=(n+1)^2.
+\]
+
+Donc :
+\[
+1+3+\cdots +(2n+1)=(n+1)^2.
+\]
+
+La propriété est héréditaire.
+
+\paragraph{Conclusion}
+Par récurrence :
+\[
+\boxed{\forall n\ge 1,\quad 1+3+5+\cdots +(2n-1)=n^2.}
+\]
+
+\end{solution}
+
+\bigskip
+
+% ==================================================
+\section{Feuille 6 -- Bilan}
+
+Après comparaison, \textbf{aucun exercice réellement nouveau} n’a été retenu dans la feuille 6.
+
+\bigskip
+
+% ==================================================
+\section{Feuille 7 -- Exercices nouveaux}
+
+\subsection*{Exercice retenu}
+
+\begin{itemize}
+    \item \textbf{Exercice 7.2}
+\end{itemize}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 7.2}
+
+\subsubsection*{Énoncé}
+
+Soit \(f:\mathbb{R}\to\mathbb{R}\) définie par
+\[
+f(x)=2x+3.
+\]
+
+\begin{enumerate}
+    \item Montrer que \(f\) est injective.
+    \item Montrer que \(f\) est surjective.
+    \item En déduire que \(f\) est bijective.
+    \item Déterminer \(f^{-1}\).
+\end{enumerate}
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+\paragraph{1. Injectivité}
+
+Supposons :
+\[
+f(x)=f(y).
+\]
+
+Alors :
+\[
+2x+3=2y+3.
+\]
+
+Donc :
+\[
+2x=2y
+\qquad\Rightarrow\qquad
+x=y.
+\]
+
+Ainsi :
+\[
+\boxed{f \text{ est injective.}}
+\]
+
+\paragraph{2. Surjectivité}
+
+Soit \(y\in\mathbb R\).  
+On cherche \(x\in\mathbb R\) tel que
+\[
+f(x)=y.
+\]
+
+Cela revient à résoudre :
+\[
+2x+3=y.
+\]
+
+Donc :
+\[
+x=\frac{y-3}{2}.
+\]
+
+Ce réel existe toujours. Donc :
+\[
+\boxed{f \text{ est surjective.}}
+\]
+
+\paragraph{3. Conclusion}
+
+\(f\) est injective et surjective, donc :
+\[
+\boxed{f \text{ est bijective.}}
+\]
+
+\paragraph{4. Fonction réciproque}
+
+Si
+\[
+y=2x+3,
+\]
+alors
+\[
+x=\frac{y-3}{2}.
+\]
+
+Donc :
+\[
+\boxed{f^{-1}(x)=\frac{x-3}{2}.}
+\]
+
+\end{solution}
+
+\bigskip
+
+% ==================================================
+\section{Feuille 8 -- Exercices nouveaux}
+
+\subsection*{Exercices retenus}
+
+\begin{itemize}
+    \item \textbf{Exercice 8.1}
+    \item \textbf{Exercice 8.2}
+\end{itemize}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 8.1}
+
+\subsubsection*{Énoncé}
+
+Résoudre dans \(\mathbb Z\) :
+\[
+3x+5y=1.
+\]
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+On cherche les couples \((x,y)\in\mathbb Z^2\) tels que
+\[
+3x+5y=1.
+\]
+
+\paragraph{1. Recherche d’une solution particulière}
+
+Par exemple :
+\[
+3\cdot 2 + 5\cdot (-1)=6-5=1.
+\]
+
+Donc une solution particulière est :
+\[
+(x_0,y_0)=(2,-1).
+\]
+
+\paragraph{2. Forme générale}
+
+On écrit :
+\[
+3x+5y=1
+\qquad\text{et}\qquad
+3x_0+5y_0=1.
+\]
+
+En soustrayant :
+\[
+3(x-x_0)+5(y-y_0)=0.
+\]
+
+Donc :
+\[
+3(x-2)=-5(y+1).
+\]
+
+Comme \(3\) et \(5\) sont premiers entre eux, on obtient :
+\[
+x-2=5k,\qquad y+1=-3k,\qquad k\in\mathbb Z.
+\]
+
+Donc :
+\[
+\boxed{
+x=2+5k,\qquad y=-1-3k,\qquad k\in\mathbb Z.
+}
+\]
+
+\end{solution}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 8.2}
+
+\subsubsection*{Énoncé}
+
+Déterminer le \(\gcd(84,30)\) et écrire ce pgcd comme combinaison linéaire de \(84\) et \(30\).
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+Appliquons l’algorithme d’Euclide :
+
+\[
+84=2\cdot 30+24
+\]
+\[
+30=1\cdot 24+6
+\]
+\[
+24=4\cdot 6+0
+\]
+
+Donc :
+\[
+\boxed{\gcd(84,30)=6.}
+\]
+
+\paragraph{Remontée de l’algorithme}
+
+On a :
+\[
+6=30-24.
+\]
+
+Or :
+\[
+24=84-2\cdot 30.
+\]
+
+Donc :
+\[
+6=30-(84-2\cdot 30)=3\cdot 30-84.
+\]
+
+Ainsi :
+\[
+\boxed{6=-84+3\cdot 30.}
+\]
+
+\end{solution}
+
+\bigskip
+
+% ==================================================
+\section{Feuille 9 -- Exercices nouveaux}
+
+\subsection*{Exercices retenus}
+
+\begin{itemize}
+    \item \textbf{Exercice 9.8}
+    \item \textbf{Exercice 9.11}
+\end{itemize}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 9.8}
+
+\subsubsection*{Énoncé}
+
+Montrer que la somme de deux nombres rationnels est un nombre rationnel.
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+Soient \(x,y\in\mathbb Q\).
+
+Par définition d’un nombre rationnel, il existe
+\[
+a,b,c,d\in\mathbb Z,\qquad b\neq 0,\ d\neq 0
+\]
+tels que
+\[
+x=\frac{a}{b}
+\qquad\text{et}\qquad
+y=\frac{c}{d}.
+\]
+
+Alors :
+\[
+x+y=\frac{a}{b}+\frac{c}{d}
+=\frac{ad+bc}{bd}.
+\]
+
+Or :
+\[
+ad+bc\in\mathbb Z
+\qquad\text{et}\qquad
+bd\in\mathbb Z\setminus\{0\}.
+\]
+
+Donc \(x+y\) est quotient de deux entiers avec dénominateur non nul.
+
+Ainsi :
+\[
+\boxed{x+y\in\mathbb Q.}
+\]
+
+\end{solution}
+
+\bigskip
+\hrule
+\bigskip
+
+\subsection{Exercice 9.11}
+
+\subsubsection*{Énoncé}
+
+Montrer que \(\sqrt{2}\notin\mathbb Q\).
+
+\subsubsection*{Correction détaillée}
+
+\begin{solution}
+
+On raisonne par l’absurde.
+
+Supposons :
+\[
+\sqrt{2}\in\mathbb Q.
+\]
+
+Alors il existe deux entiers \(p,q\) avec
+\[
+q\neq 0,\qquad \gcd(p,q)=1
+\]
+tels que
+\[
+\sqrt{2}=\frac{p}{q}.
+\]
+
+En élevant au carré :
+\[
+2=\frac{p^2}{q^2}
+\qquad\Rightarrow\qquad
+p^2=2q^2.
+\]
+
+Donc \(p^2\) est pair, donc \(p\) est pair.  
+Il existe donc \(k\in\mathbb Z\) tel que
+\[
+p=2k.
+\]
+
+En remplaçant :
+\[
+(2k)^2=2q^2
+\qquad\Rightarrow\qquad
+4k^2=2q^2
+\qquad\Rightarrow\qquad
+q^2=2k^2.
+\]
+
+Donc \(q^2\) est pair, donc \(q\) est pair.
+
+Ainsi \(p\) et \(q\) sont tous deux pairs, ce qui contredit
+\[
+\gcd(p,q)=1.
+\]
+
+La supposition de départ est donc fausse.
+
+\[
+\boxed{\sqrt{2}\notin\mathbb Q.}
+\]
+
+\end{solution}
+
+\bigskip
+
+% ==================================================
+\section*{Conclusion}
+
+Les exercices nouveaux ou substantiellement nouveaux entre 2024--2025 et 2025--2026 portent principalement sur :
+
+\begin{itemize}
+    \item la \textbf{logique propositionnelle} ;
+    \item les \textbf{opérations sur les ensembles} ;
+    \item les \textbf{preuves élémentaires} ;
+    \item la \textbf{récurrence} ;
+    \item l’\textbf{arithmétique élémentaire} ;
+    \item les \textbf{applications} ;
+    \item la \textbf{rationalité / irrationalité}.
+\end{itemize}
+
+Ils constituent un excellent socle de travail pour des étudiants de première année de licence.
+
+\end{document}

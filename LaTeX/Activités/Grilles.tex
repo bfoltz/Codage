@@ -1,0 +1,27 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+
+\pagestyle{empty}
+\begin{document}
+	\begin{center}
+        \begin{LARGE}
+            \textbf{GRILLE 3$\times$3}\\
+            \vspace*{25mm}
+        \end{LARGE}
+        \begin{tikzpicture}
+            \draw[step=4cm,ultra thick](0,0)grid(12,12);
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{center}
+        \begin{LARGE}
+            \textbf{GRILLE 4$\times$4}\\
+            \vspace*{10mm}
+        \end{LARGE}
+        \begin{tikzpicture}
+            \draw[step=4cm,ultra thick](0,0)grid(16,16);
+        \end{tikzpicture}
+    \end{center}
+\end{document}

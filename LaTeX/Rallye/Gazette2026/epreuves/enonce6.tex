@@ -1,0 +1,185 @@
+\epreuve{Équipes}
+Si l'on veut regrouper 13 personnes en équipes de deux ou trois, on peut le faire de deux façons :\\
+\begin{enumerate}[label=\bf\alph*.~,leftmargin=10mm]
+	\begin{minipage}{85mm}
+	\item 5 équipes de deux et 1 équipe de trois :\\
+		\vspace*{-5mm}\begin{center}
+			\begin{tikzpicture}[scale=\scale]
+				\tkzDefPoint(0,0){A}\tkzDrawPoint(A)
+				\tkzDefPoint(2,0){B}\tkzDrawPoint(B)
+				\tkzDefPoint(1,0.5){C}\tkzDrawPoint(C)
+				\tkzDefPoint(-1,1){D}\tkzDrawPoint(D)
+				\tkzDefPoint(2.75,1){E}\tkzDrawPoint(E)
+				\tkzDefPoint(0.5,1.5){F}\tkzDrawPoint(F)
+				\tkzDefPoint(3.5,1.5){G}\tkzDrawPoint(G)
+				\tkzDefPoint(-0.5,1.75){H}\tkzDrawPoint(H)
+				\tkzDefPoint(1.75,1.25){I}\tkzDrawPoint(I)
+				\tkzDefPoint(3,2){J}\tkzDrawPoint(J)
+				\tkzDefPoint(0,2.5){K}\tkzDrawPoint(K)
+				\tkzDefPoint(2,2.5){L}\tkzDrawPoint(L)
+				\tkzDefPoint(1.25,2){M}\tkzDrawPoint(M)
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(A)+(-0.2,-0.2)$)($(A)+(0.2,0.2)$)($(D)+(0.2,0.2)$)($(D)+(-0.2,-0.2)$)
+				};
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(B)+(-0.2,-0.2)$)($(B)+(0.2,0.2)$)($(C)+(0.2,0.2)$)($(C)+(-0.2,-0.2)$)
+				};
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(H)+(-0.4,-0.2)$)($(H)+(0.4,-0.2)$)($(K)+(0.4,0.2)$)($(K)+(-0.4,0.2)$)
+				};
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(F)+(-0.2,0.2)$)($(F)+(0.2,-0.2)$)($(M)+(0.2,-0.2)$)($(M)+(-0.2,0.2)$)
+				};
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(I)+(-0.2,-0.2)$)($(I)+(0.2,-0.2)$)($(L)+(0.2,0.2)$)($(L)+(-0.2,0.2)$)
+				};
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(E)+(0.2,-0.2)$)($(G)+(0.4,0.2)$)($(J)+(-0.2,0.4)$)($(E)+(-0.3,0.2)$)
+				};
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	\begin{minipage}{85mm}
+	\item 2 équipes de deux et 3 équipes de trois :\\
+		\vspace*{-5mm}\begin{center}
+			\begin{tikzpicture}[scale=\scale]
+				\tkzDefPoint(0,0){A}\tkzDrawPoint(A)
+				\tkzDefPoint(2,0){B}\tkzDrawPoint(B)
+				\tkzDefPoint(1,0.5){C}\tkzDrawPoint(C)
+				\tkzDefPoint(-1,1){D}\tkzDrawPoint(D)
+				\tkzDefPoint(2.75,1){E}\tkzDrawPoint(E)
+				\tkzDefPoint(0.5,1.5){F}\tkzDrawPoint(F)
+				\tkzDefPoint(3.5,1.5){G}\tkzDrawPoint(G)
+				\tkzDefPoint(-0.5,1.75){H}\tkzDrawPoint(H)
+				\tkzDefPoint(1.75,1.25){I}\tkzDrawPoint(I)
+				\tkzDefPoint(3,2){J}\tkzDrawPoint(J)
+				\tkzDefPoint(0,2.5){K}\tkzDrawPoint(K)
+				\tkzDefPoint(2,2.5){L}\tkzDrawPoint(L)
+				\tkzDefPoint(1.25,2){M}\tkzDrawPoint(M)
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(A)+(-0.2,-0.2)$)($(A)+(0.2,0.2)$)($(D)+(0.2,0.2)$)($(D)+(-0.2,-0.2)$)
+				};
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(H)+(-0.4,-0.2)$)($(H)+(0.4,-0.2)$)($(K)+(0.4,0.2)$)($(K)+(-0.4,0.2)$)
+				};
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(B)+(-0.2,-0.2)$)($(C)+(-0.3,0)$)($(F)+(0,0.2)$)($(B)+(0.2,0.2)$)
+				};
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(I)+(0.2,0)$)($(L)+(0.2,0.2)$)($(M)+(-0.2,0.2)$)($(I)+(-0.2,0)$)
+				};
+				\draw[thick,smooth cycle,tension=1]plot coordinates{
+					($(E)+(0.2,-0.2)$)($(G)+(0.4,0.2)$)($(J)+(-0.2,0.4)$)($(E)+(-0.3,0.2)$)
+				};
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+\end{enumerate}
+\vspace*{-5mm}\question{1}
+17 personnes veulent se regrouper en équipes de 2 ou 3 personnes.\\	
+Quelles sont les trois façons différentes de former les équipes ?\\
+
+\begin{minipage}{60mm}
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\tkzDefPoint(0,0){A}\tkzDrawPoint(A)
+			\tkzDefPoint(1,0.5){B}\tkzDrawPoint(B)
+			\tkzDefPoint(2.2,0.2){C}\tkzDrawPoint(C)
+			\tkzDefPoint(3.1,0.8){D}\tkzDrawPoint(D)
+			\tkzDefPoint(0.5,1.2){E}\tkzDrawPoint(E)
+			\tkzDefPoint(1.8,1.3){F}\tkzDrawPoint(F)
+			\tkzDefPoint(2.9,1.5){G}\tkzDrawPoint(G)
+			\tkzDefPoint(0.2,2.0){H}\tkzDrawPoint(H)
+			\tkzDefPoint(1.3,2.2){I}\tkzDrawPoint(I)
+			\tkzDefPoint(2.3,2.4){J}\tkzDrawPoint(J)
+			\tkzDefPoint(3.4,2.0){K}\tkzDrawPoint(K)
+			\tkzDefPoint(0.8,2.8){L}\tkzDrawPoint(L)
+			\tkzDefPoint(2.0,3.0){M}\tkzDrawPoint(M)
+			\tkzDefPoint(3.2,3.0){N}\tkzDrawPoint(N)
+			\tkzDefPoint(1.0,3.5){O}\tkzDrawPoint(O)
+			\tkzDefPoint(2.5,3.6){P}\tkzDrawPoint(P)
+			\tkzDefPoint(3.5,3.4){Q}\tkzDrawPoint(Q)
+		\end{tikzpicture}\\
+		\bigskip
+		\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+			Nombre d'équipes de 2 personnes & \\
+			Nombre d'équipes de 3 personnes & \\
+		\end{tblr}
+	\end{center}
+\end{minipage}
+\vrule
+\begin{minipage}{60mm}
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\tkzDefPoint(0,0){A}\tkzDrawPoint(A)
+			\tkzDefPoint(1,0.5){B}\tkzDrawPoint(B)
+			\tkzDefPoint(2.2,0.2){C}\tkzDrawPoint(C)
+			\tkzDefPoint(3.1,0.8){D}\tkzDrawPoint(D)
+			\tkzDefPoint(0.5,1.2){E}\tkzDrawPoint(E)
+			\tkzDefPoint(1.8,1.3){F}\tkzDrawPoint(F)
+			\tkzDefPoint(2.9,1.5){G}\tkzDrawPoint(G)
+			\tkzDefPoint(0.2,2.0){H}\tkzDrawPoint(H)
+			\tkzDefPoint(1.3,2.2){I}\tkzDrawPoint(I)
+			\tkzDefPoint(2.3,2.4){J}\tkzDrawPoint(J)
+			\tkzDefPoint(3.4,2.0){K}\tkzDrawPoint(K)
+			\tkzDefPoint(0.8,2.8){L}\tkzDrawPoint(L)
+			\tkzDefPoint(2.0,3.0){M}\tkzDrawPoint(M)
+			\tkzDefPoint(3.2,3.0){N}\tkzDrawPoint(N)
+			\tkzDefPoint(1.0,3.5){O}\tkzDrawPoint(O)
+			\tkzDefPoint(2.5,3.6){P}\tkzDrawPoint(P)
+			\tkzDefPoint(3.5,3.4){Q}\tkzDrawPoint(Q)
+		\end{tikzpicture}\\
+		\bigskip
+		\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+			Nombre d'équipes de 2 personnes & \\
+			Nombre d'équipes de 3 personnes & \\
+		\end{tblr}
+	\end{center}
+\end{minipage}
+\vrule
+\begin{minipage}{60mm}
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\tkzDefPoint(0,0){A}\tkzDrawPoint(A)
+			\tkzDefPoint(1,0.5){B}\tkzDrawPoint(B)
+			\tkzDefPoint(2.2,0.2){C}\tkzDrawPoint(C)
+			\tkzDefPoint(3.1,0.8){D}\tkzDrawPoint(D)
+			\tkzDefPoint(0.5,1.2){E}\tkzDrawPoint(E)
+			\tkzDefPoint(1.8,1.3){F}\tkzDrawPoint(F)
+			\tkzDefPoint(2.9,1.5){G}\tkzDrawPoint(G)
+			\tkzDefPoint(0.2,2.0){H}\tkzDrawPoint(H)
+			\tkzDefPoint(1.3,2.2){I}\tkzDrawPoint(I)
+			\tkzDefPoint(2.3,2.4){J}\tkzDrawPoint(J)
+			\tkzDefPoint(3.4,2.0){K}\tkzDrawPoint(K)
+			\tkzDefPoint(0.8,2.8){L}\tkzDrawPoint(L)
+			\tkzDefPoint(2.0,3.0){M}\tkzDrawPoint(M)
+			\tkzDefPoint(3.2,3.0){N}\tkzDrawPoint(N)
+			\tkzDefPoint(1.0,3.5){O}\tkzDrawPoint(O)
+			\tkzDefPoint(2.5,3.6){P}\tkzDrawPoint(P)
+			\tkzDefPoint(3.5,3.4){Q}\tkzDrawPoint(Q)
+		\end{tikzpicture}\\
+		\bigskip
+		\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+			Nombre d'équipes de 2 personnes & \\
+			Nombre d'équipes de 3 personnes & \\
+		\end{tblr}
+	\end{center}
+\end{minipage}
+\medskip
+\question{2}
+53 personnes veulent se regrouper en équipes de 3 ou 5 personnes.\\
+Quelles sont les quatre façons différentes de former les équipes ?\\
+\vspace*{-5mm}\begin{center}
+	\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]*{4}{Q[c,20mm]}},rows={m,8mm}}
+		& Façon \no 1 & Façon \no 2 & Façon \no 3 & Façon \no 4\\
+		Nombre d'équipes de 3 personnes & \\
+		Nombre d'équipes de 5 personnes & \\
+	\end{tblr}
+\end{center}
+\question{3}
+159 personnes veulent se regrouper en équipes de 5 ou 7 personnes.\\
+Quelles sont toutes les façons possibles de former les équipes ?\\
+
+\feuilleSeyes{5}
+\pagebreak
+\feuilleSeyes{14}

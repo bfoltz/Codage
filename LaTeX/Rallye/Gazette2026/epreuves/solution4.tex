@@ -1,0 +1,154 @@
+\epreuve{Logix}
+\question{1}
+Complète la grille avec les sept lettres à l'aide des consignes données.\\
+\begin{center}
+    \begin{tikzpicture}
+        \draw(0,0)rectangle(9.5,8.5);
+        \node at (2.5,8){\bf\Large Les consignes};
+        \node at (0.5,6.5){\Huge A};
+        \begin{scope}[xshift=2cm,yshift=6.5cm]
+            \logix{}{}{$\times$}{}{$\times$}{}{$\times$}{}
+        \end{scope}
+        \node at (0.5,4){\Huge B};
+        \begin{scope}[xshift=2cm,yshift=4cm]
+            \logix{$\times$}{$\times$}{$\times$}{$\times$}{$\times$}{}{$\times$}
+        \end{scope}
+        \node at (0.5,1.5){\Huge C};
+        \begin{scope}[xshift=2cm,yshift=1.5cm]
+            \logix[6]{}{}{}{}{}{}{}
+        \end{scope}
+        \node at (3.5,5.25){\Huge E};
+        \begin{scope}[xshift=5cm,yshift=5.25cm]
+            \logix{$\times$}{}{}{$\times$}{$\times$}{$\times$}{}{}
+        \end{scope}
+        \node at (3.5,2.75){\Huge H};
+        \begin{scope}[xshift=5cm,yshift=2.75cm]
+            \logix{$\times$}{}{}{}{}{}{}{}
+        \end{scope}
+        \node at (6.5,5.25){\Huge F};
+        \begin{scope}[xshift=8cm,yshift=5.25cm]
+            \logix[3]{}{}{}{}{}{}{}{}
+        \end{scope}
+        \node at (6.5,2.75){\Huge O};
+        \begin{scope}[xshift=8cm,yshift=2.75cm]
+            \logix[2]{}{}{}{}{}{}{}{}
+        \end{scope}
+        \draw(10,0)rectangle(17,8.5);
+        \node at (13.5,8){\bf\Large La grille réponse};
+        \begin{scope}[xshift=13.5cm,yshift=4cm,scale=3]
+            \logix[R]{A}{E}{O}{F}{H}{B}{C}
+        \end{scope}
+    \end{tikzpicture}
+\end{center}
+\question{2}
+\begin{minipage}{100mm}
+    Une nouvelle consigne indique la présence ou l'absence de voyelle :
+\end{minipage}
+\begin{minipage}{80mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \node at (-2.25,0){\Huge\textcursive{Voy}};
+            \logix[3]{}{}{}{}{}{$\times$}{}{}
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+Complète la grille avec les sept lettres à l'aide des consignes données.\\
+\begin{center}
+    \begin{tikzpicture}[scale=\scale]
+        \draw(0,0)rectangle(9.5,8.5);
+        \node at (2.5,8){\bf\Large Les consignes};
+        \node at (0.5,6.5){\Huge A};
+        \begin{scope}[xshift=2cm,yshift=6.5cm]
+            \logix{$\times$}{$\times$}{$\times$}{$\times$}{}{}{}
+        \end{scope}
+        \node at (0.5,4){\Huge B};
+        \begin{scope}[xshift=2cm,yshift=4cm]
+            \logix{$\times$}{}{$\times$}{$\times$}{$\times$}{}{}
+        \end{scope}
+        \node at (0.5,1.5){\Huge C};
+        \begin{scope}[xshift=2cm,yshift=1.5cm]
+            \logix{}{}{}{$\times$}{}{}{}
+        \end{scope}
+        \node at (3.5,6.5){\Huge E};
+        \begin{scope}[xshift=5cm,yshift=6.5cm]
+            \logix{}{$\times$}{$\times$}{$\times$}{}{}{}
+        \end{scope}
+        \node at (3.5,4){\Huge H};
+        \begin{scope}[xshift=5cm,yshift=4cm]
+            \logix{}{}{}{}{}{}{}
+        \end{scope}
+        \node at (6.5,6.5){\Huge F};
+        \begin{scope}[xshift=8cm,yshift=6.5cm]
+            \logix[4]{}{}{}{}{}{}{}
+        \end{scope}
+        \node at (6.5,4){\Huge O};
+        \begin{scope}[xshift=8cm,yshift=4cm]
+            \logix{}{}{}{}{}{}{}
+        \end{scope}
+        \draw(10,0)rectangle(17,8.5);
+        \node at (13.5,8){\bf\Large La grille réponse};
+        \begin{scope}[xshift=13.5cm,yshift=4cm,scale=3]
+            \logix[R]{E}{O}{C}{H}{F}{A}{B}
+        \end{scope}
+        \node at (5,1.5){\Huge\textcursive{Voy}};
+        \begin{scope}[xshift=7cm,yshift=1.5cm]
+            \logix[1,5]{}{}{}{}{}{}{$\times$}{}
+        \end{scope}
+    \end{tikzpicture}
+\end{center}
+\pagebreak
+\question{3}
+Deux nouvelles consignes indiquent :
+\begin{itemize}
+    \begin{minipage}{80mm}
+        \item La présence d'une lettre ayant une ou des barres (A, B, E, F, H) :
+        \begin{center}
+            \begin{tikzpicture}[scale=\scale]
+                \draw[line width=5pt,line cap=round](-1.75,-0.75)--(-1.75,0.75);
+                \logix[3]{}{}{}{}{}{$\times$}{}{}
+            \end{tikzpicture}
+        \end{center}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{80mm}
+        \item La présence d'une lettre ayant un ou des arrondis (B, C, O) :
+        \begin{center}
+            \begin{tikzpicture}[scale=\scale]
+                \draw[line width=5pt,line cap=round](-1.75,-0.75)arc(-40:100:0.75);
+                \logix[3]{}{}{}{}{}{$\times$}{}{}
+            \end{tikzpicture}
+        \end{center}
+    \end{minipage}
+\end{itemize}
+Complète la grille avec les sept symboles à l'aide des consignes données.\\
+\begin{center}
+    \begin{tikzpicture}[scale=\scale]
+        \draw(0,0)rectangle(9.5,8.5);
+        \node at (2.5,8){\bf\Large Les consignes};
+        \node at (0.5,6.5){\Huge H};
+        \begin{scope}[xshift=2cm,yshift=6.5cm]
+            \logix{}{$\times$}{}{}{}{}{}
+        \end{scope}
+        \begin{scope}[xshift=2.25cm,yshift=1.5cm]
+            \draw[line width=5pt,line cap=round](-1.75,-0.75)--(-1.75,0.75);
+            \logix[6]{}{}{}{}{$\times$}{}{}
+        \end{scope}
+        \node at (3.5,4){\Huge\textcursive{Voy}};
+        \begin{scope}[xshift=6cm,yshift=4cm]
+            \logix[2,4,5]{}{}{}{}{}{}{}
+        \end{scope}
+        \node at (6.5,6.5){\Huge E};
+        \begin{scope}[xshift=8cm,yshift=6.5cm]
+            \logix{}{}{$\times$}{}{}{}{}
+        \end{scope}
+        \draw(10,0)rectangle(17,8.5);
+        \node at (13.5,8){\bf\Large La grille réponse};
+        \begin{scope}[xshift=13.5cm,yshift=4cm,scale=3]
+            \logix[R]{H}{F}{A}{C}{O}{E}{B}
+        \end{scope}
+        \begin{scope}[xshift=8cm,yshift=1.5cm]
+            \draw[line width=5pt,line cap=round](-1.75,-0.75)arc(-40:100:0.75);
+            \logix[3,6]{}{}{}{}{}{}{}
+        \end{scope}
+    \end{tikzpicture}
+\end{center}

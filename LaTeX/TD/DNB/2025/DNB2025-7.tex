@@ -1,0 +1,70 @@
+\begin{exercice}[(19 points)]
+	L'entreprise \enquote{Transport Rapide} doit livrer cinq colis nommés A, B, C, D et E ayant des masses différentes précisées dans le tableau ci-dessous :
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={Q[l,30mm]*{5}{Q[c,20mm]}},rows={m,5mm}}
+			Nom du colis&A&B&C&D&E\\
+			Masse en kg&4&9&2&7&11\\
+		\end{tblr}
+	\end{center}
+	\begin{enumerate}
+		\item Calculer la moyenne des masses des colis en kg.
+		\item Déterminer la médiane des masses des colis en kg. Interpréter ce résultat.
+		\item Le transporteur choisit au hasard un colis parmi les cinq (A, B, C, D ou E) pour une livraison express.\\
+		Calculer la probabilité pour qu'il sélectionne un colis dont la masse est inférieure à 8 kg.\\
+	\end{enumerate}
+	
+	Les colis ont la forme d'un pavé droit de longueur $L$, de largeur $l$ et de hauteur $h$, représenté ci-dessous.
+	\begin{center}
+		\begin{tikzpicture}
+			\pgfmathsetmacro{\L}{8};
+			\pgfmathsetmacro{\P}{5};
+			\pgfmathsetmacro{\H}{1};
+			\draw(0,0,0)--++(\L,0,0)--++(0,\H,0)--++(-\L,0,0)--cycle;
+			\draw(0,0,0)--++(-\P,0,-\P)--++(0,\H,0)--++(\P,0,\P)--cycle;
+			\draw(0,\H,0)--++(\L,0,0)--++(-\P,0,-\P)--++(-\L,0,0)--cycle;
+			\draw[dashed](-\P,0,-\P)--(\L-\P,0,-\P);
+			\draw[dashed](\L-\P,0,-\P)--(\L-\P,\H,-\P);
+			\draw[dashed](\L-\P,0,-\P)--(\L,0,0);
+			\draw[pointeDF](0,-0.25,0)--(\L,-0.25,0)node[midway,below]{$L$};
+			\draw[pointeDF](-0.25,-0.1,0)--(-\P-0.25,-0.1,-\P)node[midway,below]{$l$};
+			\draw[pointeDF](-\P-0.25,0,-\P)--(-\P-0.25,\H,-\P)node[midway,left]{$h$};
+		\end{tikzpicture}
+	\end{center}
+	
+	Voici les dimensions des cinq colis.\
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={*{5}{c}},rows={m,5mm}}
+			Colis&Longueur $L$ en mètre&Largeur $l$ en mètre&Hauteur $h$ en mètre\\
+			A&0,4&0,3&0,5\\
+			B&0,5&0,4&0,8\\
+			C&0,3&0,1&0,5\\
+			D&0,4&0,3&0,7\\
+			E&0,5&0,4&0,6\\
+		\end{tblr}
+	\end{center}
+	
+	\begin{enumerate}[start=4]
+		\item  
+		\begin{lettre}
+			\item Vérifier que le volume du colis E est de \np[m^3]{0,12}.
+		\item L'entreprise souhaite calculer la masse volumique d'un colis dont la formule est rappelée ci-dessous. Montrer que la masse volumique du colis E arrondie au dixième est \np[kg/m^3]{91,7}.\\
+		On rappelle que la formule qui permet de calculer la masse volumique d'un objet en $\text{kg/m}^3$ est :
+		$$\dfrac{\text{masse (en kg)}}{\text{volume (en m}^3\text{)}}$$
+		\item Le transporteur affirme \enquote{Le colis E est plus lourd que le colis C, donc la masse volumique du colis E est plus grande que celle du colis C}. A-t-il raison ?
+		\end{lettre}
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\begin{enumerate}
+		\item La moyenne des masses est égale à $\overline{m}=\dfrac{4+9+2+7+11}{5}=\dfrac{33}{5}=6,6$~kg.
+		\item Dans la liste des masses rangées dans l'ordre croissant 2~;~4~;~7~;~9~;~11, la troisième valeur 7 partage l'ensemble des masses en deux ensembles de même effectif : c'est donc la médiane.
+		\item Il y a 3 colis sur 5 qui ont une masse inférieure à 8 ; la probabilité est donc égale à $\dfrac{3}{5}=\dfrac{6}{10}=0,6$.
+		\item
+		\begin{lettre}
+			\item Volume du colis E : $0,5\times 0,4\times 0,6=0,2\times 0,6=\np[m^3]{0,12}$.
+			\item Masse volumique du colis E : $\dfrac{11}{0,12}=\dfrac{1100}{12}\approx 91,67$, soit environ \np[kg/m^3]{91,7} au dixième.
+			\item Volume du colis C  : $0,3\times 0,1\times 0,5=0,03\times \times 0,5=\np[m^3]{0,015}$.\\
+			La masse volumique du colis C est égale à $\dfrac{2}{0,015}=\dfrac{\np{2000}}{15}\approx\np[kg/m^3]{133,3}$, donc le transporteur a tort.
+		\end{lettre}
+	\end{enumerate}
+\end{correction}

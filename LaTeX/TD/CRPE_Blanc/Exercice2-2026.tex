@@ -1,0 +1,131 @@
+\begin{exercice}
+    Une entreprise fabrique des portiques pour installer des balançoires sur des aires de jeux.
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[c,85mm]Q[c,85mm]},cell{1}{1}={c=2}{l},cell{3}{1}={c=2}{l}}
+            \textbf{Document 1 : Croquis d'un portique} & \\
+            {
+                Vue d'ensemble\\
+                \medskip
+                \begin{tikzpicture}
+                    \tkzDefPoints{0/3/A,-0.75/0.5/B,1/0/C}
+                    \tkzDefPointWith[linear,K=45/100](A,B)\tkzGetPoint{M}
+                    \tkzDefLine[parallel=through M](B,C)\tkzGetPoint{m}
+                    \tkzInterLL(A,C)(M,m)\tkzGetPoint{N}
+                    \tkzLabelPoints[above](A)
+                    \tkzLabelPoints[below](B,C)
+                    \tkzLabelPoints[left](M)
+                    \tkzLabelPoints[right](N)
+                    \draw[pointeDF](0,3.5)--(5,3.5)node[midway,above]{384 cm};
+                    \draw[line width=3pt](A)--(5,3);
+                    \draw[line width=3pt](A)--(B);
+                    \draw[line width=3pt](A)--(C);
+                    \draw[line width=3pt,dashed](M)--(N);
+                    \begin{scope}[xshift=5cm]
+                        \tkzDefPoints{0/3/A',-0.75/0.5/B',1/0/C'}
+                        \tkzDefPointWith[linear,K=45/100](A',B')\tkzGetPoint{M'}
+                        \tkzDefLine[parallel=through M'](B',C')\tkzGetPoint{m'}
+                        \tkzInterLL(A',C')(M',m')\tkzGetPoint{N'}
+                        \draw[line width=3pt](A')--(B');
+                        \draw[line width=3pt](A')--(C');
+                        \draw[line width=3pt,dashed](M')--(N');
+                    \end{scope}
+                \end{tikzpicture}
+            }
+            &
+            {
+                Vue de côté\\
+                \medskip
+                \begin{minipage}{40mm}
+                    $ABC$ est un triangle isocèle en $A$.\\
+                    $H$ est le milieu de $[BC]$.\\
+                    $(MN)$ est parallèle à $(BC)$.
+                \end{minipage}
+                \begin{minipage}{40mm}
+                    \begin{tikzpicture}
+                        \tkzDefPoints{1.5/3/A,0/0/B,3/0/C,1.5/0/H}
+                        \tkzDefPointWith[linear,K=45/100](A,B)\tkzGetPoint{M}
+                        \tkzDefPointWith[linear,K=45/100](A,H)\tkzGetPoint{K}
+                        \tkzDefLine[parallel=through M](B,C)\tkzGetPoint{m}
+                        \tkzInterLL(A,C)(M,m)\tkzGetPoint{N}
+                        \tkzLabelPoints[above](A)
+                        \tkzLabelPoints[below](B,C,H)
+                        \tkzLabelPoints[below right](K)
+                        \tkzLabelPoints[left](M)
+                        \tkzLabelPoints[right](N)
+                        \tkzMarkRightAngle(A,K,N)\tkzMarkRightAngle(A,H,C)
+                        \draw[line width=3pt](B)--(A)--(C);
+                        \draw[line width=3pt,dashed](M)--(N);
+                        \draw[dashed](1.5,0)--(1.5,3);\draw[dashed](0,0)--(3,0);
+                        \draw[pointeDF](0,-0.5)--(3,-0.5)node[midway,below]{290 cm};
+                        \draw[pointeDF](2,3)--(3.5,0)node[midway,right]{342 cm};
+                    \end{tikzpicture}
+                \end{minipage}
+            }\\
+            {
+                \begin{tikzpicture}
+                    \draw[line width=3pt](0,0)--(1,0)node[right]{: poutres en bois de diamètre 100 mm.};
+                    \draw[line width=3pt,dashed](0,-0.5)--(1,-0.5)node[right]{barres de maintien latérales en bois.};
+                \end{tikzpicture}
+            }
+        \end{tblr}
+    \end{center}
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[l,170mm]},row{2}={m,65mm}}
+            \textbf{Document 2 : Coût du matériel}\\
+            {
+                \begin{minipage}{90mm}
+                    Poutres en bois de diamètre 100 mm :
+                    \begin{itemize}
+                        \item Longueur 4 m : 12,99 € l'unité ;
+                        \item Longueur 3,5 m : 11,75 € l'unité ;
+                        \item Longueur 3 m : 10,25 € l'unité.
+                    \end{itemize}
+                    Barres de maintien latérales en bois :
+                    \begin{itemize}
+                        \item Longueur 3 m : 6,99 € l'unité ;
+                        \item Longueur 2 m : 4,75 € l'unité ;
+                        \item Longueur 1,5 m : 3,89 € l'unité. 
+                    \end{itemize}
+                    Ensemble des fixations nécessaires pour un portique : 80 €.\\
+                    Ensemble de deux balançoires pour un portique : 50 €.
+                \end{minipage}
+                \begin{minipage}{75mm}
+                    \vspace*{-2mm}\includegraphics[scale=0.7]{balançoire.png}
+                \end{minipage}
+            }
+        \end{tblr}
+    \end{center}
+    \begin{questions}
+        \item Déterminer la hauteur $AH$ du portique, arrondie au cm près.
+        \item Les barres de maintien doivent être fixées à 165 cm du sommet (AN = 165 cm).\\
+        Montrer que la longueur $MN$ de chaque barre de maintien est d'environ 140 cm.
+        \item Montrer que le coût minimal d'un tel portique équipé de balançoires s’élève à 196,98 €.
+        \item L'entreprise veut vendre ce portique équipé 20\% plus cher que son coût minimal.\\
+        Déterminer ce prix de vente arrondi au centime près.
+        \item L’entreprise décide de faire une \enquote{offre exceptionnelle} pour le lancement de ce modèle de portique et de le vendre 226,53 €.\\
+        Quel est alors le pourcentage de marge de l’entreprise sur le portique équipé ?
+    \end{questions}
+\end{exercice}
+\begin{correction}
+    \begin{questions}
+        \item Le triangle $AHC$ est rectangle en $H$.\\
+        D’après le théorème de Pythagore, on a $AC^2=HC^2+HA^2$, soit $342^2=145^2+HA^2$.\\
+        D’où $HA^2=\np{116964}–\np{21025}=\np{95939}$.\\
+        On obtient alors que $HA=\sqrt{95939}\approx 310$ cm.
+        \item Dans le triangle $ABC$, les points $A, M, B$ et $A, N, C$ sont alignés dans le même ordre et les droites $(MN)$ et $(BC)$ sont parallèles.\\
+        D’après le théorème de Thalès, on a $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$, soit $\dfrac{AM}{AB}=\dfrac{165}{342}=\dfrac{MN}{290}$.\\
+        On obtient alors que $MN=\dfrac{165\times 290}{342}\approx 140$ cm.
+        \item De façon à pouvoir construire le portique, il faut choisir des barres plus grandes que l’on pourra découper.\\
+        Il faudra donc :
+        \begin{itemize}
+            \item 4 poutres en bois de 3,50 m
+            \item 1 poutre en bois de 4 m
+            \item 1 barre de maintien de 3 m coupée en deux (2 barres de maintien de 1,50m reviendraient sensiblement plus chères)
+            \item 1 ensemble de fixation pour un portique
+            \item 1 lot de 2 balançoires.
+        \end{itemize}
+        Le prix est donc $4\times 11,75+12,99+6,99+80+50=47+12,99+6,99+80+50=196,98 €$.
+        \item Le prix de vente majoré de 20 \% est de $196,98\times 1,2\approx 236,38 €$.
+        \item Le pourcentage de marge de l'entreprise est de $\dfrac{226,.53-196,98}{196,98}=15 \%$.
+    \end{questions}
+\end{correction}

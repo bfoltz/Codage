@@ -1,0 +1,109 @@
+\begin{exercice}[(20 points)]
+	Dans cet exercice, toutes les longueurs sont exprimées en centimètres.\\
+	On considère :
+	\begin{itemize}
+	    \item le rectangle $ABCD$ tel que $AD=x$ et $AB=16-2x$;
+	    \item le carré $EFGH$ tel que $\mathrm{EF}=2x$.
+	\end{itemize}
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzDefPoints{0/0/A,9/0/B,9/2/C,0/2/D,11/-2/E,15/-2/F,15/2/G,11/2/H}
+			\tkzDrawPolygon(A,B,C,D)
+			\tkzDrawPolygon(E,F,G,H)
+			\tkzLabelPoint[below left](A){$A$}
+			\tkzLabelPoint[below right](B){$B$}
+			\tkzLabelPoint[above right](C){$C$}
+			\tkzLabelPoint[above left](D){$D$}
+			\tkzLabelPoint[below left](E){$E$}
+			\tkzLabelPoint[below right](F){$F$}
+			\tkzLabelPoint[above right](G){$G$}
+			\tkzLabelPoint[above left](H){$H$}
+			\foreach \x/\y/\z in {D/A/B,A/B/C,B/C/A,C/D/A,H/E/F,E/F/G,F/G/H,G/H/E}{
+				\tkzMarkRightAngle(\x,\y,\z)
+			}
+			\draw[<->,>=stealth](-0.25,0)--(-0.25,2)node[midway,left]{$x$};
+			\draw[<->,>=stealth](0,-0.25)--(9,-0.25)node[midway,below]{$16-2x$};
+			\draw[<->,>=stealth](11,-2.25)--(15,-2.25)node[midway,below]{$2x$};
+		\end{tikzpicture}
+	\end{center}
+	\textbf{PARTIE A : }Dans cette partie, $x=\np[cm]{1,5}$.
+	\begin{enumerate}
+	    \item Calculer le périmètre du carré $EFGH$.
+	    \item Calculer $AB$.
+	    \item Construire en vraie grandeur le rectangle $ABCD$.
+	    \item Les périmètres de $ABCD$ et $EFGH$ sont-ils égaux ?\\
+	\end{enumerate}
+	
+	\textbf{PARTIE B : }Dans cette partie, on cherche pour quelle(s) valeur(s) de $x$, le périmètre du rectangle est égal au périmètre du carré.
+	\begin{enumerate}
+	    \item Pour essayer de répondre au problème, on utilise la feuille de calcul suivante :
+	    \begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,5mm]Q[c,40mm]*{7}{Q[c,10mm]}},column{1}={bg=gris!40, font=\bfseries},row{1}={bg=gris!40, font=\bfseries},row{2-Z}={valign=m}}
+				\raggedleft\Excel & A & B & C & D & D & E & F\\
+				1&Valeur de $x$&1&2&3&4&5&6\\
+	        	2&Périmètre du carré&8&16&24&32&40&48\\
+	        	3&Périmètre du rectangle&30&28&26&24&22&20\\
+			\end{tblr}
+	    \end{center}
+	    \begin{lettre}
+        	\item Quel formule a-t-on pu saisir dans la cellule B2 avant de l'étirer jusqu'à G2 ?
+        	\item Ce tableau nous permet-il de trouver une valeur de $x$ pour laquelle les deux périmètres sont égaux ?
+    	\end{lettre}
+    	\item
+    	\begin{lettre}
+        	\item Montrer que le périmètre du rectangle peut s'écrire $-2x+32$.
+        	\item Déterminer la solution au problème par la résolution d'une équation.
+    	\end{lettre}
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\textbf{PARTIE A :}
+	\begin{enumerate}
+		\item Le périmètre de $EFGH$ vaut $4\times 2x=4\times 2\times 1,5=\np[cm]{12}$.
+		\item On a $AB=16-2x=16-2\times 1,5=\np[cm]{13}$.
+		\item $x=\np[cm]{1,5}=AD$ et $AB=\np[cm]{13}$.\\
+		On construit le rectangle en utilisant son équerre et sa règle graduée.
+		\begin{center}
+			\begin{tikzpicture}[x=1cm,y=1cm]
+	 			\draw(0,0)rectangle(13,1.5);
+	 		 \end{tikzpicture}
+		\end{center}
+		\begin{minipage}{85mm}
+			D'une part le périmètre de $ABCD$ est :\\
+			\hfill~$\begin{aligned}
+				2\times(AB+AD)&=2\times(1,5+13)\\
+				&=2\times 14,5\\
+				&=\np[cm]{29}
+			\end{aligned}$\hfill~
+		\end{minipage}
+		\begin{minipage}{85mm}
+			D'autre part le périmètre de $EFGH$ est de \np[cm]{12}, d'après la question 1.\\
+		\end{minipage}
+		Donc les périmètres de $ABCD$ et de $EFGH$ ne sont pas égaux quand $x$ vaut $\np[cm]{1,5}$.\\
+	\end{enumerate}
+	
+	\textbf{PARTIE B :}
+	\begin{enumerate}
+		\item
+		\begin{lettre}
+			\item Le périmètre d'un carré, c'est quatre fois le côté du carré. Ici, le côté du carré, c'est $2x$, avec $x$ qui est renseigné dans la cellule de la ligne 1.\\
+			La formule en B2 est donc \textsf{=4*2*A1} ou bien \textsf{=8*A1}.
+			\item Non, il n'y a aucune valeur de $x$ dans ce tableau pour laquelle les deux périmètres sont égaux. On trouve des périmètres proches pour $x=3$, mais ils ne sont pas égaux.
+		\end{lettre}
+		\item
+		\begin{lettre}
+			\item Le périmètre du rectangle est donné par $2\times(x+16-2x)=2\times(16-x)=2\times 16-2\times x=32-2x=-2x+32$.
+			\item On veut donc résoudre l'équation suivante :\\
+			\hfill~$\begin{aligned}
+				\mathcal{P}_{ABCD}&=\mathcal{P}_{EFGH}\\
+				-2x+32&=4\times 2\times x\\
+				-2x+32&=8x\\
+				-2x+32+2x&=8x+2x\\
+				32&=10x\\
+				32\div 10&=10x\div 10\\
+				x&=3,2\\
+			\end{aligned}$\hfill~\\
+			La solution du problème est $\np[cm]{3,2}$.
+		\end{lettre}
+	\end{enumerate}
+\end{correction}

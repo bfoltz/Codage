@@ -1,0 +1,80 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/jeux.tex}
+
+\pagestyle{empty}
+\begin{document}
+	\begin{minipage}{85mm}
+		\begin{carte}{Étoile magique}
+			\echelle{0.8}
+  			\etoile{1,8,12,,,,,,9,}{3,4,5,7,10,11}
+  		\end{carte}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{85mm}
+		\begin{carte}{Sudoku}
+  			\sudokuSix{3/1/4,4/1/2,6/1/1,2/2/1,6/2/4,4/3/3,5/3/2,2/4/5,3/4/2,1/5/5,5/5/6,1/6/1,
+  			3/6/6,4/6/5}
+  		\end{carte}
+	\end{minipage}
+	\vfill
+	\begin{minipage}{85mm}
+		\begin{carte}{Binero}
+  			\binero{4/1/1,4/2/0,1/3/0,1/4/1,4/4/0,6/5/0,3/6/0,5/6/0,6/6/0}
+  		\end{carte}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{85mm}
+		\begin{carte}{Labyrinthe}
+  			Remplir toutes les cases blanches pour créer un chemin qui reliera les nombres 1 et 30 dans l'ordre sans aller en diagonale.
+  			\vspace*{5mm}
+  			\begin{center}
+  				\begin{tikzpicture}[scale=\scale]
+					\def\thick{2pt}		% épaisseur des lignes des zones
+					% Place du départ et de l'arrivée
+					\fill[bleu!20](0,5)rectangle(1,6)node[black,midway]{\Large 1};
+					\fill[bleu!20](0,2)rectangle(1,3)node[black,midway]{\Large 30};
+					% Grille 
+					\foreach\i in {0,...,6}{
+			    		\draw(\i,0)--(\i,6);
+			    		\draw(0,\i)--(6,\i);
+			    	}
+					\draw[line width=\thick](0,0)rectangle(6,6);
+					\draw[line width=\thick,white,fill=white](4,-0.04)rectangle(6.5,3);
+					\draw[line width=\thick](4,-0.04)--(4,3)--(6.05,3);
+					% Placement des nombres
+					\foreach \col/\row/\val in {6/1/16,2/2/9,4/2/13,5/2/14,4/3/20,6/3/18,2/4/5,1/6/28,3/6/24}{
+						\node at ({\col-0.5},{6.5-\row}){\Large\val};
+					}
+  				\end{tikzpicture}
+  			\end{center}
+		\end{carte}
+	\end{minipage}
+	\begin{minipage}{85mm}
+		\begin{carte}{Yohaku}
+			\yohaku{1/1/6,3/1/2,4/1/12,4/2/20,1/3/9,3/3/3,4/3/13,1/4/20,2/4/12,3/4/13,4/4/+}{1,4,5,7,8}
+		\end{carte}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{85mm}
+		\begin{carte}{Suguru}
+			\suguru{5}{6}{{(0,0)--(4,0)--(4,1)--(0,1)--cycle},{(0,1)--(1,1)--(1,4)--(0,4)--cycle},{(1,1)--(4,1)--(4,0)--(5,0)--(5,2)--(1,2)--cycle},{(0,5)--(2,5)--(2,3)--(3,3)--(3,2)--(1,2)--(1,4)--(0,4)--cycle},{(2,5)--(5,5)--(5,4)--(2,4)--cycle}}{5/1/3,2/3/5,5/3/3,3/4/2,5/4/1,5/6/4}
+		\end{carte}
+	\end{minipage}
+	\vfill
+	\begin{minipage}{85mm}
+		\begin{carte}{Kenken}
+			\kenken{4}{{(0,0)--(2,0)--(2,1)--(0,1)--cycle},{(2,0)--(4,0)--(4,1)--(2,1)--cycle},{(0,1)--(1,1)--(1,3)--(0,3)--cycle},{(1,1)--(2,1)--(2,3)--(1,3)--cycle},{(3,1)--(4,1)--(4,3)--(3,3)--cycle},{(2,2)--(3,2)--(3,4)--(2,4)--cycle}}{0/0/1-,2/0/3+,0/1/8$\times$,1/1/3+,3/1/1-,2/2/4$\times$,0/3/3$\times$}{3/2/3,4/4/2}
+		\end{carte}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{85mm}
+		\begin{carte}{Tétonor}
+			\tetonor{2,6,9,17,33,130}{297,260,132,102,42,23}
+		\end{carte}
+	\end{minipage}
+\end{document}

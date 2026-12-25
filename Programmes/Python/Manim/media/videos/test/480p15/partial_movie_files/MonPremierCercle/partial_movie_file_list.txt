@@ -1,0 +1,3 @@
+# This file records the segment order used by Manim.
+file 'file:D:/Codage/Programmes/Videos/media/videos/test/480p15/partial_movie_files/MonPremierCercle/603f16552fbd7ed76ecc6d9103cb2377e901deb1e7028ec54742d804365aad86.mp4'
+file 'file:D:/Codage/Programmes/Videos/media/videos/test/480p15/partial_movie_files/MonPremierCercle/fd8119e8b82a39554822e4811fc62c72e902e2677ca0bf0df252d416650e9110.mp4'

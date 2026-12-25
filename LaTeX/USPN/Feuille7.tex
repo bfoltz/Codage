@@ -1,0 +1,737 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 7 : Applications}
+	\end{center}
+	\begin{exercice}[Question de cours]
+		\begin{questions}
+			\item Écrire la proposition logique $P(\mathcal{R})$ définissant le fait qu'une relation $\mathcal{R}$ de $E$ dans $F$ est une application.
+			\begin{correction}
+				Pour tout élément $x$ de $E$, il existe un et un seul élément $y$ de $F$ tel que $x$ est en relation avec $y$.
+				$$P(\mathcal{R}) : \forall x\in E, \exists! y\in F, (xRy)$$
+			\end{correction}
+			\item Écrire la négation de $P(\mathcal{R})$.
+			\begin{correction}
+				Il existe un élément $x$ de $E$ qui :
+				\begin{itemize}
+					\item soit n'a aucune image (pas de $y$ tel que $xRy$),
+					\item soit a plusieurs images différentes (il existe deux éléments $y_1$ et $y_2$ différents de $F$ associés à ce même $x$).
+				\end{itemize}
+				$$\neg P(\mathcal{R}) : \exists x\in E, ((\nexists y\in F, xRy)\lor(\exists y_1,y_2\in F, (y_1\neq y_2\land xRy_1\land xRy_2)))$$
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit les ensembles $E=\{a,b,c,d\}$, $F=\{u,v,w\}$, $G=\{1,2,3,4\}$.\\
+		Pour chacune des relations suivantes,
+		\begin{enumerate}[label=$\mathcal{R}_\arabic*$,leftmargin=12mm]
+			\item la relation de $E$ dans $F$ dont le graphe est $\{(a,v),(a,w),(b,u),(c,v),(c,w)\}$.
+			\item la relation de $E$ dans $F$ dont le graphe est $\{(a,v),(b,u),(c,v),(d,w)\}$.
+			\item la relation de $E$ dans $F$ dont le graphe est $\{(a,v),(b,w),(c,v),(c,w)\}$.
+			\item la relation de $F$ dans $G$ dont le graphe est $\{(u,1),(u,2),(v,3),(w,4)\}$.
+			\item la relation de $F$ dans $G$ dont le graphe est $\{(u,1),(u,2),(v,3),(w,3)\}$.
+			\item la relation de $F$ dans $G$ dont le graphe est $\{(u,1),(v,1),(w,4)\}$.
+		\end{enumerate}
+		\begin{questions}
+		    \item Représenter-la sous forme sagittale.
+		    \begin{correction}
+		    	\begin{multicols}{3}
+					\begin{itemize}
+						\item[$\mathcal{R}_{1}$]~\\
+						\begin{tikzpicture}
+							\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$}}{
+								\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+									\foreach[count=\j]\lj in \lsetmi{
+										\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+									}
+								\end{scope}
+								\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+							}
+							\draw[pointeF](n-1-E)--(n-2-F);
+							\draw[pointeF](n-1-E)--(n-3-F);
+							\draw[pointeF](n-2-E)--(n-1-F);
+							\draw[pointeF](n-3-E)--(n-1-F);
+							\draw[pointeF](n-3-E)--(n-3-F);
+						\end{tikzpicture}
+						\item[$\mathcal{R}_{2}$]~\\
+						\begin{tikzpicture}
+							\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$}}{
+								\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+									\foreach[count=\j]\lj in \lsetmi{
+										\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+									}
+								\end{scope}
+								\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+							}
+							\draw[pointeF](n-1-E)--(n-2-F);
+							\draw[pointeF](n-2-E)--(n-1-F);
+							\draw[pointeF](n-3-E)--(n-2-F);
+							\draw[pointeF](n-4-E)--(n-3-F);
+						\end{tikzpicture}
+						\item[$\mathcal{R}_{3}$]~\\
+						\begin{tikzpicture}
+							\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$}}{
+								\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+									\foreach[count=\j]\lj in \lsetmi{
+										\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+									}
+								\end{scope}
+								\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+							}
+							\draw[pointeF](n-1-E)--(n-2-F);
+							\draw[pointeF](n-2-E)--(n-3-F);
+							\draw[pointeF](n-3-E)--(n-2-F);
+							\draw[pointeF](n-3-E)--(n-3-F);
+						\end{tikzpicture}
+					\end{itemize}
+				\end{multicols}
+				\begin{multicols}{3}
+					\begin{itemize}
+						\item[$\mathcal{R}_{4}$]~\\
+						\begin{tikzpicture}
+							\foreach[count=\i]\lseti/\lsetmi in {F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+								\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+									\foreach[count=\j]\lj in \lsetmi{
+										\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+									}
+								\end{scope}
+								\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+							}
+							\draw[pointeF](n-1-F)--(n-1-G);
+							\draw[pointeF](n-1-F)--(n-2-G);
+							\draw[pointeF](n-2-F)--(n-3-G);
+							\draw[pointeF](n-3-F)--(n-4-G);
+						\end{tikzpicture}
+						\item[$\mathcal{R}_{5}$]~\\
+						\begin{tikzpicture}
+							\foreach[count=\i]\lseti/\lsetmi in {F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+								\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+									\foreach[count=\j]\lj in \lsetmi{
+										\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+									}
+								\end{scope}
+								\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+							}
+							\draw[pointeF](n-1-F)--(n-1-G);
+							\draw[pointeF](n-1-F)--(n-2-G);
+							\draw[pointeF](n-2-F)--(n-3-G);
+							\draw[pointeF](n-3-F)--(n-3-G);
+						\end{tikzpicture}
+						\item[$\mathcal{R}_{6}$]~\\
+						\begin{tikzpicture}
+							\foreach[count=\i]\lseti/\lsetmi in {F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+								\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+									\foreach[count=\j]\lj in \lsetmi{
+										\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+									}
+								\end{scope}
+								\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+							}
+							\draw[pointeF](n-1-F)--(n-1-G);
+							\draw[pointeF](n-2-F)--(n-1-G);
+							\draw[pointeF](n-3-F)--(n-4-G);
+						\end{tikzpicture}
+					\end{itemize}
+				\end{multicols}
+			\end{correction}
+		    \item Donner en extension leur image.
+		    \begin{correction}
+				L'image d'une relation est l'ensemble des éléments d'arrivée.
+				\renewcommand{\Im}{\mathrm{Im}\,}
+				\begin{enumerate}[label=$\mathcal{R}_\arabic*$,leftmargin=12mm]
+					\item$\Im=\{u,v,w\}$
+					\item$\Im=\{u,v,w\}$
+					\item$\Im=\{v,w\}$
+					\item$\Im=\{1,2,3,4\}$
+					\item$\Im=\{1,2,3\}$
+					\item$\Im=\{1,4\}$
+				\end{enumerate}
+			\end{correction}
+		    \item Lesquelles sont des applications ?
+		    \begin{correction}
+				Une relation est une application si chaque élément du domaine a une image unique.
+				\begin{enumerate}[label=$\mathcal{R}_\arabic*$,leftmargin=12mm]
+					\item n'est pas une application car $a$ et $c$ ont plusieurs images et $d$ n'a pas d'image.
+					\item est une application car chaque élément de $E$ a une seule image.
+					\item n'est pas une application car $c$ a plusieurs images.
+					\item n'est pas une application car $u$ a plusieurs images.
+					\item n'est pas une application car $u$ a plusieurs images.
+					\item est une application car chaque élément de $F$ a une seule image.
+				\end{enumerate}
+			\end{correction}
+		    \item Lesquelles peuvent se composer entre elles ?
+		    \begin{correction}
+				Une relation $\mathcal{R}_{i}$ de $E\to F$ peut être composée avec une relation $\mathcal{R}_{j}$ de $F\to G$ si l'image de $\mathcal{R}_{i}$ est contenue dans le domaine de $\mathcal{R}_{j}$.\\
+				
+				Les compositions possibles :
+				\begin{multicols}{3}
+					\vspace*{-8mm}\begin{itemize}
+						\item$\mathcal{R}_{4}\circ\mathcal{R}_{1}$
+						\item$\mathcal{R}_{4}\circ\mathcal{R}_{2}$
+						\item$\mathcal{R}_{4}\circ\mathcal{R}_{3}$
+						\item$\mathcal{R}_{5}\circ\mathcal{R}_{1}$
+						\item$\mathcal{R}_{5}\circ\mathcal{R}_{2}$
+						\item$\mathcal{R}_{5}\circ\mathcal{R}_{3}$
+						\item$\mathcal{R}_{6}\circ\mathcal{R}_{1}$
+						\item$\mathcal{R}_{6}\circ\mathcal{R}_{2}$
+						\item$\mathcal{R}_{6}\circ\mathcal{R}_{3}$
+					\end{itemize}
+				\end{multicols}
+			\end{correction}
+		    \item Donner le graphe des compositions possibles.
+		    \begin{correction}
+				\begin{itemize}
+					\item[$\mathcal{R}_{4}\circ\mathcal{R}_{1}$]~\\
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-1-E)--(n-3-F);
+						\draw[pointeF](n-2-E)--(n-1-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-3-E)--(n-3-F);
+						\draw[pointeF](n-1-F)--(n-1-G);
+						\draw[pointeF](n-1-F)--(n-2-G);
+						\draw[pointeF](n-2-F)--(n-3-G);
+						\draw[pointeF](n-3-F)--(n-4-G);
+					\end{tikzpicture}
+					\qquad donc\qquad
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-3-G);
+						\draw[pointeF](n-1-E)--(n-4-G);
+						\draw[pointeF](n-2-E)--(n-1-G);
+						\draw[pointeF](n-2-E)--(n-2-G);
+						\draw[pointeF](n-3-E)--(n-3-G);
+						\draw[pointeF](n-3-E)--(n-4-G);
+					\end{tikzpicture}
+				\end{itemize}
+			\end{correction}
+			\begin{correction}
+				\vspace*{-8mm}\begin{itemize}
+					\item[$\mathcal{R}_{5}\circ\mathcal{R}_{1}$]~\\
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-1-E)--(n-3-F);
+						\draw[pointeF](n-2-E)--(n-1-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-3-E)--(n-3-F);
+						\draw[pointeF](n-1-F)--(n-1-G);
+						\draw[pointeF](n-1-F)--(n-2-G);
+						\draw[pointeF](n-2-F)--(n-3-G);
+						\draw[pointeF](n-3-F)--(n-3-G);
+					\end{tikzpicture}
+					\qquad donc\qquad
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-3-G);
+						\draw[pointeF](n-2-E)--(n-1-G);
+						\draw[pointeF](n-2-E)--(n-2-G);
+						\draw[pointeF](n-3-E)--(n-3-G);
+					\end{tikzpicture}
+					\item[$\mathcal{R}_{6}\circ\mathcal{R}_{1}$]~\\
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-1-E)--(n-3-F);
+						\draw[pointeF](n-2-E)--(n-1-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-3-E)--(n-3-F);
+						\draw[pointeF](n-1-F)--(n-1-G);
+						\draw[pointeF](n-2-F)--(n-1-G);
+						\draw[pointeF](n-3-F)--(n-4-G);
+					\end{tikzpicture}
+					\qquad donc\qquad
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-1-G);
+						\draw[pointeF](n-1-E)--(n-4-G);
+						\draw[pointeF](n-2-E)--(n-1-G);
+						\draw[pointeF](n-3-E)--(n-3-G);
+					\end{tikzpicture}
+					\item[$\mathcal{R}_{4}\circ\mathcal{R}_{2}$]~\\
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-2-E)--(n-1-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-4-E)--(n-3-F);
+						\draw[pointeF](n-1-F)--(n-1-G);
+						\draw[pointeF](n-1-F)--(n-2-G);
+						\draw[pointeF](n-2-F)--(n-3-G);
+						\draw[pointeF](n-3-F)--(n-4-G);
+					\end{tikzpicture}
+					\qquad donc\qquad
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-3-G);
+						\draw[pointeF](n-2-E)--(n-1-G);
+						\draw[pointeF](n-2-E)--(n-2-G);
+						\draw[pointeF](n-3-E)--(n-3-G);
+						\draw[pointeF](n-4-E)--(n-4-G);
+					\end{tikzpicture}
+					\item[$\mathcal{R}_{5}\circ\mathcal{R}_{2}$]~\\
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-2-E)--(n-1-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-4-E)--(n-3-F);
+						\draw[pointeF](n-1-F)--(n-1-G);
+						\draw[pointeF](n-1-F)--(n-2-G);
+						\draw[pointeF](n-2-F)--(n-3-G);
+						\draw[pointeF](n-3-F)--(n-3-G);
+					\end{tikzpicture}
+					\qquad donc\qquad
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-3-G);
+						\draw[pointeF](n-2-E)--(n-1-G);
+						\draw[pointeF](n-2-E)--(n-2-G);
+						\draw[pointeF](n-3-E)--(n-3-G);
+						\draw[pointeF](n-4-E)--(n-3-G);
+					\end{tikzpicture}
+					\item[$\mathcal{R}_{6}\circ\mathcal{R}_{2}$]~\\
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-2-E)--(n-1-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-4-E)--(n-3-F);
+						\draw[pointeF](n-1-F)--(n-1-G);
+						\draw[pointeF](n-2-F)--(n-1-G);
+						\draw[pointeF](n-3-F)--(n-4-G);
+					\end{tikzpicture}
+					\qquad donc\qquad
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-1-G);
+						\draw[pointeF](n-2-E)--(n-1-G);
+						\draw[pointeF](n-3-E)--(n-1-G);
+						\draw[pointeF](n-4-E)--(n-4-G);
+					\end{tikzpicture}
+					\item[$\mathcal{R}_{4}\circ\mathcal{R}_{3}$]~\\
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-2-E)--(n-3-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-3-E)--(n-3-F);
+						\draw[pointeF](n-1-F)--(n-1-G);
+						\draw[pointeF](n-1-F)--(n-2-G);
+						\draw[pointeF](n-2-F)--(n-3-G);
+						\draw[pointeF](n-3-F)--(n-4-G);
+					\end{tikzpicture}
+					\qquad donc\qquad
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-3-G);
+						\draw[pointeF](n-2-E)--(n-4-G);
+						\draw[pointeF](n-3-E)--(n-3-G);
+						\draw[pointeF](n-3-E)--(n-4-G);
+					\end{tikzpicture}
+				\end{itemize}
+			\end{correction}
+			\begin{correction}
+				\vspace*{-8mm}\begin{itemize}
+					\item[$\mathcal{R}_{5}\circ\mathcal{R}_{3}$]~\\
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-2-E)--(n-3-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-3-E)--(n-3-F);
+						\draw[pointeF](n-1-F)--(n-1-G);
+						\draw[pointeF](n-1-F)--(n-2-G);
+						\draw[pointeF](n-2-F)--(n-3-G);
+						\draw[pointeF](n-3-F)--(n-3-G);
+					\end{tikzpicture}
+					\qquad donc\qquad
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-3-G);
+						\draw[pointeF](n-2-E)--(n-3-G);
+						\draw[pointeF](n-3-E)--(n-3-G);
+					\end{tikzpicture}
+					\item[$\mathcal{R}_{6}\circ\mathcal{R}_{3}$]~\\
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},F/{$u$,$v$,$w$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-2-E)--(n-3-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-3-E)--(n-3-F);
+						\draw[pointeF](n-1-F)--(n-1-G);
+						\draw[pointeF](n-2-F)--(n-1-G);
+						\draw[pointeF](n-3-F)--(n-4-G);
+					\end{tikzpicture}
+					\qquad donc\qquad
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$a$,$b$,$c$,$d$},G/{$1$,$2$,$3$,$4$}}{
+							\begin{scope}[local bounding box=\lseti,x=2cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-G);
+						\draw[pointeF](n-2-E)--(n-4-G);
+						\draw[pointeF](n-3-E)--(n-1-G);
+						\draw[pointeF](n-3-E)--(n-4-G);
+					\end{tikzpicture}
+				\end{itemize}
+			\end{correction}
+		    \item Lesquelles de ces relations composées sont des applications ?
+		    \begin{correction}
+				Seules les compositions entre applications peuvent être des applications.
+				\begin{itemize}
+					\item$\mathcal{R}_{6}\circ\mathcal{R}_{2}$ est une application.
+				\end{itemize}
+				Les autres ne garantissent pas que l'image soit unique.
+			\end{correction}
+		    \item Est-il nécessaire que deux relations qui peuvent se composer soient des applications pour que leur composée soit une application ?
+		    \begin{correction}
+				Non, prenons $E=\{a\}, B=\{u,v\}, C=\{1\}$ et
+				\begin{itemize}
+					\item $\mathcal{R}=\{(a,u),(a,v)\}$
+					\item $\mathcal{R'}=\{(u,1),(v,1)\}$
+				\end{itemize}
+				Alors $\mathcal{R}$ n'est pas une application de $E$ dans $F$, car $a$ a deux images $u$ et $v$ mais $\mathcal{R'}\circ\mathcal{R}=\{(a,1)\}$ est une application de $E$ dans $F$.
+			\end{correction}
+		    \item Écrire la proposition logique correspondant à la réponse précédente.
+		    \begin{correction}
+		    	On a 
+		    	\vspace*{-5mm}\begin{itemize}
+		    		\item $\mathcal{R}$ n'est pas une application, si $\neg(\forall x\in E,\exists! y\in F\mid(x,y)\in\mathcal{R})$
+		    		\item $\mathcal{R'}$ n'est pas une application, si $\neg(\forall y\in F,\exists! z\in G\mid(y,z)\in\mathcal{R'}$
+		    		\item $\mathcal{R'}\circ\mathcal{R}$ est une application, si $\forall x\in E,\exists y\in F,\exists! z\in G\mid(x,y)\in\mathcal{R}\land(y,z)\in\mathcal{R'}$
+		    	\end{itemize}
+		    	Donc $\exists\mathcal{R}\subseteq A\times B,\exists\mathcal{R'}\subseteq B\times C\mid\neg(\forall x\in E,\exists! y\in F\mid(x,y)\in\mathcal{R})\land\neg(\forall y\in F,\exists! z\in G\mid(y,z)\in\mathcal{R'}\land(\forall x\in E,\exists y\in F,\exists! z\in G\mid(x,y)\in\mathcal{R}\land(y,z)\in\mathcal{R'})$
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}[Histoire de Iel]
+		\begin{cadre}{16cm}
+			Soit $E=\{0,1\}$. À tout couple $(x,y)$ de $E\times E$, on associe les nombres $f(x,y)=x+y$ et $g(x,y)=x+y-xy$. À la question, \enquote{Définit-on ainsi des applications de $E \times E$ dans $E$ ?}, Iel a répondu \enquote{oui car on peut toujours additionner et multiplier entre eux des 0 et des 1.}
+		\end{cadre}
+		Aidez Iel à comprendre ses erreurs et rédiger une correction.
+	\end{exercice}
+	\begin{correction}
+		On a $E\times E=\{(0,0),(0,1),(1,0),(1,1)\}$ et
+		\begin{itemize}
+			\item $f(0,0)=0 ; f(0,1)=1 ; f(1,0)=1 ; f(1,1)=2$
+			\item $g(0,0)=0 ; g(0,1)=1 ; g(1,0)=1 ; g(1,1)=1$
+		\end{itemize}				
+		Chaque couple de $E\times E$ a une seule image dans $E$, mais $2\notin E$, donc la relation $f$ ne définit pas une application de $E\times E$ dans $E$. Par contre la relation $g$ est, elle, une application. 
+	\end{correction}
+	\begin{exercice}
+		La relation $\mathcal{R}$ de $\Z$ dans $\Z$, définie par $x\mathcal{R} y\iff x\mid y$ est-elle une application de $\Z$ dans $\Z$ ?
+	\end{exercice}
+	\begin{correction}
+		La notation $x\mid y$ signifie $x$ divise $y$, c'est-à-dire qu'il existe $k\in\Z$ tel que $y=kx$.\\
+		
+		 La relation $\mathcal{R}$ n'est pas une application car :
+		 \begin{itemize}
+		 	\item 0 n'a que 0 comme image, car 0 ne divise que 0 et aucun autre nombre ;
+		 	\item 1 a plusieurs images, car 1 divise tous les nombres.
+		 \end{itemize}
+	\end{correction}
+	\begin{exercice}
+		La relation $\mathcal{R}$ de $\Z$ dans $\parties{\Z}$, définie par $x\mathcal{R} Y\iff\forall y\in Y, x\mid y$.
+		\begin{questions}
+    		\item Exprimer en extension $\mathcal{R}(0),\quad\mathcal{R}(1),\quad\mathcal{R}(-1),\quad\mathcal{R}(16),\quad\mathcal{R}(12)$.
+    		\begin{correction}
+    			$R(x)$ est l'ensemble des entiers divisibles par $x$.
+				\begin{itemize}
+					\item $\mathcal{R}(0)=\{0\}$, car aucun entier n'est divisible par 0, sauf 0 lui-même.
+					\item $\mathcal{R}(1)=\Z$, car 1 divise tout entier.
+					\item $\mathcal{R}(-1)=\Z$, car -1 divise tout entier.
+					\item $\mathcal{R}(16)=\{16k,k\in\Z\}$ : multiples de 16.
+					\item $\mathcal{R}(12)=\{12k,k\in\Z\}$ : multiples de 12.
+				\end{itemize}
+			\end{correction}
+		    \item Exprimer en extension $\mathcal{R}^{-1}(\{0\}),\quad\mathcal{R}^{-1}(\{-1,0,1\}),\quad\mathcal{R}^{-1}(\{-1,1\}),\quad\mathcal{R}^{-1}(\{1,2,4,16\}),\quad\mathcal{R}^{-1}(\{1,2,4,8,16\})$.
+		    \begin{correction}
+		    	 $R^{-1}(A)$ donne les entiers $x$ qui divisent tous les éléments de $A$.
+				\begin{itemize}
+					\item $\mathcal{R}^{-1}(\{0\})=\{0\}$, car seul 0 divise 0.
+					\item $\mathcal{R}^{-1}(\{-1,0,1\})=\{-1,1\}$, car seul $\pm 1$ divise en même temps -1, 0 et 1.
+					\item $\mathcal{R}^{-1}(\{-1,1\})=\{-1,1\}$, car seul $\pm 1$ divise en même temps -1 et 1.
+					\item $\mathcal{R}^{-1}(\{1,2,4,16\})=\{1\}$, car seul 1 divise en même temps 1, 2, 4 et 16.
+					 \item $\mathcal{R}^{-1}(\{1,2,4,16\})=\{1\}$, car seul 1 divise en même temps 1, 2, 4, 8 et 16.
+				\end{itemize}
+			\end{correction}
+		    \item $\mathcal{R}$ est-elle une application de $\Z$ dans $\parties{\Z}$ ?
+		    \begin{correction}
+				Pour tout entier $x$ relatif non nul, la relation donne l'ensemble de tous les multiples de $x$, bien défini et unique pour tout $x$.\\
+				
+				Mais $\mathcal{R}$ n'est pas une application de $\Z$ dans $\parties{\Z}$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Étant donnés trois paramètres $a, b, c\in\R$, on définit la relation $\mathcal{R}_{a,b,c}$ de $\R$ dans $\R$, définie par $x\mathcal{R} y\iff ax+by=c$.
+		\begin{questions}
+    		\item Donner un exemple de représentation du graphe dans le plan de $\mathcal{R}_{a,b,c}$ en précisant son type géométrique pour chaque cas suivant :
+    		\begin{lettre}
+		        \item $a=b=c=0$
+		        \item $a=b=0, c\neq 0$
+		        \item $a=0, b\neq 0$
+		        \item $a\neq 0, b=0$
+		        \item $a\neq 0, b\neq 0$
+		    \end{lettre}
+		    \begin{correction}
+				\begin{lettre}
+			        \item C'est une relation toujours vraie, car $0x+0y=0\implies 0=0$, donc le graphe est tout le plan $\R^2$, chaque point $(x, y)$ est solution.
+			        \item On a $0x+0y=c\implies 0=c$, or $c\neq 0$, donc le graphe est vide, aucun couple $(x,y)$ ne satisfait l'équation.
+			        \item On a $0x+by=c\implies y=\frac{c}{b}$, car $b\neq 0$, donc c'est une droite horizontale, parallèle à l'axe des abscisses, passant par $y=\frac{c}{b}$.
+			        \item On a $ax+0y=c\implies x=\frac{c}{a}$, car $a\neq 0$, donc c'est une droite verticale, parallèle à l'axe des ordonnées, passant par $x=\frac{c}{a}$.			        
+			        \item On a $ax+by=c\implies y=-\frac{a}{b}x+\frac{c}{b}$, car $a\neq 0$ et $b\neq 0$, donc c'est une droite oblique avec une pente $-\frac{a}{b}$ et une ordonnée à l'origine $\frac{c}{b}$.
+			    \end{lettre}
+			\end{correction}
+			\item Quels cas correspondent à des applications de $\R$ dans $\R$ ?
+			\begin{correction}
+				Les cas où l'équation donne une unique valeur de $y$ pour chaque $x$ sont :
+				\begin{itemize}
+					\item[(c)] $y=\frac{c}{b}$ : c'est une constante, une image unique pour tout $x$.
+					\item[(e)] $y=-\frac{a}{b}x+\frac{c}{b}$ : c'est une droite, donc chaque $x$ donne une seule image $y$.
+				\end{itemize}
+			\end{correction}
+			\item Deux cas auraient pu être traités en un seul. Lesquels ?
+			\begin{correction}
+				Les cas (c) et (d) sont tous les deux des droites particulières (horizontale et verticale).\\
+				On pourrait les fusionner dans une seule étude du type : \enquote{Si un des coefficients $a$ ou $b$ est nul, on obtient une droite soit horizontale (si $a=0$), soit verticale (si $b=0$)}.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit $f$ et $g$ les relations de $\R$ dans $\R$ définies par $f(x)=x$ et $g(x)=\frac{x(x-2)}{x-2}$. Sont-elles égales ?
+	\end{exercice}
+	\begin{correction}
+		Les deux relations ne sont pas égales car $f(2)$ existe et $f(2)=2$ alors que $g(2)$ n'existe pas.
+	\end{correction}
+	\begin{exercice}
+		On considère les relations suivantes de $\R\times\R$ définies pour tous $(x,y)\in\R\times\R$,
+		$$x\mathcal{R}_{1}y\iff xy=1 ;\quad x\mathcal{R}_{2}y\iff x^2y^2=1 ;\quad x\mathcal{R}_{3}y\iff 2x+1-3y=4 ;\quad x\mathcal{R}_{4}y\iff x=1$$
+		\begin{questions}
+    		\item Pour chacune des relations données, donner $\mathcal{R}_{i}(0), \mathcal{R}_{i}(1), \mathcal{R}_{i}([-1,1]), \mathcal{R}_{i}^{-1}(0), \mathcal{R}_{i}^{-1}(1), \mathcal{R}_{i}^{-1}([-1,1])$.
+    		\begin{correction}
+				\begin{enumerate}[label=$R_\arabic*$]
+					\item
+					\begin{itemize}
+						\item $\mathcal{R}_{1}(0)=\varnothing$, car $0\times y=1$ n'a pas de solution.
+						\item $\mathcal{R}_{1}(1)=\{1\}$, car $1\times y=1\implies y=1$.
+						\item $\mathcal{R}_{1}([-1,1])=\interof{-\infty;-1}\cup\interfo{1;\infty}$, car $x\pgq -1\implies y\ppq -1$ et $x\ppq 1\implies y\pgq 1$.
+						\item $\mathcal{R}_{1}^{-1}(0)=\varnothing$, car $x\times 0=1$ n'a pas de solution.
+						\item $\mathcal{R}_{1}^{-1}(1)=\{1\}$, car $1\times x=1\implies x=1$.
+						\item $\mathcal{R}_{1}^{-1}([-1,1])=\interof{-\infty;-1}\cup\interfo{1;\infty}$, car $y\pgq -1\implies x\ppq -1$ et $y\ppq 1\implies x\pgq 1$.\\
+					\end{itemize}
+					\item
+					\begin{itemize}
+						\item $\mathcal{R}_{2}(0)=\varnothing$, car $0\times y^2=1$ n'a pas de solution.
+						\item $\mathcal{R}_{2}(1)=\{-1;1\}$, car $1\times y^2=1\implies y=\pm 1$. 
+						\item $\mathcal{R}_{2}([-1,1])=\interof{-\infty;-1}\cup\interfo{1;\infty}$, car $x\pgq -1\implies y\ppq -1$ et $x\ppq 1\implies y\pgq 1$.
+						\item $\mathcal{R}_{2}^{-1}(0)=\varnothing$, car $x^2\times 0=1$ n'a pas de solution.
+						\item $\mathcal{R}_{2}^{-1}(1)=\{-1;1\}$, car $1\times x^2=1\implies x=\pm 1$. 
+						\item $\mathcal{R}_{2}^{-1}([-1,1])=\interof{-\infty;-1}\cup\interfo{1;\infty}$, car $y\pgq -1\implies x\ppq -1$ et $y\ppq 1\implies x\pgq 1$.\\
+					\end{itemize}
+					\item
+					\begin{itemize}
+						\item $\mathcal{R}_{3}(0)=\{-1\}$, car $2\times 0+1-3y=4\implies y=-1$. 
+						\item $\mathcal{R}_{3}(1)=\{-\frac{1}{3}\}$, car $2\times 1+1-3y=4\implies y=-\frac{1}{3}$.
+						\item $\mathcal{R}_{3}([-1,1])=\interff{-1;-\frac{1}{3}}$, car $-1\ppq x\ppq 1\implies -1\ppq y\ppq -\frac{1}{3}$.
+						\item $\mathcal{R}_{3}^{-1}(0)=\{\frac{3}{2}\}$, car $2x+1-3\times 0=4\implies x=\frac{3}{2}$.
+						\item $\mathcal{R}_{3}^{-1}(1)=\{0\}$, car $2x+1-3\times 1=4\implies x=0$.
+						\item $\mathcal{R}_{3}^{-1}([-1,1])=\interff{0;\frac{3}{2}}$, car $-1\ppq y\ppq 1\implies 0\ppq x\ppq \frac{3}{2}$.\\
+					\end{itemize}
+					\item
+					\begin{itemize}
+						\item $\mathcal{R}_{4}(0)=\varnothing$, car $1=0$ est impossible.
+						\item $\mathcal{R}_{4}(1)=\R$, car $1$ a une infinité d'images.
+						\item $\mathcal{R}_{4}([-1,1])=\R$, car $1$ a une infinité d'images.
+						\item $\mathcal{R}_{4}^{-1}(0)=\{1\}$, car $\forall x\in\R, x=1$.
+						\item $\mathcal{R}_{4}^{-1}(1)=\{1\}$, car $\forall x\in\R, x=1$.
+						\item $\mathcal{R}_{}^{-1}([-1,1])=\{1\}$, car \\
+					\end{itemize}
+				\end{enumerate}
+			\end{correction}
+    		\item Représentez le graphe dans un plan cartésien orthonormé.
+    		\begin{correction}
+				\begin{itemize}
+				    \item $R_1$
+					\begin{center}
+						\begin{tikzpicture}[scale=0.5]
+							\draw[pointeF](-5,0)--(5,0)node[right]{$x$};
+							\draw[pointeF](0,-5)--(0,5)node[left]{$y$};
+							\draw[rouge,domain=-5:-0.2,samples=100,variable=\x]plot({\x},{1/\x});
+							\draw[rouge,domain=0.2:5,samples=100,variable=\x]plot({\x},{1/\x});
+							\Origine\gX{-1}\gX{1}\gY{-1}\gY{1}
+						\end{tikzpicture}
+					\end{center}
+					\item $R_2$
+					\begin{center}
+						\begin{tikzpicture}[scale=0.5]
+							\draw[pointeF](-5,0)--(5,0)node[right]{$x$};
+							\draw[pointeF](0,-5)--(0,5)node[left]{$y$};
+							\draw[rouge,domain=-5:-0.2,samples=100,variable=\x]plot({\x},{1/\x});
+							\draw[rouge,domain=-5:-0.2,samples=100,variable=\x]plot({\x},{-1/\x});
+							\draw[rouge,domain=0.2:5,samples=100,variable=\x]plot({\x},{1/\x});
+							\draw[rouge,domain=0.2:5,samples=100,variable=\x]plot({\x},{-1/\x});
+							\Origine\gX{-1}\gX{1}\gY{-1}\gY{1}
+						\end{tikzpicture}
+					\end{center}
+				    \item $R_3$
+				    \begin{center}
+						\begin{tikzpicture}[scale=0.5]
+							\draw[pointeF](-5,0)--(5,0)node[right]{$x$};
+							\draw[pointeF](0,-5)--(0,5)node[left]{$y$};
+							\draw[rouge,domain=-5:5,samples=100,variable=\x]plot({\x},{(2*\x-3)/3});
+							\Origine\gX{-1}\gX{1}\gY{-1}\gY{1}
+						\end{tikzpicture}
+					\end{center}
+				    \item $R_4$ est une droite verticale passant par $x=1$.
+				\end{itemize}
+			\end{correction}
+			\item S'il s'agit d'un graphe d'application, reformuler la relation sous la forme
+			$$\begin{array}{lrcl}f~:&E&\longrightarrow&F\\&x&\longmapsto&f(x)\end{array}$$
+			et donnez, lorsque c'est possible, une formule pour f(x).
+			\begin{correction}
+				$\mathcal{R}_1$ n'est pas une application, car $x=0$ n'a pas d'image.\\
+				$\mathcal{R}_2$ n'est pas une application, car $x=0$ a deux images $\pm 1$.\\
+				$\mathcal{R}_3$ est une application, car $f(x)=\frac{2x-3}{3}$ a une seule image sur \R.\\
+				$\mathcal{R}_4$ n'est pas une application, car $x=1$ donne une infinité d'images.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+\end{document}

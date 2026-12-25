@@ -1,0 +1,172 @@
+% =====================================================
+% Décorations de page
+% =====================================================
+
+% -----------------------------------------------------
+% Papier millimétré
+% -----------------------------------------------------
+
+\newcommand{\papiermillimetre}[2]{%
+    % #1 : largeur en cm
+    % #2 : hauteur en cm
+    \begin{tikzpicture}[scale=1]
+        \draw[step=0.1,gray!75,very thin](0,0)grid(#1,#2);
+        \draw[step=1,gray,thin](0,0)grid(#1,#2);
+        \draw[step=5,color=blue!50,thin](0,0)grid(#1,#2);
+    \end{tikzpicture}\par
+}
+
+% -----------------------------------------------------
+% Feuille à petits carreaux
+% -----------------------------------------------------
+
+\newcommand{\feuillePtKRo}[2][35]{%
+    % #1 : longueur en nombre de carreaux de 5 mm
+    % #2 : hauteur en nombre de carreaux de 5 mm
+    \ifx\empty#1\pgfmathtruncatemacro\taillea{36}\else\pgfmathtruncatemacro\taillea{#1}\fi
+    \pgfmathtruncatemacro\tailleb{#2}
+    \par\vspace*{1mm}
+    \begin{tikzpicture}[scale=1]
+        \foreach\i in {0,1,...,\taillea}{
+            \draw[black!20](\i/2,0)--(\i/2,\tailleb/2);
+        }
+        \foreach\i in {0,1,...,\tailleb}{
+            \draw[black!20](0,\i/2)--(\taillea/2,\i/2);
+        }
+    \end{tikzpicture}\par
+}
+
+% -----------------------------------------------------
+% Feuille SEYES
+% -----------------------------------------------------
+
+\definecolor{bleuciel}{rgb}{0.584,.706,0.976}
+
+\newcommand{\feuilleSeyes}[1]{
+    % #1 : hauteur en carreaux
+    \pgfmathtruncatemacro\resulta{#1*4}
+    \pgfmathsetmacro\resultb{\resulta/5}
+    \begin{tikzpicture}[scale=1]
+        \foreach\i in {0,1,...,\resulta}{
+            \draw[bleuciel](0,\i/5)--(17.6,\i/5);
+        }
+        \foreach\i in {0,4,...,\resulta}{
+            \draw[violet](0,\i/5)--(17.6,\i/5);
+        }
+        \draw[ultra thick,red](0,0)--(0,\resultb);
+        \foreach\i in {0,4,...,88}{
+            \draw[violet](\i/5,0)--(\i/5,\resultb);
+        }
+    \end{tikzpicture}\par
+}
+
+% -----------------------------------------------------
+% Papier pointé en carré
+% -----------------------------------------------------
+
+\newcommand{\papierPointe}[2]{
+    % #1 : nombre de points en abscisse
+    % #2 : nombre de points en ordonnée
+    \begin{tikzpicture}[scale=1]
+        \foreach\x in {1,...,#1}
+        \foreach\y in {1,...,#2} {
+            \fill(\x,\y)circle[radius=1pt];
+        }
+    \end{tikzpicture}\par
+}
+
+% =====================================================
+% Illustrations mathématiques
+% =====================================================
+
+% -----------------------------------------------------
+% Balance à deux plateaux
+% -----------------------------------------------------
+
+\NewDocumentCommand{\balance}{m m}{%
+    \begin{center}
+        \begin{tikzpicture}
+            % Balance
+            \fill[vert](3.5,0)--(4.5,0)--(4,0.866)--cycle;
+            \draw[vert!40](1.5,1.15)--(1.5,0.866)--(6.5,0.866)--(6.5,1.15);
+            \fill[vert](0,1.15)rectangle(3,1.25);
+            \fill[vert](5,1.15)rectangle(8,1.25);
+            % Plateau de gauche
+            \pic at (0,1.25){#1};
+            % Plateau de droite
+            \pic at (5,1.25){#2};
+        \end{tikzpicture}
+    \end{center}
+}
+
+% -----------------------------------------------------
+% Réglettes Cuisenaire
+% -----------------------------------------------------
+
+\newcommand{\cuisenaire}[1]{
+    % #1 : Taille des réglettes	
+    \begin{center}
+        \begin{tikzpicture}[scale=#1]
+            \foreach \i/\couleur in {0/Bisque,1/Red,2/LawnGreen,3/DarkMagenta,4/Yellow,5/DarkGreen,6/Black,7/Brown,8/Blue,9/Orange}{
+                \draw(0,0)--(10,0);
+                \fill[\couleur](\i,0)rectangle(\i+1,\i+1);
+            }
+        \end{tikzpicture}
+    \end{center}
+}
+
+% -----------------------------------------------------
+% Pentaminos
+% -----------------------------------------------------
+
+% Pentaminos de forme (F,I,L,N,P,T,U,V,W,X,Y,Z), couleur (bleu par défaut) et taille (1 par défaut)
+    \pgfkeys{/penta/.is family,/penta,forme/.initial=F,couleur/.initial=bleu,taille/.initial=1}
+	
+    % Dictionnaire des coordonnées
+	\def\pentacoordsF{0/1,1/0,1/1,1/2,2/2}
+	\def\pentacoordsI{0/0,0/1,0/2,0/3,0/4}
+	\def\pentacoordsL{0/0,0/1,0/2,0/3,1/0}
+	\def\pentacoordsN{0/0,0/1,0/2,1/2,1/3}
+	\def\pentacoordsP{0/0,0/1,0/2,1/1,1/2}
+	\def\pentacoordsT{1/0,1/1,1/2,0/2,2/2}
+	\def\pentacoordsU{0/0,0/1,1/0,2/0,2/1}
+	\def\pentacoordsV{0/0,0/1,0/2,1/0,2/0}
+	\def\pentacoordsW{0/2,0/1,1/0,1/1,2/0}
+	\def\pentacoordsX{0/1,1/0,1/1,1/2,2/1}
+	\def\pentacoordsY{0/2,1/0,1/1,1/2,1/3}
+	\def\pentacoordsZ{1/0,1/1,1/2,0/2,2/0}
+	
+    % Commande principale
+	\newcommand{\pentamino}[1][]{%
+		\pgfkeys{/penta,#1}%
+  		\edef\pentaforme{\pgfkeysvalueof{/penta/forme}}%
+  		\edef\pentacouleur{\pgfkeysvalueof{/penta/couleur}}%
+  		\edef\pentataille{\pgfkeysvalueof{/penta/taille}}%
+  		\ifcsname pentacoords\pentaforme\endcsname % Vérifier que la forme existe
+	  		\edef\pentatemp{\csname pentacoords\pentaforme\endcsname}%
+		    \begin{tikzpicture}[scale=\pentataille]
+		    	\foreach \x/\y in \pentatemp {
+		        	\draw[draw=gris,fill=\pentacouleur] (\x,\y) rectangle (\x+1,\y+1);
+		    	}
+		    \end{tikzpicture}%
+  		\else
+  			\PackageError{pentamino}{Forme '\pentaforme' inconnue}{Utiliser F,I,L,N,P,T,U,V,W,X,Y,Z}%
+  		\fi
+	}
+
+% Famille complète des Pentaminos
+\newcommand{\pentaminos}[1]{
+    % #1 : Taille des pentaminos
+    \begin{center}
+        \begin{tblr}{rows={c},row{1,3}={font=\bfseries,cmd=\Large}}
+            F&I&L&N&P&T\\
+            \pentamino[forme=F,couleur=Yellow,taille=#1]&\pentamino[forme=I,couleur=Pink,taille=#1]&
+            \pentamino[forme=L,couleur=Brown,taille=#1]&\pentamino[forme=N,couleur=Purple,taille=#1]&
+            \pentamino[forme=P,couleur=Aqua,taille=#1]&\pentamino[forme=T,couleur=Green,taille=#1]\\
+            U&V&W&X&Y&Z\\
+            \pentamino[forme=U,couleur=LightBlue,taille=#1]&\pentamino[forme=V,couleur=Blue,taille=#1]&
+            \pentamino[forme=W,couleur=DarkBlue,taille=#1]&\pentamino[forme=X,couleur=Red,taille=#1]&
+            \pentamino[forme=Y,couleur=Magenta,taille=#1]&\pentamino[forme=Z,couleur=LawnGreen,taille=#1]\\
+        \end{tblr}
+    \end{center}
+}

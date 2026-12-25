@@ -1,0 +1,94 @@
+% =====================================================
+% Environnements spécifiques aux épreuves
+% =====================================================
+
+% -----------------------------------------------------
+% Carte du jeu 2 pommes 3 pains
+% -----------------------------------------------------
+
+\newcommand{\PO}[1]{\includegraphics[scale=#1]{epreuves/images/pomme.png}}
+\newcommand{\PA}[1]{\includegraphics[scale=#1]{epreuves/images/pain.png}}
+\newcommand{\PDP}[1]{\includegraphics[scale=#1]{epreuves/images/pommedepain.png}}
+\newcommand{\CDP}[1]{\includegraphics[scale=#1]{epreuves/images/compote.png}}
+\newcommand{\carteI}[1]{
+    \begin{tikzpicture}[scale=0.85]
+        \draw[rounded corners=10,thick](0,0)rectangle(4,4);
+        \draw[rounded corners=10,thin](0.2,0.2)rectangle(3.8,3.8)node[pos=.5]{#1};
+    \end{tikzpicture}
+}
+\NewDocumentCommand{\carteII}{O{white}O{white}mm}{
+    \begin{tikzpicture}[scale=0.85]
+        \draw[rounded corners=10,thick](0,0)rectangle(4,4);
+        \draw[rounded corners=10,thin](0.2,0.2)rectangle(3.8,3.8);
+        \draw[rounded corners=10,dotted,thick,fill=#1](0.25,2)rectangle(2,3.75)node[pos=.5]{#3};
+        \draw[rounded corners=10,dotted,thick,fill=#2](2,0.25)rectangle(3.75,2)node[pos=.5]{#4};
+    \end{tikzpicture}
+}
+\NewDocumentCommand{\carteIII}{O{white}O{white}O{white}mmm}{
+    \begin{tikzpicture}[scale=0.85]
+        \draw[rounded corners=10,thick](0,0)rectangle(4,4);
+        \draw[rounded corners=10,thin](0.2,0.2)rectangle(3.8,3.8);
+        \draw[rounded corners=10,dotted,thick,fill=#1](1.125,2)rectangle(2.875,3.75)node[pos=.5]{#4};
+        \draw[rounded corners=10,dotted,thick,fill=#2](2,0.25)rectangle(3.75,2)node[pos=.5]{#5};
+        \draw[rounded corners=10,dotted,thick,fill=#3](0.25,0.25)rectangle(2,2)node[pos=.5]{#6};
+    \end{tikzpicture}
+}
+
+% -----------------------------------------------------
+% Grilles du Tetonor
+% -----------------------------------------------------
+
+\newcommand{\grille}[4]{
+    \begin{tikzpicture}[scale=\scale]
+        \draw(0,1)rectangle(3,2)node[midway]{\LARGE #1};
+        \draw(0,0)rectangle(1,1)node[midway]{\LARGE #2};
+        \draw(1,0)rectangle(2,1)node[midway]{\LARGE #3};
+        \draw(2,0)rectangle(3,1)node[midway]{\LARGE #4};
+    \end{tikzpicture}
+}
+\newcommand{\listeA}[4]{
+    \draw(0,0)rectangle(1,1)node[midway]{\LARGE #1};
+    \draw(1,0)rectangle(2,1)node[midway]{\LARGE #2};
+    \draw(2,0)rectangle(3,1)node[midway]{\LARGE #3};
+    \draw(3,0)rectangle(4,1)node[midway]{\LARGE #4};
+}
+\newcommand{\listeB}[6]{
+    \draw(0,0)rectangle(1,1)node[midway]{\LARGE #1};
+    \draw(1,0)rectangle(2,1)node[midway]{\LARGE #2};
+    \draw(2,0)rectangle(3,1)node[midway]{\LARGE #3};
+    \draw(3,0)rectangle(4,1)node[midway]{\LARGE #4};
+    \draw(4,0)rectangle(5,1)node[midway]{\LARGE #5};
+    \draw(5,0)rectangle(6,1)node[midway]{\LARGE #6};
+}
+\newcommand{\listeC}[8]{
+    \draw(0,0)rectangle(1,1)node[midway]{\LARGE #1};
+    \draw(1,0)rectangle(2,1)node[midway]{\LARGE #2};
+    \draw(2,0)rectangle(3,1)node[midway]{\LARGE #3};
+    \draw(3,0)rectangle(4,1)node[midway]{\LARGE #4};
+    \draw(4,0)rectangle(5,1)node[midway]{\LARGE #5};
+    \draw(5,0)rectangle(6,1)node[midway]{\LARGE #6};
+    \draw(6,0)rectangle(7,1)node[midway]{\LARGE #7};
+    \draw(7,0)rectangle(8,1)node[midway]{\LARGE #8};
+}
+\newcommand{\barre}[2]{
+    \draw[red,line width=2pt](#1,0)--(#2,1);
+}
+
+% -----------------------------------------------------
+% Illustration du Mannelé (stylisé)
+% -----------------------------------------------------
+
+\newcommand{\mannele}[1]{
+    \begin{tikzpicture}[scale=#1]
+        \draw[very thick](0,0)--(4.243,4.243)--(2.829,5.657)--(-1.414,1.414)--cycle;
+        \draw[dashed](0,0)--(0,2.828);\draw[dashed](0,2.828)--(1.415,1.415);\draw[dashed](1.415,1.415)--(1.415,4.243);\draw[dashed](1.415,4.243)--(2.829,2.829);\draw[dashed](2.829,2.829)--(2.829,5.657);
+        \draw[very thick](4.243,4.243)--(8.485,0)--(9.899,1.414)--(5.657,5.657)--cycle;
+        \draw[dashed](9.192,0.707)--(4.95,4.95);\draw[dashed](6.364,2.1215)--(7.778,3.5355);
+        \draw[very thick](5.657,5.657)--(5.657,8.485)--(4.243,9.899)--(2.829,8.485)--(2.829,5.657);
+        \draw[dashed](4.243,4.243)--(4.243,9.899);\draw[dashed](2.829,5.657)--(5.657,8.485);\draw[dashed](5.657,5.657)--(2.829,8.485);
+        \draw[very thick](3.243,9.899)rectangle(5.243,12.899);
+        \draw[dashed](4.243,9.899)--(4.243,12.899);
+        \draw[very thick](5.657,8.485)rectangle(8.657,7.485);
+        \draw[very thick](2.829,8.485)rectangle(-0.171,7.485);
+    \end{tikzpicture}
+}

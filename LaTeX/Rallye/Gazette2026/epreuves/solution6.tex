@@ -1,0 +1,177 @@
+\epreuve{Équipes}
+\vspace*{5mm}\question{1}
+17 personnes veulent se regrouper en équipes de 2 ou 3 personnes.\\
+Quelles sont les trois façons différentes de former les équipes ?\\
+
+\begin{minipage}{60mm}
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzDefPoint(0,0){A}\tkzDrawPoint(A)
+			\tkzDefPoint(1,0.5){B}\tkzDrawPoint(B)
+			\tkzDefPoint(2.2,0.2){C}\tkzDrawPoint(C)
+			\tkzDefPoint(3.1,0.8){D}\tkzDrawPoint(D)
+			\tkzDefPoint(0.5,1.2){E}\tkzDrawPoint(E)
+			\tkzDefPoint(1.8,1.3){F}\tkzDrawPoint(F)
+			\tkzDefPoint(2.9,1.5){G}\tkzDrawPoint(G)
+			\tkzDefPoint(0.2,2.0){H}\tkzDrawPoint(H)
+			\tkzDefPoint(1.3,2.2){I}\tkzDrawPoint(I)
+			\tkzDefPoint(2.3,2.4){J}\tkzDrawPoint(J)
+			\tkzDefPoint(3.4,2.0){K}\tkzDrawPoint(K)
+			\tkzDefPoint(0.8,2.8){L}\tkzDrawPoint(L)
+			\tkzDefPoint(2.0,3.0){M}\tkzDrawPoint(M)
+			\tkzDefPoint(3.2,3.0){N}\tkzDrawPoint(N)
+			\tkzDefPoint(1.0,3.5){O}\tkzDrawPoint(O)
+			\tkzDefPoint(2.5,3.6){P}\tkzDrawPoint(P)
+			\tkzDefPoint(3.5,3.4){Q}\tkzDrawPoint(Q)
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+ 				($(A)+(-0.25,-0.25)$)($(A)+(-0.25,0.25)$)($(B)+(0.25,0.25)$)($(B)+(0.25,-0.25)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(C)+(-0.25,-0.25)$)($(C)+(-0.25,0.25)$)($(D)+(0.25,0.25)$)($(D)+(0.25,-0.25)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(E)+(-0.25,-0.25)$)($(E)+(0.25,0.25)$)($(F)+(0.25,0.25)$)($(F)+(-0.25,-0.25)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(G)+(-0.25,-0.25)$)($(G)+(0.25,0.25)$)($(J)+(0.25,0.25)$)($(J)+(-0.25,-0.25)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(H)+(-0.3,-0.25)$)($(H)+(-0.3,0.25)$)($(I)+(0.3,0.25)$)($(I)+(0.3,-0.25)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(O)+(-0.2,-0.2)$)($(O)+(-0.2,0.2)$)($(P)+(0.2,0.2)$)($(P)+(0.2,-0.2)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(L)+(-0.25,-0.2)$)($(L)+(-0.25,0.2)$)($(M)+(0.25,0.2)$)($(M)+(0.25,-0.2)$)
+			};
+			\draw[rouge,thick,smooth cycle,tension=1] plot coordinates{
+				($(K)+(0.2,-0.1)$)($(Q)+(0.2,0)$)($(N)+(-0.1,0.25)$)($(K)+(-0.2,-0.1)$)
+			};
+		\end{tikzpicture}\\
+		\bigskip
+		\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+			Nombre d'équipes de 2 personnes & \couleur{violet}{7}\\
+			Nombre d'équipes de 3 personnes & \couleur{rouge}{1}\\
+		\end{tblr}
+	\end{center}
+\end{minipage}
+\vrule
+\begin{minipage}{60mm}
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzDefPoint(0,0){A}\tkzDrawPoint(A)
+			\tkzDefPoint(1,0.5){B}\tkzDrawPoint(B)
+			\tkzDefPoint(2.2,0.2){C}\tkzDrawPoint(C)
+			\tkzDefPoint(3.1,0.8){D}\tkzDrawPoint(D)
+			\tkzDefPoint(0.5,1.2){E}\tkzDrawPoint(E)
+			\tkzDefPoint(1.8,1.3){F}\tkzDrawPoint(F)
+			\tkzDefPoint(2.9,1.5){G}\tkzDrawPoint(G)
+			\tkzDefPoint(0.2,2.0){H}\tkzDrawPoint(H)
+			\tkzDefPoint(1.3,2.2){I}\tkzDrawPoint(I)
+			\tkzDefPoint(2.3,2.4){J}\tkzDrawPoint(J)
+			\tkzDefPoint(3.4,2.0){K}\tkzDrawPoint(K)
+			\tkzDefPoint(0.8,2.8){L}\tkzDrawPoint(L)
+			\tkzDefPoint(2.0,3.0){M}\tkzDrawPoint(M)
+			\tkzDefPoint(3.2,3.0){N}\tkzDrawPoint(N)
+			\tkzDefPoint(1.0,3.5){O}\tkzDrawPoint(O)
+			\tkzDefPoint(2.5,3.6){P}\tkzDrawPoint(P)
+			\tkzDefPoint(3.5,3.4){Q}\tkzDrawPoint(Q)
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(A)+(-0.25,-0.25)$)($(A)+(-0.25,0.25)$)($(B)+(0.25,0.25)$)($(B)+(0.25,-0.25)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(F)+(-0.25,-0.25)$)($(F)+(0.25,-0.25)$)($(J)+(0.25,0.25)$)($(J)+(-0.25,0.25)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(K)+(-0.1,-0.1)$)($(K)+(0.2,0.2)$)($(N)+(0.1,0.1)$)($(N)+(-0.2,-0.2)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(P)+(-0.2,0.15)$)($(P)+(-0.2,-0.15)$)($(Q)+(0.2,-0.15)$)($(Q)+(0.2,0.15)$)
+			};
+			\draw[rouge,thick,smooth cycle,tension=1] plot coordinates{
+				($(C)+(0.2,-0.2)$)($(D)+(0.2,-0.1)$)($(G)+(-0.2,0.2)$)($(C)+(-0.2,0.2)$)
+			};
+			\draw[rouge,thick,smooth cycle,tension=1] plot coordinates{
+				($(E)+(-0.25,-0.1)$)($(H)+(-0.2,0.1)$)($(I)+(0.2,0.1)$)($(E)+(0.25,-0.1)$)
+			};
+			\draw[rouge,thick,smooth cycle,tension=1] plot coordinates{
+				($(L)+(-0.2,-0.2)$)($(M)+(0.1,-0.1)$)($(O)+(-0.2,0.2)$)($(L)+(-0.2,0.2)$)
+			};
+		\end{tikzpicture}\\
+		\bigskip
+		\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+			Nombre d'équipes de 2 personnes & \couleur{violet}{4}\\
+			Nombre d'équipes de 3 personnes & \couleur{rouge}{3}\\
+		\end{tblr}
+	\end{center}
+\end{minipage}
+\vrule
+\begin{minipage}{60mm}
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzDefPoint(0,0){A}\tkzDrawPoint(A)
+			\tkzDefPoint(1,0.5){B}\tkzDrawPoint(B)
+			\tkzDefPoint(2.2,0.2){C}\tkzDrawPoint(C)
+			\tkzDefPoint(3.1,0.8){D}\tkzDrawPoint(D)
+			\tkzDefPoint(0.5,1.2){E}\tkzDrawPoint(E)
+			\tkzDefPoint(1.8,1.3){F}\tkzDrawPoint(F)
+			\tkzDefPoint(2.9,1.5){G}\tkzDrawPoint(G)
+			\tkzDefPoint(0.2,2.0){H}\tkzDrawPoint(H)
+			\tkzDefPoint(1.3,2.2){I}\tkzDrawPoint(I)
+			\tkzDefPoint(2.3,2.4){J}\tkzDrawPoint(J)
+			\tkzDefPoint(3.4,2.0){K}\tkzDrawPoint(K)
+			\tkzDefPoint(0.8,2.8){L}\tkzDrawPoint(L)
+			\tkzDefPoint(2.0,3.0){M}\tkzDrawPoint(M)
+			\tkzDefPoint(3.2,3.0){N}\tkzDrawPoint(N)
+			\tkzDefPoint(1.0,3.5){O}\tkzDrawPoint(O)
+			\tkzDefPoint(2.5,3.6){P}\tkzDrawPoint(P)
+			\tkzDefPoint(3.5,3.4){Q}\tkzDrawPoint(Q)
+			\draw[rouge,thick,smooth cycle,tension=1] plot coordinates{
+				($(A)+(-0.1,-0.2)$)($(B)+(0.2,-0.2)$)($(E)+(0,0.2)$)($(A)+(-0.1,0.3)$)
+			};
+			\draw[rouge,thick,smooth cycle,tension=1] plot coordinates{
+				($(C)+(0.1,-0.1)$)($(D)+(0.2,0)$)($(G)+(-0.1,0.2)$)($(C)+(-0.1,0.1)$)
+			};
+			\draw[rouge,thick,smooth cycle,tension=1] plot coordinates{
+				($(H)+(-0.1,-0.2)$)($(I)+(0.1,-0.2)$)($(L)+(0.2,0.2)$)($(H)+(-0.1,0.2)$)
+			};
+			\draw[rouge,thick,smooth cycle,tension=1] plot coordinates{
+				($(F)+(0.2,-0.2)$)($(J)+(0.2,0)$)($(M)+(-0.2,0.1)$)($(F)+(-0.2,0.2)$)
+			};
+			\draw[rouge,thick,smooth cycle,tension=1] plot coordinates{
+				($(K)+(-0.1,-0.1)$)($(N)+(-0.2,0)$)($(Q)+(0.1,0.1)$)($(K)+(0.2,0.1)$)
+			};
+			\draw[violet,thick,smooth cycle,tension=1] plot coordinates{
+				($(O)+(-0.1,0.1)$)($(O)+(-0.1,-0.1)$)($(P)+(0.1,-0.1)$)($(P)+(0.1,0.1)$)
+			};
+			
+		\end{tikzpicture}\\
+		\bigskip
+		\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+			Nombre d'équipes de 2 personnes & \couleur{violet}{1}\\
+			Nombre d'équipes de 3 personnes & \couleur{rouge}{5}\\
+		\end{tblr}
+	\end{center}
+\end{minipage}
+\bigskip
+\question{2}
+53 personnes veulent se regrouper en équipes de 3 ou 5 personnes.\\
+Quelles sont les quatre façons différentes de former les équipes ?\\
+\vspace*{-5mm}\begin{center}
+	\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]*{4}{Q[c,20mm]}},rows={m,8mm}}
+		& Façon \no 1 & Façon \no 2 & Façon \no 3 & Façon \no 4\\
+		Nombre d'équipes de 3 personnes & \couleur{rouge}{16} & \couleur{rouge}{11} & \couleur{rouge}{6} & \couleur{rouge}{1}\\
+		Nombre d'équipes de 5 personnes & \couleur{rouge}{1} & \couleur{rouge}{4} & \couleur{rouge}{7} & \couleur{rouge}{10}\\
+	\end{tblr}
+\end{center}
+\bigskip
+\question{3}
+159 personnes veulent se regrouper en équipes de 5 ou 7 personnes.\\
+Quelles sont toutes les façons possibles de former les équipes ?\\
+\vspace*{-5mm}\begin{center}
+	\begin{tblr}{hlines,vlines,colspec={Q[c,30mm]*{5}{Q[c,20mm]}},rows={m,8mm}}
+		& Façon \no 1 & Façon \no 2 & Façon \no 3 & Façon \no 4 & Façon \no 5\\
+		Nombre d'équipes de 5 personnes & \couleur{rouge}{29} & \couleur{rouge}{22} & \couleur{rouge}{15} & \couleur{rouge}{8} & \couleur{rouge}{1}\\
+		Nombre d'équipes de 7 personnes & \couleur{rouge}{2} & \couleur{rouge}{7} & \couleur{rouge}{12} & \couleur{rouge}{17} & \couleur{rouge}{22}\\
+	\end{tblr}
+\end{center}

@@ -1,0 +1,492 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+% -----------------------------------------------------
+% Illustration de la figure transformée
+% -----------------------------------------------------
+
+\newcommand{\cocotte}[1]{
+	\draw[fill=#1](0,0)--(0.5,0.5)--(1,0)--(2,0)--(1,1)--(1,2)--(0,2)--(0.5,1.5)--(0,1)--cycle;
+}
+
+\begin{document}
+	\Titre[Cours]{Transformations du plan}[Master 2]
+	\section{Isométries}
+	\subsection{Symétrie axiale}
+	\begin{definition}
+		Une \textbf{symétrie axiale} transforme une figure par effet miroir par rapport à l'axe de symétrie.\\
+		
+		Si $M'$ est l'image de $M$ par la symétrie d'axe $(d)$, alors $(d)$ est la médiatrice de $[MM']$
+		\begin{center}
+			\begin{tikzpicture}
+				\cocotte{vert}
+				\draw(0,-2)--(4,2)node[right]{(d)};
+				\begin{scope}[xscale=-1,rotate=90,xshift=-20mm,yshift=20mm]
+					\cocotte{rouge}
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{remarque}
+		\begin{itemize}
+			\item Si $M’$ est l'image de $M$ par la symétrie d'axe $(d)$, alors $[MM’]$ est perpendiculaire à $(d)$ et $M$ et $M’$ sont à égale distance de $(d)$.
+			\item Les points de la droite $(d)$ sont des invariants de la symétrie axiale ($M$ et son image $M'$ sont confondus).
+		\end{itemize}
+	\end{remarque}
+	\begin{methode}[Construction de l'image d'un point]
+		\begin{minipage}[t]{110mm}
+			\vspace*{-45mm}Pour construire l'image $P’$ du point $P$ par la symétrie d'axe $(d)$ :
+			\begin{enumerate}
+				\item Tracer la perpendiculaire à $(d)$ passant par $P$, qui coupe $(d)$ en $H$.
+				\item Reporter, sur cette perpendiculaire, la longueur $PH$, de l'autre côté de la droite $(d)$, pour obtenir le point $P’$.
+			\end{enumerate}
+			\vspace*{10mm}\video{Construire le symétrique d'un point par symétrie axiale}{https://youtu.be/JauG01P544k}
+		\end{minipage}
+		\begin{minipage}[t]{60mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoints{0/1/P,-1/-2/A,3/1/B}
+					\tkzDrawPoints(P)\tkzLabelPoints[above](P)
+					\tkzDrawSegment(A,B)\node[above] at (3,1){$(d)$};
+					\tkzDefLine[orthogonal=through P](B,A)\tkzGetPoint{p}
+					\tkzDrawSegment[dashed](P,p)
+					\tkzInterLL(A,B)(P,p)\tkzGetPoint{H}
+					\tkzMarkRightAngle[size=.25,fill=gris!20](A,H,P)
+					\tkzInterLC(P,p)(H,P)\tkzGetPoints{P}{P'}
+					\tkzDrawPoints(P')\tkzLabelPoints[above right](P')
+					\tkzMarkSegments[mark=|](P,H H,P')
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{methode}
+	\begin{definition}
+		Une droite est un \textbf{axe de symétrie} d'une figure, si par cette symétrie, l'image de tout point de la figure est sur la figure.
+		\begin{center}
+			\begin{tikzpicture}[rotate=45]
+				\draw(0,0)--(1,-1)--(2,0)--(1,2.5)--cycle;
+				\draw[ultra thick,rouge](1,-1.25)--(1,2.75);
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\subsection{Symétrie centrale}
+	\begin{definition}
+		Une \textbf{symétrie centrale} fait tourner une figure autour d'un point en effectuant un demi-tour.\\
+		
+		Si $M’$ est l'image de $M$ par la symétrie de centre $O$, alors $O$ et le milieu de $[MM']$.
+		\begin{center}
+			\begin{tikzpicture}
+				\cocotte{vert}
+				\tkzDefPoint(2,1){O}
+				\tkzDrawPoints(O)
+				\tkzLabelPoints(O)				
+				\begin{scope}[rotate around={180:(2,1)}]
+					\cocotte{rouge}
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{remarque}
+		Le point $O$ est un invariant de la symétrie de centre $O$ (le symétrique de $O$ est $O$).
+	\end{remarque}
+	\begin{methode}[Construction de l'image d'un point]
+		\begin{minipage}[t]{110mm}
+			\vspace*{-25mm}Pour construire l'image $P’$ du point $P$ par la symétrie de centre $O$ :
+			\begin{enumerate}
+				\item Tracer la demi-droite $[PO)$
+				\item Reporter, sur cette demi-droite, la longueur $PO$, de l'autre côté du point $O$, pour obtenir le point $P’$.
+			\end{enumerate}
+		\end{minipage}
+		\begin{minipage}[t]{60mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoints{-1/1/P,0/0/O,1/-1/P'}
+					\tkzDrawPoints(P)\tkzLabelPoints[above](P)
+					\tkzDrawPoints(O)\tkzLabelPoints[above](O)
+					\tkzDrawLines[dashed,add=0 and 1.5](P,O)
+					\tkzDrawPoints(P')\tkzLabelPoints[above right](P')
+					\tkzMarkSegments[mark=|](P,O O,P')
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{methode}
+	\begin{definition}
+		Un point est un centre de symétrie d'une figure, si par cette symétrie, l'image de tout point de la figure est sur la figure.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(-1,-0.5)--(1.5,-1)--(1,0.5)--(-1.5,1)--cycle;
+				\fill[rouge](0,0)circle(2pt);
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\subsection{Translation}
+	\begin{definition}
+		Une \textbf{translation} fait glisser une figure selon une une direction, un sens et une longueur.\\
+		
+		Si $M’$ est l'image de $M$ par la translation qui envoie $A$ en $B$, alors $ABM’M$ est un parallélogramme.
+		\begin{center}
+			\begin{tikzpicture}
+				\cocotte{vert}
+				\tkzDefPoints{1/2.5/A,5/3/B}
+				\tkzDrawPoints(A,B)\tkzLabelPoints(A,B)
+				\begin{scope}[xshift=40mm,yshift=5mm]
+					\cocotte{rouge}
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{methode}[Construction de l'image d'un point]
+		\begin{minipage}[t]{110mm}
+			\vspace*{-30mm}Pour construire l'image $P’$ du point $P$ par la translation qui transforme $A$ en $B$ :
+			\begin{enumerate}
+				\item Tracer la parallèle à $(AB)$ passant par $P$.
+				\item Reproduire, sur cette droite, la flèche rouge, pour obtenir le point $P’$.
+			\end{enumerate}
+			\vspace*{10mm}\video{Construire l'image d'un point par translation}{https://youtu.be/YzG5ZP9Kp6k}
+		\end{minipage}
+		\begin{minipage}[t]{60mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoints{0/0/P,1/1.5/A,4/2.5/B,3/1/P'}
+					\tkzDrawPoints(P,P')\tkzLabelPoints[above](P,A,B,P')
+					\draw[pointeF,ultra thick,rouge](A)--(B);
+					\tkzDefLine[parallel=through P](A,B)\tkzGetPoint{p}
+					\tkzDrawLines[add=0.25 and 0.5,dashed](P,p)
+					\draw[pointeF,ultra thick](P)--(P');
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{methode}
+	\subsection{Rotation}
+	\begin{definition}
+		Une \textbf{rotation} fait tourner une figure autour d'un point selon un angle et un sens.\\
+		
+		Si $M’$ est l'image de $M$ par la rotation de centre $O$, d'angle $\alpha$, dans le sens inverse des aiguilles d'une montre, alors $MO=OM’$ et $\Angle{MOM'}=\alpha$.\begin{center}
+			\begin{tikzpicture}
+				\cocotte{vert}
+				\tkzDefPoint(3,1){O}\tkzDrawPoints(O)\tkzLabelPoints(O)				
+				\begin{scope}[rotate around={80:(3,1)}]
+					\cocotte{rouge}
+				\end{scope}
+				\draw[pointeF](5,2.25)arc[radius=1,start angle=20,end angle=100];
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{remarque}
+		\begin{itemize}
+			\item Le point $O$ est un invariant de la rotation de centre $O$ (l'image du point $O$ par la rotation de centre $O$ est $O$).
+			\item Une rotation d'angle 180\degre est une symétrie centrale.
+		\end{itemize}
+	\end{remarque}
+	\begin{methode}[Construction de l'image d'un point]
+		\begin{minipage}[t]{110mm}
+			\vspace*{-35mm}Pour construire l'image $P’$ du point $P$ par la rotation de centre $O$, d'angle $\alpha$, dans le sens des aiguilles d'une montre :
+			\begin{enumerate}
+				\item Tracer la demi-droite à $[OP)$.
+				\item Reproduire, dans le sens des aiguilles d'une montre, l'angle $\Angle{POp}$ de mesure $\alpha$.
+				\item Placer, sur la demi-droite $[Op)$, le point $P’$.
+			\end{enumerate}
+			\vspace*{10mm}\video{Construire l'image d'un point par rotation}{https://youtu.be/xd_-KzMmjwI}
+		\end{minipage}
+		\begin{minipage}[t]{60mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoints{0/0/O,2/0/P}
+					\coordinate(P') at (60:2cm);
+					\coordinate(p) at (60:3.25cm);\node at (p){$p$};
+					\tkzDrawPoints(O,P,P')
+					\tkzLabelPoints(O)\tkzLabelPoints[above](P,P')
+					\tkzDrawLines[add=0 and 0.5,dashed](O,P)
+					\tkzDrawLines[add=0 and 0.5,dashed](O,P')
+					\draw[pointeF](1.25,0)arc[radius=1.25,start angle=0,end angle=60]node[midway,right]{$\alpha$};
+					\tkzMarkSegments[mark=|](O,P O,P')
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{methode}
+	\begin{theoreme}[Propriétés des isométries]
+		\begin{center}
+			\begin{tblr}{hlines,vlines}
+				Alignement & Les isométries transforment des points alignés en des points alignés.\\
+				Droite & Les isométries transforment une droite en une droite.\\
+				Segment & Les isométries transforment un segment en un segment de même longueur.\\
+				Milieu & Les isométries transforment un milieu en un milieu.\\
+				Angle & Les isométries transforment un angle en un angle de même mesure.\\
+				Cercle & Les isométries transforment un cercle est un cercle de même rayon.\\
+				Aires & Les isométries transforment une figure en une figure de même aire.
+			\end{tblr}
+		\end{center}
+	\end{theoreme}
+	\section{Homothéties}
+	\begin{definition}
+		Si $M’$ est l'image de $M$ par l'homothétie de centre $O$ et de rapport $k$ ($k\neq 0$), alors
+		$OM’=k\times OM$.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,0){O}\tkzDrawPoints(O)\tkzLabelPoints(O)				
+				\begin{scope}[xshift=1.5cm]
+					\cocotte{vert}
+				\end{scope}
+				\begin{scope}[xshift=3.75cm,scale=2.5]
+					\cocotte{rouge}
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{remarque}
+		Une homothétie de centre $O$ et de rapport -1 est une symétrie de centre $O$.
+	\end{remarque}
+	\begin{methode}[Construction de l'image d'un point]
+		Pour construire l'image $P’$ du point $P$ par l'homothétie de centre $O$ et de rapport $k$ :\\
+		\begin{minipage}[t]{110mm}
+			\textbf{Si $k>0$ :}
+			\begin{enumerate}
+				\item Tracer la demi-droite à $[OP)$.
+				\item Placer, du même côté que $P$ par rapport au point $O$, le point $P'$ tel que $OP'=k\times OP$.
+			\end{enumerate}
+		\end{minipage}
+		\begin{minipage}[t]{60mm}
+			\vspace*{10mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoints{0/0/O,2/0/P,3/0/P'}
+					\tkzDrawPoints(O,P,P')
+					\tkzLabelPoints(O,P,P')
+					\tkzDrawLines[add=0 and 0.25,dashed](O,P')
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}\\
+		\begin{minipage}[t]{110mm}
+			\textbf{Si $k<0$ :}
+			\begin{enumerate}
+				\item Tracer la droite à $(OP)$.
+				\item Placer, de l'autre côté de $P$ par rapport au point $O$, le point $P'$ tel que $OP'=-k\times OP$.
+			\end{enumerate}
+			\vspace*{10mm}\video{Construire l'image d'un point par homothétie}{https://youtu.be/BNgjzubShAo}
+		\end{minipage}
+		\begin{minipage}[t]{60mm}
+			\vspace*{10mm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoints{0/0/O,2/0/P,-0.75/0/P'}
+					\tkzDrawPoints(O,P,P')
+					\tkzLabelPoints(O,P,P')
+					\tkzDrawLines[add=3.25 and 1,dashed](O,P')
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{methode}
+	\section{Agrandissement et réduction}
+	\begin{definition}
+		Une figure est \textbf{agrandie} d'un rapport $k$, si toutes les longueurs de la figure ont été multipliées par $k$ avec $k>1$.\\
+		
+		Une figure est \textbf{réduite} d'un rapport $k$, si toutes les longueurs de la figure ont été multipliées par $k$ et $k<1$.
+	\end{definition}
+	\begin{exemple}
+		Le carré vert est une réduction du carré bleu ($k=0.5$) et le carré rouge est un agrandissement du carré bleu ($k=2$).
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[rotate=-45,fill=vert](0,0)rectangle(0.5,0.5);
+				\draw[xshift=20mm,rotate=15,fill=bleu](0,0)rectangle(1,1);
+				\draw[xshift=40mm,rotate=-15,fill=rouge](0,0)rectangle(2,2);
+			\end{tikzpicture}
+		\end{center}
+	\end{exemple}
+	\begin{theoreme}
+		L'image d'une figure, par une homothétie de rapport $k$, est :
+		\begin{itemize}
+			\item Une figure agrandie, si $k>1$ ou $k<-1$.
+			\item Une figure réduite, si $-1<k<0$ ou $0<k<1$.
+		\end{itemize}		  
+	\end{theoreme}
+	\begin{theoreme}[Aire et volume de figures agrandies ou réduite]
+		Pour un agrandissement ou une réduction de rapport $k$,
+		\begin{itemize}
+			\item les aires sont multipliées par $k^2$.
+			\item les volumes sont multipliés par $k^3$.
+		\end{itemize}
+	\end{theoreme}
+	\begin{exemple}
+		On considère un agrandissement de rapport 3.\\
+		\begin{minipage}{85mm}
+			\begin{center}
+				Les aires sont multipliées par 9.\\
+				\begin{tikzpicture}
+					\fill[bleu](0,0)rectangle(1,1.5);
+					\draw[step=5mm](0,0)grid(1,1.5);
+					\fill[rouge](2.5,0)rectangle(5.5,4.5);
+					\draw[step=5mm](2.5,0)grid(5.5,4.5);
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+		\begin{minipage}{85mm}
+			\begin{center}
+				Les volumes sont multipliées par 27.\\
+				\begin{EmpilementCubes}
+					\PlaquePetitsCubes[bleu]{111/111}[0.5pt]
+					\begin{scope}[xshift=25mm]
+						\PlaquePetitsCubes[rouge]{111111111/111111111/111111111/111111111/111111111/111111111}[0.5pt]
+						\PlaquePetitsCubes[rouge]{111111111/111111111/111111111/111111111/111111111/111111111}[0.5pt]
+						\PlaquePetitsCubes[rouge]{111111111/111111111/111111111/111111111/111111111/111111111}[0.5pt]
+					\end{scope}
+				\end{EmpilementCubes}
+			\end{center}
+		\end{minipage}
+	\end{exemple}
+	\section{Triangles égaux}
+	\begin{definition}
+		Deux triangles sont \textbf{superposables} lorsqu'on peut les faire coïncider par glissement ou par glissement puis retournement.
+	\end{definition}
+	\begin{definition}
+		Deux triangles sont \textbf{égaux}, lorsque leurs côtés sont deux à deux de même longueur.
+	\end{definition}
+	\begin{theoreme}
+		Des triangles égaux sont superposables et leurs angles ont la même mesure.
+	\end{theoreme}
+	\begin{exemple}
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoints{0/0/A,5/1/B,2/2/C}
+				\tkzDrawPolygon(A,B,C)
+				\tkzLabelPoints(A,B)
+				\tkzLabelPoints[above](C)
+				\tkzMarkSegment[mark=|](A,B)
+				\tkzMarkSegment[mark=||](B,C)
+				\tkzMarkSegment[mark=|||](A,C)
+				\tkzFillAngle[size=1,rouge](B,A,C)
+				\tkzFillAngle[size=1,vert](C,B,A)
+				\tkzFillAngle[size=0.5,bleu](A,C,B)
+				\begin{scope}[xshift=10cm,yshift=3cm,rotate=180]
+					\tkzDefPoints{0/0/A',5/1/B',2/2/C'}
+					\tkzDrawPolygon(A',B',C')
+					\tkzLabelPoints(A',B')
+					\tkzLabelPoints[above](C')
+					\tkzMarkSegment[mark=|](A',B')
+					\tkzMarkSegment[mark=||](B',C')
+					\tkzMarkSegment[mark=|||](A',C')
+					\tkzFillAngle[size=1,rouge](B',A',C')
+					\tkzFillAngle[size=1,vert](C',B',A')
+					\tkzFillAngle[size=0.5,bleu](A',C',B')
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{exemple}
+	\begin{definition}
+		Lorsque deux triangles sont égaux, deux angles ou côtés superposables sont dits \textbf{homologues}.
+	\end{definition}
+	\begin{exemple}
+		\begin{itemize}
+			\item Les angles $\Angle{ABC}$ et $\Angle{A'B'C'}$ sont homologues.
+			\item Les côtés $[AC]$ et $[A'C']$ sont homologues.
+		\end{itemize}
+	\end{exemple}
+	\begin{theoreme}[Cas d'égalité des triangles]
+		\begin{enumerate}[label=Cas \no\arabic*~:,leftmargin=25mm]
+			\item Si deux triangles ont leurs côtés deux à deux de même longueur, alors ces deux triangles sont égaux.
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(1,-2){B}
+					\tkzDefPoint(2.5,1){C}
+					\tkzDefPoint(5,0){A'}
+					\tkzDefPoint(6,-2){B'}
+					\tkzDefPoint(7.5,1){C'}
+					\tkzDrawPolygon(A,B,C)
+					\tkzDrawPolygon(A',B',C')
+					\tkzMarkSegment[mark=|](A,B)
+					\tkzMarkSegment[mark=||](B,C)
+					\tkzMarkSegment[mark=|||](A,C)
+					\tkzMarkSegment[mark=|](A',B')
+					\tkzMarkSegment[mark=||](B',C')
+					\tkzMarkSegment[mark=|||](A',C')
+				\end{tikzpicture}
+			\end{center}
+			\item Si deux triangles ont un angle de même mesure compris entre des côtés deux à deux de même longueur, alors ces deux triangles sont égaux.
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(1,-2){B}
+					\tkzDefPoint(2.5,1){C}
+					\tkzDefPoint(5,0){A'}
+					\tkzDefPoint(6,-2){B'}
+					\tkzDefPoint(7.5,1){C'}
+					\tkzDrawPolygon(A,B,C)
+					\tkzDrawPolygon(A',B',C')
+					\tkzMarkSegment[mark=|](A,B)
+					\tkzMarkSegment[mark=||](A,C)
+					\tkzMarkSegment[mark=|](A',B')
+					\tkzMarkSegment[mark=||](A',C')
+					\tkzMarkAngle[size=0.5,mark=|](B,A,C)
+					\tkzMarkAngle[size=0.5,mark=|](B',A',C')
+				\end{tikzpicture}
+			\end{center}
+			\item Si deux triangles ont un côté de même longueur et des angles adjacents à ce côté deux à deux de même mesure, alors ces deux triangles sont égaux.
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(1,-2){B}
+					\tkzDefPoint(2.5,1){C}
+					\tkzDefPoint(5,0){A'}
+					\tkzDefPoint(6,-2){B'}
+					\tkzDefPoint(7.5,1){C'}
+					\tkzDrawPolygon(A,B,C)
+					\tkzDrawPolygon(A',B',C')
+					\tkzMarkSegment[mark=|](A,B)
+					\tkzMarkSegment[mark=|](A',B')
+					\tkzMarkAngle[size=0.5,mark=|](B,A,C)
+					\tkzMarkAngle[size=0.5,mark=||](C,B,A)
+					\tkzMarkAngle[size=0.5,mark=|](B',A',C')
+					\tkzMarkAngle[size=0.5,mark=||](C',B',A')
+				\end{tikzpicture}
+			\end{center}
+		\end{enumerate}
+	\end{theoreme}
+	\section{Triangles semblables}
+	\begin{definition}
+		Deux triangles sont \textbf{semblables} lorsque leurs angles sont deux à deux de même mesure.
+	\end{definition}
+	\begin{exemple}
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,0){A}
+				\tkzDefPoint(1,-2){B}
+				\tkzDefPoint(2.5,1){C}
+				\tkzDrawPolygon(A,B,C)
+				\tkzFillAngle[size=0.75,rouge](B,A,C)
+				\tkzFillAngle[size=0.75,vert](C,B,A)
+				\tkzFillAngle[size=0.75,bleu](A,C,B)
+				\begin{scope}[xshift=5cm,scale=1.6]
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(1,-2){B}
+					\tkzDefPoint(2.5,1){C}
+					\tkzDrawPolygon(A,B,C)
+					\tkzFillAngle[size=0.5,rouge](B,A,C)
+					\tkzFillAngle[size=0.5,vert](C,B,A)
+					\tkzFillAngle[size=0.7,bleu](A,C,B)
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+	\end{exemple}
+	\begin{theoreme}
+		Deux triangles semblables ont les longueurs de leurs côtés deux à deux proportionnelles.
+	\end{theoreme}
+	\begin{exemple}
+		On mesure  les longueurs suivantes :
+		\begin{center}
+			\begin{tblr}{hlines,vlines}
+				Longueurs des côtés de $ABC$&2&3,5&4\\
+				Longueurs des côtés de $A'B'C'$&3,2&5,6&6,4\\
+			\end{tblr}
+		\end{center}
+		On remarque que $\dfrac{3,2}{2}=\dfrac{3,5}{5,6}=\dfrac{4}{6,4}=1,6$.\\
+		Le coefficient de proportionnalité pour passer des longueurs du triangle $ABC$ aux longueurs du triangle $A'B'C'$ est donc 1,6.\\
+		On peut dire que $A'B'C'$ est un agrandissement de $ABC$ de rapport 1,6.
+	\end{exemple}
+\end{document}

@@ -1,0 +1,51 @@
+{
+    "folders": [
+        {
+            "name": "Codage",
+            "path": "."
+        },
+        {
+            "name": "Manim",
+            "path": "Programmes/Python/Manim",
+            "settings": {
+                "python.defaultInterpreterPath": "D:/Codage/stable.venv/Scripts/python.exe"
+            }
+        },
+        {
+            "name": "Py5",
+            "path": "Programmes/Python/Py5",
+            "settings": {
+                "python.defaultInterpreterPath": "D:/Codage/stable.venv/Scripts/python.exe"
+            }
+        },
+        {
+            "name": "Pygame",
+            "path": "Programmes/Python/Pygame",
+            "settings": {
+                "python.defaultInterpreterPath": "D:/Codage/stable.venv/Scripts/python.exe"
+            }
+        },
+        {
+            "name": "Pyxel",
+            "path": "Programmes/Python/Pyxel",
+            "settings": {
+                "python.defaultInterpreterPath": "D:/Codage/stable.venv/Scripts/python.exe"
+            }
+        },
+        {
+            "name": "JeuOnline",
+            "path": "Programmes/Python/JeuOnline",
+            "settings": {
+                "python.defaultInterpreterPath": "D:/Codage/stable.venv/Scripts/python.exe"
+            }
+        }
+    ],
+    "settings": {
+        "code-runner.executorMap": {
+            "python": "cls; if ($fullFileName -match 'Manim|Py5|Pygame|Pyxel|JeuOnline') { D:/Codage/stable.venv/Scripts/python.exe -u $fullFileName } else { python -u $fullFileName }"
+        },
+        "code-runner.runInTerminal": true,
+        "code-runner.fileDirectoryAsCwd": true,
+        "code-runner.clearPreviousOutput": true
+    }
+}

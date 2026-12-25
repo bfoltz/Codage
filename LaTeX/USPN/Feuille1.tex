@@ -1,0 +1,584 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2026}\\
+		\textsc{Feuille d'exercices 1}
+	\end{center}
+	\begin{exercice}
+		Parmi ces énoncés, lesquels sont des propositions logiques, pourquoi ?
+		\begin{enumerate}
+			\begin{minipage}{85mm}
+				\item Bonjour la terre.
+				\item La terre est grande.
+				\item La terre est plus grande que la lune.
+				\item La terre est plus petite que la lune.
+				\item La terre est bleue comme une orange.
+				\item Protégez la terre!
+				\item Le soleil tourne autour de la terre.
+				\item Les extraterrestres existent.
+				\item Les humains sont mortels.
+				\item Merci!
+				\item Le nombre 2 est positif.
+				\item $3\times 3=8$.
+				\item Soit un triangle isocèle.
+				\item Posons $90^{\circ}=\frac{\pi}{2}$.
+			\end{minipage}
+			\begin{minipage}{85mm}
+				\item $90^{\circ}=\frac{\pi}{2}$.
+				\item Calculez la dérivée de $\sin\left(x^{2}+x+1\right)$.
+				\item $\sqrt{11}$ est un nombre entier.
+				\item $\sqrt{n}$ est un nombre entier.
+				\item Certains nombres entiers sont premiers.
+				\item Tous les nombres décimaux sont rationnels.
+				\item Soit $\Delta=b^{2}-4ac$.
+				\item $b^{2}-4ac<a$.
+				\item On note $2\mathbb{N}$ l'ensemble des entiers naturels pairs.
+				\item $10^{100}$ est un grand nombre.
+				\item $10^{100}$ est plus petit que 3.
+				\item $10^{100}$ est plus grand que 3.
+				\item Dessine-moi un mouton.
+			\end{minipage}
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		Une proposition logique est une affirmation pouvant être vraie ou fausse, mais pas les deux simultanément.
+		\begin{enumerate}
+			\item Ce n'est pas une proposition logique, c'est une salutation, pas une affirmation.
+			\item Proposition logique. Sa véracité dépend du contexte (subjectif).
+			\item Proposition logique. Sa véracité est mesurable (vrai scientifiquement).
+			\item Proposition logique. Sa véracité est mesurable (faux scientifiquement).
+			\item Proposition logique. Sa véracité dépend de l'interprétation poétique (souvent considéré faux dans un contexte scientifique).
+			\item Ce n'est pas une proposition logique, mais un impératif.
+			\item Proposition logique. Faux dans un cadre scientifique moderne.
+			\item Proposition logique. Sa vérité est indéterminée (actuellement incertaine scientifiquement).
+			\item Proposition logique. Généralement accepté comme vrai.
+			\item Ce n'est pas une proposition logique, c'est une expression de gratitude.
+			\item Proposition logique. Vrai mathématiquement.
+			\item Proposition logique. Faux mathématiquement.
+			\item Ce n'est pas une proposition logique, mais une déclaration ou une hypothèse.
+			\item Ce n'est pas une proposition logique, mais une définition.
+			\item Proposition logique. Vrai dans un cadre mathématique.
+			\item Ce n'est pas une proposition logique, mais une instruction.
+			\item Proposition logique. Faux ($\sqrt{11}$ n'est pas un entier).
+			\item Proposition logique. Sa vérité dépend de $n$ (ex. vrai si $n=4$, faux si $n=2$).
+			\item Proposition logique. Vrai mathématiquement.
+			\item Proposition logique. Faux (exemple : $\pi$ est un décimal mais irrationnel).
+			\item Ce n'est pas une proposition logique, mais une définition.
+			\item Proposition logique. Sa vérité dépend des valeurs de a, b, et c.
+			\item Ce n'est pas une proposition logique, mais une convention.
+			\item Proposition logique. Sa vérité est subjective.
+			\item Proposition logique. Faux mathématiquement.
+			\item Proposition logique. Vrai mathématiquement.
+			\item Ce n'est pas une proposition logique, mais une demande.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}[Jouer avec les quantificateurs du français.]
+		Dans la logique d'Aristote (384-322 AEC) il n'y a que 4 types de propositions logiques :
+		\begin{itemize}
+		    \item\textbf{A : tout $\mathbf{S}$ est $\mathbf{P}$} : Tout Athénien est mortel.
+		    \item\textbf{I : il y a au moins un $\mathbf{S}$ qui est un $\mathbf{P}$} : Quelques Athéniens sont mortels.
+		    \item\textbf{E : Tout $\mathbf{S}$ est non $\mathbf{P}$} : Tout Athénien est immortel.
+		    \item\textbf{O : il y a au moins un $\mathbf{S}$ qui est non $\mathbf{P}$} : Quelques Athéniens sont immortels.\\
+		\end{itemize}
+		\begin{questions}
+		    \item Attribuer le bon type à chacun de ces énoncés, en expliquant si c'est naturel ou par défaut (parce que la classification n'est pas assez fine).
+		    \begin{multicols}{2}
+			    \begin{lettre}
+			        \item Tous les Athéniens sont mortels.
+			        \item Tous les Athéniens ne sont pas mortels.
+			        \item Tous les Athéniens sont immortels.
+			        \item Pas un Athénien n'est immortel.
+			        \item Aucun Athénien n'est mortel.
+			        \item Il y a des Athéniens qui sont immortels.
+			        \item Il y a des Athéniens qui sont mortels.
+			        \item Au moins un Athénien est mortel.
+			        \item Certains Athéniens sont mortels.
+			        \item La plupart des Athéniens sont immortels.
+			        \item Peu d'Athéniens sont immortels.
+			        \item Plusieurs Athéniens ne sont pas immortels.
+			    \end{lettre}
+		    \end{multicols}
+		    \begin{correction}
+				\begin{lettre}
+					\item Type : A (universelle affirmative).
+					\item Type : E (universelle négative).
+					\item Type : E (universelle négative).
+					\item Type : E (universelle négative).
+					\item Type : E (universelle négative).
+					\item Type : I (particulière affirmative).
+					\item Type : I (particulière affirmative).
+					\item Type : I (particulière affirmative).
+					\item Type : I (particulière affirmative).
+					\item Type : I (particulière affirmative) : \enquote{la plupart} peut être interprété comme \enquote{au moins un}.
+					\item Type : I (particulière affirmative) : \enquote{peu} peut être interprété comme \enquote{au moins un}.
+					\item Type : O (particulière négative).
+				\end{lettre}
+			\end{correction}
+		    \item Reprendre les questions précédentes de l'exercice avec $\mathrm{P}=$ \enquote{être pair} et $\mathrm{S}=$ \enquote{entier naturel}. Dire quelles sont les propositions vraies.
+		    \begin{correction}
+		    	\begin{lettre}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Tous les entiers naturels sont pairs.&Faux car il y a des entiers naturels impairs.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Tous les entiers naturels ne sont pas pairs.&Faux car il existe des entiers naturels pairs.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Tous les entiers naturels sont impairs.&Faux pour la même raison.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Pas un entier naturel n'est impair.&Faux car il y a des entiers naturels impairs.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Aucun entier naturel n'est pair.&Faux.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Il y a des entiers naturels qui sont impairs.&Vrai.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Il y a des entiers naturels qui sont pairs.&Vrai.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Au moins un entier naturel est pair.&Vrai.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Certains entiers naturels sont pairs.&Vrai.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							La plupart des entiers naturels sont impairs.&Faux.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Peu d'entiers naturels sont impairs.&Faux.
+						\end{tblr}
+					\item
+						\begin{tblr}{colspec={Q[l,65mm]Q[l,75mm]},colsep=5mm}
+							Plusieurs entiers naturels ne sont pas pairs.&Vrai, car tous les entiers naturels impairs vérifient cette affirmation.
+						\end{tblr}
+				\end{lettre}
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}[Négation d'une proposition.]
+		Donner pour chacune des propositions logiques suivantes sa négation (selon la logique du tiers exclu).
+		\begin{lettre}
+		    \item Tous les chats sont blancs.
+		    \item Tous les carrés sont des losanges.
+		    \item Tout nombre entier est pair.
+		    \item Il y a des nombres réels qui sont négatifs.
+		    \item Quelques étudiants n'ont pas assisté au cours.
+		\end{lettre}
+	\end{exercice}
+	\begin{correction}
+		\begin{lettre}
+			\item Il existe au moins un chat qui n'est pas blanc.
+			\item Il existe au moins un carré qui n'est pas un losange.
+			\item Il existe au moins un nombre entier qui n'est pas pair.
+			\item Aucun nombre réel n'est pas négatif.
+			\item Tous les étudiants ont assisté au cours.
+		\end{lettre}
+	\end{correction}
+	\begin{exercice}[Apprendre à respecter une définition.]
+		Nombres pairement pairs\\
+		\begin{questions}
+    		\item Nicomaque de Gérase $\sim(60,120)$ a défini parmi les nombres entiers naturels non nuls le concept de nombre pairement pair comme celui des nombres pairs dont les moitiés sont soit l'unité soit aussi un nombre pairement pair.
+    		
+    		Parmi les nombres suivant, lesquels sont pairement pairs ?
+    		
+    		\vspace*{-2mm}\begin{multicols}{8}
+    			\begin{lettre}
+    				\item 2
+    				\item 3
+    				\item 4
+    				\item 6
+    				\item 8
+    				\item 100
+    				\item 1024
+    				\item $\pi$
+    			\end{lettre}
+    		\end{multicols}
+        	\begin{correction}
+        		\begin{lettre}
+					\item Pair. La moitié est l'unité. Pairement pair.
+					\item Impair. Pas pairement pair.
+					\item Pair. La moitié est 2, qui est pairement pair. Pairement pair.
+					\item Pair. La moitié est 3, qui est impair. Pas pairement pair.
+					\item Pair. La moitié est 4, qui est pairement pair. Pairement pair.
+					\item Pair. La moitié est 50, qui est pair, mais pas pairement pair. Pas pairement pair.
+					\item Pair. La moitié est 512, qui est pair, et en divisant successivement par 2, on atteint l'unité. Pairement pair.
+					\item Pas un entier. Pas pairement pair.
+				\end{lettre}
+        	\end{correction}
+        	\item Peut-on parler de l'ensemble des nombres pairement pairs?
+        	
+        	Si oui, peut-on exprimer en extension cet ensemble?
+        	\begin{correction}
+        		Oui, l'ensemble des nombres pairement pairs existe.
+        		
+        		En extension, cet ensemble contient des entiers pairs tels que 2, 4, 8, 16, 32, etc.
+        		
+        		Cependant, on ne peut pas exprimer cet ensemble en extension de manière exhaustive, car il est infini.
+        	\end{correction}
+        	\item Parmi les définitions suivantes, laquelle correspond à une définition en intention de l'ensemble des nombres pairement pairs?
+	        \begin{lettre}
+	            \item L'ensemble des entiers naturels strictement positifs multiples de 2.
+	            \item L'ensemble des entiers naturels puissances de 2 autres que 1.\footnote{Jusqu'à la Renaissance, 0 et 1 n'était pas considéré comme des nombres. 0 n'existait même pas !}
+	            \item L'ensemble des entiers naturels strictement positifs multiples de 4.
+	            \item L'ensemble des entiers naturels puissances de 4 autre que 1.
+	        \end{lettre}
+	        \begin{correction}
+				La bonne réponse est donc (b).
+			\end{correction}
+        	\item Euclide d'Alexandrie $\sim(-325,-265)$ a défini les nombres pairement pairs comme étant les nombres pairs que l'on peut obtenir comme produit de deux nombres pairs. Appelons $Eu$ l'ensemble de ces nombres.
+        	
+        	Est-ce que ces deux définitions définissent le même concept (le même ensemble).
+        	\begin{correction}
+        		12 est pairement pair pour Euclide d'Alexandrie, puisque $12=2\times 6$, mais n'est pas pairement pair pour Nicomaque de Gérase (les entiers naturels puissances de 2 autres que 1).
+        		
+        		Les deux définitions n'aboutissent au même ensemble.
+        	\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit les ensembles suivants : $A=\{a, b, c, i\}$\quad$B=\{a, b\}$\quad$C=\{c, i\}$\quad$D=\{b, c\}$\quad$E=\{a, b, \{c\}\}$\quad$F=\emptyset$\quad$G=\{\{a, b\}, \{c, i\}, i\}$\quad$H=\{\{a, b\}, a, b\}$.
+		
+		Les propositions suivantes sont elles vraies ou fausses?
+		\begin{enumerate}
+			\begin{minipage}{40mm}
+				\item $c\in A$
+				\item $c\in B$
+				\item $c\in E$
+				\item $c\in F$
+				\item $c\in G$
+				\item $i\in A$
+				\item $i\in G$
+				\item $c \subseteq A$
+			\end{minipage}
+			\begin{minipage}{40mm}
+				\item $\{c\}\in A$
+				\item $\{c\}\in B$
+				\item $\{c\}\in E$
+				\item $\{c\}\in G$
+				\item $\{i\}\subseteq A$
+				\item $\{c\}\subseteq B$
+				\item $\{c\}\subseteq E$
+				\item $\{c\}\subseteq G$
+			\end{minipage}
+			\begin{minipage}{40mm}
+				\item $\{\{c\}\}\subseteq E$
+				\item $B\subseteq A$
+				\item $D\subseteq A$
+				\item $G\subseteq A$
+				\item $A\subseteq C$
+				\item $D\subseteq E$
+				\item $F\subseteq A$
+				\item $E\subseteq F$
+			\end{minipage}
+			\begin{minipage}{40mm}
+				\item $B\in G$
+				\item $B\subseteq G$
+				\item $\{B\}\subseteq G$
+				\item $D\subseteq G$
+				\item $\{D\}\subseteq G$
+				\item $B\in H$
+				\item $B\subseteq H$
+				\item $G\subseteq A$
+			\end{minipage}
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item Vrai $c$ est un élément de $A$.
+			\item Faux $c$ n'est pas un élément de $B$.
+			\item Faux $c$ n'est pas directement un élément de $E$.
+			\item Faux, aucun élément n'appartient à $F$, car $F=\varnothing$.\item Faux $c$ n'est pas un élément de G.
+			\item Vrai, $i$ est un élément de $A$.
+			\item Vrai, $i$ est un élément de $G$.
+			\item Faux, $c$ n'est pas un ensemble, donc l'inclusion n'a pas de sens ici.
+			\item Faux, $\{c\}$ n'est pas un élément de $A$.
+			\item Faux, $\{c\}$ n'est pas un élément de $B$.
+			\item Vrai, $\{c\}$ est un élément de $E$.
+			\item Faux, $\{c\}$ n'est pas un élément de $G$.
+			\item Vrai, $i\in A$ donc $\{i\}\subseteq A$.
+			\item Faux, $c\notin B$, or $\{c\}\subseteq B$ signifie que $c\in B$.
+			\item Faux, $c\notin E$, or $\{c\}\subseteq E$ signifie que $c\in E$.
+			\item Faux, $c\notin G$, or $\{c\}\subseteq G$ signifie que $c\in G$.
+			\item Vrai, $\{c\}\in E$ donc $\{\{c\}\}\subseteq E$.
+			\item Vrai, tous les éléments de $B$ appartiennent à $A$.
+			\item Vrai, tous les éléments de $D$ appartiennent à $A$.
+			\item Faux, $\{a,b\}\notin A$.
+			\item Faux, tous les éléments de $A$ ne sont pas dans $C$.
+			\item Faux, $D=\{b,c\}$, mais $c\notin E$.
+			\item Vrai, $\varnothing$ est un sous-ensemble de tout ensemble.
+			\item Faux, $E$ n'est pas vide, donc il ne peut être un sous-ensemble de $F$.
+			\item Vrai, $\{a, b\}\in G$.
+			\item Faux, tous les éléments de $B$ ne sont pas dans $G$.
+			\item Vrai, $\{B\}=\{\{a,b\}\}$ et $\{a,b\}\in G$.
+			\item Faux, tous les éléments de $D$ ne sont pas dans $G$.
+			\item Faux, $\{D\}=\{\{b,c\}\}$, or $\{b,c\}\notin G$
+			\item Vrai, $B=\{a,b\}$ et $\{a, b\}\in H$.
+			\item Vrai, tous les éléments de $B$ sont dans $H$.
+			\item Faux, $G$ contient des ensembles comme $\{a,b\}$, qui ne sont pas dans $A$.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		Soit $E$ un ensemble quelconque.
+		\begin{questions}
+    		\item Répondez aux questions suivantes puis écrire l'assertion vraie associée en langage mathématique.
+    		\begin{lettre}
+        		\item $E$ est-il un élément de $\{E\}$ ?
+        		\item $\{E\}$ est-il élément de $\{E\}$ ?
+        		\item $\{E\}$ est-il un sous-ensemble de $\{E\}$ ?
+    		\end{lettre}
+    		\begin{correction}
+	    		\begin{lettre}
+					\item Oui, $\{E\}$ est l'ensemble dont le seul élément est E.
+					
+					Assertion mathématique : $E\in\{E\}$.
+					\item Non, $\{E\}$ est un ensemble contenant uniquement E, et non pas $\{E\}$ lui-même.
+					
+					Assertion mathématique : $\{E\}\notin\{E\}$.
+					\item Oui, tout ensemble est un sous-ensemble de lui-même. 
+					
+					Assertion mathématique : $\{E\}\subseteq\{E\}$.
+				\end{lettre}
+    		\end{correction}
+    		\item Quel est l'ensemble ayant pour seul élément $\{E\}$ ?
+    		\begin{correction}
+				$\{\{E\}\}$ est l'ensemble ayant pour seul élément $\{E\}$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit $E$ un ensemble quelconque, et les ensembles suivants :
+		
+		$S_{1}=\{\{\emptyset\}, \{E\}, E\}$\quad$S_{2}=E$\quad$S_{3}=\{E\}$\quad$S_{4}=\{\{E\}\}$\quad$S_{5}=\{E, \{E\}\}$\quad$S_{6}=\emptyset$\quad$S_{7}=\{\emptyset\}$\quad$S_{8}=\{\{\emptyset\}\}$\quad$S_{9}=\{\emptyset, \{\emptyset\}\}$
+		
+		Parmi ces ensembles, lesquels sont
+		\begin{questions}
+		    \item éléments de (i) $S_{1}$ ?\quad (ii) $S_{9}$ ?\quad (iii) $S_{4}$ ?
+		    \begin{correction}
+				\begin{romain}
+					\item Les éléments de $S_1$ sont $\{\varnothing\}$, $\{E\}$ et $E$.
+					$$S_1=\{\{\varnothing\},\{E\},E\}$$
+					\item Les éléments de $S_9$ sont $\varnothing$ et $\{\varnothing\}$.
+					$$S_9=\{\varnothing,\{\varnothing\}\}$$
+					\item Le seul élément de $S_4$ est $\{E\}$.
+					$$S_4=\{\{E\}\}$$
+				\end{romain}
+			\end{correction}
+		    \item des sous-ensembles/parties de (i) $S_{1}$ ?\quad (ii) $S_{9}$ ?\quad (iii) $S_{4}$ ?
+		    \begin{correction}
+				\begin{romain}
+					\item Les sous-ensembles $S_{1}$ sont $\varnothing,\{\{\varnothing\}\},\{\{E\}\},\{E\}, \{\{\varnothing\},\{E\}\},\{\{\varnothing\},E\},\{\{E\},E\},S_1$.
+					\item Les sous-ensembles $S_{9}$ sont $\varnothing,\{\varnothing\},\{\{\varnothing\}\},S_9$.
+					\item Les sous-ensembles de $S_4$ sont : $\varnothing, \{\{E\}\}, S_4$.
+				\end{romain}
+			\end{correction}
+		\end{questions}
+	\end{exercice}	
+	\begin{exercice}
+		Donner en extension les ensembles suivants :
+		\begin{questions}
+    		\item $\parties{\emptyset}$
+    		\begin{correction}
+    			L'ensemble des parties d'un ensemble $E$, noté $\parties{E}$, est l'ensemble de tous les sous-ensembles possibles de $E$.
+    			$\varnothing$ n'a qu'un sous-ensemble, lui-même, donc $\parties{\varnothing}=\{\varnothing\}$.
+    		\end{correction}
+    		\item (i) $\parties{\{\blacktriangleright\}}$\quad (ii) $\parties{\{a\}}$\quad (iii) $\parties{\emptyset}$
+    		\begin{correction}
+    			\begin{romain}
+					\item L'ensemble $\{\blacktriangleright\}$ a deux sous-ensembles $\varnothing$ et $\{\blacktriangleright\}$, donc $\parties{\{\blacktriangleright\}}=\{\varnothing,\{\blacktriangleright\}\}$.
+					\item L'ensemble $\{a\}$ a également deux sous-ensembles $\varnothing$ et $\{a\}$, donc $\parties{\{a\}}=\{\varnothing,\{a\}\}$.
+					\item L'ensemble $\{\varnothing\}$ a deux sous-ensembles $\varnothing$ et $\{\varnothing\}$, donc $\parties{\{\varnothing\}}=\{\varnothing,\{\varnothing\}\}$.
+				\end{romain}
+    		\end{correction}
+    		\item (i) $\\parties{\{\blacktriangleright, \circ\}}$ (ii) $\parties{\{\circ,\blacktriangleright\}}$ (iii) $\parties{\{a, b\}}$\quad (iv) $\parties{\{\emptyset, \{\emptyset\}\}}$
+    		\begin{correction}
+    			\begin{romain}
+					\item Les sous-ensembles de $\{\blacktriangleright, \circ\}$ sont $\varnothing$, $\{\blacktriangleright\}$, $\{\circ\}$, $\{\blacktriangleright,\circ\}$, donc $\parties{\{\blacktriangleright,\circ\}}=\{\varnothing,\{\blacktriangleright\},\{\circ\},\{\blacktriangleright,\circ\}\}$.
+					\item Identique à $\parties{\{\blacktriangleright,\circ\}}$, car l'ordre des éléments ne change pas l'ensemble.
+					\item Les sous-ensembles de $\{a, b\}$ sont $\varnothing$, $\{a\}$, $\{b\}$, $\{a,b\}$, donc $\parties{\{a,b\}}=\{\varnothing,\{a\},\{b\},\{a, b\}\}$.
+					\item Les sous-ensembles de $\{\varnothing,\{\varnothing\}\}$ sont $\varnothing$, $\{\varnothing\}$, $\{\{\varnothing\}\}$, donc $\parties{\{\varnothing,\{\varnothing\}\}}=\{\varnothing,\{\varnothing\},\{\{\varnothing\}\},\{\varnothing,\{\varnothing\}\}\}$.
+				\end{romain}
+    		\end{correction}
+    		\item Après avoir observé attentivement les résultats obtenus en 1. et 2.
+    		
+    		Comment exprimer en extension $\parties{\{\blacktriangleright,\circ,\square\}}$ rapidement et sans oublier d'éléments.
+        	\begin{correction}
+    			$\parties{\{\blacktriangleright,\circ,\square\}}$ contient $2^3=8$ éléments.
+    			
+    			$\parties{\{\blacktriangleright,\circ,\square\}}=\{\varnothing,\{\blacktriangleright\},\{\circ\},\{\square\},\{\blacktriangleright,\circ\},\{\blacktriangleright,\square\},\{\circ,\square\},\{\blacktriangleright,\circ,\square\}\}$.
+    		\end{correction}
+       		\item Écrire une procédure en français expliquant comment exprimer en extension $\parties{E}$, sachant que l'ensemble $E$ a été obtenu en ajoutant un élément à l'ensemble $F$ dont on possède une expression en extension de $\parties{E}$. L'expérimenter sur $\parties{\{\blacktriangleright,\Pi,\circ,\square\}}$.
+       		\begin{correction}
+	    		Procédure pour exprimer $\parties{E}$ en extension sans oublier d'éléments :
+				\begin{itemize}
+					\item $|\parties{E}|=2^{|E|}$
+					\item L'ensemble vide $\varnothing$ appartient toujours à $\parties{E}$.
+					\item Les sous-ensembles de $\parties{E}$ contiennent $\varnothing$,tous les singletons, toutes les paires, toutes les parties à trois éléments et E.
+				\end{itemize}
+				\begin{align*}
+					\parties{\{\blacktriangleright,\Pi,\circ,\square\}}=\{&\varnothing,\\
+					&\{\blacktriangleright\},\{\Pi\},\{\circ\},\{\square\},\\
+					&\{\blacktriangleright,\Pi\},\{\blacktriangleright,\circ\},\{\blacktriangleright,\square\},\{\Pi,\circ\},\{\Pi,\square\},\{\circ,\square\},\\
+					&\{\blacktriangleright,\Pi,\circ\},\{\blacktriangleright,\Pi,\square\},\{\blacktriangleright,\circ,\square\},\{\Pi,\circ,\square\},\\
+					&\{\Pi,\blacktriangleright,\circ,\star\}\}
+				\end{align*}
+   			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Écrivez en extension les ensembles suivants.
+		\begin{questions}
+		    \item L'ensemble $\Gamma$ des entiers naturels supérieurs à 3 et plus petits ou égaux à $\sqrt{99}$.
+		    \begin{correction}
+    			L'ensemble $\Gamma$ des entiers naturels supérieurs à 3 et plus petits ou égaux à $\sqrt{99}\approx 9.9499$, c'est-à-dire 9.
+    			$$\Gamma=\{4,5,6,7,8,9\}$$
+    		\end{correction}
+		    \item L'ensemble des entiers plus petits que 100 qui sont divisibles par 5 mais pas par 3.
+		    \begin{correction}
+    			Les multiples de 5 inférieurs à 100 sont $\{5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95\}$.
+    			
+    			Excluons les nombres divisibles par 3 $\{15,30,45,60,75,90\}$.
+    			
+    			Les nombres restants sont $\{5,10,20,25,35,40,50,55,65,70,80,85,95\}$.
+    		\end{correction}
+		    \item L'ensemble de toutes les expressions fractionnaires de $\frac{3}{5}$ dont le numérateur est plus petit que 20.
+		    \begin{correction}
+    			Les fractions telles que $\frac{3k}{5k}$, où $k\in\N*\land 3k<20$.
+    			
+    			Or, k doit satisfaire $\frac{20}{3}\approx 6.67$, donc $k\in\{1,2,3,4,5,6\}$.
+    			
+    			Les fractions sont $\left\{\frac{3}{5},\frac{6}{10},\frac{9}{15},\frac{12}{20},\frac{15}{25},\frac{18}{30}\right\}$.
+    		\end{correction}
+		    \item Le sous-ensemble $\Lambda$ des lettres de notre alphabet ayant dans l'écriture majuscule d'imprimerie ci-dessous au moins un axe de symétrie.
+		    \begin{correction}
+    			En majuscule, les lettres ayant un axe de symétrie vertical sont : A, H, I, M, O, T, U, V, W, X, Y.
+			
+				Donc $\Lambda=\{A,H,I,M,O,T,U,V,W,X,Y\}$.
+    		\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Écrire en compréhension les sous-ensembles de \N suivants :
+		\begin{questions}
+		    \item Le sous-ensemble $P$ des nombres premiers plus petits que 30.
+		    \begin{correction}
+		    	Les nombres premiers sont les entiers strictement supérieurs à 1 qui ne sont divisibles que par 1 et eux-mêmes.
+		    	
+		    	Les nombres premiers inférieurs à 30 sont : $2,3,5,7,11,13,17,19,23,29$.
+		    	
+		    	Écriture en compréhension : $P=\{n\text{ est premier}|n\in\N\land n<30\}$.
+		    \end{correction}
+		    \item $\Sigma=\{1,2,3,5,6,7,9,10,11,13,14,15,17,18,19\}$.
+		    \begin{correction}
+		    	Tous les nombres non divisible par 4 inférieurs à 20.
+		    	
+		    	Écriture en compréhension : $\Sigma=\{n\neq 4k|n,k\in\N\land n<20\}$.
+		    \end{correction}
+		    \item Les cubes plus petits que 100.
+		    \begin{correction}
+		    	Écriture en compréhension : $E=\{n^3|n\in\N\land n^3<100\}$.
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}[Organisation d'une classification.]
+		Dénotons $\mathbb{T}$ l'ensemble des triangles du plan, que l'on suppose non dégénérés (c'est-à-dire déterminés par la donnée de trois points distincts non-alignés).
+		\begin{questions}
+    		\item On s'intéresse aux propriétés concernant l'égalité entre les côtés. Combien de sous-ensembles différents peut-on construire à partir d'un critère du type
+		    \begin{lettre}
+		        \item\enquote{exactement "n"\footnote{Sans oublier $n=0$ pour aucun} côtés identiques} ? On les notera $C_{n}$, et l'on prendra soin de vérifier qu'ils sont bien tous différents, en ne retenant que les plus petits "n" nécessaire à la description. Donner toutes les inclusions existant entre eux.
+		        \item\enquote{au moins "n" côtés identiques} ? On les notera $CC_{n}$, et l'on prendra soin de vérifier qu'ils sont bien tous différents, en ne retenant que les plus petits "n" nécessaire à la description. Donner toutes les inclusions existant entre eux.
+		    \end{lettre}
+		    \begin{correction}
+		    	\begin{lettre}
+					\item Critère : \enquote{exactement $n$ côtés identiques}.
+					\begin{itemize}
+						\item $C_0$ : Aucun côté n'est identique (triangle scalène).
+						
+						$C_0=\{T\in\mathbb{T}|\text{tous les côtés sont distincts}\}$
+						\item $C_2$ : Exactement 2 côtés identiques (triangle isocèle).
+						
+						$C_2=\{T\in\text{deux côtés sont égaux et le troisième est distinct}\}$
+						\item $C_3$ : Tous les côtés sont identiques (triangle équilatéral).
+						
+						$C_3=\{T\in\mathbb{T}|\text{les trois côtés sont égaux}\}$
+					\end{itemize}
+					Pas de relation d'inclusion.
+					\item Critère : \enquote{au moins $n$ côtés identiques}.
+					\begin{itemize}
+						\item $CC_0$ : Au moins 0 côté identique (l'ensemble $\mathbb{T}|$ de tous les triangles).
+						\item $CC_2$ : Au moins 2 côté identique (triangles isocèles ou équilatéraux).
+						\item $CC_3$ : Au moins 3 côtés identiques (triangles équilatéraux).
+					\end{itemize}
+					Relations d'inclusion : $CC_3\subseteq CC_2\subseteq CC_0$
+				\end{lettre}
+		    \end{correction}
+		    \item On s'intéresse aux propriétés concernant l'égalité entre les angles. Quels sont les sous-ensembles que l'on peut construire à partir d'un critère du type
+		    \begin{lettre}
+		        \item\enquote{exactement "n"\footnote{Sans oublier $n=0$ pour aucun} angles identiques} ? On les notera $A_{n}$, et l'on prendra soin de vérifier qu'ils sont bien tous différents, en ne retenant que les plus petits "n" nécessaire à la description. Donner toutes les inclusions existant entre eux.
+		        \item\enquote{au moins "n" angles identiques} ? On les notera $AA_{n}$, et l'on prendra soin de vérifier qu'ils sont bien tous différents, en ne retenant que les plus petits "n" nécessaire à la description. Donner toutes les inclusions existant entre eux.
+		    \end{lettre}
+		    \begin{correction}
+		    	\begin{lettre}
+					\item Critère : \enquote{exactement $n$ angles identiques}.
+					\begin{itemize}
+						\item $A_0$ : Aucun angle n'est identique (triangle quelconque).
+						
+						$A_0=\{T\in\mathbb{T}|\text{tous les angles sont distincts}\}$
+						\item $A_2$ : Exactement 2 angles identiques (triangle isocèle).
+						
+						$A_2=\{T\in\mathbb{T}|\text{deux angles sont égaux et le troisième est distinct}\}$
+						\item $A_3$ : Tous les angles sont identiques (triangle équilatéral).
+						
+						$A_3=\{T\in\mathbb{T}|\text{les trois angles sont égaux}\}$
+					\end{itemize}
+					Pas de relation d'inclusion.
+					\item Critère : \enquote{exactement $n$ angles identiques}.
+					\begin{itemize}
+						\item $AA_0$ : Au moins 0 angle identique (l'ensemble $\mathbb{T}|$ de tous les triangles).
+						\item $AA_2$ : Au moins 1 angle identique (triangles isocèles ou équilatéraux).
+						\item $AA_3$ : Au moins 2 côtés identiques (triangles équilatéraux).
+					\end{itemize}
+					Relations d'inclusion : $AA_3\subseteq AA_2\subseteq AA_0$
+				\end{lettre}
+		    \end{correction}
+		    \item En se restreignant à "au moins", on combine maintenant chaque propriété "côté" avec chacune des propriétés "angle". Quels sont les ensembles obtenus? Donnez toutes les inclusions existant entre ces ensembles, en justifiant vos décisions. On dit que deux propriétés sont contradictoires, si la combinaison des deux est associée à l'ensemble vide. Y-a-t-il des propriétés contradictoires ?
+		    \begin{correction}
+		    	\begin{itemize}
+					\item $CC_3\cap AA_3$ : Triangles équilatéraux.
+					\item $CC_2\cap AA_2$ : Triangles isocèle non équilatéraux.
+					\item $CC_0\cap AA_0$ : Triangles scalènes.
+					
+					Propriétés contradictoires : deux propriétés sont contradictoires si leur intersection donne l'ensemble vide (exemple : Un triangle ne peut avoir tous ses côtés distincts ($C_0$) et tous ses côtés égaux ($C_2$) en même temps).
+				\end{itemize}
+		    \end{correction}
+		    \item Est-ce que tous les triangles particuliers que l'on enseigne à l'école correspondent à des sous-ensembles rencontrés? Si non, quelle(s) propriété(s) n'a pas été considérée(s)? Ces propriétés sont-elles contradictoires avec des propriétés déjà rencontrées?
+		    \begin{correction}
+				Les triangles scalènes, isocèles et équilatéraux sont bien couverts par les sous-ensembles définis.
+				
+				Les propriétés des angles droits (triangle rectangle) n'ont pas été prises en compte. Ce critère est indépendant des côtés ou des angles égaux, et peut être ajouté comme une classification supplémentaire.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+\end{document}

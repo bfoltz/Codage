@@ -1,0 +1,256 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES THÉORÈMES DE PYTHAGORE ET DE THALÈS}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[95mm]{Théorème de Pythagore}{bleu}
+            Si un triangle est rectangle, alors le carré de la longueur de son hypoténuse est égal à la somme des carrés des longueurs des deux autres côtés.\\[5mm]
+            \textbf{Exemple :}\\
+            $ABC$ est un triangle rectangle en A.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \tkzDefPoint(0,0){A}
+                    \tkzDefPoint(4,0){B}
+                    \tkzDefPointBy[rotation=center A angle 90](B)\tkzGetPoint{C'}
+                    \tkzDefPointWith[linear,K=0.75](A,C')\tkzGetPoint{C}
+                    \tkzDrawPolygon(A,B,C)
+                    \tkzMarkRightAngle(B,A,C)
+                    \tkzLabelPoints[below left](A)
+                    \tkzLabelPoints[below right](B)
+                    \tkzLabelPoints[above left](C)
+                    \node at (3.75,1.5){Hypoténuse};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{10mm}
+            \[\boxed{BC^2=AB^2+AC^2}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[95mm]{Théorème de Thalès}{rose}
+            Si deux droites sécantes sont coupées par deux droites parallèles, alors les longueurs des côtés correspondants des triangles formés sont proportionnelles.\\[5mm]
+            \textbf{Exemple :}\\
+            \begin{minipage}[t]{0.4\textwidth}
+                \begin{tikzpicture}[scale=0.7]
+                    \tkzDefPoint(0,0){A}
+                    \tkzDefPoint(4,0){B}
+                    \tkzDefPoint(1.4,2.7){C}
+                    \tkzDefPointWith[linear,K=0.35](A,B)\tkzGetPoint{M}
+                    \tkzDefPointWith[linear,K=0.35](A,C)\tkzGetPoint{N}
+                    \tkzDrawPolygon(A,B,C)
+                    \tkzDrawSegment[ultra thick](M,N)
+                    \tkzDrawSegment[ultra thick](B,C)
+                    \tkzLabelPoints[below left](A)
+                    \tkzLabelPoints[below](M)
+                    \tkzLabelPoints[below right](B)
+                    \tkzLabelPoints[left](N)
+                    \tkzLabelPoints[above](C)
+                \end{tikzpicture}
+            \end{minipage}
+            \hspace*{2.5mm}
+            \begin{minipage}[t]{0.4\textwidth}
+                \begin{tikzpicture}[scale=0.7]
+                    \tkzDefPoint(0,0){A}
+                    \tkzDefPoint(4,0){B}
+                    \tkzDefPoint(1.4,2.7){C}
+                    \tkzDefPointWith[linear,K=-0.35](A,B)\tkzGetPoint{M}
+                    \tkzDefPointWith[linear,K=-0.35](A,C)\tkzGetPoint{N}
+                    \tkzDrawPolygon(M,B,C,N)
+                    \tkzDrawSegment[ultra thick](M,N)
+                    \tkzDrawSegment[ultra thick](B,C)
+                    \tkzLabelPoints[above left](A)
+                    \tkzLabelPoints[above](M)
+                    \tkzLabelPoints[below right](B)
+                    \tkzLabelPoints[below](N)
+                    \tkzLabelPoints[above](C)
+                \end{tikzpicture}
+            \end{minipage}
+            \begin{center}
+                {\small Les côtés gras sont parallèles.}
+            \end{center}
+            \vspace*{5mm}
+            \[\boxed{\frac{AM}{AB}=\frac{AN}{AC}=\frac{MN}{BC}}\]
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[125mm]{Calculer une longueur}{vert}
+            \textbf{Calculer l'hypoténuse :}
+            \[BC=\boxed{\sqrt{AB^2+AC^2}}\]
+            \textbf{Exemple :}\\
+            $ABC$ est un triangle rectangle en $A$ tel que $AB=\np[cm]{3}$ et $AC=\np[cm]{4}$.\\
+            \[\begin{aligned}
+                BC^2&=AB^2+AC^2\\
+                    &=3^2+4^2=25\\[2mm]
+                BC  &=\np[cm]{5}
+            \end{aligned}\]
+            \vspace*{5mm}\\
+            \textbf{Calculer un côté de l'angle droit :}
+            \[AB=\boxed{\sqrt{BC^2-AC^2}}\]
+            \textbf{Exemple :}\\
+            $ABC$ est un triangle rectangle en $A$ tel que $AB=\np[cm]{6}$ et $BC=\np[cm]{10}$.\\
+            \[\begin{aligned}
+                BC^2&=AB^2+AC^2\\
+                100 &=36+AC^2\\
+                AC^2&=100-36=64\\[2mm]
+                AC  &=\np[cm]{8}
+            \end{aligned}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[125mm]{Calculer une longueur}{violet}
+            \textbf{Produit en croix :}\\
+            \[\boxed{\dfrac{a}{b}=\dfrac{c}{d}\iff a\times d=b\times c}\]
+            \vspace*{5mm}\\
+            \textbf{Exemple :}\\
+            Supposons que :
+            \begin{itemize}
+                \item $(MB)$ et $(NC)$ sécantes en $A$
+                \item $(MN)$ parallèle à $(BC)$
+                \item $AM=3,\quad AB=6,\quad AC=8$
+            \end{itemize}
+            \vspace*{5mm}
+            On a :
+            \[\begin{aligned}
+                \frac{AM}{AB}&=\frac{AN}{AC}\\
+                \frac{3}{6}  &=\frac{AN}{8}\\
+                AN&=\frac{3\times8}{6}\\
+                  &=4
+            \end{aligned}\]
+        \end{bloc}
+    \end{minipage}
+    \newpage
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[95mm]{Réciproque de Pythagore}{jaune}
+            Si, dans un triangle, le carré de la longueur du plus grand côté est égal à la somme des carrés des longueurs des deux autres côtés, alors ce triangle est rectangle.\\[5mm]
+            \textbf{Exemple :}\\
+            $ABC$ est un triangle tel que $BC^2=AB^2+AC^2$.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.75]
+                    \tkzDefPoint(0,0){A}
+                    \tkzDefPoint(4,0){B}
+                    \tkzDefPointBy[rotation=center A angle 90](B)\tkzGetPoint{C'}
+                    \tkzDefPointWith[linear,K=0.75](A,C')\tkzGetPoint{C}
+                    \tkzDrawPolygon(A,B,C)
+                    \tkzLabelPoints[below left](A)
+                    \tkzLabelPoints[below right](B)
+                    \tkzLabelPoints[above left](C)
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            \[\boxed{\text{Le triangle est rectangle en }A}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[95mm]{Réciproque de Thalès}{orange}
+            Si deux droites sécantes sont coupées par deux droites et si les points sont alignés dans les configurations correspondantes, alors l'égalité des rapports de longueurs correspondants permet de conclure que les deux droites sont parallèles.\\[5mm]
+            \textbf{Exemple :}\\
+            \begin{minipage}[t]{0.4\textwidth}
+                \begin{tikzpicture}[scale=0.6]
+                    \tkzDefPoint(0,0){A}
+                    \tkzDefPoint(4,0){B}
+                    \tkzDefPoint(1.4,2.7){C}
+                    \tkzDefPointWith[linear,K=0.35](A,B)\tkzGetPoint{M}
+                    \tkzDefPointWith[linear,K=0.35](A,C)\tkzGetPoint{N}
+                    \tkzDrawPolygon(A,B,C)
+                    \tkzDrawSegment(M,N)
+                    \tkzDrawSegment(B,C)
+                    \tkzLabelPoints[below left](A)
+                    \tkzLabelPoints[below](M)
+                    \tkzLabelPoints[below right](B)
+                    \tkzLabelPoints[left](N)
+                    \tkzLabelPoints[above](C)
+                \end{tikzpicture}
+            \end{minipage}
+            \hspace*{2.5mm}
+            \begin{minipage}[t]{0.4\textwidth}
+                \begin{tikzpicture}[scale=0.6]
+                    \tkzDefPoint(0,0){A}
+                    \tkzDefPoint(4,0){B}
+                    \tkzDefPoint(1.4,2.7){C}
+                    \tkzDefPointWith[linear,K=-0.35](A,B)\tkzGetPoint{M}
+                    \tkzDefPointWith[linear,K=-0.35](A,C)\tkzGetPoint{N}
+                    \tkzDrawPolygon(M,B,C,N)
+                    \tkzDrawSegment(M,N)
+                    \tkzDrawSegment(B,C)
+                    \tkzLabelPoints[above left](A)
+                    \tkzLabelPoints[above](M)
+                    \tkzLabelPoints[below right](B)
+                    \tkzLabelPoints[below](N)
+                    \tkzLabelPoints[above](C)
+                \end{tikzpicture}
+            \end{minipage}\\
+            avec $\frac{AM}{AB}=\frac{AN}{AC}$\\[5mm]
+            \[\boxed{(AC)\parallel(BD)}\]
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[140mm]{Démontrer une perpendicularité}{marron}
+            \textbf{Exemple :}\\
+            $ABC$ est un triangle tel que $AB=3$, $AC=4$ et $BC=5$.\\[5mm]
+            Le plus grand côté est $[BC]$.
+            \begin{itemize}
+                \item $BC^2=5^2=25$
+                \item $AB^2+AC^2=3^2+4^2=9+16=25$
+            \end{itemize}
+            Donc, comme $BC^2=AB^2+AC^2$, le triangle $ABC$ est rectangle en $A$.\\
+            \[\boxed{(AB)\perp(AC)}\]
+            \vspace*{10mm}\\
+            \textbf{Exemple :}\\
+            $ABC$ est un triangle tel que $AB=4$, $AC=5$ et $BC=6,5$.\\[5mm]
+            Le plus grand côté est $[BC]$.
+            \begin{itemize}
+                \item $BC^2=6,5^2=42,25$
+                \item $AB^2+AC^2=4^2+5^2=16+25=41$
+            \end{itemize}
+            Donc, comme $BC^2\neq AB^2+AC^2$, le triangle $ABC$ n'est pas rectangle.\\
+            \[\boxed{(AB)\not\perp(AC)}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[140mm]{Démontrer un parallélisme}{rouge}
+            \textbf{Exemple :}\\
+            Supposons que :
+            \begin{itemize}
+                \item$(MB)$ et $(NC)$ sécantes en $A$
+                \item$AM=3,\quad AB=6$
+                \item$AN=4,\quad AC=8$
+            \end{itemize}
+            \vspace*{5mm}
+            Comme les points $A$, $M$ et $B$ d'une part (resp. $M$, $A$ et $B$) et $A$, $N$ et $C$ d'une part (resp. $N$, $A$ et $C$) sont alignés dans le même sens.\\[2mm]
+            \couleur{rouge}{L'ordre des points sont indispensables.}\\[2mm]
+            On compare :
+            \begin{itemize}
+                \item$\frac{AM}{AB}=\frac{3}{6}=\frac12$\\[2mm]
+                \item$\frac{AN}{AC}=\frac{4}{8}=\frac12$
+            \end{itemize}
+            Donc, comme $\frac{AM}{AB}=\frac{AN}{AC}$, les droites $(MN)$ et $(BC)$ sont parallèles.\\
+            \[\boxed{(AB)\parallel(AC)}\]
+            \vspace*{5mm}\\
+            \textbf{Remarques :}
+            \begin{itemize}
+                \item Si les points ne sont pas alignés dans le même ordre, alors des rapports égaux ne permettent pas de conclure que les droites sont parallèles.
+                \item Si les rapports ne sont pas égaux, alors les droites ne sont pas parallèles.
+            \end{itemize}
+        \end{bloc}
+    \end{minipage}
+\end{document}

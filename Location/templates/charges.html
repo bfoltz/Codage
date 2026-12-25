@@ -1,0 +1,156 @@
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Récapitulatif des charges</title>
+		<style>
+			@page {
+				size: A4;
+				margin: 20mm;
+			}
+			body {
+				font-family: Arial, sans-serif;
+				margin: 0;
+				padding: 0;
+			}
+			/* Conteneur principal */
+			.container {
+				width: 100%;
+				max-width: 180mm;
+				margin: 0 auto;;
+			}
+			/* En-tête avec fond bleu clair */
+			.header {
+				background-color: lightblue;
+				width: 90%;
+				margin: 0 auto 20px auto;
+				padding: 10px;
+				text-align: center;
+				box-sizing : border-box;
+			}
+			/* Titre de l'en-tête */
+			.header-title {
+				font-size: 20px;
+			}
+			/* Bloc principal borduré */
+			.main-box {
+				width: 100%;
+				border: 3px solid darkblue;
+				padding: 20px;
+				box-sizing: border-box;
+				font-size: 14px;
+				text-align: justify;
+			}
+			.main-title {
+				font-weight: bold;
+				font-size: 24px;
+				text-align: center;
+				margin-bottom: 20px;
+			}
+			/* Bloc de règlement */
+			.payment-details {
+				display: flex;
+				justify-content: center;
+				width: 70%;
+				margin: 0 auto;
+			}
+			/* Signature */
+			.centered-image {
+				margin: 20px auto;
+				display: block;
+				max-width: 200px;
+				height: auto;
+			}
+			/* Texte en taille réduite */
+			.small-text {
+				font-size: 12px;
+				text-align: justify;
+				margin-top: 20px;
+				color: grey;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div class="header">
+				<div class="header-title">
+					<b>Régularisation des charges</b>
+				</div>
+			</div>
+			<div class="main-box">
+				<div class="main-title">
+					Régularisation des charges<br />{{periode}}
+				</div>
+				<p>Monsieur Jean-Pierre FOLTZ<br />
+				141 route de GAMA<br />
+				54200 TOUL</p>
+				<p>à</p>
+				<p>{{locataire}}<br />
+				{{adresse}}<br />
+				54200 TOUL</p>
+				<p>Fait à TOUL, le {{date_actuelle}}</p>
+				<br />
+				<p><b>Adresse de la location : {{adresse}}</b></p>
+				<br />
+				<p><b>Détail de la régularisation :</b></p>
+				<div class="payment-details">
+					<table>
+						<tr>
+							<td style="text-align:left;" width="250px">Provisions pour charges</td>
+    						<td style="text-align:center;">.......................</td>
+    						<td style="text-align:right;" width="100px">{{recettes}} euros</td>
+  						</tr>
+						<tr>
+							<td style="text-align:left;" width="250px">&nbsp;&nbsp;&nbsp;Électricité des communs</td>
+    						<td style="text-align:center;">.......................</td>
+    						<td style="text-align:right;" width="100px">{{EDF}} euros</td>
+						</tr>
+						<tr>
+							<td style="text-align:left;" width="250px">&nbsp;&nbsp;&nbsp;Entretien de la chaudière</td>
+    						<td style="text-align:center;">.......................</td>
+    						<td style="text-align:right;" width="100px">{{chauffage}} euros</td>
+						</tr>
+						<tr>
+							<td style="text-align:left;" width="250px">&nbsp;&nbsp;&nbsp;Ordures ménagères :</td>
+						</tr>
+						<tr>
+							<td style="text-align:left;" width="250px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Part incitative ({{levees}} dépôts)</td>
+    						<td style="text-align:center;">.......................</td>
+    						<td style="text-align:right;" width="100px">{{part_incitative}} euros</td>
+						</tr>
+						<tr>
+							<td style="text-align:left;" width="250px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Part fixe</i></td>
+    						<td style="text-align:center;">.......................</td>
+    						<td style="text-align:right;" width="100px">{{part_fixe}} euros</td>
+						</tr>
+						<tr>
+							<td style="text-align:left;" width="250px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Communs</i></td>
+    						<td style="text-align:center;">.......................</td>
+    						<td style="text-align:right;" width="100px">{{OM}} euros</td>
+						</tr>
+						<tr>
+							<td style="text-align:left;" width="250px">Charges locatives</td>
+							<td style="text-align:center;">.......................</td>
+							<td style="text-align:right;" width="100px">{{charges}} euros</td>
+						</tr>
+						<tr>
+							<td style="text-align:left;" width="250px">{{bilan}}</td>
+							<td style="text-align:center;">.......................</td>
+							<td style="text-align:right; width="100px"">{{régularisation}} euros</td>
+						</tr>
+					</table>
+				</div>
+				<p>{{formule}}</p>
+				{% if afficher_nouvelles_provisions %}
+				<p><b>Modification de vos provisions :</b></p>
+				<p>{{nouvel_appel}}, soit {{nouvelles_avances}} euros par mois.</p>
+				{% endif %}
+				<br />
+				<img src="{{signature}}" alt="signature" width="191px" height="95px" class="centered-image" />
+				<br />
+				<div class="small-text">
+					Les justificatifs sont tenus à votre disposition, à mon domicile, uniquement en prenant rendez-vous.
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

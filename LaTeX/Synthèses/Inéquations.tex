@@ -1,0 +1,153 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+% Demi-droite vers la gauche : borne exclue
+\newcommand{\DemiDroiteGaucheOuverte}[1]{%
+    \begin{tikzpicture}[baseline=-0.5ex]
+        \draw[pointeF](0,0)--(4.5,0);
+        \draw[rouge,line width=1.5pt](0,0)--(2.5,0);
+        \draw[rouge,fill=white,line width=0.8pt](2.5,0)circle(2.5pt);
+        \node[below]at(2.5,-0.08){$#1$};
+    \end{tikzpicture}%
+}
+% Demi-droite vers la droite : borne exclue
+\newcommand{\DemiDroiteDroiteOuverte}[1]{%
+    \begin{tikzpicture}[baseline=-0.5ex]
+        \draw[pointeF](0,0)--(4.5,0);
+        \draw[rouge,line width=1.5pt](2.5,0)--(4.45,0);
+        \draw[rouge,fill=white,line width=0.8pt](2.5,0)circle(2.5pt);
+        \node[below]at(2.5,-0.08){$#1$};
+    \end{tikzpicture}%
+}
+% Demi-droite vers la gauche : borne incluse
+\newcommand{\DemiDroiteGaucheFermee}[1]{%
+    \begin{tikzpicture}[baseline=-0.5ex]
+        \draw[pointeF](0,0)--(4.5,0);
+        \draw[rouge,line width=1.5pt](0,0)--(2.5,0);
+        \fill[rouge](2.5,0)circle(2.5pt);
+        \node[below]at(2.5,-0.08){$#1$};
+    \end{tikzpicture}%
+}
+% Demi-droite vers la droite : borne incluse
+\newcommand{\DemiDroiteDroiteFermee}[1]{%
+    \begin{tikzpicture}[baseline=-0.5ex]
+        \draw[pointeF](0,0)--(4.5,0);
+        \draw[rouge,line width=1.5pt](2.5,0)--(4.45,0);
+        \fill[rouge](2.5,0)circle(2.5pt);
+        \node[below]at(2.5,-0.08){$#1$};
+    \end{tikzpicture}%
+}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES INÉQUATIONS}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[110mm]{Définition}{bleu}
+            Une inégalité est une expression mathématique constituée de deux membres séparés par l'un des signes \enquote{<} ou \enquote{>} (inégalités strictes) ou \enquote{\ppq} ou \enquote{\pgq} (inégalités larges).\\
+            \[\underbrace{3x+2}_{\text{1er membre}}<\underbrace{11}_{\text{2nd membre}}\]\\[5mm]
+            Une \textbf{inéquation} est une inégalité contenant une ou plusieurs inconnues, généralement représentées par une lettre.\\[5mm]
+            \textbf{Résoudre une inéquation}, c'est déterminer toutes les valeurs de l'inconnue qui rendent l'inégalité vraie.\\[5 mm]
+            L'ensemble de ces valeurs est appelé \textbf{ensemble des solutions} et est noté $S$.
+        \end{bloc}
+        \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[110mm]{Vérifier une inégalité}{rose}
+            Pour vérifier une égalité, on calcule séparément les deux membres, puis on compare les résultats.\\
+
+            \textbf{Exemples :}\\
+            L'inégalité $10+5<20-3$ est-elle vraie ?
+            \[\left\{\begin{array}{rcl}
+                10+5&=&15\\
+                20-3&=&17\\
+            \end{array}\right.\]
+            L'inégalité est vraie.\\[5mm]
+            Pour vérifier qu'une valeur est solution d'une équation, on calcule séparément les deux membres, en remplaçant l'inconnue par cette valeur.\\
+            
+            \textbf{Exemples :}\\
+            $x=3$ est-il solution de $2x+1\ppq10-x$ ?
+            \[\left\{\begin{aligned}
+                2\times3+1&=7\\
+                10-3&=7
+            \end{aligned}\right.\]
+            L'égalité est vraie, donc $3$ est une solution.
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[120mm]{Transformer une inéquation}{vert}
+            Pour obtenir une inéquation équivalente, on peut :
+            \begin{itemize}
+                \item ajouter ou soustraire un même nombre aux deux membres ;
+                \item multiplier ou diviser les deux membres par un même nombre
+                \begin{itemize}
+                    \item \textbf{strictement positif}, sans changer le sens de l'inégalité ;
+                    \item \textbf{strictement négatif}, en inversant le sens de l'inégalité.
+                \end{itemize}
+            \end{itemize}
+
+            \vspace*{5mm}\textbf{Exemple :}
+            \[\begin{tikzpicture}[baseline=(eq0.base)]
+                \node (g0) at (1.4,0){$-2x+3$};
+                \node (eq0) at (3.3,0){$<$};
+                \node (d0) at (5.2,0){$7$};
+                \node (g1) at (1.4,-1){$-2x$};
+                \node (eq1) at (3.3,-1){$<$};
+                \node (d1) at (5.2,-1){$4$};
+                \node (g2) at (1.4,-2){$x$};
+                \node (eq2) at (3.3,-2){$>$};
+                \node (d2) at (5.2,-2){$-2$};
+                \draw[pointeF,rouge]
+                    (g0.south) to[out=-90,in=90]
+                    node[midway,left,text=rouge]{$-3$}(g1.north);
+                \draw[pointeF,rouge]
+                    (d0.south) to[out=-90,in=90]
+                    node[midway,right,text=rouge]{$-3$}(d1.north);
+                \draw[pointeF,rouge]
+                    (g1.south) to[out=-90,in=90]
+                    node[midway,left,text=rouge]{$\div(-2)$}(g2.north);
+                \draw[pointeF,rouge]
+                    (d1.south) to[out=-90,in=90]
+                    node[midway,right,text=rouge] {$\div(-2)$} (d2.north);
+            \end{tikzpicture}\]
+            Comme on divise par $-2$, on inverse le sens de l'inégalité.\\[5mm]
+            L'ensemble des solutions est $S=]-2\,;\,+\infty[$.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[120mm]{Intervalles et représentation graphique}{violet}
+            L'ensemble des solutions d'une inéquation du premier degré est représenté à l'aide d'une droite graduée.\\[5mm]
+            \textbf{Différents cas :}\\
+            \begin{itemize}
+                \item $x<a$\\[2mm]
+                \DemiDroiteGaucheOuverte{a}\qquad$S=]-\infty\,;\,a[$
+                \item $x>a$\\[2mm]
+                \DemiDroiteDroiteOuverte{a}\qquad$S=]a\,;\,+\infty[$
+                \item $x\ppq a$\\[2mm]
+                \DemiDroiteGaucheFermee{a}\qquad$S=]-\infty\,;\,a]$
+                \item $x\pgq a$\\[2mm]
+                \DemiDroiteDroiteFermee{a}\qquad$S=[a\,;\,+\infty[$
+            \end{itemize}
+            \textbf{À retenir :}
+            \begin{itemize}
+                \item Un crochet tourné vers l'extérieur indique que la borne est exclue.
+                \item Un crochet tourné vers l'intérieur indique que la borne est incluse.
+                \item $+\infty$ et $-\infty$ ne sont jamais inclus dans un intervalle.
+            \end{itemize}
+        \end{bloc}
+    \end{minipage}
+\end{document}

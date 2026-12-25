@@ -1,0 +1,1037 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[TD]{Proportionnalité}[Master 2]
+	\begin{objectifs}
+		\begin{puce}{43}
+			\item Savoir reconnaître la proportionnalité dans différents cadres (cadre des grandeurs, cadre numérique, cadre graphique)
+			\item Connaître et utiliser les principales propriétés de la proportionnalité
+			\item Résoudre des problèmes relatifs à la proportionnalité et à ses principales applications (pourcentage, vitesse moyenne, échelle)
+		\end{puce}
+	\end{objectifs}
+	\bandeau{PROBLÈMES DE PROPORTIONNALITÉ}
+	\begin{exercice}[Procédures pour résoudre un problème de type recherche d'une quatrième proportionnelle]
+		Dans une boulangerie, j'ai l'habitude d'acheter deux croissants aux amandes et pour cela je paie 3 €.\\
+		Combien paiera une personne qui souhaite acheter sept croissants ?\\
+		Décrire au moins trois façons différentes de résoudre ce problème. Préciser la propriété mathématique utilisée à chaque fois.
+	\end{exercice}
+	\begin{correction}
+		L'énoncé du problème suppose implicitement qu'on a à faire à une situation de proportionnalité mettant en jeu deux grandeurs et qui peut être représentée par le tableau suivant :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,columns={c}}
+				Nombre de croissants & 2 & 7\\
+				Prix en euros		 & 3 & ?\\
+			\end{tblr}
+		\end{center}
+		\begin{enumerate}[label=\bf Procédure~\arabic*~:,leftmargin=25mm]
+			\item Utilisation de la propriété de linéarité multiplicative.\\
+			\begin{center}
+				\vspace*{-5mm}\begin{tikzpicture}
+					\def\w{15mm}   % largeur colonnes
+					\def\h{10mm}   % hauteur lignes
+					\node[draw,minimum width=40mm,minimum height=\h](c11){Nombre de croissants};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){2};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){14};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c13](c14){7};
+					\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){3};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){21};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c14](c24){10,5};
+					\draw[pointeF](c12.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10]{$\times 7$}(c13.north);
+					\draw[pointeF](c13.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10]{$\div 2$}(c14.north);
+					\draw[pointeF](c22.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10]{$\times 7$}(c23.south);
+					\draw[pointeF](c23.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10]{$\div 2$}(c24.south);
+				\end{tikzpicture}
+			\end{center}
+			\item Passage par l'unité en utilisant la propriété de linéarité multiplicative.\\
+			\begin{center}
+				\vspace*{-5mm}\begin{tikzpicture}
+					\def\w{15mm}   % largeur colonnes
+					\def\h{10mm}   % hauteur lignes
+					\node[draw,minimum width=40mm,minimum height=\h](c11){Nombre de croissants};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){2};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){1};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c13](c14){7};
+					\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){3};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){1,5};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c14](c24){10,5};
+					\draw[pointeF](c12.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10]{$\div 2$}(c13.north);
+					\draw[pointeF](c13.north)..controls+(0,8mm) and +(0,8mm)..node[midway,draw,circle,fill=blue!10]{$\times 7$}(c14.north);
+					\draw[pointeF](c22.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10]{$\div 2$}(c23.south);
+					\draw[pointeF](c23.south)..controls+(0,-8mm) and +(0,-8mm)..node[midway,draw,circle,fill=blue!10]{$\times 7$}(c24.south);
+				\end{tikzpicture}
+			\end{center}
+			\item Utilisation d'un rapport scalaire (propriété de linéarité multiplicative)\\
+			Il s'agit de chercher à \enquote{passer directement de 2 à 7} par un rapport scalaire (ici en multipliant 2 par $\frac{7}{2}$ ou encore 3,5).
+			\begin{center}
+				\begin{tikzpicture}
+					\def\w{15mm}   % largeur colonnes
+					\def\h{10mm}   % hauteur lignes
+					\node[draw,minimum width=40mm,minimum height=\h](c11){Nombre de croissants};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){2};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){7};
+					\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){3};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){10,5};
+					\draw[pointeF](c12.north)..controls+(0,10mm) and +(0,10mm)..node[midway,draw,circle,fill=blue!10]{$\times\frac{7}{2}$}(c13.north);
+					\draw[pointeF](c22.south)..controls+(0,-10mm) and +(0,-10mm)..node[midway,draw,circle,fill=blue!10]{$\times\frac{7}{2}$}(c23.south);
+				\end{tikzpicture}
+			\end{center}
+			\item Utilisation du coefficient de proportionnalité\\
+			Il s'agit de chercher à \enquote{passer directement de 2 à 3} par un rapport scalaire (ici en multipliant 2 par $\frac{3}{2}$ ou encore 1,5).
+			\begin{center}
+				\vspace*{-5mm}\begin{tikzpicture}
+					\def\w{15mm}   % largeur colonnes
+					\def\h{10mm}   % hauteur lignes
+					\node[draw,minimum width=40mm,minimum height=\h](c11){Nombre de croissants};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){2};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){7};
+					\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){3};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){10,5};
+					\draw[pointeF](c11.west)..controls+(-10mm,0) and +(-10mm,0)..node[midway,draw,circle,fill=blue!10]{$\times\frac{3}{2}$}(c21.west);
+					\draw[pointeF](c13.east)..controls+(10mm,0) and +(10mm,0)..node[midway,draw,circle,fill=blue!10]{$\times\frac{3}{2}$}(c23.east);
+				\end{tikzpicture}
+			\end{center}
+			\item Utilisation des rapports égaux (Propriété des suites proportionnelles)\\
+			On utilise la propriété des suites proportionnelles qui se traduit pas l'égalité des rapports entre nombres correspondants des deux suites :\\
+			\hspace*{10mm}Si on appelle $x$ le terme inconnu (jusque-là désigné par ?), on peut écrire $\dfrac{3}{2}=\dfrac{x}{7}$.\\
+			Il reste alors à résoudre cette équation, en écrivant que $2x=3\times 7$ donc que $2x=21$ soit $x=10,5$.
+			\item Produits en croix (Propriété des suites proportionnelles)\\
+			La technique des produits en croix permet d'écrire directement la propriété des suites proportionnelles sous la forme $\dfrac{3\times 7}{2}=10,5$
+			\begin{center}
+				\vspace*{-2mm}\begin{tikzpicture}
+					\def\w{15mm}   % largeur colonnes
+					\def\h{10mm}   % hauteur lignes
+					\node[draw,minimum width=40mm,minimum height=\h](c11){Nombre de croissants};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c11](c12){2};
+					\node[draw,minimum width=\w,minimum height=\h,right=0pt of c12](c13){7};
+					\node[draw,minimum width=40mm,minimum height=\h,below=0pt of c11](c21){Prix en euros};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c12](c22){3};
+					\node[draw,minimum width=\w,minimum height=\h,below=0pt of c13](c23){10,5};
+					\draw[pointeF,thick,rounded corners=8pt]([xshift=2mm,yshift=-5mm]c22.north)--([xshift=-2mm,yshift=5mm]c13.south)--([xshift=2mm,yshift=5mm]c12.south)--([xshift=-4mm,yshift=7mm]c23.south);
+				\end{tikzpicture}
+			\end{center}
+			\item Utilisation d'un graphique\\
+			Bien que peu pertinente ici, nous présentons quand même cette procédure qui exploite l'alignement avec l'origine des points associés aux couples formés par les éléments correspondants de deux suites proportionnelles.\\
+			Sur un graphique dont l'axe des abscisses représente le nombre de croissants et celui des ordonnées les prix en euros, on place le point $P$ associé au couple $(2;3)$. On trace la droite $(OP)$. On cherche ensuite le point de la droite d'abscisse 7. L'ordonnée de ce point fournit la solution du problème.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}[Procédures pour résoudre un problème de type comparaison]
+		Mon voisin me dit qu'en versant 8 volumes de sirop de fraises dans 15 volumes d'eau, on aura une boisson plus sucrée que si l'on verse 5 volumes du même sirop dans 9 volumes d'eau. A-t-il raison ?
+	\end{exercice}
+	\begin{correction}
+		Il s'agit de comparer la teneur en sucre apportée par le sirop de fraises entre deux mélanges : un mélange A qui contient 8 volumes de sirop de fraises dans 15 volumes d'eau et un mélange B qui contient 5 volumes du même sirop dans 9 volumes d'eau. Le voisin aura raison si le mélange A est plus sucré que le mélange B.
+		\begin{enumerate}[label=\bf Procédure~\arabic*~:,leftmargin=25mm]
+			\item On se ramène, pour les deux mélanges, au même volume d'eau, en veillant à ce que les proportions des deux boissons ne changent pas dans chaque mélange. On peut par exemple choisir le volume de sirop de fraises correspondant, pour chaque mélange, si on utilise 45 volumes d'eau.\\
+			Le problème à résoudre peut alors être représenté par :
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,50mm,cmd=\bfseries]Q[c,10mm]Q[c,25mm]},cell{1}{1}={c=3}{bleu!30,cmd=\bfseries}}
+					Mélange A\\
+					Volume de sirop de fraises & 8 & \textbf{?}\\
+					Volume d'eau & 15 & $15\times 3=45$\\
+				\end{tblr}
+				
+				\begin{tblr}{hlines,vlines,colspec={Q[c,50mm,cmd=\bfseries]Q[c,10mm]Q[c,25mm]},cell{1}{1}={c=3}{bleu!30,cmd=\bfseries}}
+					Mélange B\\
+					Volume de sirop de fraises & 5 & \textbf{?}\\
+					Volume d'eau & 9 & $9\times 5=45$\\
+				\end{tblr}
+			\end{center}
+			Pour compléter ces tableaux, on peut alors utiliser la procédure \enquote{utilisation d'un rapport scalaire} (cf. les problèmes de type recherche d'une quatrième proportionnelle).\\
+			Il faut $8\times 3=24$ volumes de sirop dans le cas du mélange A et $5\times 5=25$ volumes de sirop dans le cas du mélange B. Le mélange A est donc moins sucré que le mélange B.\\
+			Le voisin a tort.
+			\item On aurait pu également se ramener à 1 volume d'eau :
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,50mm,cmd=\bfseries]Q[c,10mm]Q[c,25mm]},cell{1}{1}={c=3}{bleu!30,cmd=\bfseries}}
+					Mélange A\\
+					Volume de sirop de fraises & 8 & \textbf{?}\\
+					Volume d'eau & 15 & 1\\
+				\end{tblr}
+				
+				\begin{tblr}{hlines,vlines,colspec={Q[c,50mm,cmd=\bfseries]Q[c,10mm]Q[c,25mm]},cell{1}{1}={c=3}{bleu!30,cmd=\bfseries}}
+					Mélange B\\
+					Volume de sirop de fraises & 5 & \textbf{?}\\
+					Volume d'eau & 9 & 1\\
+				\end{tblr}
+			\end{center}
+			Il faut alors comparer les fractions $\frac{8}{15}$ et $\frac{5}{9}$, qui sont respectivement égales à $\frac{24}{45}$ et $\frac{25}{45}$.\\
+			On retrouve le résultat précédent, le mélange A est moins sucré que le mélange B.
+			\item On se ramène, pour les deux mélanges, \textbf{à la même quantité totale de volume de liquide}, en veillant à ce que les proportions ne changent pas dans chaque mélange.\\
+			Quelles seraient par exemple les quantités de volumes de sirop et d'eau nécessaires pour fabriquer 1 L de mélange A et 1 L de mélange B.\\
+			Le voisin a tort.
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,50mm,cmd=\bfseries]Q[c,10mm]Q[c,25mm]},cell{1}{1}={c=3}{bleu!30,cmd=\bfseries}}
+					Mélange A\\
+					Volume de sirop de fraises & 8 & \textbf{?}\\
+					Volume d'eau & 15 & \textbf{?}\\
+					Volume total & 23 & 1\\
+				\end{tblr}
+				
+				\begin{tblr}{hlines,vlines,colspec={Q[c,50mm,cmd=\bfseries]Q[c,10mm]Q[c,25mm]},cell{1}{1}={c=3}{bleu!30,cmd=\bfseries}}
+					Mélange B\\
+					Volume de sirop de fraises & 5 & \textbf{?}\\
+					Volume d'eau & 9 & \textbf{?}\\
+					Volume total & 14 & 1\\
+				\end{tblr}
+			\end{center}
+			On trouve ainsi que, pour 1 volume de mélange A, il faut $\frac{8}{23}$ volume de sirop et $\frac{15}{23}$ volume d'eau ; et pour 1 volume de mélange B, $\frac{5}{14}$ volume de sirop et $\frac{9}{14}$ volume d'eau.\\
+			Il suffit par exemple, de comparer les fractions $\frac{8}{23}$ et $\frac{5}{14}$ qui sont respectivement égales à $\frac{112}{322}$ et $\frac{115}{322}$. \\On retrouve le résultat précédent, le mélange A est moins sucré que le mélange B.\\
+			Le voisin a tort.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}[Calcul du pourcentage total de hausse ou de baisse d'un prix]
+		Un objet coûte 150 €, son prix est augmenté de 5 \%, puis diminué de 5 \%, combien va t-il coûter ?
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}[label=\bf Procédure~\arabic*~:,leftmargin=25mm]
+			\item À l'aide du prix de départ de l'objet.\\
+			Calculons le prix de cet objet après la baisse de 5 \% :\\
+			Le prix de l'objet va augmenter de $150\times\frac{5}{100}$ donc de 7,50 € et l'objet coûtera 157,50~€.\\
+			Calculons maintenant le prix de l'objet après la baisse de 5 \%, calculée à partir du nouveau prix :\\
+			L'objet va donc cette fois-ci baisser de $157,50\times\frac{5}{100}=7,875$ €.\\
+			On constate que les montants de hausse et de baisse en euros ne sont pas les mêmes, le prix final sera alors de 149,625 €.\\
+			Il y a donc eu une baisse de 37,5 centimes, ce qui représente un pourcentage de 0,25 \% du prix de départ :
+			\begin{center}
+				$\dfrac{0,375\times 100}{150}=0,25$\hspace{10mm}
+				\begin{tblr}{hlines,vlines,columns={c}}
+					150 € & 0,375 €\\
+					100 \% & 0,25 \%\\
+				\end{tblr}
+			\end{center}
+			\item Applicable même quand on ne connaît pas le prix initial de l'objet.\\
+			Augmenter un prix de 5 \% revient à le multiplier par 1,05. En effet, cela revient à considérer 105 \% du prix de départ, soit $\frac{105}{100}=1,05$.\\
+			Diminuer un prix de 5 \% revient à le multiplier par 0,95. En effet, cela revient cette fois-ci à considérer les  95 \% restants du prix de départ, donc $\frac{95}{100}$ du prix de départ, ce qui est égal à 0,95 fois le prix de départ.\\
+			Si un prix subit une hausse de 5 \% puis une baisse de 5 \%, alors il est multiplié successivement par 1,05 puis par 0,95, soit par 0,9975 donc par $\frac{99,75}{100}$, ce qui signifie qu'il ne reste à la fin que 99,75 \% du prix de départ, ce qui correspond à une baisse de 0,25 \%.\\
+			
+			\begin{remarque}
+				Compte tenu de la commutativité de la multiplication ($1,15\times 0,95=0,95 \times 1,15$) ce résultat ne dépend pas de l'ordre dans lequel les deux variations de prix ont eu lieu.
+			\end{remarque}
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}[Pourcentage et calcul du prix initial]
+		Un appareil électroménager coûte 180 € TTC, quel est son prix HT sachant que le montant de la TVA sur cet objet est de 20 \%.
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}[label=\bf Procédure~\arabic*~:,leftmargin=25mm]
+			\item On peut utiliser un tableau de proportionnalité :
+			\begin{center}
+				\begin{tblr}{hlines,vlines,columns={c}}
+				180 € & \textbf{Prix HT ?}\\
+				120 \% du prix HT & 100 \% du prix HT
+				\end{tblr}
+			\end{center}
+			Donc pour calculer le prix HT, on effectue un produit en croix, ce qui donne $\dfrac{180\times 100}{120}=150$ €.\\
+			
+			\begin{attention}
+				On ne peut pas retirer 20 \% du prix TTC pour calculer le prix HT, car 20 \% du prix TTC ne représente pas la même chose que 20 \% du prix HT.
+			\end{attention}
+			\item On peut utiliser une multiplication :\\
+			Augmenter un prix de 20 \%, c'est prendre 120 \% de ce prix, ce qui revient donc à la multiplier par $\frac{120}{100}=1,20$.\\
+			Ici, si on note $P$ le prix de départ, on a donc $P\times 1,20=180$ €, donc $P=\frac{180}{1,20}=150$ €.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}[Double proportionnalité]
+		Avec un \oe{}uf d'autruche, on fait la même quantité d'omelette qu'avec 18 \oe{}ufs de poule.\\
+		Avec 4 \oe{}ufs de poule, on fait une omelette pour 3 personnes. Combien faut-il d'\oe{}ufs d'autruche pour nourrir 27 personnes ?\\
+		Si un \oe{}uf de diplodocus correspond à 35 \oe{}ufs d'autruche, combien de personnes du Néenderthal peut-on nourrir avec 6 \oe{}ufs de diplodocus ?
+	\end{exercice}
+	\begin{correction}
+		Pour  nourrir 27 personnes, il faut 36 \oe{}ufs de poule ($4\times 9=36$ car il faut 9 fois plus d'\oe{}ufs que pour 3 personnes).\\
+		Il faudra donc 2 \oe{}ufs d'autruche.\\
+		
+		6 \oe{}ufs de diplodocus correspondent à 210 \oe{}ufs d'autruche ($6\times 35=210$).\\
+		Avec un \oe{}uf d'autruche, on nourrit $27/2=13,5$ personnes.\\
+		Donc avec 210 \oe{}ufs d'autruche, on nourrit $27/2\times 210=\np{2835}$ personnes.
+	\end{correction}
+	\begin{exercice}[Proportionnalité multiple]
+		Le 23 novembre 2014, le prix du baril de pétrole était de 76,72 \$ ; le même jour 1 \$ valait 0,81 €.\\
+		Quel est le prix d'un litre de pétrole brut en euros ? (1 baril correspond à 170 L.)
+	\end{exercice}
+	\begin{correction}
+		Dans les problèmes de proportionnalité multiple, une grandeur est fonction de plusieurs grandeurs : il y a une relation de proportionnalité avec chacune de ces grandeurs séparément.\\
+		
+		On peut faire 2 tableaux de proportionnalité :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,50mm,cmd=\bfseries]Q[c,10mm]Q[c,30mm]}}
+				Volume de pétrole en litres & 170 & 1\\
+				Prix en \$ & 76,72 & $76,72/170$\\
+			\end{tblr}
+		\end{center}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,50mm,cmd=\bfseries]Q[c,10mm]Q[c,30mm]}}
+				Prix en \$ & 1 & $76,72/170$\\
+				Prix en \euro{} & 0,81 & $76,72/170\times 0,81$\\
+			\end{tblr}
+		\end{center}
+		Le litre de pétrole brut coûte $76,72/170\times 0,81\approx 0,37$ €.
+	\end{correction}
+	\begin{exercice}[Proportionnalité multiple]
+		Un malade pèse 90 kg. Pour se soigner il doit absorber chaque jour un médicament correspondant à 10 mg par kilogramme de masse corporelle.\\
+		Ce médicament est contenu dans un sirop contenant 300 mg de médicament pour 10 ml de liquide.\\
+		Quel volume de liquide doit-il absorber chaque jour ?
+	\end{exercice}
+	\begin{correction}
+		En appliquant directement la propriété multiplicative le malade a besoin de $10\times 90=900$ mg de médicament.\\
+		En appliquant à nouveau la propriété multiplicative, il a besoin de $3\times 10=30$ ml de sirop.
+	\end{correction}
+	\begin{exercice}[Partage proportionnel]
+		Un boulanger, content de son personnel, décide de partager une prime de fin d'année de 1000 € entre ses trois employés : Julien, son jeune boulanger, Marie, sa vendeuse, et Pierre, son pâtissier.\\
+		Julien travaille depuis 2 ans et gagne 1100 € par mois.\\
+		Marie travaille depuis 4 ans et gagne 1300 € par mois.\\
+		Pierre travaille depuis 5 ans et gagne 1800 € par mois.
+		\begin{arabe}
+			\item Il choisit de faire la répartition proportionnellement au salaire des employés. Quelle sera la prime de chacun ?
+			\item Il choisit de faire la répartition de manière inversement proportionnelle à l'ancienneté des employés. Quelle sera la prime de chacun ?
+		\end{arabe}
+	\end{exercice}
+\end{document}
+	\begin{correction}
+		On désigne par $x$, $y$ et $z$ les parts de chacun des employés donc $x+y+ z=1000$ €.\\
+		\begin{theoreme*}
+			$$\dfrac{x}{a}=\dfrac{y}{b}=\dfrac{z}{c}=\dfrac{x+y+z}{a+b+c}$$
+		\end{theoreme*}
+		\begin{demonstration}
+			D'après l'égalité des quotients $\dfrac{x}{a}=\dfrac{y}{b}=\dfrac{z}{c}=k$ où k est le coefficient de proportionnalité, on a :
+			\begin{itemize}
+				\item $x=ak$
+				\item $y=bk$
+				\item $z=ck$
+			\end{itemize}
+			On en déduit que $x+y+z=ak+bk+ck=(a+b+c)k$, donc $k=\dfrac{x+y+z}{a+b+c}$
+		\end{demonstration}
+		\begin{arabe}
+			\item Proportionnellement au salaire des employés, on a le tableau suivant :
+			\begin{center}
+				\begin{tblr}{hlines,vlines,columns={c}}
+					Prime & $x$ & $y$ & $z$ & $x+y+z=\np{1000}$\\
+					Salaire & 1 100 & 1 300 & 1 800 & 4 200\\
+				\end{tblr}
+			\end{center}
+			On en déduit que :
+			\begin{itemize}
+				\item $x=(\np{1100}\times\np{1000})/\np{4200}\approx 261,90$
+				\item $y=(\np{1300}\times\np{1000})/\np{4200}\approx 309,52$
+				\item $z=(\np{1800}\times\np{1000})/\np{4200}\approx 428,57$
+			\end{itemize}
+			\item Inversement proportionnellement à l'ancienneté des employés, on a le tableau suivant :
+			\begin{center}
+				\begin{tblr}{hlines,vlines,columns={c}}
+					Prime & $x$ & $y$ & $z$ & $x+y+z=\np{1000}$\\
+					Inverse ancienneté & $\frac{1}{2}$ & $\frac{1}{4}$ & $\frac{1}{5}$ & $\frac{1}{2}+\frac{1}{4}+\frac{1}{5}=\frac{19}{20}$\\
+				\end{tblr}
+			\end{center}
+			On en déduit que :
+			\begin{itemize}
+				\item $x=\frac{1}{2}\times\np{1000}/(19/20)\approx 526,32$
+				\item $y=\frac{1}{4}\times\np{1000}/(19/20)\approx 263,16$
+				\item $z=\frac{1}{5}\times\np{1000}/(19/20)\approx 210,53$
+			\end{itemize} 
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[Vrai ou Faux ? Justifier]
+		\begin{arabe}
+			\item  Augmenter un prix de 200 \% revient à le multiplier par 3.
+			\item  Diminuer un prix de 100 \% revient à le diviser par 2.
+			\item  Multiplier un prix par $\frac{1}{4}$  revient à le diminuer de 25 \%.
+			\item  Le périmètre d'un cercle est proportionnel à son diamètre.
+			\item  À longueur constante, l'aire d'un rectangle est proportionnelle à la largeur.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item\textbf{VRAI}, car si $P$ est le prix, le prix après augmentation est : $P+\times\dfrac{200}{100}=P+2P=3P$.
+			\item\textbf{FAUX}, car si $P$ est le prix, le prix après diminution est : $P-\times\dfrac{100}{100}=P-P=0$.
+			\item\textbf{FAUX}, car si $P$ est le prix,  $P\times\dfrac{1}{4}=P\times 0,25=P-P\times 0,75$, donc cela revient à diminuer de 75 \%.
+			\item\textbf{VRAI}, car le périmètre est $P=\pi\times D$, donc le périmètre du cercle est proportionnel à son diamètre avec $\pi$ comme coefficient de proportionnalité.
+			\item\textbf{VRAI}, car l'aire est $A=L\times\ell$. Comme $L$ est constante, c'est le coefficient de proportionnalité.  
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[Pourcentage]
+		\begin{arabe}
+			\item Le prix d'un article augmente de 25 \%. De quel pourcentage le prix augmenté de l'article doit-il diminuer pour revenir à son prix initial ?
+			\item Le prix d'un article diminue de 25 \%. De quel pourcentage le prix réduit de l'article doit-il augmenter pour revenir à son prix initial ?
+		\end{arabe}
+		\emph{Indication : Vous pourrez vous aider d'un schéma sachant que 25\% représente le quart du prix initial de l'article.}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Notons $x$ le prix initial et $a$ le prix augmenté de 25 \%.\\
+			On a la relation suivante entre $x$ et $a$ :  $a=1,25x$.\\
+			Donc $x=\dfrac{1}{1,25}a=\dfrac{100}{125}a=\dfrac{5\times 5\times 4}{5\times 5\times 5}a=\dfrac{4}{5}a=\dfrac{4\times 20}{5\times 20}a=\dfrac{80}{100} a=0,80a$.\\
+			Le prix augmenté de l'article doit diminuer de 20 \% pour revenir à son prix initial.\\
+			
+			\textbf{Autre méthode :}\\
+			On aurait pu utiliser un schéma sachant que 25 \% représente le quart du prix initial de l'article :
+			\begin{center}
+				\begin{tikzpicture}
+					\foreach \i in {0,1.1,2.2,3.3}{\draw[ultra thick,|-|](\i,1)--(\i+1,1);}
+					\node[right] at (6,1){Prix initial};
+					\foreach \i in {0,1.1,2.2,3.3,4.4}{\draw[ultra thick,|-|](\i,0)--(\i+1,0);}
+					\node[right] at (6,0){Prix augmenté d'un quart du prix initial};
+				\end{tikzpicture}
+			\end{center}
+			Le prix augmenté doit donc diminuer de $\frac{1}{5}$ pour être ramené au prix initial, soit une diminution de 20 \%.
+			\item Notons $x$ le prix initial et $a$ le prix diminué de 25 \%.\\
+			On a la relation suivante entre $x$ et $a$ :  $a=0,75x$.\\
+			Donc $x=\dfrac{1}{0,75}a=\dfrac{100}{75}a=\dfrac{5\times 5\times 4}{5\times 5\times 3}a=\dfrac{4}{3} a\approx 1,33a$.\\
+			Le prix diminué de l'article doit augmenter d'environ 33 \% pour revenir à son prix initial.\\
+			
+			\textbf{Autre méthode :}\\
+			On aurait pu utiliser un schéma sachant que 25 \% représente le quart du prix initial de l'article :
+			\begin{center}
+				\begin{tikzpicture}
+					\foreach \i in {0,1.1,2.2,3.3}{\draw[ultra thick,|-|](\i,1)--(\i+1,1);}
+					\node[right] at (6,1){Prix initial};
+					\foreach \i in {0,1.1,2.2}{\draw[ultra thick,|-|](\i,0)--(\i+1,0);}
+					\node[right] at (6,0){Prix diminué d'un quart du prix initial};
+				\end{tikzpicture}
+			\end{center}
+			Le prix diminué doit donc augmenter de $\frac{1}{3}$ pour être ramené au prix initial, soit une augmentation d'environ 33 \%.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		\begin{center}
+			\textbf{Bonne nouvelle la TVA est remboursée !!}
+		\end{center}
+		Dans un autre magasin, une offre promotionnelle consiste à \enquote{rembourser} la TVA sur tous les produits.\\
+		Ainsi le client voit affiché le prix toutes taxes comprises (TTC) mais ne paie en caisse que le prix hors taxes.
+		\begin{arabe}
+			\item Quel est le prix payé en caisse (arrondi au centime) si le prix affiché est 42,55 € et le taux de TVA est 5,5 \% ?
+			\item Pour pouvoir retrouver les prix promotionnels des objets qu'il achète dans ce magasin, un client prépare, à l'aide d'un tableur, la feuille de calcul suivante :
+			\begin{center}
+				\begin{tblr}{hlines={gris},vlines={gris},column{1}={gris!20},row{1}={gris!20},colspec={Q[c,5mm]Q[l,40mm]Q[c,35mm]Q[c,25mm]Q[c,30mm]}}
+					\raggedleft\tableur&\centering A&B&C&D\\
+					1&Produits&Prix affichés (TTC)&Taux de TVA&Prix promotionnels\\
+					2&Produits alimentaires&&5,5\%&\\
+					3&Produits à taux normal&&19,5\%&
+				\end{tblr}
+			\end{center}
+			\begin{lettre}
+				\item Quelle formule peut-il taper dans la case D2 pour que s'affiche le prix promotionnel d'un produit alimentaire dès que l'on entre son prix affiché en B2 ?
+				\item Quelle formule peut-il taper en D3 ?
+			\end{lettre}
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Le prix TTC est de 42,55 euros.\\
+			Soit $x$ le prix initial c'est-à-dire le prix sans les taxes. Si on rajoute à $x$ les taxes qui sont de 5,5 \% alors le prix est de 42,55 euros.\\
+			Il faut donc résoudre :  $x+\dfrac{5,5}{100}x=42,55$\\
+			Donc $\dfrac{105,5x}{100}=42,55$ et $x=\dfrac{42,55}{105,5}\times 100\approx 40,33$\\
+			Le prix initial était donc 40,33 €.
+			\item
+			\begin{lettre}
+				\item La formule dans la case D2 calcule le prix sans TVA.\\
+				D'après ce qui précède, si on note $P_a$ le prix affiché alors le prix payé (le prix promotionnel) $P_p$ sera  $P_p=\dfrac{P_a}{105,5}\times 100$ comme la TVA est de 5,5 \%.\\
+				Donc la formule dans \emph{D2} est \emph{=B2/105,5*100=B2/1,055} où \emph{B2} est le prix que l'on aura affiché en dans la case \emph{B2}.
+				\item Par analogie avec la question précédente, on aura la formule \emph{=B3/119,6*100=B2/1,196} où \emph{B2} est le prix que l'on aura affiché en dans la case \emph{B2}.
+			\end{lettre}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		\begin{center}
+			\textbf{Méfions-nous !}\\
+			\begin{minipage}[t]{60mm}
+				\begin{tikzpicture}
+					\draw[line width=1pt,rounded corners=8pt](0,0)rectangle(5,5);
+					\node[rouge,font=\fontsize{20pt}{20pt}] at (2.5,4.25){\textbf{\textit{GRATUIT}}};
+					\node[anchor=west,font=\fontsize{22pt}{22pt}] at (0,2.5){\textbf{\textit{\textsf{+}}}};
+					\node[anchor=west,font=\fontsize{22pt}{22pt}] at (0.05,2.55){\textbf{\textit{\textsf{+}}}};
+					\node[anchor=west,font=\fontsize{80pt}{80pt}] at (0.2,2.75){\textbf{\textit{\textsf{50}}}};
+					\node[anchor=west,font=\fontsize{28pt}{28pt}] at (3.5,3.3){\textbf{\textit{\textsf{\%}}}};
+					\node[anchor=east,font=\fontsize{8pt}{8pt}] at (4.9,2.6){750 ml};
+					\node[anchor=east,font=\fontsize{8pt}{8pt}] at (4.9,2.2){au prix};
+					\node[anchor=east,font=\fontsize{8pt}{8pt}] at (4.9,1.8){de 500 ml};
+					\node[anchor=west,font=\fontsize{14pt}{14pt}] at (0.25,1.1){\textsf{de produit en plus}};
+					\node[anchor=west,font=\fontsize{8pt}{8pt}] at (0.5,0.45){\textbf{\textsf{500 + 250 =}}};
+					\node[anchor=west,font=\fontsize{12pt}{12pt}] at (2.25,0.5){\textbf{\textsf{750 ml}}};
+				\end{tikzpicture}
+			\end{minipage}
+			\begin{minipage}[t]{110mm}
+				\begin{tikzpicture}
+					\draw[line width=1pt,rounded corners=8pt](0,0)rectangle(10.5,2.5);
+					\node[anchor=west,font=\fontsize{70pt}{70pt}] at (0.25,1.45){\textbf{\textit{\textsf{5}}}};
+					\node[rouge,anchor=west,font=\fontsize{70pt}{70pt}] at (0.2,1.5){\textbf{\textit{\textsf{5}}}};
+					\node[anchor=west,font=\fontsize{28pt}{28pt}] at (2,1.75){\textbf{\textit{\textsf{tablettes}}}};
+					\node[anchor=west,font=\fontsize{28pt}{28pt}] at (1.75,0.75){\textbf{\textit{\textsf{pour le prix de}}}};
+					\node[anchor=west,font=\fontsize{70pt}{70pt}] at (8.5,1){\textbf{\textit{\textsf{4}}}};
+				\end{tikzpicture}
+			\end{minipage}
+		\end{center}
+ 		\begin{arabe}
+ 			\item Sur les 750 ml de produit, est-il vrai qu'il y a 50 \% de produit gratuit ?
+ 			\item La 5\ieme tablette représente-t-elle bien 25 \% de produit en plus ? Mais est-il vrai que finalement, sur les 5 tablettes, il y a 25 \% de produit gratuit ?
+ 		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item\textbf{Non}, sur les 750 ml, il y a 250 ml gratuits, soit $\frac{1}{3}$ c'est à dire 33,3 \%.
+			\item\textbf{Oui}, la 5\ieme tablette représente bien 25 \% de produit en plus, car 1 tablette représente $\frac{1}{4}$ donc 25 \% de 4 tablettes.\\
+			Mais sur les 5 tablettes, il y en a une gratuite soit $\frac{1}{5}$ c'est à dire 20 \% et non 25 \%.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[Vitesses moyennes]
+		Madame Durand voyage en train.\\
+		Elle fait le voyage aller-retour Chambéry-Paris selon les horaires suivants :
+		\begin{center}
+			\begin{tblr}{hline{1,2,4},vlines,columns={c},rows={m,5mm}}
+				\textbf{Trajet aller}					& \textbf{Trajet retour}\\
+				\textit{Départ Chambéry} : 6 h 01 min	& \textit{Départ Paris} : 19 h 04 min\\
+				\textit{Arrivée Paris} : 9 h 01 min		& \textit{Arrivée Chambéry} : 21 h 59 min \\
+			\end{tblr}
+		\end{center}
+		La distance par le train Chambéry-Paris est de 542 km.
+		\begin{arabe}
+			\item Calculer la vitesse moyenne du train à l'aller. Le résultat sera arrondi à l'unité.
+			\item Calculer la vitesse moyenne du train au retour. Le résultat sera arrondi à l'unité.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item À l'aller, la durée du voyage est de 3 h.\\
+			La vitesse moyenne est $v=\dfrac{d}{t}=\dfrac{542}{3}\approx\np[km/h]{181}$.
+			\item Au retour, la durée du voyage est de 2 h 55 min.\\
+			Il faut d'abord convertir en heure décimale : $2\text{ h }55\text{ min }=2\text{ h }+\dfrac{55}{60}\text{ h }=2+\dfrac{11}{12}\text{ h }=\dfrac{35}{12}\text{ h }\approx 2,197$ h.\\
+			La vitesse moyenne est $v=\dfrac{d}{t}=\dfrac{542}{\dfrac{35}{12}}=542\times\dfrac{12}{35}=\dfrac{\np{6504}}{35}\approx \np[km/h]{186}$.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[Vitesses moyennes]
+		Dans chacune des situations suivantes, déterminer la vitesse moyenne horaire.
+		\begin{arabe}
+			\item Une voiture roule pendant 15 km à 60 km/h, puis pendant 15 km à 80 km/h.
+			\item Une voiture roule pendant $\frac{3}{4}$ h à 80 km/h, puis pendant $\frac{3}{4}$ h à 100 km/h.
+			\item Une voiture roule pendant 1 h $\frac{3}{4}$ à 60 km/h, puis pendant $\frac{3}{4}$ h à 100 km/h. 
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{attention}
+			On ne doit pas calculer la moyenne des vitesses.\\
+			Il faut calculer la \textbf{distance totale} $(d=v\times t)$ et la \textbf{durée totale} $\left(t=\dfrac{d}{v}\right)$.
+		\end{attention}
+		\begin{arabe}
+			\item La distance totale est $D=15+15=30$ km.\\
+			La durée : À 60 km/h, la voiture parcourt 15 km en $t_1=\dfrac{15}{60}$ h.\\
+			\phantom{La durée :} À 80 km/h, la voiture parcourt 15 km en $t_2=\dfrac{15}{80}$ h.\\
+			Donc $T=\dfrac{15}{60}+\dfrac{15}{80}=\np{0,4375}$ h.\\
+			
+			La vitesse moyenne $V=\dfrac{D}{T}=\dfrac{30}{\np{0,4375}}\approx\np[km/h]{68,57}$.
+			\item La durée totale est $T=\dfrac{3}{4}+\dfrac{3}{4}=\dfrac{6}{4}=\dfrac{3}{2}=1,5$ h.\\
+			La distance : À 80 km/h, la voiture parcourt $d_1=80\times\dfrac{3}{4}=60$ km.\\
+			\phantom{La distance :} À 100 km/h, la voiture parcourt $d_2=100\times\dfrac{3}{4}=75$ km.\\
+			La distance totale est $D=60+75=135$ km.\\
+			
+			La vitesse moyenne $V=\dfrac{D}{T}=\dfrac{135}{1,5}=\np[km/h]{90}$.
+			\item La durée totale est $T=1+\dfrac{3}{4}+\dfrac{3}{4}=\dfrac{10}{4}=\dfrac{5}{2}=2,5$ h.\\
+			La distance : À 60 km/h, la voiture parcourt $d_1=60\times\dfrac{7}{4}=105$ km.\\
+			\phantom{La distance :} À 100 km/h, la voiture parcourt $d_2=100\times\dfrac{3}{4}=75$ km.\\
+			La distance totale est $D=105+75=180$ km.\\
+			
+			La vitesse moyenne $V=\dfrac{D}{T}=\dfrac{180}{2,5}=\np[km/h]{72}$.
+		\end{arabe}
+	\end{correction}
+	\bandeau{ANALYSE DE DOCUMENTS ET DE TRAVAUX D'ÉLÈVES}
+	\begin{exercice}[Analyse de travaux d'élèves (Grenoble, 2001)]
+		Le problème ci-dessous - portant sur la proportionnalité - a été donné à des élèves de cycle 3.
+		\begin{cadre}{16cm}
+			\textbf{Pour emballer 10 livres, un libraire utilise 4 m de papier, et pour emballer 25 livres, il lui faut 10 m de ce papier.}
+			\begin{arabe}
+				\item Combien de livres le libraire peut-il emballer avec 14 m de papier ?
+				\item Quelle longueur de papier faut-il pour emballer 50 livres ?
+				\item Combien de livres le libraire peut-il emballer avec 6 m de papier ?
+			\end{arabe}
+		\end{cadre}
+		Chacun des élèves a eu un énoncé et a travaillé seul sur sa feuille.\\
+		Le maître leur a précisé que les livres étaient tous identiques et que chaque paquet ne contenait qu'un livre.\\
+		Les travaux de six élèves se trouvent en annexes.
+		\begin{arabe}
+			\item Faire une analyse a priori de la situation en précisant les procédures envisageables pour des élèves de cycle 3.
+			\item Étudier les productions de ces six élèves en mettant en évidence les procédures utilisées. On ne se contentera pas d'une simple description des productions ; on se référera aux propriétés de la proportionnalité.
+			\item Analyser trois types d'erreurs en indiquant les élèves qui les ont commises.
+		\end{arabe}
+		\begin{center}
+			\begin{large}
+				\textbf{ANNEXES}
+			\end{large}
+		\end{center}
+		\begin{minipage}[t]{85mm}
+			\begin{cadre}{50mm}
+				\centering\bf LAURÈNE
+			\end{cadre}
+			Pour emballer 10 livres, un libraire utilise 4 m de papier et pour emballer 25 livres, il lui faut 10 m de ce papier.
+			\begin{arabe}
+				\item Combien de livres le libraire peut-il emballer avec 14 m de papier ?
+				\begin{center}
+					\vspace*{-5mm}\begin{tikzpicture}
+						\node[left] at (1.4,0.9){\textcursive{10 m}};
+						\node[left] at (1.4,0.5){\textcursive{$+$ 4 m}};
+						\draw(0,0.25)--(0.75,0.25);
+						\node[left] at (1.4,0){\textcursive{14 m}};
+						\node[left] at (5,0.9){\textcursive{10 livres}};
+						\node[left] at (5,0.5){\textcursive{$+$ 25 livres}};
+						\draw(2.75,0.25)--(3.75,0.25);
+						\node[left] at (5,0){\textcursive{35 livres}};
+					\end{tikzpicture}
+				\end{center}
+				\vspace*{-2mm}\textcursive{Il peut emballer 35 livres.}
+				\item Quelle longueur de papier, faut-il pour emballer 50 livres ?
+				\begin{center}
+					\vspace*{-5mm}\begin{tikzpicture}
+						\node[left] at (1,2.1){\textcursive{10}};
+						\node[left] at (1,1.7){\textcursive{$+$ 10}};
+						\node[left] at (1,1.3){\textcursive{$+$ 10}};
+						\node[left] at (1,0.9){\textcursive{$+$ 10}};
+						\node[left] at (1,0.5){\textcursive{$+$ 10}};
+						\draw(0,0.25)--(1,0.25);
+						\node[left] at (1,0){\textcursive{50}};
+						\node[left] at (5,2.1){\textcursive{4 m}};
+						\node[left] at (5,1.7){\textcursive{$+$ 4 m}};
+						\node[left] at (5,1.3){\textcursive{$+$ 4 m}};
+						\node[left] at (5,0.9){\textcursive{$+$ 4 m}};
+						\node[left] at (5,0.5){\textcursive{$+$ 4 m}};
+						\draw(3.5,0.25)--(4.5,0.25);
+						\node[left] at (5,0){\textcursive{20 m}};
+					\end{tikzpicture}
+				\end{center}
+				\vspace*{-2mm}\textcursive{Il faut 20 m de papier.}
+				\item Combien de livres le libraire peut-il emballer avec 6 m de papier ?
+				\begin{center}
+					\vspace*{-5mm}\begin{tikzpicture}
+						\node[left] at (2.8,0.9){\textcursive{4 m\phantom{ $+$ }4 m}};
+						\node[left] at (2.8,0.5){\textcursive{$-$ 2 m $+$ 0 m}};
+						\draw(0,0.25)--(0.75,0.25);\draw(1.5,0.25)--(2.25,0.25);
+						\node[left] at (2.8,0){\textcursive{2 m\phantom{ $+$ }4 m}};
+						\node at (1.3,-0.4){\rotatebox{90}{\scalebox{5}{(}}};
+						\node at (1.4,-0.8){\textcursive{6 m}};
+						\node[left] at (5,0.9){\textcursive{10 m}};
+						\node[left] at (5,0.5){\textcursive{$-$ 5\phantom{ m}}};
+						\draw(3.75,0.25)--(4.5,0.25);
+						\node[left] at (5,0){\textcursive{5\phantom{ m}}};
+					\end{tikzpicture}
+				\end{center}
+				\vspace*{-2mm}\textcursive{Il peut emballer 15 livres.}
+			\end{arabe}
+		\end{minipage}
+		\hspace*{5mm}\vrule\hspace*{5mm}
+		\begin{minipage}[t]{85mm}
+			\begin{cadre}{50mm}
+				\centering\bf FARIDA
+			\end{cadre}
+			Pour emballer 10 livres, un libraire utilise 4 m de papier et pour emballer 25 livres, il lui faut 10 m de ce papier.
+			\begin{arabe}
+				\item Combien de livres le libraire peut-il emballer avec 14 m de papier ?
+				
+				\begin{cursive}
+					pour 25 livres il lui faut 10 m\\
+					pour 14 m de papier 25 $+$ 4 $=$ 29 livres\\
+					\hspace*{31mm}{\footnotesize 10 pour aller à 14 on ajoute 4}
+				\end{cursive}
+				\medskip
+				\item Quelle longueur de papier, faut-il pour emballer 50 livres ?
+				
+				\begin{cursive}
+					21$+$29$=$50\\
+					29$-$21$=$8\\
+					Il faut 8 m de papier pour 50 livres.
+				\end{cursive}
+				\medskip
+				\item Combien de livres le libraire peut-il emballer avec 6 m de papier ?
+				
+				\begin{cursive}
+					10$-$4$=$6\\
+					25$-$4$=$21\\
+					Avec 6 m de papier le libraire peut emballer 21 livres.
+				\end{cursive}
+			\end{arabe}
+		\end{minipage}\\
+		
+		\bigskip
+		\begin{minipage}[t]{85mm}
+			\begin{cadre}{50mm}
+				\centering\bf YANN
+			\end{cadre}
+			Pour emballer 10 livres, un libraire utilise 4 m de papier et pour emballer 25 livres, il lui faut 10 m de ce papier.
+			\begin{arabe}
+				\item Combien de livres le libraire peut-il emballer avec 14 m de papier ?
+				
+				\begin{cursive}
+					25$+$10$=$35\\
+					Le libraire a put embaler 35 livre dans 14 m de papier.
+				\end{cursive}
+				\medskip
+				\item Quelle longueur de papier, faut-il pour emballer 50 livres ?
+				\begin{cursive}
+					{\small 4$+$4$+$4$+$4$+$4$+$4$+$4$+$4$+$4$+$4$+$4$+$4$+$2$=$125 m}\\
+					Il lui fot 125 m pour emballer 50 livre.
+				\end{cursive}
+				\medskip
+				\item Combien de livres le libraire peut-il emballer avec 6 m de papier ?
+				\begin{cursive}
+					Le libraire peut emballer avec 6 m de papier 15 livres.\\
+					10$=$4m\qquad 5$=$2m\\
+					10$+$5$=$15 livres
+				\end{cursive}
+			\end{arabe}
+		\end{minipage}
+		\hspace*{5mm}\vrule\hspace*{5mm}
+		\begin{minipage}[t]{85mm}
+			\begin{cadre}{50mm}
+				\centering\bf MARIA
+			\end{cadre}
+			Pour emballer 10 livres, un libraire utilise 4 m de papier et pour emballer 25 livres, il lui faut 10 m de ce papier.
+			\begin{arabe}
+				\item Combien de livres le libraire peut-il emballer avec 14 m de papier ?
+				\vspace*{-5mm}\begin{tikzpicture}
+					\node[left] at (0.75,0.9){\textcursive{10}};
+					\node[left] at (0.75,0.5){\textcursive{$+$ 4}};
+					\draw(0,0.25)--(0.75,0.25);
+					\node[left] at (0.75,0){\textcursive{14}};
+					\draw[pointeD](0.25,-0.25)--(0,-0.5)node[below]{\textcursive{papier}};
+					\node[left] at (2.25,0.9){\textcursive{25}};
+					\node[left] at (2.25,0.5){\textcursive{$+$ 10}};
+					\draw(1.25,0.25)--(2.25,0.25);
+					\node[left] at (2.25,0){\textcursive{35}};
+					\draw[pointeD](2.25,-0.25)--(2.5,-0.5)node[below]{\textcursive{livres}};
+					\node[right] at (2.5,0.5){\textcursive{Il lui faut 14 m de papier.}};
+				\end{tikzpicture}
+				\item Quelle longueur de papier, faut-il pour emballer 50 livres ?
+				\begin{center}
+					\vspace*{-8mm}\begin{tikzpicture}
+						\draw (0,0)ellipse(1cm and 0.5cm)node[midway]{\small\textcursive{10 livres}};
+						\begin{scope}[xshift=2.5cm]
+							\draw (0,0)ellipse(1cm and 0.5cm)node[midway]{\small\textcursive{10 livres}};
+						\end{scope}
+						\begin{scope}[xshift=5cm]
+							\draw (0,0)ellipse(1cm and 0.5cm)node[midway]{\small\textcursive{10 livres}};
+						\end{scope}
+						\begin{scope}[yshift=-1.25cm]
+							\draw (0,0)ellipse(1cm and 0.5cm)node[midway]{\small\textcursive{10 livres}};
+						\end{scope}
+						\begin{scope}[xshift=2.5cm,yshift=-1.25cm]
+							\draw (0,0)ellipse(1cm and 0.5cm)node[midway]{\small\textcursive{10 livres}};
+						\end{scope}
+						\draw(4,-1.2)--(5,-1.2);
+						\draw(4,-1.4)--(5,-1.4);
+						\node[right] at (5.1,-1.3){\textcursive{4$\times$5$=$20}};
+					\end{tikzpicture}
+				\end{center}
+				\vspace*{-2mm}\textcursive{Il faut 20 m de papier.}
+				\item Combien de livres le libraire peut-il emballer avec 6 m de papier ?
+				\begin{center}
+					\vspace*{-5mm}\begin{tikzpicture}
+						\node[left] at (0.75,0.9){\textcursive{4}};
+						\node[left] at (0.75,0.5){\textcursive{$+$ 2}};
+						\draw(0,0.25)--(0.75,0.25);
+						\node[left] at (0.75,0){\textcursive{6}};
+						\node[left] at (2.75,0.9){\textcursive{10}};
+						\node[left] at (2.75,0.5){\textcursive{$+$ 2}};
+						\draw(1.75,0.25)--(2.75,0.25);
+						\node[left] at (2.75,0){\textcursive{12}};
+					\end{tikzpicture}
+				\end{center}
+				\vspace*{-5mm}\textcursive{Il faut 12 m de papier.}
+			\end{arabe}
+		\end{minipage}\\
+		
+		\bigskip
+		\begin{minipage}[t]{85mm}
+			\begin{cadre}{50mm}
+				\centering\bf ANTHONY
+			\end{cadre}
+			Pour emballer 10 livres, un libraire utilise 4 m de papier et pour emballer 25 livres, il lui faut 10 m de ce papier.
+			\begin{arabe}
+				\item Combien de livres le libraire peut-il emballer avec 14 m de papier ?\\
+				\textcursive{il faut 29 m}\\
+				\hspace*{1cm}\begin{tblr}{hline{2},vline{2}}
+					\textcursive{Solutions}&\textcursive{Opérations}\\
+					{\textcursive{1) 25$+$4$=$29}\\
+					\textcursive{il y a 29 m de papier}}
+					&
+					{\begin{tikzpicture}
+						\node[left] at (0.75,0.9){\textcursive{25}};
+						\node[left] at (0.75,0.5){\textcursive{$+$ 4}};
+						\draw(0,0.25)--(0.75,0.25);
+						\node[left] at (0.75,0){\textcursive{29}};
+					\end{tikzpicture}}\\
+					
+				\end{tblr}
+				\item Quelle longueur de papier, faut-il pour emballer 50 livres ?\\
+				\bigskip
+				\item Combien de livres le libraire peut-il emballer avec 6 m de papier ?\\
+				\hspace*{6cm}\begin{tikzpicture}
+					\node[left] at (0.75,0.9){\textcursive{4}};
+					\node[left] at (0.75,0.5){\textcursive{$+$ 2}};
+					\draw(0,0.25)--(0.75,0.25);
+					\node[left] at (0.75,0){\textcursive{6}};
+				\end{tikzpicture}\\
+				\textcursive{il faut 12 m}\hspace*{1cm}\textcursive{3) 4$+$2$=$6}\\
+				\hspace*{3.5cm}\textcursive{il a 12 m de papier}
+			\end{arabe}
+		\end{minipage}
+		\hspace*{5mm}\vrule\hspace*{5mm}
+		\begin{minipage}[t]{85mm}
+			\begin{cadre}{50mm}
+				\centering\bf BENJAMIN
+			\end{cadre}
+			Pour emballer 10 livres, un libraire utilise 4 m de papier et pour emballer 25 livres, il lui faut 10 m de ce papier.
+			\begin{arabe}
+				\item Combien de livres le libraire peut-il emballer avec 14 m de papier ?\\
+				\begin{minipage}{30mm}
+					\begin{cursive}
+						 4 m$=$10 livres\\
+						10 m$=$25 livres
+					\end{cursive}
+				\end{minipage}
+				\begin{minipage}{40mm}
+					\begin{tikzpicture}
+						\node[left] at (0.75,0.9){\textcursive{4 m}};
+						\node[left] at (0.75,0.5){\textcursive{$+$10 m}};
+						\draw(-0.6,0.25)--(0.2,0.25);
+						\node[left] at (0.75,0){\textcursive{$=$14 m}};
+						\node[left] at (1.8,0.5){\textcursive{donc}};
+						\node[left] at (3.8,0.9){\textcursive{10 livres}};
+						\node[left] at (3.8,0.5){\textcursive{$+$25 livres}};
+						\draw(1.8,0.25)--(2.6,0.25);
+						\node[left] at (3.8,0){\textcursive{$=$35 livres}};
+					\end{tikzpicture}
+				\end{minipage}\\
+				\small\textcursive{avec 14 m de papier il peut embaler 35 livres.}
+				\item Quelle longueur de papier, faut-il pour emballer 50 livres ?\\
+				\begin{tikzpicture}
+					\node[left] at (0,0.5){\textcursive{25}};
+					\node[left] at (0,0){\textcursive{$+$25}};
+					\draw(-0.7,0.7)--(0,-0.2);
+					\draw(-0.7,-0.2)--(0,0.7);
+					\node[right] at (1,0.5){\textcursive{10 ms égale 25 livres donc :}};
+					\node[left] at (1.25,-0.5){\textcursive{10}};
+					\node[left] at (1.25,-0.9){\textcursive{$\times$2}};
+					\draw(0.75,-1.1)--(1.25,-1.1);
+					\node[left] at (1.25,-1.3){\textcursive{20}};
+					\node[left] at (2.7,-0.2){\scriptsize\textcursive{1}};
+					\node[left] at (3,-0.5){\textcursive{25}};
+					\node[left] at (3,-0.9){\textcursive{$+$25}};
+					\draw(2.25,-1.1)--(3,-1.1);
+					\node[left] at (3,-1.3){\textcursive{50}};
+				\end{tikzpicture}\\
+				\textcursive{il faut donc 20 ms de papiers.}
+				\item Combien de livres le libraire peut-il emballer avec 6 m de papier ?\\
+				\begin{tikzpicture}
+					\node[left] at (-0.4,1.2){\scriptsize\textcursive{1}};
+					\node[left] at (0,0.9){\textcursive{10 4}};
+					\draw(-0.4,1.1)--(-0.4,-0.2);\draw(-0.4,0.7)--(0,0.7);
+					\node[left] at (0,0.5){\textcursive{$-$8 2}};
+					\draw(-0.9,0.25)--(-0.5,0.25);
+					\node[left] at (-0.4,0){\textcursive{2}};
+					\draw(-0.7,1)--(0,-0.2);
+					\draw(-0.7,-0.2)--(0,1);
+					\node[left] at (3,0.9){\textcursive{25,00 10}};
+					\draw(2.45,1.1)--(2.45,-0.6);\draw(2.45,0.7)--(3,0.7);
+					\node[right] at (1.65,0.4){\textcursive{50}};
+					\node[left] at (3.3,0.4){\textcursive{2,50}};
+					\node[left] at (2.5,0){\textcursive{00}};
+					\node[left] at (2.5,-0.4){\textcursive{0}};
+					\node[left] at (4.5,1.25){\scriptsize\textcursive{3}};
+					\node[left] at (5,0.9){\textcursive{2,50}};
+					\node[left] at (4.8,0.5){\textcursive{$\times$ 6}};
+					\draw(4,0.25)--(5,0.25);
+					\node[left] at (5,0){\textcursive{15,00}};
+				\end{tikzpicture}\\
+				\textcursive{il peut emballer avec 6 ms de papiers 15 livres.}
+			\end{arabe}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Il s'agit d'une situation de proportionnalité et d'une recherche de quatrième proportionnelle.\\
+			 On peut représenter la situation dans le tableau suivant :
+			 \begin{center}
+			 	\begin{tblr}{hlines,vlines,columns={c}}
+			 		Nombre de livres emballés				& 10 & 25 & ?  & 50 & ?\\
+					Longueur de papier utilisé (en mètres)	& 4  & 10 & 14 & ?  & 6
+			 	\end{tblr}
+			 \end{center}
+			 Coefficient de proportionnalité entre le nombre de livres emballés et la longueur de papier utilisée : $\dfrac{4}{10}=\dfrac{2}{5}=0,4$.\\[2mm]
+			 Coefficient de proportionnalité entre la longueur de papier utilisée et le nombre de livres emballés : $\dfrac{10}{4}=\dfrac{5}{2}=2,5$.
+			 \begin{enumerate}[label=Question~\arabic*~:,leftmargin=21mm]
+			 	\item Procédures envisageables pour déterminer le nombre de livres pour 14 m de papier.
+			 	\begin{enumerate}[label=Procédure~\arabic*~:,leftmargin=23mm]
+			 		\item Propriété de linéarité additive : décomposer 14 m en $10\text{ m }+4\text{ m }$ et faire la somme des longueurs de papier correspondantes $25+10=35$ livres.
+			 		\item Utilisation du coefficient de proportionnalité entre la longueur de papier utilisée et le nombre de livres emballés $14\times 2,5=35$ livres.
+			 	\end{enumerate}
+			 	\item Procédures envisageables pour déterminer la longueur de papier à utiliser sachant que le nombre de livres emballés est 50.
+			 	\begin{enumerate}[label=Procédure~\arabic*~:,leftmargin=23mm]
+			 		\item Propriété de linéarité multiplicative : décomposer 50 en $2\times 25$ et multiplier la longueur de papier correspondante $2\times 10=20$ m de papier.
+			 		\item Propriété de linéarité multiplicative : décomposer 50 en $5\times 10$ et multiplier la longueur de papier correspondante $5\times 4=20$ m de papier.
+			 		\item Propriété de linéarité additive : décomposer 50 en $25+25$ et faire la somme des longueurs de papier correspondantes $10+10=20$ m de papier.
+			 		\item Propriété de linéarité additive : décomposer 50 en $10+10+10+10+10$ et faire la somme des longueurs de papier correspondantes $4+4+4+4+4=20$ m de papier.
+			 		\item Coefficient de proportionnalité entre le nombre de livres emballés et la longueur de papier utilisée $50\times 0,4=20$ m.
+			 	\end{enumerate}
+			 	\item Procédures envisageables pour déterminer le nombre de livres pour 14 m de papier.
+			 	\begin{enumerate}[label=Procédure~\arabic*~:,leftmargin=23mm]
+			 		\item Propriété de linéarité additive et multiplicative : décomposer 6 en $4+2$ (propriété de linéarité additive). 4 m correspondent à 10 livres donc 2 m correspondent à 5 livres (propriété de linéarité multiplicative). Ajouter le nombre de livres correspondants à $4\text{ m }+2\text{ m }$, soit $10+5=15$ livres.
+			 		\item Utilisation du coefficient de proportionnalité entre la longueur de papier utilisée et le nombre de livres emballés $6\times 2,5=15$ livres.
+			 	\end{enumerate}
+			 \end{enumerate}
+			 \item\textbf{Laurène :}\\
+			 Tous ses résultats sont justes.\\
+			 Pour la question 1, elle utilise la procédure 1 : elle décompose 14 m en $10\text{ m }+4\text{ m }$ et elle ajoute les nombres de livres correspondants.\\
+			 Elle utilise dont la propriété additive de linéarité.\\
+			 Pour la question 2, elle utilise la procédure 4 en décomposant 50 livres en $10+10+10+10+10$ livres et en faisant la somme des longueurs de papier correspondantes.\\
+			 Elle utilise encore explicitement la propriété additive de linéarité.\\
+			 Pour la question 3, elle utilise la procédure 1 en décomposition de 6 m en $2+4$ m et additionnant le nombre de livres correspondants. Mais, pour calculer le nombre de livres correspondants à 2 m de papier, elle a essayé d'utiliser encore cette propriété additive en décomposant 2 en $4-2$ ce qui l'obligeait quand même à calculer le nombre de livres correspondants à 2 m de papier d'une autre façon qu'elle n'a pas explicitée. On peut supposer qu'elle a vu que 2 était la moitié de 4, et qu'elle a trouvé 5 comme la moitié de 10.\\
+			 Elle utilise assez explicitement la propriété additive.\\
+			 
+			 \textbf{Farida :}\\
+			 Tous ses résultats sont faux.\\
+			 Pour la question 1, elle semble utiliser la règle fausse liée à l'obstacle additif \enquote{avec 4 m de papier de plus, on emballe 4 livres de plus}.\\
+			 Pour la question 2, sa réponse est plus difficile à interpréter : obtenant 50 en ajoutant 21 à 29, on pouvait s'attendre qu'elle applique la même règle qu'à la question 1 en ajoutant 21 à 14 pour obtenir le nombre correspondant à 50. Peut-être a-t-elle cherché à obtenir un résultat plus plausible ?\\
+			 Pour la question 3, elle semble utiliser la même règle fausse qu'à la question 1 \enquote{avec 4 m de papier de moins, on emballe 4 livres de moins}.\\
+			 
+			 \textbf{Yann :}\\
+			 Résultats justes aux questions 1 et 3, avec les mêmes procédures (1 et 1) que Laurène, mais moins explicitées.\\
+			 Résultat faux à la question 2 : il a tenté d'utiliser, comme à la question 1, la propriété additive de linéarité, mais il a mélangé les données \enquote{nombre de livre} et \enquote{longueur de papier}. Il a compris qu'il fallait décomposer 50 (livres) mais au lieu d'utiliser 10 (livres), il a utilisé 4 (m) en additionnant 12 fois le nombre 4 puis le nombre 2 et il a ensuite ajouté les nombres correspondants (10 pour 4 et 5 pour 2) et a bien obtenu 125. Il répond, en fait, à la question \enquote{combien de livres peut-on emballer avec 50 m de papier ?}\\
+			
+			\textbf{Maria :}\\
+			Réponse juste seulement à la question 2.\\
+			Pour la question 1, sa procédure est exacte, il s'agit de la procédure 1. Elle a effectué les calculs qui lui auraient permis de donner la bonne réponse mais elle s'est trompée en écrivant la réponse : elle a réécrit la donnée du problème.\\
+			Pour la question 2, elle a représenté les 50 livres comme 5 paquets de 10 livres, s'est probablement dit que pour chacun des paquets il fallait 4 m de papier, et a calculé $4\times 5$. On peut dire qu'elle a mis en \oe{}uvre, très implicitement, la procédure 2 avec la propriété de linéarité multiplicative.\\
+			Pour la question 3, elle a utilisé sans doute la règle fausse suivante : \enquote{si l'on ajoute 2 à un nombre, il faut ajouter 2 au nombre correspondant}. Mais elle a aussi mélangé les nombres de livres et les nombres de mètres de papier et perdu le sens de la question : à la question \enquote{combien de livres ... ?}, elle répond qu'il faut 12 m de papier.\\
+			
+			\textbf{Anthony :}\\
+			Réponses fausses aux questions 1 et 3 et pas de réponse à la question 2.\\
+			Comme Farida, il a utilisé la propriété, fausse : \enquote{si l'on ajoute 4 à un nombre, il faut ajouter 4 au nombre correspondant}. Et, à ces deux questions \enquote{combien de livres}, il donne ses réponses en m de papier.\\
+			
+			\textbf{Benjamin :}\\
+			Tous ses résultats sont justes.\\
+			Pour la question 1, il utilise la propriété additive de linéarité et la procédure 1.\\
+			Pour la question 2, il utilise un mixte entre les procédures 1 et 3 ($2\times 10=10+10$) où l'on peut voir plutôt la propriété additive de linéarité avec un début d'écriture multiplicative.\\
+			Pour la question 3, il a calculé le rapport entre le nombre de livres et la longueur de papier correspondante, et il a multiplié ce rapport par la longueur 6 (m) pour obtenir le nombre de livres correspondant. Il a probablement calculé le coefficient de proportionnalité, procédure 2, c'est-à-dire \enquote{le nombre par lequel il faut multiplier les nombres de la deuxième ligne pour obtenir ceux de la première}. On pourrait aussi dire que c'est la procédure de passage par l'image de l'unité, mais celle-ci n'a pas beaucoup de sens ici (le nombre de livres que l'on peut couvrir avec 1 m de papier est 2,5 !).\\
+			
+			\textbf{Ces analyses peuvent être résumées selon le tableau suivant :}
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[c,18mm]Q[c,30mm]Q[c,30mm]Q[c,30mm]Q[c,27mm]},rows={m,10mm},column{1}={font=\bfseries},row{1}={c,font=\bfseries}}
+					Élève	 & Question 1 & Question 2 & Question 3 & Nombre de réponses justes\\
+					Laurène	 & {Juste\\Propriété additive Procédure 1} & {Juste\\Propriété additive Procédure 4} &  {Juste\\ Propriété additive et multiplicative Procédure 1} & 3\\
+					Farida	 & {Faux\\Erreur \enquote{élève}} & {Faux\\Erreur \enquote{élève} et autre ?} & {Faux\\Erreur \enquote{élève}} & 0\\
+					Yann	 & {Juste\\Propriété additive Procédure 1} & {Juste\\Propriété additive (tentative de procédure 4)\\Confusion entre les grandeurs dans la procédure} & {Juste\\Propriété additive et multiplicative  Procédure 1} & 2\\
+					Maria	 & {Faux\\Propriété additive Procédure 1\\Erreur dans l'énoncé de la réponse} & {Juste\\Dessin\\Propriété multiplicative Procédure 2} & {Faux\\Erreur \enquote{élève}\\Confusion entre les grandeurs dans l'énoncé de la réponse} & 1\\
+					Anthony	 & {Faux\\Erreur \enquote{élève}} &  & {Faux\\Erreur \enquote{élève}\\Confusion entre les grandeurs dans l'énoncé de la réponse} & 0\\
+					Benjamin & {Juste\\Propriété additive Procédure 1} & {Juste\\Propriétés additive et multiplicative (mixte entre les procédures 1 et 3)} & {Juste\\Coefficient de proportionnalité Procédure 2} & 3 \\
+				\end{tblr}
+			\end{center}
+			\item Trois types d'erreurs :
+			\begin{itemize}
+				\item La règle \enquote{élève} fausse liée à l'obstacle additif : \enquote{si l'on ajoute $n$ à un nombre, il faut ajouter $n$ au nombre correspondant}.
+				\item Confusion entre les grandeurs dans la procédure (Yann à la question 2).
+				\item Confusion entre les grandeurs dans l'énoncé de la réponse (Anthony et Maria).
+			\end{itemize}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[Procédures d'élèves pour résoudre un problème de proportionnalité]
+		Analysez les procédures utilisées par les élèves dans les productions suivantes.
+		\begin{questions}
+			\item\textbf{Production de l'élève 1 :}
+			\begin{center}
+				\newcommand{\macaron}{
+					\draw(0,0)circle(0.5);
+					\fill(-0.2,-0.2)circle(3pt);
+					\fill(-0.2,0.2)circle(3pt);
+					\fill(0.2,-0.2)circle(3pt);
+					\fill(0.2,0.2)circle(3pt);
+				}
+				\begin{tikzpicture}
+					\draw(0,0)rectangle(12,4);
+					\node[right] at (0.25,3.4){4 macarons coûtent 6 €.};
+					\node[right] at (0.25,3){Combien coûtent 8 macarons ?\hspace*{5mm}\textcursive{12} €};
+					\node[right] at (0.25,2.6){Combien coûtent 10 macarons ?\hspace*{4mm}\textcursive{15} €};
+					\begin{scope}[xshift=1.5cm,yshift=1.5cm]\macaron\end{scope}
+					\node at (1.5,0.5){\textcursive{6} €};
+					\node at (2.25,0.5){+};
+					\begin{scope}[xshift=3cm,yshift=1.5cm]\macaron\end{scope}
+					\node at(3,0.5){\textcursive{6} €};
+					\node at (3.75,0.5){+};
+					\begin{scope}[xshift=4.5cm,yshift=1.5cm]\macaron\end{scope}\draw(4.5,0.8)--(4.5,2.2);
+					\node at(4.5,0.5){\textcursive{3} €};
+					\node at (5.75,0.5){= \textcursive{15} €};
+					\begin{scope}[xshift=8cm,yshift=2.5cm]\macaron\end{scope}
+					\node at (8,1.5){\textcursive{6} €};
+					\node at (8.75,1.5){+};
+					\begin{scope}[xshift=9.5cm,yshift=2.5cm]\macaron\end{scope}
+					\node at(9.5,1.5){\textcursive{6} €};
+					\node at (10.75,1.5){= \textcursive{12} €};
+				\end{tikzpicture}
+			\end{center}
+			\textbf{Production de l'élève 2 :}
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0)rectangle(12,4);
+					\node[right] at (0.25,3.4){4 macarons coûtent 6 €.};
+					\node[right] at (0.25,3){Combien coûtent 8 macarons ?};
+					\node[right] at (0.25,2.6){Combien coûtent 10 macarons ?};
+					\node[left] at (8,3.4){\textcursive{1,50}};
+					\node[left] at (7.75,3){$\times$ \textcursive{4}};
+					\draw(7,2.8)--(8,2.8);
+					\node[left] at (7.65,2.5){\textcursive{6}};
+					\begin{scope}[xshift=1.5cm]
+						\node[left] at (8,3.4){\textcursive{1,50}};
+						\node[left] at (7.75,3){$\times$ \textcursive{8}};
+						\draw(7,2.8)--(8,2.8);
+						\node[left] at (7.85,2.5){\textcursive{12}};
+					\end{scope}
+					\begin{scope}[xshift=3cm]
+						\node[left] at (8,3.4){\textcursive{1,50}};
+						\node[left] at (8,3){$\times$ \textcursive{10}};
+						\draw(7,2.8)--(8,2.8);
+						\node[left] at (7.85,2.5){\textcursive{15}};
+					\end{scope}
+					\node[right] at (1,1.75){\textcursive{8 macarons coûtent 12} €};
+					\node[right] at (1,1){\textcursive{10 macarons coûtent 15} €};
+				\end{tikzpicture}
+			\end{center}
+			\item\textbf{Production de l'élève :}
+			\begin{cadre}{12cm}
+				\begin{center}
+					\begin{cadre}{10cm}
+						\textbf{Problème :}\\
+						Un automobiliste roule à une vitesse moyenne de 95 km/h.\\
+						Quelle distance va-t-il parcourir en 5 heures et demie ? en trois quarts d'heure ? en 3 heures 30 minutes ? en 50 minutes ?
+					\end{cadre}
+				\end{center}
+				\vspace*{5mm}
+				\begin{tblr}{colspec={Q[l,50mm]Q[l,60mm]}}
+					En kilomètres,					& \\
+					pour 5 heures et demie :		& $95+95+95+95+95+(95:2)=522,5$ \\
+					pour trois quarts d'heure :		& $95:2=47,5$\\
+													& $47,5:2=23,7$\\
+													& Cela fait 71,2\\
+					pour 3 heures 30 minutes :		& $95+95+95+(95:2)=322,5$\\
+					pour 50 minutes :				& $95:2=47,5$\\
+													& $47,5:2=23,7$\\
+													& $23,7:2=11,8$\\
+													& cela fait $45,7+23,7+11,8=83$\\
+													& \hspace*{14mm}1/2\hspace*{6mm}1/4\hspace*{6mm}1/8\\
+				\end{tblr}
+			\end{cadre}
+		\end{questions}
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,20mm]Q[c,45mm]Q[l,90mm]},rows={m,10mm},row{1}={c,font=\bfseries}}
+				Production	& Type de procédure							 & Remarques\\
+				PB1 a)		& {Linéarité\\(additive et multiplicative)}	 & Utilisation du schéma pour faciliter les calculs\\
+				PB1 b)		& Retour à l'unité							 & Le calcul du prix unitaire n'est pas visible sur la production mais il a été fait peut-être mentalement\\
+				PB2			& {Linéarité\\(additive et multiplicative)}	 & L'élève réussit à trouver les résultats impliquant des multiples entiers ainsi que des moitiés ou des quarts (moitié de moitié) mais 50 minutes lui pose problème car il n'arrive pas à l'obtenir par des moitiés successives.						
+			\end{tblr}
+		\end{center}
+	\end{correction}
+\end{document}

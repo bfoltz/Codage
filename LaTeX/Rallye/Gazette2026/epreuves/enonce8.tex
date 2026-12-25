@@ -1,0 +1,30 @@
+\epreuve{Puzzle de Pythagore}
+\question{1}
+Assemble les quatre pièces A, B, C et D de manière à obtenir la figure ci-dessous.\\
+\textbf{Les pièces ne doivent pas être retournées (le côté gris doit être visible).}
+\begin{center}
+	\begin{tikzpicture}[scale=1]
+		\tkzDefPoint(0,0){A}
+		\tkzDefPoint(10,0){B}
+		\tkzDefPoint(7,10){C}
+		\tkzDefParallelogram(A,B,C)\tkzGetPoint{D}
+		\tkzDrawPolygon(A,B,C,D)
+	\end{tikzpicture}
+\end{center}
+\vspace*{-5mm}\question{2}
+Assemble les quatre pièces A, B, C et D de manière à obtenir la figure ci-dessous.\\
+\textbf{Les pièces ne doivent pas être retournées (le côté gris doit être visible).}
+\vspace*{-8mm}\begin{center}
+	\begin{tikzpicture}[scale=1]
+		\draw[rotate around={10:(5,5)}](0,0)rectangle(10,10);
+	\end{tikzpicture}
+\end{center}
+\pagebreak
+\question{3}
+Assemble les cinq pièces A, B, C, D et E de manière à obtenir la figure ci-dessous.\\
+\textbf{Les pièces ne doivent pas être retournées (le côté gris doit être visible).}
+\begin{center}
+	\begin{tikzpicture}[scale=1]
+		\draw[rotate around={15:(5,5)}](0,0)rectangle(10.7,10.7);
+	\end{tikzpicture}
+\end{center}

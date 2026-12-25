@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+    \Titre[UE 2]{TD 1 - Faire apprendre par les situations}[DIU FS50\%]
+    \begin{objectifs}
+        \begin{puce}{43}
+            \item Analyser l'activité des élèves dans une situation d'apprentissage.
+        \end{puce}
+    \end{objectifs}
+    \begin{activite*}[Cycle 1]
+        \begin{center}
+            \textbf{Partager une collection}
+        \end{center}
+        \medskip
+        Un élève doit préparer trois assiettes contenant chacune la même quantité de jetons.\\
+        Il dispose de 15 jetons et peut déplacer les jetons.
+        Comment les élèves pourraient-ils s'y prendre pour préparer les trois assiettes ?
+    \end{activite*}
+    \begin{activite*}[Cycle 2]
+        \begin{center}
+            \textbf{Construire une quantité}
+        \end{center}
+        \medskip
+        On dispose de 27 jetons rouges et de 18 jetons bleus.\\
+        Sans compter tous les jetons un par un, comment peut-on déterminer combien il y en a en tout ?\\
+        Trouvez au moins deux méthodes et expliquez comment vérifier votre réponse.
+    \end{activite*}
+    \begin{activite*}[Cycle 3]
+        \begin{center}
+            \textbf{Construire tous les rectangles possibles}
+        \end{center}
+        \medskip
+        On veut construire des rectangles dont l'aire est de 36 cm$^2$.
+        Trouvez tous les rectangles possibles.\\
+        Expliquez comment vous savez que vous n'en avez oublié aucun.
+    \end{activite*}
+    \vspace*{15mm}
+    \begin{consigne}[Travail personnel]
+        Analysez la situation proposée en vous plaçant du point de vue de l'activité des élèves.\\
+        \medskip
+        Cherchez à anticiper ce que les élèves pourraient faire, chercher, essayer, comprendre ou ne pas comprendre.\\
+        \medskip
+        Notez vos hypothèses et vos interrogations : elles serviront de point de départ au travail de groupe.\\
+        \medskip
+        \textbf{Ne cherchez pas encore à modifier la situation.}
+    \end{consigne}
+    \pagebreak
+    \Titre[UE 2]{TD 1 - Faire apprendre par les situations}[DIU FS50\%]
+    \begin{objectifs}
+        \begin{puce}{43}
+            \item Réinvestir l'analyse de l'activité des élèves dans une nouvelle situation.
+        \end{puce}
+    \end{objectifs}
+    \begin{activite*}[Cycle 1]
+        \begin{center}
+            \textbf{Greli-Grelo}
+        \end{center}
+        \medskip
+        Une boîte fermée contient 2 jetons.\\
+        L'enseignant ajoute 2 jetons par une fente, sans montrer ce qui se passe à l'intérieur.
+        Greli-Grelo, combien y a-t-il de jetons maintenant dans la boîte ?
+    \end{activite*}
+    \begin{activite*}[Cycle 2]
+        \begin{center}
+            \textbf{Agrandir une pièce de puzzle}
+        \end{center}
+        \medskip
+        Voici un puzzle :
+        \begin{center}
+            \begin{tikzpicture}[scale=0.625]
+                % Pièce A
+                \draw[thick,fill=vert!10](0,3)--(6,11)--(0,11)--cycle;
+                \node[anchor=center] at (1.5,9){\textbf{\Huge A}};
+                \node[left] at (0,7){8 cm};
+                \node[above] at (3,11){6 cm};
+                % Pièce B
+                \draw[thick,fill=bleu!10](3,7)--(11,7)--(11,11)--(6,11)--cycle;
+                \node[anchor=center] at (7.5,9){\textbf{\Huge B}};
+                \node[right] at (11,9){4 cm};
+                \node[above] at (8.5,11){5 cm};
+                % Pièce C
+                \draw[thick,fill=rouge!10](3,0)rectangle(11,7);
+                \node[anchor=center] at (7,3.5){\textbf{\Huge C}};
+                \node[right] at (11,3.5){7 cm};
+                \node[below] at (7,0){8 cm};
+                % Pièce D
+                \draw[thick,fill=violet!10](0,0)--(3,0)--(3,7)--(0,3)--cycle;
+                \node[anchor=center] at (1.5,2.5){\textbf{\Huge D}};
+                \node[left] at (0,1.5){3 cm};
+                \node[below] at (1.5,0){3 cm};
+                \draw[ultra thick](0,0)rectangle(11,11);
+            \end{tikzpicture}
+        \end{center}
+        Chaque membre du groupe reçoit une pièce différente d'un puzzle.\\
+        Construire votre pièce en sachant qu'une longueur de 4 cm doit mesurer 6 cm, après agrandissement.
+    \end{activite*}
+    \begin{activite*}[Cycle 3]
+        \begin{center}
+            \textbf{Construire des triangles}
+        \end{center}
+        \medskip
+        On vous donne trois longueurs de segments :
+        \begin{enumerate}
+            \item 4\text{ cm}, 5\text{ cm et }6\text{ cm} ;
+            \item 3\text{ cm}, 4\text{ cm et }8\text{ cm} ;
+            \item 5\text{ cm}, 5\text{ cm et }10\text{ cm}.
+        \end{enumerate}
+        Peut-on toujours construire un triangle avec trois segments ? Cherchez.
+    \end{activite*}    
+    \vspace*{10mm}
+    \begin{consigne}[Travail en groupe de 3 ou 4 d'un même cycle]
+        Analysez la situation en vous appuyant sur les questions travaillées dans la première partie.
+    \end{consigne}
+\end{document}

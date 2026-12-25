@@ -1,0 +1,109 @@
+\epreuve{Cubes grignotés}
+\question{1}
+On a créé un assemblage de petits cubes de fromage.\\
+Une petite souris a grignoté tous les petits cubes placés aux \enquote{coins} de l'assemblage.\\
+\emph{Les cubes clairs symbolisent les cubes grignotés.}\\
+
+\begin{minipage}{85mm}
+	\begin{center}
+		\begin{tikzpicture}
+			\foreach \ix in {1,...,3}{
+				\foreach \iy in {1,...,3}{
+					\foreach \iz in {1,...,3}{
+						\pgfmathparse{
+							int(
+								(\ix==1||\ix==3)&&(\iy==1||\iy==3)&&(\iz==1||\iz==3)
+							)
+						}
+						\ifnum\pgfmathresult=1\relax
+							\Cube[LightGrey]{\ix}{\iy}{\iz}
+						\else
+							\Cube[draw=black,fill=black]{\ix}{\iy}{\iz}
+						\fi
+					}
+				}
+			}
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={Q[c,40mm]Q[c,20mm]},rows={m,8mm}}
+			Nombre de cubes restants & \\
+		\end{tblr}
+	\end{center}
+\end{minipage}
+
+\question{2}
+On a créé un nouvel assemblage de petits cubes de fromage.\\
+Une petite souris l'a transpercé, de part en part, en creusant au centre de chaque face.\\
+\emph{Les cubes clairs symbolisent les cubes grignotés.}\\
+
+\begin{minipage}{85mm}
+	\begin{center}
+		\begin{tikzpicture}
+			\foreach \ix in {1,...,3}{
+				\foreach \iy in {1,...,3}{
+					\foreach \iz in {1,...,3}{
+						\pgfmathparse{
+							int(
+								(\ix==2&&\iy==2)||(\iy==2&&\iz==2)||(\iz==2&&\ix==2)
+							)
+						}
+						\ifnum\pgfmathresult=1\relax
+							\Cube[LightGrey]{\ix}{\iy}{\iz}
+						\else
+							\Cube[draw=black,fill=black]{\ix}{\iy}{\iz}
+						\fi
+					}
+				}
+			}
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={Q[c,40mm]Q[c,20mm]},rows={m,8mm}}
+			Nombre de cubes restants & \\
+		\end{tblr}
+	\end{center}
+\end{minipage}
+
+\bigskip
+\question{3}
+On a créé un nouvel assemblage de petits cubes de fromage.\\
+Une petite souris l'a transpercé, de part en part, en creusant les petits cubes comme représenté ci-dessus.\\
+\emph{Les cubes clairs symbolisent les cubes grignotés.}\\
+
+\begin{minipage}{85mm}
+	\begin{center}
+		\begin{tikzpicture}
+			\foreach \ix in {1,...,5}{
+				\foreach \iy in {1,...,5}{
+					\foreach \iz in {1,...,5}{
+						\pgfmathparse{
+							int(
+								(\ix==3&&\iy==3)||(\iy==3&&\iz==3)||(\iz==3&&\ix==3)||
+								(\ix==2&&(\iy==2||\iy==4))||(\ix==4&&(\iy==2||\iy==4))||
+								(\iy==2&&(\iz==2||\iz==4))||(\iy==4&&(\iz==2||\iz==4))||
+								(\iz==2&&(\ix==2||\ix==4))||(\iz==4&&(\ix==2||\ix==4))
+							)
+						}
+						\ifnum\pgfmathresult=1\relax
+							\Cube[LightGrey]{\ix}{\iy}{\iz}
+						\else
+							\Cube[draw=black,fill=black]{\ix}{\iy}{\iz}
+						\fi
+					}
+				}
+			}
+		\end{tikzpicture}
+	\end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+	\begin{center}
+		\begin{tblr}{hlines,vlines,colspec={Q[c,40mm]Q[c,20mm]},rows={m,8mm}}
+			Nombre de cubes restants & \\
+		\end{tblr}
+	\end{center}
+\end{minipage}

@@ -1,0 +1,590 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 8 : Applications, injections, surjections, bijections}
+	\end{center}
+	\begin{exercice}
+		On considère les sous-ensembles $E=\{1,2,3\}$, $F=\{1,2\}$ et $G=\{1,2,3,4\}$.
+		\begin{lettre}
+		    \item Donnez explicitement toutes les bijections $E \rightarrow E$.
+		    \item Existe-t-il des injections ou des surjections $E \rightarrow F$ ?
+		    \item Existe-t-il des injections ou des surjections $E \rightarrow G$ ?
+		\end{lettre}
+	\end{exercice}
+	\begin{correction}
+		\begin{lettre}
+			\item Une bijection est une application qui est à la fois injective (chaque élément de $E$ a une image différente) et surjective (tous les éléments de l'arrivée sont atteints).\\
+			Il y a $3!=6$ bijections (permutations) possibles.
+			\begin{itemize}
+			    \item $f_{1} : 1\rightarrow 1, 2\rightarrow 2, 3\rightarrow 3$ (l'identité)
+			    \item $f_{2} : 1\rightarrow 1, 2\rightarrow 3, 3\rightarrow 2$
+			    \item $f_{3} : 1\rightarrow 2, 2\rightarrow 1, 3\rightarrow 3$
+			    \item $f_{4} : 1\rightarrow 2, 2\rightarrow 3, 3\rightarrow 1$
+			    \item $f_{5} : 1\rightarrow 3, 2\rightarrow 1, 3\rightarrow 2$
+			    \item $f_{6} : 1\rightarrow 3, 2\rightarrow 2, 3\rightarrow 1$
+			\end{itemize}
+			\item Une injection est une application telle que des éléments différents de $E$ ont des images différentes dans $F$.\\
+			Il n'existe pas d'injections de $E\rightarrow F$, car il y a plus d'éléments dans $E=\{1,2,3\}$ que dans $F=\{1,2\}$, donc il est impossible d'avoir une injection, car il manquerait une image pour le troisième élément de $E$.\\
+			
+			Une surjection est une application telle que tous les éléments de $F$ sont, au moins une fois, une image de $E$.\\
+			Il existe des surjections de $E\rightarrow F$, car deux éléments de $E$ peuvent avoir la même image dans $F$, par exemple :
+			\begin{itemize}
+				\item $f(1)=1, f(2)=1, f(3)=2$
+				\item $f(1)=1, f(2)=2, f(3)=2$
+			\end{itemize}
+			\item Il existe des injections de $E\rightarrow G$, car il y a plus d'éléments dans $G=\{1,2,3,4\}$ que dans $E=\{1,2,3\}$, donc chaque élément de $E$ peut avoir une image unique dans $G$, par exemple :
+			\begin{itemize}
+				\item $f(1)=1, f(2)=2, f(3)=3$
+				\item $f(1)=1, f(2)=3, f(3)=4$
+			\end{itemize}
+			
+			Il n'existe pas de surjections de $E\rightarrow G$, car $G=\{1,2,3,4\}$ a plus d'éléments que $E=\{1,2,3\}$,donc tous les éléments de $G$ ne seraient pas atteints.
+		\end{lettre}
+	\end{correction}
+	\begin{exercice}
+		Soit $A=\{0,1,2,3,4,5\}\subset\N$. Pour chacune des applications $f~:\N\rightarrow\N$ suivantes, donnez $f(A)$ et $f^{-1}(A)$ explicitement, puis déterminez si l'application $f$ est injective, surjective, bijective. Si elle est bijective, donnez sa réciproque.
+		\begin{questions}
+			\begin{minipage}{85mm}
+				\item	$\begin{array}{lrcl}
+							f_{1}~:&\N&\longrightarrow&\N\\
+							&n&\longmapsto&	\begin{cases}
+												2n&\text{si }n\text{ est pair,}\\
+												n-1&\text{si }n\text{ est impair.}
+											\end{cases}
+						\end{array}$
+			\end{minipage}
+			\begin{minipage}{85mm}
+				\item	$\begin{array}{lrcl}
+							f_{2}~:&\N&\longrightarrow&\N\\
+							&n&\longmapsto&	\begin{cases}
+												n+1&\text{si }n\text{ est pair,}\\
+												2n&\text{si }n\text{ est impair.}
+											\end{cases}
+						\end{array}$
+			\end{minipage}
+		\end{questions}
+		\begin{correction}
+			\begin{questions}
+				\item$f_{1}(A)=\{0,2,4,8\}$, car :
+				\begin{itemize}
+				    \item$f_{1}(0)=2\times 0=0$
+				    \item$f_{1}(1)=1-1=0$
+				    \item$f_{1}(2)=2\times 2=4$
+				    \item$f_{1}(3)=3-1=2$
+				    \item$f_{1}(4)=2\times 4=8$
+				    \item$f_{1}(5)=5-1=4$\\
+				\end{itemize}
+				
+				$f_{1}^{-1}(A)=\{0,1,2,3,5\}$, car :
+				\begin{itemize}
+				    \item $f_{1}^{-1}(0)=\{0,1\}$
+				    \item $f_{1}^{-1}(1)$ Impossible (aucune solution)
+				    \item $f_{1}^{-1}(2)=3$
+				    \item $f_{1}^{-1}(3)$ Impossible
+				    \item $f_{1}^{-1}(4)=\{2,5\}$
+				    \item $f_{1}^{-1}(5)$ Impossible\\
+				\end{itemize}
+				
+				\begin{itemize}
+				    \item Injective ? Non, car par exemple $f_{1}(0)=f_{1}(1)=0$, donc deux antécédents ont la même image.
+				    \item Surjective ? Non, car tous les entiers ne sont pas atteints (ex : $3, 5$).
+				    \item Bijective ? Non, car $f_{1}$ n'est pas injective ni surjective.
+				\end{itemize}
+				\item $f_{2}(A)=\{1,2,3,5,6,10\}$, car :
+				\begin{itemize}
+				    \item $f_{2}(0)=1$
+				    \item $f_{2}(1)=2$
+				    \item $f_{2}(2)=3$
+				    \item $f_{2}(3)=6$
+				    \item $f_{2}(4)=5$
+				    \item $f_{2}(5)=10$\\
+				\end{itemize}
+				
+				$f_{2}^{-1}(A)=\{0,1,2,4\}$, car :
+				\begin{itemize}
+				    \item $f_{2}^{-1}(0)$ Impossible
+				    \item $f_{2}^{-1}(1)=0$
+				    \item $f_{2}^{-1}(2)=1$
+				    \item $f_{2}^{-1}(3)=2$
+				    \item $f_{2}^{-1}(4)$ Impossible
+				    \item $f_{2}^{-1}(5)=4$\\
+				\end{itemize}
+				
+				\begin{itemize}
+				    \item Injective ? Oui, car chaque image a un antécédent unique.
+				    \item Surjective ? Non, car tous les entiers ne sont pas atteints (ex : $0, 4$).
+				    \item Bijective ? Non, car $f_{2}$ n'est pas surjective.
+				\end{itemize}
+			\end{questions}
+		\end{correction}
+		\begin{questions}[start=3]
+			\begin{minipage}{85mm}
+				\item	$\begin{array}{lrcl}
+							f_{3}~:&\N&\longrightarrow&\N\\
+							&n&\longmapsto&	\begin{cases}
+												n+1&\text{si }n\text{ est pair,}\\
+												n-1&\text{si }n\text{ est impair.}
+											\end{cases}
+						\end{array}$
+				
+			\end{minipage}
+			\begin{minipage}{85mm}
+				\item	$\begin{array}{lrcl}
+							f_{4}~:&\N&\longrightarrow&\N\\
+							&n&\longmapsto&	\begin{cases}
+												n/2&\text{si }n\text{ est pair,}\\
+												(n-1)/2&\text{si }n\text{ est impair.}
+											\end{cases}
+						\end{array}$
+			\end{minipage}
+		\end{questions}
+		\begin{correction}
+			\begin{questions}[start=3]
+				\item $f_{3}(A)=\{0,1,2,3,4,5\}$, car :
+				\begin{itemize}
+				    \item $f_{3}(0)=0+1=1$
+				    \item $f_{3}(1)=1-1=0$
+				    \item $f_{3}(2)=2+1=3$
+				    \item $f_{3}(3)=3-1=2$
+				    \item $f_{3}(4)=4+1=5$
+				    \item $f_{3}(5)=5-1=4$\\
+				\end{itemize}
+				
+				$f_{3}^{-1}(A)=\{0,1,2,3,4,5\}$, car :
+				\begin{itemize}
+				    \item $f_{3}^{-1}(0)=1$
+				    \item $f_{3}^{-1}(1)=0$
+				    \item $f_{3}^{-1}(2)=3$
+				    \item $f_{3}^{-1}(3)=2$
+				    \item $f_{3}^{-1}(4)=5$
+				    \item $f_{3}^{-1}(5)=4$\\
+				\end{itemize}
+				
+				\begin{itemize}
+				    \item Injective ? Oui, car chaque image a un antécédent unique.
+				    \item Surjective ? Oui, car tous les entiers de $A$ sont atteints.
+				    \item Bijective ? Oui, car elle est injective et surjective et $f^{-1}=f$.
+				\end{itemize}
+				\item $f_{4}(A)=\{0,1,2\}$, car :
+				\begin{itemize}
+				    \item $f_{4}(0)=\frac{0}{2}=0$
+				    \item $f_{4}(1)=\frac{1-1}{2}=0$
+				    \item $f_{4}(2)=\frac{2}{2}=1$
+				    \item $f_{4}(3)=\frac{3-1}{2}=1$
+				    \item $f_{4}(4)=\frac{4}{2}=2$
+				    \item $f_{4}(5)=\frac{5-1}{2}=2$\\
+				\end{itemize}
+				
+				$f_{4}^{-1}(A)=\{0,1,2,3,4,5\}$, car :
+				\begin{itemize}
+				    \item $f_{4}^{-1}(0)=\{0,1\}$
+				    \item $f_{4}^{-1}(1)=\{2,3\}$
+				    \item $f_{4}^{-1}(2)=\{4,5\}$\\
+				\end{itemize}
+				
+				\begin{itemize}
+				    \item Injective ? Non, car par exemple $f_{4}(0)=f_{4}(1)=0$, donc deux antécédents ont la même image.
+				    \item Surjective ? Oui, car $\{0,1,2\}$ sont tous atteints.
+				    \item Bijective ? Non, car $f_{4}$ n'est pas injective.
+				\end{itemize}
+			\end{questions}
+		\end{correction}
+	\end{exercice}
+	\begin{exercice}
+		On considère l'application
+		$$\begin{array}{lrcl}
+			f~:&\N\times\N&\longrightarrow&\N\\
+			&(a,b)&\longmapsto&2a+b
+		\end{array}$$
+		Exprimez les sous-ensembles suivants en extension s'ils sont finis, et en compréhension s'ils sont infinis :
+		$$A=f^{-1}(\{0,1,2\})\quad B=f(\N\times\{1\})\quad C=f^{-1}(f(\N\times\{0\}))\quad D=f\left(\{1,2\}^{2}\right)$$
+		Cette application est-elle injective? surjective? bijective?
+	\end{exercice}
+	\begin{correction}
+		\begin{itemize}
+			\item$A=\{(0,0),(0,1),(0,2),(1,0)\}$, car on cherche les couples $(a,b)$ tels que $f(a,b)=2a+b\in\{0,1,2\}$.
+			\begin{itemize}[label=\star]
+			    \item Cas 0 : $2a+b=0\implies a=0, b=0\implies (0,0)$
+			    \item Cas 1 : $2a+b=1$
+			    \begin{itemize}
+			        \item Si $a=0$, alors $b=1\implies (0,1)$
+			        \item Si $a=1$, alors $b=-1$ impossible car $b\in\N$
+			    \end{itemize}
+			    \item Cas 2 : $2a+b=2$
+			    \begin{itemize}
+			        \item Si $a=0$, alors $b=2\implies (0,2)$
+			        \item Si $a=1$, alors $b=0\implies (1,0)$
+			    \end{itemize}
+			\end{itemize}
+			\item$B=\{1,3,5,7,\ldots\}=\{2a+1\mid a\in\N\}$, car on fixe $b=1$ et on fait varier $a\in\N, f(a,1)=2a+1$, c'est l'ensemble des nombres impairs.
+			\item$C=\{(a,b)\in\N\times\N\mid b\text{ est pair}\}$, car :
+			\begin{itemize}[label=\star]
+				\item$f(\N\times\{0\})=\{2a\mid a\in\N\}$ (ensemble des nombres pairs), car on fixe $b=0$ et on fait varier $a\in\N, f(a,0)=2a+0=2a$.
+				\item$C$ contient tous les couples $(a,b)$ tels que $2a+b\text{ est pair}$
+				\begin{itemize}
+				    \item Si $b$ est pair, alors $2a+b$ reste pair, car $2a$ est toujours pair.
+				    \item Si $b$ est impair, alors $2a+b$ est impair et n'est pas dans notre ensemble.
+				\end{itemize}
+			\end{itemize}
+			\item$D=\{3,4,5,6\}$,car on calcule $f$ pour tous les couples possibles dans $\{1,2\}\times\{1,2\}$, c'est-à-dire :
+			\begin{itemize}[label=\star]
+			    \item $f(1,1)=2\times 1+1=3$
+			    \item $f(1,2)=2\times 1+2=4$
+			    \item $f(2,1)=2\times 2+1=5$
+			    \item $f(2,2)=2\times 2+2=6$\\
+			\end{itemize}
+		\end{itemize}
+		
+		\begin{itemize}
+			\item$f$ est-elle injective ?\\
+			Non, $f$ n'est pas injective, car $f(1,1)=f(0,3)=3$, deux couples donnent la même image.
+			\item$f$ est-elle surjective ?\\
+			Oui, $f$ est surjective, car on peut toujours trouver $a$ ($a=0$) et $b$ ($b=k$) pour que $f(a,b)=2a+b=k$ avec $k\in\N$.
+			\item$f$ est-elle bijective ?\\
+			Non, car $f$ est surjective mais n'est pas injective.
+		\end{itemize}
+	\end{correction}
+	\begin{exercice}
+		Soit $E$ un ensemble et $f$ l'application de $\parties{E}$ dans $\parties{E}$ définie par $f(A)=\bar{A}$. Est-elle bijective? Si oui, calculer sa réciproque.
+	\end{exercice}
+	\begin{correction}
+		$\bar{A}=E\setminus A$\\
+		\begin{itemize}
+			\item$f$ est injective, car la fonction est injective si $f\left(A_{1}\right)=f\left(A_{2}\right)\implies A_{1}=A_{2}$. Or on a $\bar{A_{1}}=\bar{A_{2}}$, donc, en prenant le complémentaire des deux côtés, on a $A_{1}=A_{2}$.
+			\item$f$ est surjective, car la fonction est surjective si $\forall B\in\parties{E}\exists A\in\parties{E}, f(A)=B$. Or, pour tout $B\subset E$, on peut prendre $A=\bar{B}$ et on a bien $f(A)=\bar{A}=B$.
+		\end{itemize}
+		Comme $f$ est injective et surjective, elle est bijective.\\
+		Comme $f(A)=\bar{A}$, on a $f^{-1}(A)=\bar{A}$, car $f\left(\bar{A}\right)=\overline{f\left(\bar{A}\right)}=A$.
+		Donc la réciproque de $f$ est elle-même ($f=f^{-1}$)
+	\end{correction}
+	\begin{exercice}
+		Soit $f: E\rightarrow F$ une application, et $A_{1}, A_{2}\subset E$ et $B_{1}, B_{2}\subset F$. Dire si les égalités suivantes sont vraies ou fausses, en justifiant. Dans le cas où une égalité est fausse, est-il possible de la remplacer par une relation d'inclusion de l'un des ensembles dans l'autre?
+		\begin{enumerate}
+			\begin{minipage}{85mm}
+				\item $A_{1}=f^{-1}\left(f(A_{1})\right)$.
+			    \item $f\left(\overline{A_{1}}\right)=\overline{f(A_{1})}$.
+			    \item $f\left(A_{1}\cup A_{2}\right)=f(A_{1})\cup f(A_{2})$.
+			    \item $f\left(A_{1}\cap A_{2}\right)=f(A_{1})\cap f(A_{2})$.
+			    \item $f\left(A_{1}\Delta A_{2}\right)=f\left(A_{1}\right)\Delta f\left(A_{2}\right)$.
+			\end{minipage}
+			\begin{minipage}{85mm}
+				\item $f\left(f^{-1}\left(B_{1}\right)\right)=B_{1}$.
+			    \item $f^{-1}\left(\overline{B_{1}}\right)=\overline{f^{-1}\left(B_{1}\right)}$.
+			    \item $f^{-1}\left(B_{1}\cup B_{2}\right)=f^{-1}\left(B_{1}\right)\cup f^{-1}\left(B_{2}\right)$.
+			    \item $f^{-1}\left(B_{1}\cap B_{2}\right)=f^{-1}\left(B_{1}\right)\cap f^{-1}\left(B_{2}\right)$.
+			    \item $f^{-1}\left(B_{1}\Delta B_{2}\right)=f^{-1}\left(B_{1}\right)\Delta f^{-1}\left(B_{2}\right)$.
+			\end{minipage}
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item\textbf{Faux.}\\
+			Soit $E=\{1,2\}$ et $F=\{a\}$.\\
+			$\begin{array}{lrcl}f~:&E&\longrightarrow&F\\&1&\longmapsto&a\\&2&\longmapsto&a\end{array}$\\
+			Si $A_{1}=\{1\}$, alors on a $f(A_{1})=\{a\}$ et $f^{-1}\left(f(A_1)\right)=f^{-1}(\{a\})=\{1,2\}$.\\
+			Donc $A_1\neq f^{-1}\left(f(A_{1})\right)$.\\
+			
+			On a l'inclusion $A_1\subseteq f^{-1}\left(f(A_1)\right)$.
+			\item\textbf{Faux.}\\
+			Soit $E=\{1,2\}$ et $F=\{a,b\}$.\\
+			$\begin{array}{lrcl}f~:&E&\longrightarrow&F\\&1&\longmapsto&a\\&2&\longmapsto&a\\\end{array}$\\
+			Si $A_{1}=\{1\}$, alors
+			\begin{itemize}
+				\item $\overline{A_{1}}=\{2\}$ et $f(\overline{A_{1}})=\{a\}$
+				\item $f(A_{1})=\{a\}$ et $\overline{f(A_{1})}=\{b\}$
+			\end{itemize}
+			Donc $f(\overline{A_1})\neq\overline{f(A_1)}$.\\
+			
+			On a l'inclusion $f\left(\overline{A_{1}}\right)\subset\overline{f\left(A_{1}\right)}$.
+			\item\textbf{Vrai.}\\
+			Soit $x\in A_{1}\cup A_{2}$, alors $f(x)\in f(A_{1})\cup f(A_{2}$, donc $f(A_{1}\cup A_{2})\subset f(A_{1})\cup f(A_{2})$.\\
+			Réciproquement, tout élément de $f(A_{1})\cup f(A_{2})$ est l'image d'un élément de $A_{1}$ ou de $A_{2}$, donc appartient à $f(A_{1}\cup A_{2})$.
+			\item\textbf{Faux.}\\
+			Soit $E=\{1,2\}$.\\
+			$\begin{array}{lrcl}f~:&E&\longrightarrow&F\\&1&\longmapsto&a\\&2&\longmapsto&a\\\end{array}$\\
+			Si $A_{1}=\{1\}$ et $A_{2}=\{2\}$, alors
+			\begin{itemize}
+				\item $A_{1}\cap A_{2}=\varnothing$ et $f(A_{1}\cap A_{2})=f(\varnothing)=\varnothing$
+				\item $f(A_{1})=f(A_{2})=\{a\}$ et $f(A_{1})\cap f(A_{2})=\{a\}$
+			\end{itemize}
+			Donc $f\left(A_{1}\cap A_{2}\right)\neq f(A_{1})\cap f(A_{2})$.\\
+			
+			On a l'inclusion $f\left(A_{1}\cap A_{2}\right)\subset f(A_{1})\cap f(A_{2})$.
+			\item\textbf{Faux.}\\
+			Soit $E=\{1,2\}$.\\
+			$\begin{array}{lrcl}f~:&E&\longrightarrow&F\\&1&\longmapsto&a\\&2&\longmapsto&a\\\end{array}$\\
+			Si $A_{1}=\{1\}$ et $A_{2}=\{2\}$, alors
+			\begin{itemize}
+				\item $A_{1}\Delta A_{2}=\{1,2\}$ et $f(A_{1}\Delta A_{2})=\{a\}$
+				\item $f(A_{1})=f(A_{2})=\{a\}$ et $f(A_{1})\Delta f(A_{2})=\varnothing$
+			\end{itemize}
+			Donc $f\left(A_{1}\Delta A_{2}\right)\neq f(A_{1})\Delta f(A_{2})$.
+    		\item\textbf{Faux.}\\
+    		Soit $E=\{1\}, F=\{a,b\}$.\\
+			$\begin{array}{lrcl}f~:&E&\longrightarrow&F\\&1&\longmapsto&a\end{array}$\\
+			Si $B_{1}=\{a,b\}$, alors on a $f^{-1}(B_{1})=\{1\}$ et $f\left(f^{-1}(B_1)\right)=f(\{1\})=\{a\}$.\\
+			Donc $B_1\neq f\left(f^{-1}(B_{1})\right)$.\\
+			
+			On a l'inclusion $f\left(f^{-1}(B_1)\right)\subseteq B_{1}$.
+    		\item\textbf{Vrai.}\\
+    		Par définition de l'image réciproque, on a $f^{-1}(B_{1})=\{x\in E,f(x)\notin B_{1}\}=E\setminus f^{-1}(B_{1})\overline{f^{-1}(B_1)}$.
+    		\item\textbf{Vrai.}\\
+    		Par définition de l'image réciproque, on a $x\in f^{-1}(B_{1}\cup B_{2})\iff f(x)\in(B_{1}\cup B_{2})\iff f(x)\in B_{1}\lor f(x)\in B_{2}\iff x\in f^{-1}(B_{1})\cup f^{-1}(B_{2})$.
+    		\item\textbf{Vrai.}\\
+    		Par définition de l'image réciproque, on a $x\in f^{-1}(B_{1}\cap B_{2})\iff f(x)\in(B_{1}\cap B_{2})\iff f(x)\in B_{1}\land f(x)\in B_{2}\iff x\in f^{-1}(B_{1})\cap f^{-1}(B_{2})$.
+    		\item\textbf{Vrai.}\\
+    		Comme $B_{1}\Delta B_{2}=(B_{1}\cup B_{2})\setminus(B_{1}\cap B_{2})$, on a d'après ce qui précède, $f^{-1}(B_{1}\Delta B_{2})=f^{-1}(B_{1})\Delta f^{-1}(B_{2})$.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}[Vrai-Faux]
+		Soit $f: E \rightarrow F$ une application.
+		\begin{questions}
+		    \item La proposition suivante est vraie : $\left(A_{1}\subset A_{2}\right)\Rightarrow\left(f(A_{1})\subset f(A_{2})\right)$.
+		    \begin{correction}
+		    	\textbf{Vrai.}\\
+		    	Comme $A_{1}\subset A_{2}$, on a, pour tout $x\in A_{1}$, $x\in A_{2}$ et $f(x)\in f(A_{2})$.\\
+		    	Or $f(x)\in f(A_{1})$, donc $f(A_{1})\subset f(A_{2})$.
+			\end{correction}
+		    \item La proposition suivante est vraie $\left(B_{1}\subset B_{2}\right)\Rightarrow\left(f^{-1}(B_{1})\subset f^{-1}(B_{2})\right)$.
+		    \begin{correction}
+				\textbf{Vrai.}\\
+				Comme $B_{1}\subset B_{2}$, on a, pour tout $x\in f^{-1}(B_{1})$, $f(x)\in B_{1}\subset B_{2}$, donc $x\in f^{-1}(B_{2})$ et $f^{-1}(B_{1})\subset f^{-1}(B_{2})$.
+			\end{correction}
+		    \item Les assertions suivantes sont équivalentes :
+		    \begin{romain}
+		        \item L'application $f$ est injective.
+		        \item Pour tout sous-ensemble $X$ de $E, f^{-1}\left(f(X)\right)=X$.
+		    \end{romain}
+		    \begin{correction}
+				\textbf{Vrai.}
+				\begin{itemize}
+					\item (i)$\implies$(ii)
+					\begin{itemize}[label=\star]
+						\item On a $X\subset f^{-1}\left(f(X)\right)$, car si $x\in X$, alors $f(x)\in f(X)$, donc $x\in f^{-1}\left(f(X)\right)$.
+						\item On a $f^{-1}\left(f(X)\right)\subset X$, car si $x\in f^{-1}\left(f(X)\right)$, alors $f(x)\in f(X)$, d'où il existe $x'\in X$ tel que $f(x)=f(x')$.\\
+						Or $f$ est injective, donc $x=x'\in X$ et $x\in X$.
+					\end{itemize}
+					Donc $f^{-1}\left(f(X)\right)=X$.
+					\item (ii)$\implies$(i)\\
+					Supposons que $f$ n'est pas injective, alors il existe $x\neq x'$ tels que $f(x)= f(x')$.\\
+					Si $X=\{x\}$, alors $f^{-1}\left(f(X)\right)$ contient à la fois $x$ et $x'$, donc $f^{-1}\left(f(X)\right)\neq X$. Contradiction.
+				\end{itemize}
+			\end{correction}
+		    \item Les assertions suivantes sont équivalentes :
+		    \begin{romain}
+		        \item L'application $f$ est surjective.
+		        \item Pour tout sous-ensemble $Y$ de $F, f\left(f^{-1}(Y)\right)=Y$.
+		    \end{romain}
+		    \begin{correction}
+		    	\textbf{Vrai.}
+		    	\begin{itemize}
+					\item (i)$\implies$(ii)
+					\begin{itemize}[label=\star]
+						\item On a $f\left(f^{-1}(Y)\right)\subset Y$, car si $x\in f^{-1}(Y)$, alors $f(x)\in Y$, donc $f\left(f^{-1}(Y)\right)\subset Y$.
+						\item On a $Y\subset f\left(f^{-1}(Y)\right)$, car, comme $f$ est surjective, pour tout $y\in Y$, il existe $x\in E$ tel que $f(x)=y$, et comme $y\in Y$, $x\in f^{-1}(Y)$.\\
+						Donc $y=f(x)\in f\left(f^{-1}(Y)\right)$.
+					\end{itemize}
+					Donc $f\left(f^{-1}(Y)\right)=Y$.
+					\item (ii)$\implies$(i)\\
+					Supposons que $f$ n'est pas surjective, alors il existe $y'\in F$ tel que $f(x)\neq y'$ pour tout $x\in E$.\\
+					Si $Y=\{y'\}$, alors $f^{-1}(Y)=\varnothing$, donc $f\left(f^{-1}(Y)\right)=\varnothing\neq Y$. Contradiction.
+				\end{itemize} 
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soient $E$ un ensemble et $A,B\subset E$. On considère l'application
+		$$\begin{array}{lrcl}
+			f~:&\parties{E}&\longrightarrow&\parties{A}\times\parties{B}\\
+			&X&\longmapsto&(X\cap A,X\cap B)
+		\end{array}$$
+		À quelle condition sur $A$, $B$ et $E$ cette application est
+		\begin{questions}
+		    \item injective ?
+		    \begin{correction}
+		    	Une application est injective si $f(X)=f(Y)\implies X=Y$.\\
+		    	Comme $f(X)=f(Y)$, on a $X\cap A=Y\cap A$ et $X\cap B=Y\cap B$, donc $X\cap (A\cup B)=Y\cap (A\cup B)$.\\
+		    	Or, si $A\cup B\neq E$, il peut exister des éléments $X$ et $Y$ dans $𝐸\setminus(A\cup B)$ tels que $X\neq Y$ et $f(X)=f(Y)$.\\
+		    	
+		    	Par exemple, supposons $E=\{1,2,3\}, A=\{1\}, B=\{2\}$.\\
+		    	Alors $A\cup B=\{1,2\}\subsetneq E$.\\
+		    	Si $X=\{1,3\}$ et $Y=\{1\}$, alors $f(X)=f(Y)=(\{1\},\varnothing)$, mais $X\neq Y$.\\
+		    	
+		    	Donc $f$ est injective si $A\cup B=E$.
+			\end{correction}
+    		\item surjective ?
+    		\begin{correction}
+				L'application $f$ est surjective si $\forall(C,D)\in\parties{A}\times\parties{B},\exists X\subset E, X\cap A=C\land X\cap B=D$.\\
+				
+				Si $x\in A\cap B$, alors $x\in X\cap A=C$ et $x\in X\cap B=D$.\\
+				Or, $(C,D)\in\parties{A}\times\parties{B}$, donc il est possible que $x\in C$ et$x\notin D$, ce qui rend impossible l'existence de $X\subset E$. Contradiction.\\
+				
+				Donc $f$ est surjective si $A\cap B=\varnothing$.
+			\end{correction}
+    		\item bijective ?
+    		\begin{correction}
+    			Une application est bijective si elle est à la fois injective et surjective.\\
+    			Donc $f$ est bijective si et seulement si $A\cup B=E$ et $A\cap B=\varnothing$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Considérons l'ensemble $E=\{a,b,c,d\}$ et l'application
+		$$\begin{array}{lrcl}
+			f~:&\parties{E}&\longrightarrow&\parties{E}\\
+			&A&\longmapsto&A\cup\{d\}
+		\end{array}$$
+		\begin{questions}
+			\item Déterminer les images et les antécédents de chaque élément de $\parties{E}$.
+			\begin{correction}
+				\begin{center}
+					\begin{tblr}{hlines,vlines,colspec={*{3}{Q[c,4cm]}}}
+						$\parties{E}$&Image&Antécédent\\
+						$\varnothing$&$\{d\}$&Pas d'antécédent\\
+						$\{a\}$&$\{a,d\}$&Pas d'antécédent\\
+						$\{b\}$&$\{b,d\}$&Pas d'antécédent\\
+						$\{c\}$&$\{c,d\}$&Pas d'antécédent\\
+						$\{d\}$&$\{d\}$&$\varnothing$\\
+						$\{a,b\}$&$\{a,b,d\}$&Pas d'antécédent\\
+						$\{a,c\}$&$\{a,c,d\}$&Pas d'antécédent\\
+						$\{a,d\}$&$\{a,d\}$&$\{a\}$\\
+						$\{b,c\}$&$\{b,c,d\}$&Pas d'antécédent\\
+						$\{b,d\}$&$\{b,d\}$&$\{b\}$\\
+						$\{c,d\}$&$\{c,d\}$&$\{c\}$\\
+						$\{a,b,c\}$&$\{a,b,c,d\}$&Pas d'antécédent\\
+						$\{a,b,d\}$&$\{a,b,d\}$&$\{a,b\}$\\
+						$\{a,c,d\}$&$\{a,c,d\}$&$\{a,c\}$\\
+						$\{b,c,d\}$&$\{b,c,d\}$&$\{b,c\}$\\
+						$\{a,b,c,d\}$&$\{a,b,c,d\}$&$\{a,b,c\}$\\
+					\end{tblr}
+				\end{center}
+			\end{correction}
+		    \item L'application $f$ est-elle injective ?
+		    \begin{correction}
+				Non, car $\{a\}$ et $\{a,d\}$ ont la même image $\{a,d\}$.
+			\end{correction}
+    		\item L'application $f$ est-elle surjective ?
+    		\begin{correction}
+				Non, car $\{a\}$ n'a pas d'antécédents.
+			\end{correction}
+    		\item Déterminer les classes d'équivalence de la relation $\equiv_{f}$ dans $\parties{E}$ définie par $x\equiv_{f}y\iff f(x)=f(y)$.
+    		\begin{correction}
+				On montre facilement que $\equiv_f$ est une relation d'équivalence (réflexive, symétrique, transitive).
+				\hspace*{-5mm}\begin{itemize}
+					\item Si $d\in A$, alors $f(A)=A$, donc ces $A$ forment une classe d'équivalence : tous les ensembles contenant $d$ ;
+					\item Si $d\notin A$, alors $f(A)=A\cup\{d\}$, donc ces $A$ forment une classe d'équivalence : tous les ensembles ne contenant pas $d$.
+				\end{itemize}
+			\end{correction}
+    		\item Déterminez $f\circ f$.
+    		\begin{correction}
+				\begin{itemize}
+					\item Si $d\in A$, alors $f(A)=A$ et $(f\circ f)(A)=f(A)=A$
+					\item Si $d\notin A$, alors $f(A)=A\cup\{d\}$ et $(f\circ f)(A)=(A\cup\{d\})=A$
+				\end{itemize}
+				Donc $f$ est une application idempotente $f\circ f=f$.
+			\end{correction}
+    	\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soient $f : E\rightarrow F$ et $g : F\rightarrow G$ des applications. Démontrer les assertions suivantes :
+		\begin{questions}
+			\item Si $f$ et $g$ sont injectives, alors $g\circ f$ est injective.
+			\begin{correction}
+				Prenons deux éléments $x_{1}$ et $x_{2}$ dans $E$.\\
+				Si $(g\circ f)(x_{1})=(g\circ f)(x_{2})$, alors $g\left(f(x_{1})\right)=g\left(f(x_{2})\right)$.
+				Or $g$ est injective, donc $f(x_{1}=f(x_{2}$.\\
+				Et $f$ est injective, donc $x_{1}=x_{2}$.\\
+				Donc $g\circ f$ est injective.
+			\end{correction}
+			\item Si $f$ et $g$ sont surjectives, alors $g\circ f$ est surjective.
+			\begin{correction}
+				Prenons un élément $z\in G$.\\
+				Comme $g$ est surjective, il existe un $y\in F$ tel que $g(y)=z$.\\
+				Comme $f$ est surjective, il existe un $x\in E$ tel que $f(x)=y$.\\
+				Donc $g\circ f$ est surjective, car il existe $x\in E$ tel que $(g\circ f)(x)=g(f(x))=z$.
+			\end{correction}
+			\item Que dire pour $f$ et $g$ bijectives ?
+			\begin{correction}
+				Si $f$ et $g$ sont bijectives, alors $f$ et $g$ sont injectives et surjectives.\\
+				D'après ce qui précède, $g\circ f$ est injective et surjective.\\
+				Donc $g\circ f$ est bijective.
+			\end{correction}
+		\end{questions}
+		Examiner les réciproques.
+		\begin{correction}
+			\begin{itemize}
+				\item Si $g\circ f$ est injective, alors $f$ doit être injective et $g$ peut ne pas être injective.\\
+				Si $f$ n'était pas injective, alors il existerait $x_{1}\neq x_{2}$ tels que $f(x_{1})=f(x_{2})$.\\
+				Or $(g\circ f)(x_{1})=g\left(f(x_{1}\right)=g\left(f(x_{2}\right)=(g\circ f)(x_{2})$ et $g\circ f$ ne serait pas injective. Contradiction.\\
+				
+				Posons $E=\{1\}, F=\{a,b\}, G=\{c\}$ et $f(1)=a$, $g(a)=g(b)=c$.\\
+				Alors
+				\begin{itemize}[label=\star]
+					\item $f$ est injective, car 1 a une unique image.
+					\item $g$ n'est pas injective, car $a\neq b$ ont la même image.
+					\item $(g\circ f)(1)=g(a)=c$ est injective, car il y a un seul élément dans $E$ et $a$ a une image unique.\\
+				\end{itemize}
+				\item Si $g\circ f$ est surjective, alors $g$ doit être surjective et $f$ peut ne pas être surjectives.\\
+				Si $g$ n'était pas surjective, alors il existerait $z\in G$ n'appartenant pas à l'image de $g$.\\
+				Or $(g\circ f)(x)=g\left(f(x)\right)=z$ et $g\circ f$ ne serait pas surjective. Contradiction.\\
+				
+				Posons  $E=\{1\}, F=\{a,b\}, G=\{c\}$ et $f(1)=a$, $g(a)=g(b)=c$.\\
+				Alors
+				\begin{itemize}[label=\star]
+					\item $f$ n'est pas surjective, car $b$ n'a pas d'antécédent.
+					\item $g$ est surjective, car $\mathrm{Im}(g)=\{c\}=G$.
+					\item $(g\circ f)(1)=g(a)=c$ est surjective, car il y a un seul élément dans $E$ et $a$ a une image unique.\\
+				\end{itemize}
+			\end{itemize}
+		\end{correction}
+	\end{exercice}
+	\begin{exercice}
+		Soient $f : E\rightarrow F$, $g_{1},g_{2} : F\rightarrow G$ et $h : G\rightarrow H$ des applications.
+		\begin{questions}
+		    \item On suppose $h$ injective et $h\circ g_{1}=h\circ g_{2}$. Prouvez que $g_{1}=g_{2}$.
+		    \begin{correction}
+				Si $h$ est injective avec $h\circ g_{1}=h\circ g_{2}$, alors $\forall x\in F, h\left(g_{1}(x)\right)=h\left(g_{2}(x)\right)$.\\
+				Or $h$ est injective, on a $\forall x\in F, g_{1}(x)=g_{2}(x)$, donc $g_{1}=g_{2}$.
+			\end{correction}
+    		\item On suppose $f$ surjective et $g_{1}\circ f=g_{2}\circ f$. Prouvez que $g_{1}=g_{2}$.
+    		\begin{correction}
+				Si $f$ est surjective avec $g_{1}\circ f=g_{2}\circ f$, alors $\forall x\in E, g_{1}\left(f(x)\right)=g_{2}\left(f(x)\right)$.\\
+				Or $f$ est surjective, $\forall y\in F, \exists x\in E,f(x)=y$.\\
+				Donc $\forall y\in F$, on a $g_{1}(y)=g_{2}(y)$ c'est-à-dire $g_{1}=g_{2}$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soient $f : E\rightarrow F$ et $g : F\rightarrow G$ des applications.\\
+		Montrer la propriété $g\circ f\text{ bijective }\implies (f\text{ injective }\land g\text{ surjective})$\\
+		Proposer un exemple illustrant l'implication, avec $f$ et $g$ toutes deux non bijectives.
+	\end{exercice}
+	\begin{correction}
+		\begin{itemize}
+			\item $f$ est injective, car si $f(x_{1})=f(x_{2})$, pour $x_{1},x_{2}\in E$, alors $g\left(f(x_{1})\right)=g\left(f(x_{2})\right)$.\\
+			Or $g\circ f$ est injective (car bijective), donc $x_{1}=x\_{2}$.
+    		\item $g$ est surjective, car comme $g\circ f$ est surjective (car bijective) $\forall z\in G,\exists x\in E, (g\circ f)(x)=z$.\\
+    		Or $g\left(f(x)\right)=z$, donc, en posant $y=f(x)\in F$, on a $\forall z\in G,\exists y\in F,g(y)=z$.\\
+    	\end{itemize}
+		
+		\textbf{Exemple où $g\circ f$ est bijective mais $f$ et $g$ ne le sont pas.}\\
+		Posons $E=\{1,2\}, F=\{a,b,c\}, G=\{x,y\}$ et $\begin{array}{lrcl}f~:&E&\longrightarrow&F\\&1&\longmapsto&a\\&2&\longmapsto&b\end{array}\qquad\begin{array}{lrcl}g~:&F&\longrightarrow&G\\&a&\longmapsto&x\\&b&\longmapsto&y\\&c&\longmapsto&y\end{array}$\\
+        Alors
+        \begin{itemize}
+        	\item $f$ est injective mas n'est pas surjectif, car $c\in F$ n'est image d'aucun élément de $E$.
+        	\item $g$ est surjective mais n'est pas injective, car $g(b)=g(c)=y$.
+        	\item $g\circ f$ est bijective, car $(g\circ f)(1)=x$ et $(g\circ f)(2)=y$.
+        \end{itemize}
+	\end{correction}
+\end{document}

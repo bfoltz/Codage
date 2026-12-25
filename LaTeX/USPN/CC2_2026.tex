@@ -1,0 +1,827 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+
+\geometry{margin=2.2cm}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Licence PAM -- Algèbre}
+\fancyhead[R]{Corrigé CC2}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{Corrigé du Contrôle Continu 2}\\
+\large Algèbre -- Licence Parcours Aménagé Mathématiques / Informatique}
+\date{}
+\author{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Barème}
+\begin{itemize}
+    \item Question 1 : $1{,}5 + 1{,}5 = 3$
+    \item Question 2 : $3$
+    \item Question 3 : $1{,}5 + 1{,}5 = 3$
+    \item Question 4 : $1{,}5 + 1{,}5 + 1{,}5 + 1{,}5 = 6$
+    \item Question 5 : $1 + 1{,}5 + 1 = 3{,}5$
+    \item Question 6 : $1{,}5$
+\end{itemize}
+
+\bigskip
+
+\section*{Question 1 \hfill /3}
+
+Dans le plan réel restreint à $[-4,4]\times[-3,3]$, hachurer les sous-ensembles suivants.
+
+\subsection*{(1) $\{-2,0,1\}\times[-2,0]$ \hfill /1,5}
+
+On considère le produit cartésien
+\[
+\{-2,0,1\}\times[-2,0].
+\]
+
+Cela représente l'ensemble des points $(x,y)$ tels que :
+\[
+x\in\{-2,0,1\}\quad \text{et}\quad y\in[-2,0].
+\]
+
+Il s'agit donc de \textbf{trois segments verticaux} :
+\[
+\{(-2,y)\mid y\in[-2,0]\},\qquad
+\{(0,y)\mid y\in[-2,0]\},\qquad
+\{(1,y)\mid y\in[-2,0]\}.
+\]
+
+\textbf{Réponse attendue :} tracer et hachurer les trois segments verticaux d'abscisses $-2$, $0$ et $1$, entre les ordonnées $-2$ et $0$.
+
+\medskip
+\textbf{Barème indicatif :}
+\begin{itemize}
+    \item bonne compréhension du produit cartésien : $0{,}5$
+    \item bon placement des abscisses : $0{,}5$
+    \item bon intervalle en ordonnée : $0{,}5$
+\end{itemize}
+
+\subsection*{(2) $\bigl([-3,1]\setminus[-1,0]\bigr)\times\bigl([-4,2]\setminus[-1,0]\bigr)$ \hfill /1,5}
+
+On simplifie d'abord chaque ensemble.
+
+\[
+[-3,1]\setminus[-1,0]=[-3,-1[\ \cup\ ]0,1]
+\]
+(car on enlève tout l'intervalle $[-1,0]$).
+
+De même,
+\[
+[-4,2]\setminus[-1,0]=[-4,-1[\ \cup\ ]0,2].
+\]
+
+Ainsi, l'ensemble demandé est
+\[
+\bigl([-3,-1[\cup]0,1]\bigr)\times\bigl([-4,-1[\cup]0,2]\bigr).
+\]
+
+C'est donc l'union de \textbf{quatre rectangles} :
+\[
+[-3,-1[\times[-4,-1[,
+\qquad
+[-3,-1[\times]0,2],
+\]
+\[
+]0,1]\times[-4,-1[,
+\qquad
+]0,1]\times]0,2].
+\]
+
+\textbf{Réponse attendue :} hachurer les quatre rectangles correspondants, en laissant vide la bande verticale $[-1,0]$ et la bande horizontale $[-1,0]$.
+
+\medskip
+\textbf{Barème indicatif :}
+\begin{itemize}
+    \item simplification correcte des différences d'ensembles : $0{,}5$
+    \item compréhension du produit cartésien : $0{,}5$
+    \item représentation correcte des 4 zones : $0{,}5$
+\end{itemize}
+
+\bigskip
+
+\section*{Question 2 \hfill /3}
+
+On demande si l'affirmation suivante est vraie en toute généralité :
+
+\[
+E\times E = \bigl((E\setminus A)\times E\bigr)\cup\bigl(E\times(E\setminus A)\bigr)\ ? 
+\]
+
+\subsection*{Réponse}
+
+\textbf{L'affirmation est fausse en général.}
+
+\subsection*{Justification}
+
+Le membre de droite est l'ensemble des couples $(x,y)\in E\times E$ tels que
+\[
+x\in E\setminus A \quad \text{ou} \quad y\in E\setminus A.
+\]
+Autrement dit :
+\[
+(x,y)\in \bigl((E\setminus A)\times E\bigr)\cup\bigl(E\times(E\setminus A)\bigr)
+\iff (x\notin A)\ \text{ou}\ (y\notin A).
+\]
+
+Donc les seuls couples \textbf{exclus} du membre de droite sont ceux tels que
+\[
+x\in A \quad \text{et} \quad y\in A,
+\]
+c'est-à-dire exactement les éléments de
+\[
+A\times A.
+\]
+
+Ainsi,
+\[
+\bigl((E\setminus A)\times E\bigr)\cup\bigl(E\times(E\setminus A)\bigr)
+=
+(E\times E)\setminus(A\times A).
+\]
+
+Par conséquent, cette union n'est égale à $E\times E$ que dans le cas où
+\[
+A\times A=\varnothing,
+\]
+c'est-à-dire essentiellement lorsque $A=\varnothing$.
+
+\subsection*{Contre-exemple}
+
+Prenons
+\[
+E=\{1,2\},\qquad A=\{1\}.
+\]
+Alors
+\[
+E\times E=\{(1,1),(1,2),(2,1),(2,2)\}.
+\]
+Mais
+\[
+(E\setminus A)\times E=\{2\}\times\{1,2\}=\{(2,1),(2,2)\},
+\]
+et
+\[
+E\times(E\setminus A)=\{1,2\}\times\{2\}=\{(1,2),(2,2)\}.
+\]
+Leur union vaut donc
+\[
+\{(2,1),(2,2),(1,2)\},
+\]
+qui ne contient pas $(1,1)$.
+
+Donc
+\[
+E\times E\neq \bigl((E\setminus A)\times E\bigr)\cup\bigl(E\times(E\setminus A)\bigr).
+\]
+
+\[
+\boxed{\text{L'affirmation est fausse.}}
+\]
+
+\medskip
+\textbf{Barème indicatif :}
+\begin{itemize}
+    \item réponse vraie/fausse correcte : $0{,}5$
+    \item justification théorique ou reformulation correcte : $1$
+    \item contre-exemple correct et exploité : $1{,}5$
+\end{itemize}
+
+\bigskip
+
+\section*{Question 3 \hfill /3}
+
+Écrire formellement la propriété et sa négation, pour $R$ une relation interne dans un ensemble $E$, d'être \textbf{symétrique}.
+
+\subsection*{Propriété : $R$ est symétrique \hfill /1,5}
+
+La relation $R$ sur $E$ est \textbf{symétrique} si :
+\[
+\forall x\in E,\ \forall y\in E,\quad xRy \Longrightarrow yRx.
+\]
+
+On peut aussi écrire :
+\[
+\forall (x,y)\in E^2,\quad xRy \Longrightarrow yRx.
+\]
+
+\subsection*{Négation \hfill /1,5}
+
+La négation de
+\[
+\forall x\in E,\ \forall y\in E,\quad xRy \Longrightarrow yRx
+\]
+est :
+\[
+\exists x\in E,\ \exists y\in E,\quad xRy \ \text{et}\ \neg(yRx).
+\]
+
+Autrement dit :
+\[
+\boxed{\exists x,y\in E \text{ tels que } xRy \text{ mais pas } yRx.}
+\]
+
+\medskip
+\textbf{Barème indicatif :}
+\begin{itemize}
+    \item quantification correcte de la propriété : $1$
+    \item implication correcte : $0{,}5$
+    \item négation formelle correcte : $1{,}5$
+\end{itemize}
+
+\bigskip
+
+\section*{Question 4 \hfill /6}
+
+On considère
+\[
+E=\{1,2,3,4,5\},\qquad
+F=\{0,1,2,6,8,9,11,12\},
+\]
+et la relation $R\subset E\times F$ définie par
+\[
+xRy \iff x\mid y.
+\]
+
+\subsection*{(1) Définition d'une relation d'ordre \hfill /1,5}
+
+Une relation $R$ sur un ensemble $X$ est une \textbf{relation d'ordre} si elle est :
+
+\begin{itemize}
+    \item \textbf{réflexive} :
+    \[
+    \forall x\in X,\ xRx;
+    \]
+    \item \textbf{antisymétrique} :
+    \[
+    \forall x,y\in X,\ (xRy \text{ et } yRx)\Longrightarrow x=y;
+    \]
+    \item \textbf{transitive} :
+    \[
+    \forall x,y,z\in X,\ (xRy \text{ et } yRz)\Longrightarrow xRz.
+    \]
+\end{itemize}
+
+\subsection*{(2) Donner le graphe sagittal de $R$, est-ce une relation d'ordre ? \hfill /1,5}
+
+Calculons les couples $(x,y)\in E\times F$ tels que $x\mid y$.
+
+\begin{itemize}
+    \item $1$ divise tout élément de $F$ :
+    \[
+    (1,0),(1,1),(1,2),(1,6),(1,8),(1,9),(1,11),(1,12)
+    \]
+    \item $2$ divise :
+    \[
+    0,2,6,8,12
+    \]
+    donc
+    \[
+    (2,0),(2,2),(2,6),(2,8),(2,12)
+    \]
+    \item $3$ divise :
+    \[
+    0,6,9,12
+    \]
+    donc
+    \[
+    (3,0),(3,6),(3,9),(3,12)
+    \]
+    \item $4$ divise :
+    \[
+    0,8,12
+    \]
+    donc
+    \[
+    (4,0),(4,8),(4,12)
+    \]
+    \item $5$ divise :
+    \[
+    0
+    \]
+    donc
+    \[
+    (5,0)
+    \]
+\end{itemize}
+
+Ainsi
+\[
+R=
+\{
+(1,0),(1,1),(1,2),(1,6),(1,8),(1,9),(1,11),(1,12),
+\]
+\[
+(2,0),(2,2),(2,6),(2,8),(2,12),
+(3,0),(3,6),(3,9),(3,12),
+(4,0),(4,8),(4,12),
+(5,0)
+\}.
+\]
+
+\textbf{Graphe sagittal :} on place $E$ à gauche, $F$ à droite, et on trace les flèches correspondant aux couples ci-dessus.
+
+\medskip
+\textbf{Est-ce une relation d'ordre ?}
+
+\textbf{Non}, car une relation d'ordre doit être une relation définie sur un \textbf{même ensemble}. Or ici
+\[
+R\subset E\times F
+\quad \text{avec} \quad E\neq F.
+\]
+Donc $R$ n'est pas une relation binaire interne sur un ensemble unique.
+
+\[
+\boxed{R \text{ n'est pas une relation d'ordre.}}
+\]
+
+\subsection*{(3) Donner le graphe de $\overline{R}$, est-ce une relation d'ordre ? \hfill /1,5}
+
+La relation $\overline{R}$ est la \textbf{négation} (ou le \textbf{complémentaire}) de $R$ dans $E\times F$ :
+\[
+\overline{R}=(E\times F)\setminus R.
+\]
+Autrement dit,
+\[
+x\,\overline{R}\,y \iff x \nmid y.
+\]
+
+Comme
+\[
+|E\times F|=5\times 8=40,
+\]
+et que $R$ contient $21$ couples, $\overline{R}$ contient
+\[
+40-21=19
+\]
+couples.
+
+Déterminons-les :
+
+\begin{itemize}
+    \item Pour $x=1$ : $1$ divise tout, donc \textbf{aucun} couple dans $\overline{R}$.
+    
+    \item Pour $x=2$ : les éléments de $F$ non divisibles par $2$ sont
+    \[
+    1,9,11,
+    \]
+    donc
+    \[
+    (2,1),(2,9),(2,11).
+    \]
+
+    \item Pour $x=3$ : les éléments de $F$ non divisibles par $3$ sont
+    \[
+    1,2,8,11,
+    \]
+    donc
+    \[
+    (3,1),(3,2),(3,8),(3,11).
+    \]
+
+    \item Pour $x=4$ : les éléments de $F$ non divisibles par $4$ sont
+    \[
+    1,2,6,9,11,
+    \]
+    donc
+    \[
+    (4,1),(4,2),(4,6),(4,9),(4,11).
+    \]
+
+    \item Pour $x=5$ : les éléments de $F$ non divisibles par $5$ sont
+    \[
+    1,2,6,8,9,11,12,
+    \]
+    donc
+    \[
+    (5,1),(5,2),(5,6),(5,8),(5,9),(5,11),(5,12).
+    \]
+\end{itemize}
+
+Ainsi,
+\[
+\overline{R}=
+\{
+(2,1),(2,9),(2,11),
+\]
+\[
+(3,1),(3,2),(3,8),(3,11),
+\]
+\[
+(4,1),(4,2),(4,6),(4,9),(4,11),
+\]
+\[
+(5,1),(5,2),(5,6),(5,8),(5,9),(5,11),(5,12)
+\}.
+\]
+
+\textbf{Est-ce une relation d'ordre ?}
+
+\textbf{Non}, pour la même raison que précédemment :
+\[
+\overline{R}\subset E\times F
+\quad \text{avec} \quad E\neq F,
+\]
+donc ce n'est pas une relation sur un ensemble unique.
+
+\[
+\boxed{\overline{R} \text{ n'est pas une relation d'ordre.}}
+\]
+
+\subsection*{(4) Donner le graphe de $R^{-1}$, est-ce une relation d'ordre ? \hfill /1,5}
+
+La relation réciproque $R^{-1}\subset F\times E$ est définie par
+\[
+yR^{-1}x \iff xRy \iff x\mid y.
+\]
+
+On inverse donc tous les couples de $R$.
+
+Ainsi
+\[
+R^{-1}=
+\{
+(0,1),(1,1),(2,1),(6,1),(8,1),(9,1),(11,1),(12,1),
+\]
+\[
+(0,2),(2,2),(6,2),(8,2),(12,2),
+(0,3),(6,3),(9,3),(12,3),
+(0,4),(8,4),(12,4),
+(0,5)
+\}.
+\]
+
+\textbf{Est-ce une relation d'ordre ?}
+
+\textbf{Non}, car
+\[
+R^{-1}\subset F\times E
+\]
+et donc ce n'est pas une relation définie sur un ensemble unique.
+
+\[
+\boxed{R^{-1} \text{ n'est pas une relation d'ordre.}}
+\]
+
+\medskip
+\textbf{Barème indicatif :}
+\begin{itemize}
+    \item (1) définition correcte : $1{,}5$
+    \item (2) couples corrects + conclusion : $1{,}5$
+    \item (3) complémentaire correct + conclusion : $1{,}5$
+    \item (4) inverse correcte + conclusion : $1{,}5$
+\end{itemize}
+
+On considère
+\[
+E=\{1,2,3,4,5\},\qquad
+F=\{0,1,2,6,8,9,11,12\},
+\]
+et la relation $R\subset E\times F$ définie par
+\[
+xRy \iff x\mid y.
+\]
+
+\subsection*{(1) Définition d'une relation d'ordre \hfill /1,5}
+
+Une relation $R$ sur un ensemble $X$ est une \textbf{relation d'ordre} si elle est :
+
+\begin{itemize}
+    \item \textbf{réflexive} :
+    \[
+    \forall x\in X,\ xRx;
+    \]
+    \item \textbf{antisymétrique} :
+    \[
+    \forall x,y\in X,\ (xRy \text{ et } yRx)\Longrightarrow x=y;
+    \]
+    \item \textbf{transitive} :
+    \[
+    \forall x,y,z\in X,\ (xRy \text{ et } yRz)\Longrightarrow xRz.
+    \]
+\end{itemize}
+
+\subsection*{(2) Donner le graphe sagittal de $R$, est-ce une relation d'ordre ? \hfill /1,5}
+
+Calculons les couples $(x,y)\in E\times F$ tels que $x\mid y$.
+
+\begin{itemize}
+    \item $1$ divise tout élément de $F$ :
+    \[
+    (1,0),(1,1),(1,2),(1,6),(1,8),(1,9),(1,11),(1,12)
+    \]
+    \item $2$ divise :
+    \[
+    0,2,6,8,12
+    \]
+    donc
+    \[
+    (2,0),(2,2),(2,6),(2,8),(2,12)
+    \]
+    \item $3$ divise :
+    \[
+    0,6,9,12
+    \]
+    donc
+    \[
+    (3,0),(3,6),(3,9),(3,12)
+    \]
+    \item $4$ divise :
+    \[
+    0,8,12
+    \]
+    donc
+    \[
+    (4,0),(4,8),(4,12)
+    \]
+    \item $5$ divise :
+    \[
+    0
+    \]
+    donc
+    \[
+    (5,0)
+    \]
+\end{itemize}
+
+Ainsi
+\[
+R=
+\{
+(1,0),(1,1),(1,2),(1,6),(1,8),(1,9),(1,11),(1,12),
+\]
+\[
+(2,0),(2,2),(2,6),(2,8),(2,12),
+(3,0),(3,6),(3,9),(3,12),
+(4,0),(4,8),(4,12),
+(5,0)
+\}.
+\]
+
+\textbf{Graphe sagittal :} on place $E$ à gauche, $F$ à droite, et on trace les flèches correspondantes.
+
+\medskip
+\textbf{Est-ce une relation d'ordre ?} \\
+\textbf{Non}, car une relation d'ordre doit être une relation \textbf{sur un même ensemble}. Ici,
+\[
+R\subset E\times F
+\]
+avec $E\neq F$, donc $R$ n'est pas une relation binaire interne à un ensemble unique.
+
+\[
+\boxed{R \text{ n'est pas une relation d'ordre.}}
+\]
+
+\subsection*{(3) Donner le graphe de $R$, est-ce une relation d'ordre ? \hfill /1,5}
+
+
+\subsection*{(4) Donner le graphe de $R^{-1}$, est-ce une relation d'ordre ? \hfill /1,5}
+
+La relation réciproque $R^{-1}\subset F\times E$ est définie par
+\[
+yR^{-1}x \iff xRy \iff x\mid y.
+\]
+
+On inverse donc tous les couples de $R$.
+
+Ainsi
+\[
+R^{-1}=
+\{
+(0,1),(1,1),(2,1),(6,1),(8,1),(9,1),(11,1),(12,1),
+\]
+\[
+(0,2),(2,2),(6,2),(8,2),(12,2),
+(0,3),(6,3),(9,3),(12,3),
+(0,4),(8,4),(12,4),
+(0,5)
+\}.
+\]
+
+Là encore, ce n'est \textbf{pas} une relation d'ordre, car
+\[
+R^{-1}\subset F\times E
+\]
+et donc ce n'est pas une relation sur un ensemble unique.
+
+\[
+\boxed{R^{-1} \text{ n'est pas une relation d'ordre.}}
+\]
+
+\medskip
+\textbf{Barème indicatif :}
+\begin{itemize}
+    \item (1) définition correcte : $1{,}5$
+    \item (2) couples corrects + conclusion : $1{,}5$
+    \item (3) graphe correct + conclusion : $1{,}5$
+    \item (4) inverse correcte + conclusion : $1{,}5$
+\end{itemize}
+
+\bigskip
+
+\section*{Question 5 \hfill /3,5}
+
+On définit la relation $\equiv_5$ sur $\mathbb{Z}$ par
+\[
+x\equiv_5 y \iff |x-y|\in 5\mathbb{N}.
+\]
+
+\subsection*{(1) Définition d'une relation d'équivalence \hfill /1}
+
+Une relation $R$ sur un ensemble $E$ est une \textbf{relation d'équivalence} si elle est :
+
+\begin{itemize}
+    \item \textbf{réflexive} :
+    \[
+    \forall x\in E,\ xRx;
+    \]
+    \item \textbf{symétrique} :
+    \[
+    \forall x,y\in E,\ xRy\Longrightarrow yRx;
+    \]
+    \item \textbf{transitive} :
+    \[
+    \forall x,y,z\in E,\ (xRy \text{ et } yRz)\Longrightarrow xRz.
+    \]
+\end{itemize}
+
+\subsection*{(2) Montrer que $\equiv_5$ est une relation d'équivalence \hfill /1,5}
+
+Nous allons vérifier les trois propriétés.
+
+\paragraph{Réflexivité}
+Soit $x\in\mathbb{Z}$. Alors
+\[
+|x-x|=0.
+\]
+Or
+\[
+0\in 5\mathbb{N}.
+\]
+Donc
+\[
+x\equiv_5 x.
+\]
+La relation est réflexive.
+
+\paragraph{Symétrie}
+Soient $x,y\in\mathbb{Z}$ tels que
+\[
+x\equiv_5 y.
+\]
+Alors
+\[
+|x-y|\in 5\mathbb{N}.
+\]
+Mais
+\[
+|y-x|=|x-y|.
+\]
+Donc
+\[
+|y-x|\in 5\mathbb{N},
+\]
+et ainsi
+\[
+y\equiv_5 x.
+\]
+La relation est symétrique.
+
+\paragraph{Transitivité}
+Soient $x,y,z\in\mathbb{Z}$ tels que
+\[
+x\equiv_5 y \quad \text{et} \quad y\equiv_5 z.
+\]
+Alors
+\[
+|x-y|\in 5\mathbb{N}
+\quad \text{et} \quad
+|y-z|\in 5\mathbb{N}.
+\]
+
+Cette écriture avec valeur absolue traduit le fait que
+\[
+x-y\in 5\mathbb{Z}
+\quad \text{et} \quad
+y-z\in 5\mathbb{Z}.
+\]
+Donc
+\[
+(x-y)+(y-z)=x-z\in 5\mathbb{Z}.
+\]
+Ainsi
+\[
+|x-z|\in 5\mathbb{N},
+\]
+donc
+\[
+x\equiv_5 z.
+\]
+
+La relation est transitive.
+
+\medskip
+Comme $\equiv_5$ est réflexive, symétrique et transitive, on conclut que
+
+\[
+\boxed{\equiv_5 \text{ est une relation d'équivalence sur } \mathbb{Z}.}
+\]
+
+\subsection*{(3) Donner la classe d'équivalence de $1$ \hfill /1}
+
+La classe d'équivalence de $1$ est
+\[
+[1]=\{x\in\mathbb{Z}\mid x\equiv_5 1\}.
+\]
+Cela signifie :
+\[
+|x-1|\in 5\mathbb{N}.
+\]
+Autrement dit,
+\[
+x-1\in 5\mathbb{Z},
+\]
+donc
+\[
+x=1+5k,\qquad k\in\mathbb{Z}.
+\]
+
+Ainsi,
+\[
+\boxed{[1]=\{1+5k\mid k\in\mathbb{Z}\}}
+\]
+c'est-à-dire
+\[
+[1]=\{\ldots,-9,-4,1,6,11,16,\ldots\}.
+\]
+
+\medskip
+\textbf{Barème indicatif :}
+\begin{itemize}
+    \item (1) définition correcte : $1$
+    \item (2) preuve des 3 propriétés : $1{,}5$
+    \item (3) bonne classe d'équivalence : $1$
+\end{itemize}
+
+\bigskip
+
+\section*{Question 6 \hfill /1,5}
+
+Donner formellement la définition : \og l'application $f$ de $E$ dans $F$ est surjective \fg.
+
+\subsection*{Réponse}
+
+Soit
+\[
+f:E\to F.
+\]
+
+On dit que $f$ est \textbf{surjective} si :
+\[
+\forall y\in F,\ \exists x\in E,\ f(x)=y.
+\]
+
+Autrement dit, \textbf{tout élément de $F$ possède au moins un antécédent dans $E$}.
+
+On peut aussi écrire :
+\[
+\operatorname{Im}(f)=F.
+\]
+
+\[
+\boxed{f \text{ est surjective } \iff \forall y\in F,\ \exists x\in E,\ f(x)=y.}
+\]
+
+\medskip
+\textbf{Barème indicatif :}
+\begin{itemize}
+    \item quantification correcte : $1$
+    \item formulation claire / image de $f$ : $0{,}5$
+\end{itemize}
+
+\bigskip
+
+\section*{Total \hfill /20}
+
+\[
+3 + 3 + 3 + 6 + 3{,}5 + 1{,}5 = 20.
+\]
+
+\end{document}

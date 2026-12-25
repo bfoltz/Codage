@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES RACINES CARRÉES}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[60mm]{Qu'est-ce qu'une racine carrée ?}{bleu}
+            La racine carrée d'un nombre positif $a$ est le nombre positif dont le carré est égal à $a$.\\
+            On la note $\sqrt{a}$.
+            \[(\sqrt{a})^2=a\]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                \sqrt{0}&=0\\
+                \sqrt{25}&=5 &&\text{car }5^2=25
+            \end{aligned}\]
+            \medskip\\
+            Une racine carrée est toujours positive ou nulle.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[60mm]{Conditions d'existence}{rose}
+            Dans les nombres réels, on ne peut calculer la racine carrée que d'un nombre positif ou nul.
+            \[\boxed{\sqrt{a}\text{ existe si }a\pgq 0}\]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                \sqrt{16}&=4\\
+                \sqrt{-9}&\text{ n'existe pas}\\
+            \end{aligned}\]
+            \textbf{Attention :}
+            \couleur{rouge}{$(-3)^2=9$, mais $\sqrt{9}=3$ et non $-3$}.
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Carré et racine carrée}{vert}
+            Le carré et la racine carrée sont deux opérations réciproques sur les nombres positifs.
+            \[(\sqrt{a})^2=a\]
+            Pour tout réel $x$ :
+            \[\sqrt{x^2}=|x|\]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                (\sqrt{7})^2&=7\\[2mm]
+                \sqrt{6^2}&=6\\[2mm]
+                \sqrt{(-5)^2}&=5
+            \end{aligned}\]
+            \textbf{À retenir :}\\
+            La racine carrée d'un carré est la valeur absolue du nombre.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Simplifier une racine carrée}{violet}
+            On peut décomposer un nombre en un produit comportant un carré parfait.
+            \[\sqrt{a^2\times b}=a\sqrt{b}\text{ pour }a\pgq 0\text{ et }b\pgq 0\]
+            
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                \sqrt{12}&=\sqrt{4\times3}\\[2mm]
+                &=\sqrt{2^2\times 3}\\[2mm]
+                &=2\sqrt{3}\\[5mm]
+                \sqrt{72}&=\sqrt{36\times2}\\[2mm]
+                &=\sqrt{6^2\times 2}\\[2mm]
+                &=6\sqrt{2}
+            \end{aligned}\]
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Produit et quotient}{jaune}
+            Pour $a\pgq 0$ et $b\pgq 0$ :
+            \[\boxed{\sqrt{a\times b}=\sqrt a\times\sqrt b}\]
+            \[\boxed{\sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}}\]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                \sqrt{4\times9}&=\sqrt4\times\sqrt9\\
+                &=2\times3=6\\[5mm]
+                \sqrt{\frac{49}{25}}&=\frac{\sqrt{49}}{\sqrt{25}}\\
+                &=\frac75
+            \end{aligned}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Addition et soustraction}{orange}
+            On peut additionner ou soustraire des racines carrées seulement lorsqu'elles ont le même nombre sous le radical.
+            \[a\sqrt b+c\sqrt b=(a+c)\sqrt b\]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                3\sqrt2+5\sqrt2&=8\sqrt2\\[2mm]
+                7\sqrt3-2\sqrt3&=5\sqrt3\\[2mm]
+                \sqrt8+\sqrt{18}&=2\sqrt2+3\sqrt2\\
+                &=5\sqrt2
+            \end{aligned}\]
+            \textbf{Attention :}
+            \[\sqrt{a+b}\neq\sqrt a+\sqrt b\]
+        \end{bloc}
+    \end{minipage}
+\end{document}

@@ -1,0 +1,72 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+
+\begin{document}
+	\Titre[Cours]{Arithmétique}[Master 2]
+	\begin{definition}
+		Soient $a$ et $b$ deux entiers relatifs.\\
+		$b$ est un \textbf{diviseur} de $a$ si, et seulement s'il existe un nombre $q$ entier relatif tel que $a=b\times q$.\\
+		
+		On peut alors dire que $a$ est un \textbf{multiple} de $b$, $b$ \textbf{divise} $a$, $a$ \textbf{est divisible par} $b$.
+	\end{definition}
+	\begin{exemple}
+		\begin{itemize}
+			\item 7 est un diviseur de 42 car $42=7\times 6$.
+			\item 4 divise 48 car $48=12\times 4$.
+			\item 77 est divisible par 11 car $77=7\times 11$.
+			\item 27 est un multiple de 3 car $27=9\times 3$.
+		\end{itemize}
+	\end{exemple}
+	\begin{theoreme}
+		Soit $a$ un entier relatif non nul.\\
+		Si $m$ et $n$ sont deux multiples de $a$, alors $m+n$ est un multiple de $a$.
+	\end{theoreme}
+	\begin{exemple}
+		$12$ et $18$ sont des multiples de $6$, donc $12+18=30$ est aussi un multiple de 6.
+	\end{exemple}
+	\begin{definition}
+		Un nombre \textbf{pair} est un nombre entier multiple de 2.\\
+		$a\in\Z$ est pair si, et seulement s'il existe $k$, entier relatif, tel que $a=2k$.\\
+		
+		Un nombre \textbf{impair} est un nombre entier qui n'est pas multiple de 2. Son reste dans la division euclidienne par 2 est donc 1.\\
+		$a\in\Z$ est impair si, et seulement s'il existe $k$, entier relatif, tel que $a=2k+1$.
+	\end{definition}
+	\begin{exemple}
+		\begin{itemize}
+			\item $\np{2411}=2\times\np{1205}☺+1$ donc $\np{2411}$ est un nombre impair.
+			\item $630=2\times 315$ donc $630$ est un nombre pair.
+			\item Pour tout entier relatif $n$, on a $10n+6=2(5n+3)=2k$ avec $k=5n+3$ qui est un entier relatif, donc $10n+6$ est un nombre pair.
+		\end{itemize}
+	\end{exemple}
+	\begin{definition}
+		Un entier naturel est \textbf{premier} s'il possède \textcolor{rouge}{\textbf{exactement}} deux diviseurs distincts 1 et lui-même.
+	\end{definition}
+	\begin{exemple}
+		\begin{itemize}
+			\item 2 ; 3 ; 5 ; 7 sont des nombres premiers.
+			\item 1 n'est pas premier car il n'a qu'un seul diviseur.
+			\item 4 n'est pas premier car il a trois  diviseurs : 1 ; 2 et 4.
+		\end{itemize}
+	\end{exemple}
+	\begin{theoreme}[Critères de divisibilité]
+		Un nombre est \textbf{divisible par} :
+		\begin{itemize}
+			\item 2 lorsque son chiffre des unités est 0 ; 2 ; 4 ; 6 ou 8 (nombre pair).
+			\item 3 lorsque la somme des chiffres qui le composent est divisible par 3.
+			\item 4 lorsque le nombre formé par ses deux derniers chiffres est divisible par 4.
+			\item 5 lorsque son chiffre des unités est 0 ou 5.
+			\item 9 lorsque la somme des chiffres qui le composent est divisible par 9.
+			\item 10 lorsque son chiffre des unités est 10.
+		\end{itemize}
+	\end{theoreme}
+	\begin{exemple}
+		 \np{1572} est divisible par 3, car $1+5+7+2=15$ qui est divisible par 3.
+	\end{exemple}
+\end{document}

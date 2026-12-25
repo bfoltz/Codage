@@ -1,0 +1,184 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[CE2]{Soustraire 9 ; 19 ; 29 et 39}[]
+	\fancyfoot[R]{}
+    \begin{cadre}{16cm}
+		\textbf{Pré-requis :}
+		\begin{itemize}
+			\item Retrancher 10 en appui sur les connaissances de numération (enlever une dizaine).
+			\item Ajouter une unité.
+		\end{itemize}
+
+		\textbf{Points de vigilance :}
+		\begin{itemize}
+			\item Selon les nombres en jeu, d'autres procédures pourront s'avérer plus efficientes et pourront également faire l'objet d'un enseignement explicite.
+			\item Nombres se terminant par 9.
+			\item Nombres avec des unités isolées qui induisent le retour à la dizaine inférieure (exemple : $405-9$, qu'il est préférable de calculer en décomposant le 9 en 5 et 4 pour effectuer $405-5=400$ puis $400-4=396$).
+			\item Parler du nombre de dizaines.
+		\end{itemize}
+
+		\textbf{Objectifs :}
+        \begin{itemize}
+            \item Soustraire 9 en utilisant la procédure retrancher 10 et ajouter 1.
+        \end{itemize}
+	\end{cadre}
+    \section*{Ouverture de la séance (5 min)}
+	\textbf{Explicitation de l'objectif de la séance : }\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+        \enquote{\textit{On va apprendre à soustraire 9 à un nombre en utilisant une procédure plus rapide que d'enlever de 1 en 1.}}\\
+    \end{minipage}
+	
+	\textbf{À quoi cela sert ?}\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+        \enquote{\textit{Savoir soustraire rapidement 9 à un nombre va nous permettre de calculer mentalement le résultat d'une opération.\\
+		Par exemple, pour calculer 169-9, j'ai juste à retirer les 9 unités isolées et il me reste 16 dizaines, c'est-à-dire 160.\\
+		Mais quand le nombre ne finit pas par 9, c'est plus difficile... Alors nous allons apprendre une procédure pour le faire rapidement.}}\\
+    \end{minipage}
+
+	\textbf{Présentation de l'objectif d'apprentissage : }\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+        \enquote{\textit{À la fin de la séance, vous serez, par exemple, capable de soustraire 9 à un n'importe quel nombre, même ceux qui ne se finissent pas par 9.}}\\
+	\end{minipage}
+
+	\textbf{Réactivation des connaissances préalables :}\\
+    \hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+        \enquote{\textit{Nous savons déjà comment soustraire 10 à un nombre.\\
+		Par exemple, 34-10 c'est enlever une dizaine à 34. Dans 34, il y a 3 dizaines. Si j'en enlève une, il me reste 2 dizaines. Donc 34-10=24.\\
+		Par exemple, 267-10 c'est enlever une dizaine à 267. Dans 267, il y a 26 dizaines. Si j'en enlève une, il me reste 25 dizaines. Donc 267-10=257.}}\\
+	\end{minipage}
+
+	\begin{remarque}
+		Petit quizz : 47-10 ; 253-10 ; 106-10 ; 782-10 ; 75-10.
+	\end{remarque}
+    \section*{Corps de la séance}
+    \subsection*{Modelage de l'enseignant(e) seul(e) (5 min)}
+    
+    Haut-parleur sur la pensée de l'enseignant :\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+		\enquote{Aujourd'hui, je vais vous montrer une des procédures possibles pour soustraire 9 à un nombre. C'est assez facile de retirer 10, je sais que j'enlève une dizaine au nombre.\\
+		Et 10, c'est presque 9, mais avec 1 de trop. Donc je vais d'abord retirer 10 et rajouter le un que j'ai retiré en trop.}
+	\end{minipage}
+	Si	les élèves ne parviennent pas à voir le retrait de la dizaine à partir de l'écriture chiffrée, on illustrera le propos avec du matériel de manipulation ou par un dessin des quantités.
+	\begin{exemple}
+	Représentation de 132-9 avec :
+		\begin{itemize}
+			\item du matériel de numération
+			\begin{center}
+				\begin{minipage}{60mm}
+					\RepresenterEntier{132}
+				\end{minipage}
+				\hspace*{10mm}
+				\begin{minipage}{85mm}
+					\RepresenterEntier{122}\qquad\cancel{\RepresenterEntier{10}}\qquad\RepresenterEntier{1}
+				\end{minipage}
+			\end{center}
+			\item une demi-droite graduée
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick](-0.25,0)--(7.25,0);
+					\draw[very thick](0,0.4)--(0,-0.4);
+					\foreach\x in {0.5,1,...,7}
+						\draw (\x,0.2)--(\x,-0.2);
+					\draw[very thick](5,0.4)--(5,-0.4);
+					\draw[very thick,pointeD](1.5,0.25)..controls(2.5,1)and(5,1)..(6,0.25);\node at (3.25,1){-9};
+					\draw[very thick,pointeF](1,-0.25)..controls(1.1,-0.5)and(1.4,-0.5)..(1.5,-0.25);\node at (1.25,-0.6){+1};
+					\draw[very thick,pointeD](1,-0.75)..controls(2,-1.5)and(5,-1.5)..(6,-0.75);\node at (3.5,-1.5){-10};
+				\end{tikzpicture}
+			\end{center}
+		\end{itemize}
+	\end{exemple}
+	L'enseignant écrit 185-9 puis dit :\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+		\enquote{On sait déjà faire 185-10, qui revient à enlever une dizaine à 185.\\
+		Dans 185, il y a 18 dizaines (entourer 18) et 5 unités isolées. Si j 'enlève une dizaine, j'obtiens 17 dizaines (barrer 18 et écrire 17 en dessous). On obtient 175.\\
+		J'ai donc enlevé 10 mais je ne devais enlever que 9, j'ai enlevé une unité en trop.\\
+		Je dois donc ajouter cette unité au résultat final : 185-10=175 et 175+1=176. Cela donne 176}
+	\end{minipage}
+    \smallskip
+    \subsection*{Modelage de l'enseignant(e) en interaction avec les élèves, prioritairement les plus fragiles (5 à 10 min)}
+    
+	Enseignant :\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+		\enquote{Maintenant, nous allons essayer ensemble.\\
+		Je vais écrire un calcul et vous allez me dire ce que je dois faire étape par étape.}
+	\end{minipage}
+
+	Écrire au tableau 263-9 et questionner les élèves pour les amener à verbaliser :\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+		\enquote{Au lieu de retirer 9, tu retire 10, donc tu enlèves une dizaine aux 26 dizaines du nombre 263.\\
+		Mais comme tu as enlevé une unité en trop, tu dois ajouter cette unité au résultat obtenu.\\
+		Donc, pour 263-9, tu fais 263-10, on passe de 26 dizaines à 25 dizaines, ça fait 253. Je rajoute l'unité que je n'aurais pas dû enlever  253+1, ça fait 254.}
+	\end{minipage}
+    \smallskip
+    \subsection*{Pratique guidée (10 min)}
+	Placer les élèves, en binôme, avec 4 exemples. À tour de rôle, un élève prend en charge l'explication. L'autre note les étapes proposées par son binôme et effectue les calculs.\\
+
+	Donner des nombres qui restent dans les centaines, comme : 375-9 ; 642-9 ; 854-9 ou 231-9.
+    \smallskip
+    \subsection*{Pratique autonome (15 à 20 min)}
+	\begin{itemize}
+		\item Pour les élèves qui ne réussissent pas la pratique guidée :\\
+		Reprendre une pratique dirigée, en petit groupe.\\
+		3 calculs au choix parmi : 117-9 ; 283-9 ; 435-9 ou 152-9.
+		\item Pour les élèves qui réussissent la pratique guidée :\\
+		Pratique autonome avec : 280-9 ; 152-9 ; 141-9 ; 634-9 ; 325-9 ou 567-9.
+	\end{itemize}
+    \smallskip
+    \subsection*{Institutionnalisation / trace écrite}
+    
+	Garder sur une affiche les différentes étapes de la procédure à partir des exemples donnés aux élèves.\\
+	Enlever 9, revient à soustraire 10 et ajouter 1.\\
+	\begin{minipage}{85mm}
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[thick](-0.25,0)--(7.25,0);
+				\draw[very thick](0,0.4)--(0,-0.4);
+				\foreach\x in {0.5,1,...,7}
+					\draw (\x,0.2)--(\x,-0.2);
+				\draw[very thick](5,0.4)--(5,-0.4);
+				\draw[very thick,pointeD](2,0.25)..controls(3,1)and(5.5,1)..(6.5,0.25);\node at (4.25,1){-9};
+				\draw[very thick,pointeF](1.5,-0.25)..controls(1.6,-0.5)and(1.9,-0.5)..(2,-0.25);\node at (1.75,-0.6){+1};
+				\draw[very thick,pointeD](1.5,-0.75)..controls(2.5,-1.5)and(5.5,-1.5)..(6.5,-0.75);\node at (4,-1.5){-10};
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{85mm}
+		\begin{center}
+			\begin{LARGE}
+				63 - 9 = 54\\[8mm]
+				63 - 10 = 53\\[4mm]
+				53 + 1 = 54
+			\end{LARGE}
+		\end{center}
+	\end{minipage}
+    \smallskip
+    \section*{Clôture de la séance (10 min)}
+    \textbf{Récapitulation de l'apprentissage : }\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+        \enquote{\textit{Nous avons appris à soustraire rapiden1ent 9 à un non1bre donné.\\
+		Pour réussir, il faut d'abord soustraire 10 soit 1 dizaine puis ajouter 1.}}\\
+    \end{minipage}
+	
+	\textbf{Utilité de cette stratégie :}\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+        \enquote{\textit{Cela va nous servir à calculer mentalement et rapidement.}}\\
+    \end{minipage}
+
+	\textbf{Transition vers la suite : }\\
+	\hspace*{10mm}\begin{minipage}{\linewidth-10mm}
+        \enquote{\textit{Reprendre un modelage pour soustraire 19, puis pour soustraire 29 ; 39 ; 49.\\
+		Pour ces 2 séances, il faut soustraire le nombre de dizaines directement supérieur.}}\\
+	\end{minipage}
+
+	On peut également enseigner d'autres procédures pour retirer 9.
+\end{document}

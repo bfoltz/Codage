@@ -1,0 +1,98 @@
+\begin{exercice}[(23 points)]
+	\textbf{PARTIE A :}\\
+	Un magasin a reçu 650 poissons dont 350 poissons de type A et 300 poissons de type B.\\
+	La responsable du magasin souhaite vendre ces poissons par lots de sorte que :
+	\begin{itemize}
+		\item le nombre de poissons de type A soit le même dans chaque lot ;
+		\item le nombre de poissons de type B soit le même dans chaque lot ;
+		\item tous les poissons soient répartis dans les lots.\\
+	\end{itemize}
+	
+	\begin{enumerate}
+		\item Parmi les trois propositions suivantes, laquelle correspond à la décomposition en produits de facteurs premiers du nombre $300$ ? \textbf{Aucune justification n'est demandée.}		
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={*{3}{Q[c,40mm]}},rows={m,5mm}}
+				Proposition 1&Proposition 2&Proposition 3\\
+				$2^2\times 5\times 15$&$2\times 2\times 3\times 5\times 5$&$22\times 3\times 5^2$\\
+			\end{tblr}
+		\end{center}
+		\item Donner la décomposition en produit de facteurs premiers du nombre 350.
+		\item Quel nombre maximal de lots la responsable du magasin pourra-t-elle constituer ?
+		\item Dans ce cas, combien y aura-t-il de poissons de chaque type dans chaque lot ?\\
+	\end{enumerate}
+	
+	\textbf{PARTIE B :}\\	
+	Le magasin a d'autres poissons, appelés \enquote{poissons combattants}.
+	\begin{enumerate}
+		\item En captivité, il faut prévoir au moins $15$ litres d'eau par poisson combattant.\\
+		Sachant qu'un aquarium est rempli aux $\dfrac{4}{5}$ de sa hauteur, lequel doit-on choisir pour un poisson combattant ?
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={*{3}{Q[c,30mm]}Q[c,60mm]},rows={m,5mm}}
+				\textbf{Aquarium 1}&\textbf{Aquarium 2}&\textbf{Rappels}\\
+				{\vspace*{2mm}\begin{tikzpicture}
+					\pgfmathsetmacro{\persp}{0.2};
+					\pgfmathsetmacro{\R}{1};
+					\pgfmathsetmacro{\H}{2};
+					\draw(0,\H)ellipse({\R} and \R*\persp);
+					\draw(\R,0)arc(0:-180:{\R} and \R*\persp);
+					\draw[dashed](\R,0)arc(0:180:{\R} and \R*\persp);
+					\draw(-\R,0)--++(0,\H);
+					\draw(\R,0)--++(0,\H);
+				\end{tikzpicture}\newline
+				\textbf{Cylindre}\newline
+				Diamètre de la base : 30 cm\newline
+				Hauteur : 25 cm}
+				&
+				{\vspace*{2mm}\begin{tikzpicture}
+					\draw(0,0,0)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;
+					\draw(1,0,0)--++(0,0,-1)--++(0,1,0)--++(0,0,1)--cycle;
+					\draw(0,1,0)--++(1,0,0)--++(0,0,-1)--++(-1,0,0)--cycle;
+					\draw[dashed](0,0,0)--++(0,0,-1)--++(1,0,0);
+					\draw[dashed](0,0,-1)--++(0,1,0);
+				\end{tikzpicture}\newline
+				\textbf{Pavé droit}\newline
+				Longueur : 20 cm\newline
+				Largeur : 20 cm\newline
+				Hauteur : 30 cm}
+				&
+				{Le volume d'un pavé droit est donné par la formule :\newline
+				$V=\text{Longueur}\times\text{Largeur}\times\text{Hauteur}$\newline
+				
+				Le volume d'un cylindre de rayon de la base $r$ est donné par la formule :\newline
+				$V=\pi\times r^2\times\text{Hauteur}$\newline
+				
+				$1 \text{dm}^3=1$ L}\\
+			\end{tblr}
+		\end{center}
+		\item Le prix d'un poisson combattant est de $15$~\euro. Une famille achète un poisson combattant et un aquarium. L'aquarium coûte $40$~\euro.\\
+		Le vendeur propose une remise de $15\,\%$ sur le prix total.\\
+		Combien va payer la famille ?
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\textbf{PARTIE A :}
+	\begin{enumerate}
+		\item C'est la proposition 2, car on a bien $300=2^2\times 3\times 5^2$, de plus dans les propositions 1 et 3, il y a des facteurs qui ne sont pas premiers (15 et 22 respectivement).
+		\item On a $350=35\times 10=5\times 7\times 2\times 5=2\times 5^2\times 7$.
+		\item Pour respecter les consignes : tous les lots sont identiques et tous les poissons sont répartis dans les lots, il faut que le nombre de lots soit à la fois un diviseur de 300 et de 350.\\
+		$\pgdc(300~;~350)=2^1\times 5^2=2\times 25=50$.\\
+		Le magasin pourra constituer 50 lots maximum.
+		\item $\dfrac{350}{50}=7$ et $\dfrac{300}{50}=6$.\\
+		Dans chaque lot il y aura $7$ poissons de type A et $6$ poissons de type B.\\
+	\end{enumerate}
+	
+	\textbf{PARTIE B :}
+	\begin{enumerate}
+		\item Pour l'aquarium 1, les $\dfrac{4}{5}$ de la hauteur représentent $\dfrac{4}{5}\times 25=\np[cm]{20}$.\\
+		Le volume d'eau sera donc celui d'un cylindre de rayon \np[cm]{15} et de hauteur \np[cm]{20}, soit $\mathcal{V}_1=\pi\times 15^2\times 20=4500\pi\approx\np[cm^3]{14137}$ donc $\mathcal{V}_1\approx\np[dm^3]{14,2}\approx\np[L]{14,2}$.\\
+		L'aquarium 1 ne suffit pas.\\
+		
+		Pour l'aquarium 2, les $\dfrac{4}{5}$ de la hauteur représentent $\dfrac{4}{5}\times 30=\np[cm]{24}$.\\
+		Le volume d'eau sera donc celui d'un pavé droit, de dimensions \np[cm]{28}, \np[cm]{28} et \np[cm]{24}.\\
+		$\mathcal{V}_2=28\times 28\times 24=\np[cm^3]{18816}=\np[dm^3]{18,816}=\np[L]{18,816}>\np[L]{15}$.\\
+		
+		C'est l'aquarium 2 qu'il faut choisir.
+		\item Prix : $(15+40)\times\left(1-\dfrac{15}{100}\right)=55\times 0,85=46,75$ \euro{}.\\
+		Le prix à payer sera donc de 46,75 \euro{}.
+	\end{enumerate}
+\end{correction}

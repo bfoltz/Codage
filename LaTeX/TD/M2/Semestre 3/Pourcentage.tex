@@ -1,0 +1,154 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[Cours]{Pourcentages}[Master 2]
+	\section{Pourcentage d'une grandeur}
+	\begin{definition}
+		\vspace*{-5mm}La \textbf{proportion} d'une quantité A par rapport à une quantité B est égale à $\dfrac{A}{B}$.
+	\end{definition}
+	\begin{definition}
+		Un \textbf{pourcentage} traduit une situation de proportionnalité où la quantité totale est ramenée à 100.
+	\end{definition}
+	\begin{exemple}
+		Dans une classe de 32 élèves, il y a 12 filles.\\
+		On a $\dfrac{12}{32}=0,375$, donc la proportion de filles  dans cette classe est 37,5 \%.
+	\end{exemple}
+	\begin{theoreme}
+		Prendre $t$ \% d'une quantité revient à la multiplier par $\dfrac{t}{100}$.
+	\end{theoreme}
+	\begin{exemple}
+		Dans une entreprise de 150 employés, il y a 64 \% d'ouvriers.\\
+		On a $150\times\dfrac{64}{100}=96$, donc il y a 96 ouvriers dans cette entreprise.
+	\end{exemple}
+	\section{Lien entre une évolution et un pourcentage}
+	\subsection{Expression d'une évolution à partir d'un pourcentage}
+	\begin{theoreme}
+		Augmenter une quantité de $t$ \% revient à multiplier cette quantité par $1+\dfrac{t}{100}$.\\
+		
+		Diminuer une quantité de $t$ \% revient à multiplier cette quantité par $1-\dfrac{t}{100}$.
+	\end{theoreme}
+	\begin{exemple}
+		\begin{itemize}
+			\item Un tableau coûte \np{1200} euros. Lors d'une vente aux enchères, son prix augmente de 25 \%.\\
+			Son nouveau prix est $P=\np{1200}\times\left(1+\dfrac{25}{100}\right)=\np{1200}\times 1,25=\np{1500}$ €.
+			\item En 2000, un village comptait \np{1200} habitants. En 2010, on constate que sa population a diminué de 10 \%.\\
+			La population $P$ en 2010 est $P=\np{1200}\times\left(1-\dfrac{10}{100}\right)=\np{1200}\times 0,9=\np{1080}$ habitants.
+		\end{itemize}
+	\end{exemple}
+	\subsection{Expression d'un taux d'évolution en pourcentage à partir d'une évolution}
+	\begin{definition}
+		Lorsqu'une quantité évolue d'une valeur initiale à une valeur finale :\\
+		La \textbf{variation absolue} de cette quantité est valeur finale-valeur initiale.\\
+		Le \textbf{taux d'évolution} (ou \textbf{variation relative} de cette quantité est $\dfrac{\text{valeur finale}-\text{valeur initiale}}{\text{valeur initiale}}$.
+	\end{definition}
+	\begin{remarque}
+		Un taux d'évolution est \textbf{un nombre sans unité} qui peut s'exprimer sous forme de pourcentage.
+	\end{remarque}
+	\begin{exemple}
+		\begin{itemize}
+			\item Un objet est mis aux enchères à 150 €. Un acheteur remporte la vente 180 €.\\
+			On a $\dfrac{180-150}{150}=\dfrac{30}{150}=0,2=20\%$, donc le prix a subi une \textbf{augmentation de 20 \%}.
+			\item La fréquentation moyenne d'un cinéma passe de 800 personnes le samedi à 320 personnes le mardi.\\
+			On a $\dfrac{800-320}{8000}=\dfrac{480}{800}=-0,6=-60\,\%$, donc la fréquentation a subi une \textbf{baisse de 60 \%}.
+		\end{itemize}
+	\end{exemple}
+	\begin{definition}
+		Le \textbf{coefficient multiplicateur} relatif à une évolution est le nombre $\mathrm{CM}=\dfrac{\text{valeur finale}}{\text{valeur initiale}}$.
+	\end{definition}
+	\begin{theoreme}
+		Le \textbf{coefficient multiplicateur} associé à un taux d'évolution $t$ est $\mathrm{CM}=1+t$.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[thick,bleu,fill=bleu!40](0,0)rectangle(3,1)node[midway]{Valeur iniitale};
+				\draw[thick,vert,fill=vert!40](7,0)rectangle(10,1)node[midway]{Valeur finale};
+				\draw[pointeF,thick](3,0.5)--(7,0.5)node[midway,above]{Évolution de taux t};
+				\node at (5,0.25){$\times\mathrm{CM}$ avec $\mathrm{CM}=1+t$};
+			\end{tikzpicture}
+		\end{center}
+	\end{theoreme}
+	\begin{definition}
+		Si le coefficient multiplicateur est \textbf{supérieur à 1}, alors l'évolution est une \textbf{augmentation} (ou une hausse).\\
+		Si le coefficient multiplicateur est \textbf{inférieur à 1}, alors l'évolution est une \textbf{diminution} (ou une baisse).
+	\end{definition}
+	\begin{exemple}
+		\begin{itemize}
+			\item 1,25 est le coefficient multiplicateur associé à une hausse de 25 \%.\\
+			En effet, on a $1,25-1=0,25=25\%$ ce qui correspond bien à une hausse de 25 \%.
+			\item 0,9 est le coefficient multiplicateur associé à une baisse de 10 \%.\\
+			En effet, on a $0,9-1=-0,1=-10\%$ ce qui correspond bien à une baisse de 10 \%.
+		\end{itemize}
+	\end{exemple}
+	\section{Évlutions successives et réciproques}
+	\subsection{Évolutions successives}
+	\begin{theoreme}
+		Quand une quantité subit deux évolutions successives, le coefficient multiplicateur global est le produit des coefficients multiplicateurs associés à chaque évolution :
+		$$CM_\text{global}=CM_1\times CM_2$$
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[thick,bleu,fill=bleu!40](0,0)rectangle(3,1)node[midway]{Valeur iniitale};
+				\draw[thick,rouge,fill=rouge!40](6,0)rectangle(9,1)node[midway]{Valeur intermédiaire};
+				\draw[thick,vert,fill=vert!40](12,0)rectangle(15,1)node[midway]{Valeur finale};
+				\draw[pointeF,thick](3,0.5)--(6,0.5)node[midway,above]{Évolution 1};
+				\node at (4.5,0.25){$\times\mathrm{CM}_1$};
+				\draw[pointeF,thick](9,0.5)--(12,0.5)node[midway,above]{Évolution 2};
+				\node at (10.5,0.25){$\times\mathrm{CM}_2$};
+				\draw[pointeF,thick](1.5,0)--(1.5,-0.5)--(13.5,-0.5)--(13.5,0);
+				\node at (7.5,-0.75){Évolution globale $\times\mathrm{CM}_{\text{global}}$};
+			\end{tikzpicture}
+		\end{center}
+	\end{theoreme}
+	\begin{exemple}
+		\begin{itemize}
+			\item Entre 2008 et 2009, le SMIC a augmenté de 1,26 \% et il a augmenté de 0,45 \% entre 2009 et 2010.\\
+			Le coefficient multiplicateur de la hausse entre 2008 et 2009  est $1+\dfrac{1,26}{100}=\np{1,0126}$.\\
+			Le coefficient multiplicateur de la hausse entre 2009 et 2010  est $1+\dfrac{0,45}{100}\approx \np{1,0172}$.\\
+			Alors le taux d'évolution global est $\np{1,0172}-1\approx\np{0,0172}\approx 1,72 \%$ et le SMIC a augmenté de 1,72\% environ entre 2008 et 2010.
+			\item Le prix d'un objet augmente de 10 \% puis diminue de 10 \%.\\
+			Le coefficient multiplicateur de la hausse est $1+\dfrac{10}{100}=1,1$.\\
+			Le coefficient multiplicateur de la baisse est $1-\dfrac{10}{100}=0,9$.\\
+			Alors le coefficient multiplicateur global est $1,1\times 0,9=0,99$ et le taux d'évolution global est $0,99-1=-0,01$ soit une diminution de 1 \%.
+		\end{itemize}
+	\end{exemple}
+	\begin{attention}
+		\begin{itemize}
+			\item Une hausse de $t$ \% \textbf{ne compense pas} une baisse de $t$ \%.\\
+			Ceci est dû au fait que les deux pourcentages ne portent pas sur le même montant.
+			\item En cas d'évolution successives, les \textbf{pourcentages d'évolutions ne s'ajoutent (ni ne soustraient) jamais}.
+		\end{itemize}
+	\end{attention}
+	\subsection{Évolutions réciproques}
+	\begin{theoreme}
+		Une quantité évolue d'un taux $t$. Le taux d'évolution réciproque est le taux d'évolution qui permet de passer de la valeur finale à la valeur initiale.\\
+		
+		Si $\mathrm{CM}$ est le coefficient multiplicateur d'une évolution, alors le coefficient multiplicateur de l'évolution réciproque est :
+		$$\mathrm{CM}_\text{r}=\dfrac{1}{\mathrm{CM}}$$
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[thick,bleu,fill=bleu!40](0,0)rectangle(3,1)node[midway]{Valeur iniitale};
+				\draw[thick,vert,fill=vert!40](7,0)rectangle(10,1)node[midway]{Valeur finale};
+				\draw[pointeF,thick](1.5,1)--(1.5,1.5)--(8.5,1.5)--(8.5,1);
+				\node at (5,1.75){Évolution $\times\mathrm{CM}$};
+				\draw[pointeD,thick](1.5,0)--(1.5,-0.5)--(8.5,-0.5)--(8.5,0);
+				\node at (5,-01){Évolution réciproque $\times\mathrm{CM}_r=\dfrac{1}{\mathrm{CM}}$};
+			\end{tikzpicture}
+		\end{center}
+	\end{theoreme}
+	\begin{exemple}
+		Le prix d'un article augmente de 60 \%.\\
+		Le coefficient multiplicateur associé à cette hausse est $1+\dfrac{60}{100}=1,6$.\\
+		Le coefficient multiplicateur de l'évolution réciproque est $\dfrac{1}{1,6}=0,625$.\\
+		Donc, il faut que le prix diminue de 37,5 \% pour compenser la hausse de 60 \%.
+	\end{exemple}
+	\begin{attention}
+		L'évolution réciproque d'une hausse de 60\% n'est pas une baisse de 60\%.
+	\end{attention}
+\end{document}

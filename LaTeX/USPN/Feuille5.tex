@@ -1,0 +1,704 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 5 : Produit cartésien et relations}
+	\end{center}
+	\begin{exercice}
+		Soient $A=\{\beta,a,b\}$ et $B=\{\beta,1,2,3\}$.
+		\begin{questions}
+		    \item Parmi les couples suivants, quels sont ceux qui appartiennent à $A\times B$ :\\
+		    $(a,a),(a,1),(1,1),(1,a)$ ?\\
+		    $(\beta,\beta),(\beta,1),(1,\beta),(\beta,a),(a,\beta)$ ?
+		    \begin{correction}
+		    	\begin{minipage}{85mm}
+			    	\begin{itemize}
+			    		\item $(a,a)\not\in A\times B$, car $a\not\in B$.
+			    		\item $(a,1)\in A\times B$, car $a\in A$ et $1\in B$.
+			    		\item $(1,1)\not\in A\times B$, car $1\not\in A$.
+			    		\item $(1,a)\not\in A\times B$, car $1\not\in A$ et $a\not\in B$.
+			    	\end{itemize}
+		    	\end{minipage}
+		    	\begin{minipage}{85mm}
+		    		\begin{itemize}
+		    			\item $(\beta,\beta)\in A\times B$, car $\beta\in A$ et $\beta\in B$.
+			    		\item $(\beta,1)\in A\times B$, car $\beta\in A$ et $1\in B$.
+			    		\item $(1,\beta)\not\in A\times B$, car $1\not\in A$.
+			    		\item $(\beta,a)\not\in A\times B$, car $a\not\in B$.
+			    		\item $(a,\beta)\in A\times B$, car $a\in A$ et $\beta\in B$.
+		    		\end{itemize}
+		    	\end{minipage}
+		    \end{correction}
+		    \item Représenter en extension les ensembles suivants :
+		    \begin{lettre}
+				\begin{minipage}{55mm}
+					\item $A\times B$
+			        \item $B\times A$
+			        \item $A\times A$
+				\end{minipage}
+			    \begin{minipage}{55mm}
+					\item $A\times\emptyset$
+			        \item $(A\cup B)\times B$
+			        \item $(A\cap B)\times B$
+				\end{minipage}
+			    \begin{minipage}{55mm}
+					\item $(A\cap B)\times(A\cup B)$
+			        \item $(A\times B)\backslash(B\times A)$
+			        \item $(A\times B)\backslash(A\times(B-A))$
+				\end{minipage}
+			\end{lettre}
+			\begin{correction}
+		    	\begin{lettre}
+		    		\item $A\times B=\{(\beta,\beta),(\beta,1),(\beta,2),(\beta,3),(a,\beta),(a,1),(a,2),(a,3),(b,\beta),(b,1),(b,2),(b,3)\}$
+		    		\item $B\times A=\{(\beta,\beta),(\beta,a),(\beta, b),(1,\beta),(1,a),(1,b),(2,\beta),(2,a),(2, b),(3,\beta),(3,a),(3,b)\}$
+		    		\item $A\times A=\{(\beta,\beta),(\beta,a),(\beta,b),(a,\beta),(a,a),(a,b),(b,\beta),(b,a),(b,b)\}$
+		    		\item $A\times \varnothing=\varnothing$
+		    		\item $(A\cup B)\times B=\{(\beta,\beta),(\beta,1),(\beta,2),(\beta,3),(a,\beta),(a,1),(a,2),(a,3),(b,\beta),(b,1),(b,2),(b,3),(1,\beta),(1,1),(1,2),$\\$(1,3),(2,\beta),(2,1),(2,2),(2,3),(3,\beta),(3,a),(3,b)\}$
+		    		\item $(A\cap B)\times B=\{(\beta,\beta),(\beta,1),(\beta,2),(\beta,3)\}$
+		    		\item $(A\cap B)\times(A\cup B)=\{(\beta,\beta),(\beta,a),(\beta,b),(\beta,1),(\beta,2),(\beta, 3)\}$
+		    		\item $(A\times B)\setminus(B\times A)=\{(a,1),(a,2),(a,3),(b,\beta),(b,1),(b,2),(b,3)\}$
+		    		\item $(A\times B)\setminus(A\times(B\setminus A))=\{(\beta,\beta),(a,\beta),(b,\beta)\}$
+				\end{lettre}
+	    	\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Représenter dans le plan $\mathbb{R}^{2}$ les ensembles suivants :
+		\begin{enumerate}
+			\begin{minipage}{85mm}
+				\item $\{0\}\times\{5\}$
+			    \item $\left\{\frac{25}{10};-\frac{3}{2};2^{3};5\right\}\times\{-1,5;-1;2;3\}$
+			    \item $\{0;1;4\}\times\interff{-1;3}$
+			    \item $\interof{-\infty;\frac{3}{5}}\times\interff{2;8}$
+			    \item $\overline{\interof{-\infty;\frac{3}{5}}}\times\interff{2;8}$
+			    \item $\interof{-\infty;\frac{3}{5}}\times\overline{\interff{2;8}}$
+			    \item $\overline{\interof{-\infty;\frac{3}{5}}\times\interff{2;8}}$
+			    \item $\overline{\interof{-\infty;\frac{3}{5}}}\times\overline{\interff{2;8}}$
+			\end{minipage}
+			\begin{minipage}{85mm}
+				\item $(\interff{-2;5}\cup\interff{6;12}])\times\interfo{2;+\infty}$
+			    \item $(\interff{-2;5}\times\interfo{2;+\infty})\cup(\interff{6;12}\times\interfo{2;+\infty})$
+			    \item $(\interff{-2;5}\cap\interff{6;12})\times\interfo{2;+\infty}$
+			    \item $(\interff{-2;5}\times\interfo{2;+\infty})\cap(\interff{6,12}\times\interfo{2;+\infty})$
+			    \item $(\interff{-2;2}\times\interff{-3;3})\setminus(\interff{0,1}\times\interff{-1,0})$
+			    \item $(\interff{-2;2}\setminus\interff{0;1})\times(\interff{-3;3}\setminus\interff{-1;0})$
+			    \item $(\interff{-2;2}\times\interff{-3;3})\Delta(\interff{0;1}\times\interff{-1;0})$
+			    \item $(\interff{-2;2}\Delta\interff{0;1})\times(\interff{-3;3}\Delta\interff{-1;0})$
+			\end{minipage}
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item $\{(0;5)\}$ donc 1 point du plan.
+			\item $\{(\frac{25}{10};-1,5);(\frac{25}{10};-1);(\frac{25}{10};2);(\frac{25}{10};3);(-\frac{3}{2};-1,5);(-\frac{3}{2};-1);(-\frac{3}{2};2);(-\frac{3}{2};3);(2^3;-1,5);(2^3;-1);(2^3;2);(2^3;3);$\\$(5;-1,5);(5;-1);(5;2);(5;3)\}$ donc $4\times 4=16$ points du plan.
+			\item~\\
+			\begin{tikzpicture}[scale=0.75]
+				\draw[rouge,ultra thick](0,-1)--(0,3);
+				\draw[rouge,ultra thick](1,-1)--(1,3);
+				\draw[rouge,ultra thick](4,-1)--(4,3);
+				\draw[pointeF](-1,0)--(5,0);
+				\draw[pointeF](0,-1.5)--(0,3.5);
+				\Origine\gX{1}\gX{4}\gY{-1}\gY{3}
+			\end{tikzpicture}
+			\item~\\
+			\begin{tikzpicture}[yscale=0.5]
+				\fill[rouge!25](-5,2)rectangle(3/5,8);
+				\draw[rouge,ultra thick](3/5,2)--(3/5,8);
+				\draw[rouge,ultra thick](-5,2)--(3/5,2);
+				\draw[rouge,ultra thick](-5,8)--(3/5,8);
+				\draw[pointeF](-5,0)--(5,0);
+				\draw[pointeF](0,-0.5)--(0,10);
+				\Origine\gX{1}\gX{3/5}\gY{2}\gY{8}
+			\end{tikzpicture}
+			\item~\\
+			\begin{tikzpicture}[yscale=0.5]
+				\fill[rouge!25](5,2)rectangle(3/5,8);
+				\draw[rouge,ultra thick,dashed](3/5,2)--(3/5,8);
+				\draw[rouge,ultra thick](5,2)--(3/5,2);
+				\draw[rouge,ultra thick](5,8)--(3/5,8);
+				\draw[pointeF](-5,0)--(5,0);
+				\draw[pointeF](0,-0.5)--(0,10);
+				\Origine\gX{1}\gX{3/5}\gY{2}\gY{8}
+			\end{tikzpicture}
+			\item~\\
+			\begin{tikzpicture}[yscale=0.5]
+				\fill[rouge!25](-5,8)rectangle(3/5,10);
+				\fill[rouge!25](-5,2)rectangle(3/5,-0.5);
+				\draw[rouge,ultra thick](3/5,8)--(3/5,10);
+				\draw[rouge,ultra thick](3/5,2)--(3/5,-0.5);
+				\draw[rouge,ultra thick,dashed](-5,2)--(3/5,2);
+				\draw[rouge,ultra thick,dashed](-5,8)--(3/5,8);
+				\draw[pointeF](-5,0)--(5,0);
+				\draw[pointeF](0,-0.5)--(0,10);
+				\Origine\gX{1}\gX{3/5}\gY{2}\gY{8}
+			\end{tikzpicture}
+		\end{enumerate}
+	\end{correction}
+	\begin{correction}
+		\begin{enumerate}[start=6]
+			\item~\\
+			\begin{tikzpicture}[yscale=0.5]
+				\fill[rouge!25](-5,8)rectangle(3/5,10);
+				\fill[rouge!25](-5,2)rectangle(3/5,-0.5);
+				\fill[rouge!25](3/5,-0.5)rectangle(5,10);
+				\draw[rouge,ultra thick,dashed](3/5,2)--(3/5,8);
+				\draw[rouge,ultra thick,dashed](-5,2)--(3/5,2);
+				\draw[rouge,ultra thick,dashed](-5,8)--(3/5,8);
+				\draw[pointeF](-5,0)--(5,0);
+				\draw[pointeF](0,-0.5)--(0,10);
+				\Origine\gX{1}\gX{3/5}\gY{2}\gY{8}
+			\end{tikzpicture}
+			\item~\\
+			\begin{tikzpicture}[yscale=0.5]
+				\fill[rouge!25](3/5,8)rectangle(5,10);
+				\fill[rouge!25](3/5,-0.5)rectangle(5,2);
+				\draw[rouge,ultra thick,dashed](3/5,8)--(3/5,10);
+				\draw[rouge,ultra thick,dashed](3/5,8)--(5,8);
+				\draw[rouge,ultra thick,dashed](3/5,2)--(5,2);
+				\draw[rouge,ultra thick,dashed](3/5,2)--(3/5,-0.5);
+				\draw[pointeF](-5,0)--(5,0);
+				\draw[pointeF](0,-0.5)--(0,10);
+				\Origine\gX{1}\gX{3/5}\gY{2}\gY{8}
+			\end{tikzpicture}
+			\item~\\
+			\begin{tikzpicture}[xscale=0.75,yscale=0.5]
+				\fill[rouge!25](-2,2)rectangle(5,10);
+				\fill[rouge!25](6,2)rectangle(12,10);
+				\draw[rouge,ultra thick](-2,2)--(5,2);
+				\draw[rouge,ultra thick](6,2)--(12,2);
+				\draw[rouge,ultra thick](-2,2)--(-2,10);
+				\draw[rouge,ultra thick](5,2)--(5,10);
+				\draw[rouge,ultra thick](6,2)--(6,10);
+				\draw[rouge,ultra thick](12,2)--(12,10);
+				\draw[pointeF](-5,0)--(15,0);
+				\draw[pointeF](0,-0.5)--(0,10);
+				\Origine\gX{-2}\gX{5}\gX{6}\gX{12}\gY{2}
+			\end{tikzpicture}
+			\item~\\
+			\begin{tikzpicture}[xscale=0.75,yscale=0.5]
+				\fill[rouge!25](-2,2)rectangle(5,10);
+				\fill[rouge!25](6,2)rectangle(12,10);
+				\draw[rouge,ultra thick](-2,2)--(5,2);
+				\draw[rouge,ultra thick](6,2)--(12,2);
+				\draw[rouge,ultra thick](-2,2)--(-2,10);
+				\draw[rouge,ultra thick](5,2)--(5,10);
+				\draw[rouge,ultra thick](6,2)--(6,10);
+				\draw[rouge,ultra thick](12,2)--(12,10);
+				\draw[pointeF](-5,0)--(15,0);
+				\draw[pointeF](0,-0.5)--(0,10);
+				\Origine\gX{-2}\gX{5}\gX{6}\gX{12}\gY{2}
+			\end{tikzpicture}
+			\item $(\interff{-2;5}\cap\interff{6;12})\times\interfo{2;+\infty}=\varnothing\text{ car }\interff{-2;5}\cap\interff{6;12}=\varnothing$.
+			\item $(\interff{-2;5}\times\interfo{2;+\infty})\cap(\interff{6,12}\times\interfo{2;+\infty})=\varnothing$, car les deux ensembles (cf. 10.) n'ont pas d'intersection.
+		\end{enumerate}
+	\end{correction}
+	\begin{correction}
+		\begin{enumerate}[start=12]
+			\item~\\
+			\begin{tikzpicture}[scale=0.5]
+				\fill[rouge!25](-2,-3)rectangle(2,3);
+				\fill[orange!10](0,-1)rectangle(1,0);
+				\draw[rouge,ultra thick](-2,-3)--(2,-3)--(2,3)--(-2,3)--cycle;
+				\draw[rouge,ultra thick,dashed](0,-1)--(1,-1)--(1,0)--(0,0)--cycle;
+				\draw[pointeF](-5,0)--(5,0);
+				\draw[pointeF](0,-5)--(0,5);
+				\Origine\gX{1}\gX{-2}\gX{2}\gY{-3}\gY{-1}\gY{3}
+			\end{tikzpicture}
+			\item $\interff{-2;2}\setminus\interff{0;1}=\interfo{-2;0}\cup\interof{1;2}$\\
+			$\interff{-3;3}\setminus\interff{-1;0}=\interfo{-3;-1}\cup\interof{0;3}$\\
+			\begin{tikzpicture}[scale=0.5]
+				\fill[rouge!25](-2,-3)rectangle(0,-1);
+				\fill[rouge!25](-2,0)rectangle(0,3);
+				\fill[rouge!25](1,-3)rectangle(2,-1);
+				\fill[rouge!25](1,0)rectangle(2,3);
+				\draw[rouge,ultra thick](-2,-3)--(-2,-1);
+				\draw[rouge,ultra thick](-2,0)--(-2,3);
+				\draw[rouge,ultra thick](2,-3)--(2,-1);
+				\draw[rouge,ultra thick](2,0)--(2,3);
+				\draw[rouge,ultra thick](-2,-3)--(0,-3);
+				\draw[rouge,ultra thick](1,-3)--(2,-3);
+				\draw[rouge,ultra thick](-2,3)--(0,3);
+				\draw[rouge,ultra thick](1,3)--(2,3);
+				\draw[rouge,ultra thick,dashed](0,-3)--(0,-1);
+				\draw[rouge,ultra thick,dashed](0,0)--(0,3);
+				\draw[rouge,ultra thick,dashed](1,-3)--(1,-1);
+				\draw[rouge,ultra thick,dashed](1,0)--(1,3);
+				\draw[rouge,ultra thick,dashed](-2,-1)--(0,-1);
+				\draw[rouge,ultra thick,dashed](1,-1)--(2,-1);
+				\draw[rouge,ultra thick,dashed](-2,0)--(0,0);
+				\draw[rouge,ultra thick,dashed](1,0)--(2,0);
+				\draw[pointeF](-5,0)--(5,0);
+				\draw[pointeF](0,-5)--(0,5);
+				\Origine\gX{-2}\gX{0}\gX{1}\gX{2}\gY{-3}\gY{-1}\gY{0}\gY{3}
+			\end{tikzpicture}
+			\item~\\
+			\begin{tikzpicture}[scale=0.5]
+				\fill[rouge!25](-2,-3)rectangle(2,3);
+				\fill[orange!10](0,-1)rectangle(1,0);
+				\draw[rouge,ultra thick](-2,-3)--(2,-3)--(2,3)--(-2,3)--cycle;
+				\draw[rouge,ultra thick,dashed](0,-1)--(1,-1)--(1,0)--(0,0)--cycle;
+				\draw[pointeF](-5,0)--(5,0);
+				\draw[pointeF](0,-5)--(0,5);
+				\Origine\gX{1}\gX{-2}\gX{2}\gY{-3}\gY{-1}\gY{3}
+			\end{tikzpicture}
+			\item $\interff{-2;2}\Delta\interff{0;1}=\interfo{-2;0}\cup\interof{1;2}$\\
+			$\interff{-3;3}\Delta\interff{-1;0}=\interfo{-3;-1}\cup\interof{0;3}$\\
+			\begin{tikzpicture}[scale=0.5]
+				\fill[rouge!25](-2,-3)rectangle(0,-1);
+				\fill[rouge!25](-2,0)rectangle(0,3);
+				\fill[rouge!25](1,-3)rectangle(2,-1);
+				\fill[rouge!25](1,0)rectangle(2,3);
+				\draw[rouge,ultra thick](-2,-3)--(-2,-1);
+				\draw[rouge,ultra thick](-2,0)--(-2,3);
+				\draw[rouge,ultra thick](2,-3)--(2,-1);
+				\draw[rouge,ultra thick](2,0)--(2,3);
+				\draw[rouge,ultra thick](-2,-3)--(0,-3);
+				\draw[rouge,ultra thick](1,-3)--(2,-3);
+				\draw[rouge,ultra thick](-2,3)--(0,3);
+				\draw[rouge,ultra thick](1,3)--(2,3);
+				\draw[rouge,ultra thick,dashed](0,-3)--(0,-1);
+				\draw[rouge,ultra thick,dashed](0,0)--(0,3);
+				\draw[rouge,ultra thick,dashed](1,-3)--(1,-1);
+				\draw[rouge,ultra thick,dashed](1,0)--(1,3);
+				\draw[rouge,ultra thick,dashed](-2,-1)--(0,-1);
+				\draw[rouge,ultra thick,dashed](1,-1)--(2,-1);
+				\draw[rouge,ultra thick,dashed](-2,0)--(0,0);
+				\draw[rouge,ultra thick,dashed](1,0)--(2,0);
+				\draw[pointeF](-5,0)--(5,0);
+				\draw[pointeF](0,-5)--(0,5);
+				\Origine\gX{-2}\gX{0}\gX{1}\gX{2}\gY{-3}\gY{-1}\gY{0}\gY{3}
+			\end{tikzpicture}
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		Soient $E$ et $F$ deux ensembles, et soient $A, B\subset E$ et $X, Y\subset F$ des sous-ensembles. Pour chacune des paires de sous-ensembles de $E\times F$ suivantes, déterminez les relations ensemblistes ($\supset,\subset,=$) vraies général, et justifiez votre réponse.\\
+		\begin{tblr}{cc|c}
+			1.&$(A\cup B)\times F$&$(A\times F)\cup(B\times F)$\\
+			2.&$(A\cup B)\times(X\cup Y)$&$(A\times X)\cup(B\times Y)$\\
+			3.&$(A\cup B)\times(X\cup Y)$&$(A\times X)\cup(A\times Y)\cup(B\times X)\cup(B\times Y)$\\
+			4.&$(A\cap B)\times F$&$(A\times F)\cap(B\times F)$\\
+			5.&$(A\cap B)\times(X\cap Y)$&$(A\times X)\cap(B\times Y)$\\
+			6.&$(A\Delta B)\times(X\Delta Y)$&$(A\times X)\Delta(B\times Y)$\\
+		\end{tblr}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item Soit $(x,y)\in(A\cup B)\times F$, alors $x\in(A\cup B)$ et $y\in F$.\\
+			Si $x\in A$, alors $(x,y)\in A\times F\subset(A\times F)\cup(B\times F)$ et si $x\in B$, alors $(x,y)\in B\times F\subset(A\times F)\cup(B\times F)$.\\
+			
+			Inversement, si $(x,y)\in(A\times F)\cup(B\times F)$, alors soit $(x,y)\in A\times F$, soit $(x,y)\in B\times F$, donc $x\in(A\cup B)$ et $(x,y)\in(A\cup B)\times F$.
+			\item Soit $x\in A\setminus B$ et $y\in Y$, alors $(x,y)\notin(B\times Y)$, donc $(x,y)\notin(A\times X)\cup(B\times Y)$, or $(x,y)\in(A\cup B)\times(X\cup Y)$.\\
+			
+			On a seulement $(A\times X)\cup(B\times Y)\subset(A\cup B)\times(X\cup Y)$
+			\item $(A\cup B)\times(X\cup Y)=(A\times X)\cup(A\times Y)\cup(B\times X)\cup(B\times Y)$, par distributivité du produit cartésien sur l'union.
+			\item $(A\cap B)\times F=(A\times F)\cap(B\times F)$, car un couple appartient à $(A\cap B)\times F$ si et seulement si son premier élément est à la fois dans $A$ et dans $B$, ce qui est exactement la définition de l'intersection des produits cartésiens.
+			\item~\\
+			\vspace*{-8mm}\begin{align*}
+				(x,y)\in(A\cap B)\times(X\cap Y)&\iff\left\{\begin{array}{l}x\in(A\cap B)\\y\in(X\cap Y)\\\end{array}\right.\\
+				&\iff\left\{\begin{array}{l}x\in A\text{ et }y\in X\\x\in B\text{ et }y\in Y\\\end{array}\right.\\
+				&\iff\left\{\begin{array}{l}(x,y)\in A\times X\\(x,y)\in B\times Y\\\end{array}\right.\\
+				&\iff (A\times X)\cap(B\times Y)
+			\end{align*}
+			\item Soit $A=\{1\}, B=\{2\}, X=\{3\}, Y=\{4\}$, alors on a :\\
+			$A\Delta B=\{1,2\}, X\Delta Y=\{3,4\}$, donc $(A\Delta B)\times(X\Delta Y)=\{(1,2)\}\times\{3,4\}=\{(1,3),(1,4),(2,3),(2,4)\}$.\\
+			$A\times X=\{(1,3)\}, B\times Y=\{2,4\}$, donc $(A\times X)\Delta(B\times Y)=\{(1,3),(2,4)\}$\\
+			On a seulement $(A\times X)\Delta(B\times Y)\subset(A\Delta B)\times(X\Delta Y)$
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		Vrai ou Faux? Justifier votre réponse.\\
+		Soit $E$ un ensemble, et $K$ un sous-ensemble de $E$. Alors $((E\setminus K)\times E)\cup(E\times(E \setminus K))=E\times E$.
+	\end{exercice}
+	\begin{correction}
+		Faux, car prenons $E=\{1,2\}$ et $K=\{1\}$, alors :
+		\begin{itemize}
+			\item $E\setminus K=\{2\}$
+			\item $(E\setminus K=\{2\})\times E=\{(2,1),(2,2)\}$\\
+			$E\times(E\setminus K)=\{(1,2),(2,2)\}$
+		\end{itemize}
+		Or $((E\setminus K)\times E)\cup(E\times(E \setminus K))=\{(1,2),(2,1),(2,2)\}$ et $E\times E=\{(1,1),(1,2),(2,1),(2,2)\}$.\\
+		Donc $((E\setminus K)\times E)\cup(E\times(E \setminus K))\neq E\times E$.
+	\end{correction}
+	\begin{exercice}
+		Voici le diagramme cartésien d'une relation $\mathcal{R}$ dans $E=\{1,3,5,6,7,9\}$.
+		\begin{center}
+			\begin{tblr}{colspec={*{7}{c}},hline{1-Y},vline{2-Z}}
+				9&&x&&&&\\
+				7&&&&&&x\\
+				6&&&x&&x&x\\
+				5&x&&x&&&x\\
+				3&&&&&x&\\
+				1&&x&&&&\\
+				E/E&1&3&5&6&7&9\\
+			\end{tblr}
+		\end{center}
+		\begin{questions}
+		    \item Écrire le graphe de cette relation, ainsi que sa représentation sagittale.
+		    \begin{correction}
+				Le graphe de la relation $\mathcal{R}$ est $G_{\mathcal{R}}=\{(1;5);(3;1);(3;9);(5;5);(5;6);(7;3);(7;6);(9;5);(9;6);(9;7)\}$\\
+				Sa représentation sagittale est :
+				\begin{center}
+					\begin{tikzpicture}
+						\SetGraphUnit{3}
+						\tikzset{VertexStyle/.style={circle,draw=blue!75,fill=blue!20}}
+						\Vertex[x=0,y=0]{1}
+						\Vertex[x=1.5,y=-1.5]{3}
+						\Vertex[x=3,y=-1.5]{5}
+						\Vertex[x=4.5,y=0]{6}
+						\Vertex[x=3,y=1.5]{7}
+						\Vertex[x=1.5,y=1.5]{9}
+						\tikzset{EdgeStyle/.style={pointeF}}
+						\Edge(1)(5)
+						\Edge(3)(1)\Edge(3)(9)
+						\Loop[dist=1cm,dir=SOWE](5)\Edge(5)(6)
+						\Edge(7)(3)\Edge(7)(6)
+						\Edge(9)(3)\Edge(9)(6)\Edge(9)(7)
+					\end{tikzpicture}
+				\end{center}
+			\end{correction}
+		    \item Donner en extension $\mathcal{R}(3)$ et $\mathcal{R}^{-1}(3)$
+		    \begin{correction}
+				\begin{itemize}
+    				\item $\mathcal{R}(3)=\{1;9\}$
+    				\item $\mathcal{R}^{-1}(3)=\{7\}$
+    			\end{itemize}
+			\end{correction}
+		    \item Donner en extension $\mathcal{R}(3,5)\cap\mathcal{R}^{-1}(3,5)$
+		    \begin{correction}
+				\begin{itemize}
+    				\item $\mathcal{R}(3,5)=\{1;5;6;9\}$
+    				\item $\mathcal{R}^{-1}(3,3)=\{1;5;7;9\}$
+    			\end{itemize}
+    			Donc $\mathcal{R}(3,5)\cap\mathcal{R}^{-1}(3,5)=\{1;5;9\}$
+			\end{correction}
+		    \item Donner le domaine et l'image de $\mathcal{R}$.
+		    \begin{correction}
+				Le domaine de $\mathcal{R}$ est $\{1,3,5,7,9\}$.
+				L'image de $\mathcal{R}$ est $\{1,3,5,6,7,9\}$.
+			\end{correction}
+		    \item Écrire le graphe de $\mathcal{R}\circ\mathcal{R}$, ainsi que son tableau cartésien et sa représentation sagittale.
+		    \begin{correction}
+				\begin{itemize}
+					\item Le graphe de $\mathcal{R}\circ\mathcal{R}=\{(1;5);(1;6);(3;5);(3;6);(3;7);(5;5);(5;6);(7;1);(7;9);(9;3);(9;5);(9;6)\}$
+					\item Son tableau cartésien est :
+					\begin{center}
+						\begin{tblr}{colspec={*{7}{c}},hline{1-Y},vline{2-Z}}
+							9&&&&&x&\\
+							7&&x&&&&\\
+							6&x&x&x&&&x\\
+							5&x&x&x&&&x\\
+							3&&&&&&x\\
+							1&&&&&x&\\
+							E/E&1&3&5&6&7&9\\
+						\end{tblr}
+					\end{center}
+					\item Sa représentation sagittale est :
+					\begin{center}
+						\begin{tikzpicture}
+							\SetGraphUnit{3}
+							\tikzset{VertexStyle/.style={circle,draw=blue!75,fill=blue!20}}
+							\Vertex[x=0,y=0]{1}
+							\Vertex[x=1.5,y=-1.5]{3}
+							\Vertex[x=3,y=-1.5]{5}
+							\Vertex[x=4.5,y=0]{6}
+							\Vertex[x=3,y=1.5]{7}
+							\Vertex[x=1.5,y=1.5]{9}
+							\tikzset{EdgeStyle/.style={pointeF}}
+							\Edge(1)(5)\Edge(1)(6)
+							\Edge(3)(5)\Edge(3)(6)\Edge(3)(7)
+							\Loop[dist=1cm,dir=SOWE](5)\Edge(5)(6)
+							\Edge(7)(1)\Edge(7)(9)
+							\Edge(9)(3)\Edge(9)(5)\Edge(9)(6)
+						\end{tikzpicture}
+					\end{center}
+				\end{itemize}
+			\end{correction}
+		    \item Écrire le graphe de $(\mathcal{R}\circ\mathcal{R})\circ\mathcal{R}$, ainsi que son tableau cartésien et sa représentation sagittale.
+		    \begin{correction}
+				\begin{itemize}
+					\item Le graphe de $(\mathcal{R}\circ\mathcal{R})\circ\mathcal{R}=\{(1;5);(1;6);(3;3);(3;5);(3;6);(5;5);(5;6);(7;5);(7;6);(7;7);(9;1);(9;5);$ $(9;6);(9;9)\}$
+					\item Son tableau cartésien est :
+					\begin{center}
+						\begin{tblr}{colspec={*{7}{c}},hline{1-Y},vline{2-Z}}
+							9&&&&&&x\\
+							7&&&&&x&\\
+							6&x&x&x&&x&x\\
+							5&x&x&x&&x&x\\
+							3&&x&&&&\\
+							1&&&&&&x\\
+							E/E&1&3&5&6&7&9\\
+						\end{tblr}
+					\end{center}
+					\item Sa représentation sagittale est :
+					\begin{center}
+						\begin{tikzpicture}
+							\SetGraphUnit{3}
+							\tikzset{VertexStyle/.style={circle,draw=blue!75,fill=blue!20}}
+							\Vertex[x=0,y=0]{1}
+							\Vertex[x=1.5,y=-1.5]{3}
+							\Vertex[x=3,y=-1.5]{5}
+							\Vertex[x=4.5,y=0]{6}
+							\Vertex[x=3,y=1.5]{7}
+							\Vertex[x=1.5,y=1.5]{9}
+							\tikzset{EdgeStyle/.style={pointeF}}
+							\Edge(1)(5)\Edge(1)(6)
+							\Loop[dist=1cm,dir=SOWE](3)\Edge(3)(5)\Edge(3)(6)
+							\Loop[dist=1cm,dir=SOWE](5)\Edge(5)(6)
+							\Edge(7)(5)\Edge(7)(6)\Loop[dist=1cm,dir=NOEA](7)
+							\Edge(9)(3)\Edge(9)(5)\Edge(9)(6)\Loop[dist=1cm,dir=NOEA](9)
+						\end{tikzpicture}
+					\end{center}
+				\end{itemize}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Sur le schéma sagittal d'une relation dans un ensemble E, il y a 8 flèches, mais aucune boucle. Iel affirme : \enquote{$E$ possède au moins 8 éléments}.\\
+		Que répondez-vous à Iel ?
+	\end{exercice}
+	\begin{correction}
+		La présence de 8 flèches ne signifie pas que $E$ contient 8 éléments distincts, car un même élément peut être la source ou la cible de plusieurs flèches et certains éléments peuvent ne pas être reliés.\\
+		Il est possible d'avoir moins de 8 éléments avec plusieurs relations entre eux.
+	\end{correction}
+	\begin{exercice}
+		Soit la relation $\mathcal{R}$ définie dans $\N^{2}$ par $\left(\forall(x,y)\in\N^{2}\right),\quad(x\mathcal{R}y\iff 3x+2y=60)$\\
+		Déterminer les graphes et les représentations cartésiennes de $G_{\mathcal{R}}, G_{\mathcal{R}^{-1}}, G_{\mathcal{R}\circ\mathcal{R}}$.
+	\end{exercice}
+	\begin{correction}
+		$G_{\mathcal{R}}=\{(0;30);(2;27);(4;24);(6;21);(8;18);(10;15);(12;12);(14;9);(16;6);(18;3);(20;0)\}$\\
+		
+		$G_{\mathcal{R}^{-1}}=\{(30,0);(27;2);(24;4);(21;6);(18;8);(15;10);(12;12);(9;14);(6;16);(3;18);(0;20)\}$\\
+		
+		$G_{\mathcal{R}\circ\mathcal{R}}=\{(8;3);(12;12);(16;21);(20;30)\}$
+	\end{correction}
+	\begin{exercice}
+		Soit $F=\{1,2\}\subset\N$ et soient $A, B\text{ et }C$ les sous-ensembles de $E=F\times\parties{F}$ donnés par :
+		$$A=\{(x,X)\in E ; x\in X\},\quad B=\{(x,X)\in E ;\{1\}=X\}\quad\text{ et }\quad C=\{(x,X)\in E ; X\cup\{x\}=F\}$$
+		Donnez les ensembles $A, B\text{ et }C$ en extension.
+	\end{exercice}
+	\begin{correction}
+		\begin{itemize}
+			\item$A=\{(1;\{1\});(2;\{2\});(1;\{1;2\});(2;\{1;2\})\}$
+			\item$B=\{(1;\{1\});(2;\{1\})\}$
+			\item$C=\{(1;\{2\});(2;\{1\});(1;\{1;2\});(2;\{1;2\})\}$
+		\end{itemize}
+	\end{correction}
+	\begin{exercice}
+		On considère les ensembles $E=\{1,2,3,5,8\}$ et $F=\{2,4,5,6,7,8,9\}$ et la relation $\mathcal{R}$ définie par $$\forall(x,y)\in E\times F, x\mathcal{R} y\iff x\mid y$$
+		\begin{questions}
+		    \item Donner le graphe, le diagramme cartésien, le diagramme sagittal, le domaine et l'image de
+		    \begin{lettre}
+				\begin{minipage}{55mm}
+					\item $\mathcal{R}$
+				\end{minipage}
+				\begin{minipage}{55mm}
+					\item $\overline{\mathcal{R}}$
+				\end{minipage}
+				\begin{minipage}{55mm}
+					\item $\mathcal{R}^{-1}$
+				\end{minipage}
+			\end{lettre}
+			\begin{correction}
+				\begin{lettre}
+					\item Le graphe de $\mathcal{R}$ est $$G_{\mathcal{R}}=\{(1;2);(1;4);(1;5);(1;6);(1;7);(1;8);(1;9);(2;2);(2;4);(2;6);(2;8);(3;6);(3;9);(5;5);(8;8)\}$$
+					\begin{center}
+						\begin{tblr}{colspec={*{6}{c}},hline{1-Y},vline{2-Z}}
+							9&x&&x&&\\
+							8&x&x&&&x\\
+							7&x&&&&\\
+							6&x&x&x&&\\
+							5&x&&&x&\\
+							4&x&x&&&\\
+							2&x&x&&&\\
+							F/E&1&2&3&5&8\\
+						\end{tblr}
+					\end{center}
+				\end{lettre}
+			\end{correction}
+			\begin{correction}
+				\begin{lettre}
+					\item~
+					\begin{center}
+						\begin{tikzpicture}
+							\foreach[count=\i]\lseti/\lsetmi in {E/{$1$,$2$,$3$,$5$,$8$},F/{$2$,$4$,$5$,$6$,$7$,$8$,$9$}}{
+								\begin{scope}[local bounding box=\lseti,x=6cm,y=0.75cm]
+									\foreach[count=\j]\lj in \lsetmi{
+										\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+									}
+								\end{scope}
+								\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+							}
+							\draw[pointeF](n-1-E)--(n-1-F);
+							\draw[pointeF](n-1-E)--(n-2-F);
+							\draw[pointeF](n-1-E)--(n-3-F);
+							\draw[pointeF](n-1-E)--(n-4-F);
+							\draw[pointeF](n-1-E)--(n-5-F);
+							\draw[pointeF](n-1-E)--(n-6-F);
+							\draw[pointeF](n-1-E)--(n-7-F);
+							\draw[pointeF](n-2-E)--(n-1-F);
+							\draw[pointeF](n-2-E)--(n-2-F);
+							\draw[pointeF](n-2-E)--(n-4-F);
+							\draw[pointeF](n-2-E)--(n-6-F);
+							\draw[pointeF](n-3-E)--(n-4-F);
+							\draw[pointeF](n-3-E)--(n-7-F);
+							\draw[pointeF](n-4-E)--(n-3-F);
+							\draw[pointeF](n-5-E)--(n-6-F);
+						\end{tikzpicture}
+					\end{center}
+					Le domaine de $\mathcal{R}$ est $E=\{1;2;3;5;8\}$.\\
+					L'image de $\mathcal{R}$ est $E=\{2;4;5;6;7;8;9\}$.
+					\item Le graphe de $\overline{\mathcal{R}}$ est $G_{\overline{\mathcal{R}}}=\{(2;5);(2;7);(2;9);(3;2);(3;4);(3;5);(3;7);(3;8);(5;2);(5;4);(5;6);(5;7);(5;8);$\\$(5;9);(8;2);(8;4);(8;5);(8;6);(8;7);(8;9)\}$.
+					\begin{center}
+						\begin{tblr}{colspec={*{6}{c}},hline{1-Y},vline{2-Z}}
+							9&&x&&x&x\\
+							8&&&x&x&\\
+							7&&x&x&x&x\\
+							6&&&&x&x\\
+							5&&x&x&&x\\
+							4&&&x&x&x\\
+							2&&&x&x&x\\
+							F/E&1&2&3&5&8\\
+						\end{tblr}
+					\end{center}
+					\begin{center}
+						\begin{tikzpicture}
+							\foreach[count=\i]\lseti/\lsetmi in {E/{$1$,$2$,$3$,$5$,$8$},F/{$2$,$4$,$5$,$6$,$7$,$8$,$9$}}{
+								\begin{scope}[local bounding box=\lseti,x=6cm,y=0.75cm]
+									\foreach[count=\j]\lj in \lsetmi{
+										\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+									}
+								\end{scope}
+								\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+							}
+							\draw[pointeF](n-2-E)--(n-3-F);
+							\draw[pointeF](n-2-E)--(n-5-F);
+							\draw[pointeF](n-2-E)--(n-7-F);
+							\draw[pointeF](n-3-E)--(n-1-F);
+							\draw[pointeF](n-3-E)--(n-2-F);
+							\draw[pointeF](n-3-E)--(n-3-F);
+							\draw[pointeF](n-3-E)--(n-5-F);
+							\draw[pointeF](n-3-E)--(n-6-F);
+							\draw[pointeF](n-4-E)--(n-1-F);
+							\draw[pointeF](n-4-E)--(n-2-F);
+							\draw[pointeF](n-4-E)--(n-4-F);
+							\draw[pointeF](n-4-E)--(n-5-F);
+							\draw[pointeF](n-4-E)--(n-6-F);
+							\draw[pointeF](n-4-E)--(n-7-F);
+							\draw[pointeF](n-5-E)--(n-1-F);
+							\draw[pointeF](n-5-E)--(n-2-F);
+							\draw[pointeF](n-5-E)--(n-3-F);
+							\draw[pointeF](n-5-E)--(n-4-F);
+							\draw[pointeF](n-5-E)--(n-5-F);
+							\draw[pointeF](n-5-E)--(n-7-F);
+						\end{tikzpicture}
+					\end{center}
+					Le domaine de $\overline{\mathcal{R}}$ est $\{2;3;5;8\}$.\\
+					L'image de $\overline{\mathcal{R}}$ est $F=\{2;4;5;6;7;8;9\}$.
+				\end{lettre}
+			\end{correction}
+			\begin{correction}
+				\begin{lettre}[start=2]
+					\item Le graphe de $\mathcal{R}^{-1}$ est $$G_{\mathcal{R}^{-1}}=\{(2;1);(4;1);(5;1);(6;1);(7;1);(9;1);(2;2);(4;2);(6;2);(8;2);(6;3);(9;3);(5;5);(8;8)\}$$
+					\begin{center}
+						\begin{tblr}{colspec={*{8}{c}},hline{1-Y},vline{2-Z}}
+							8&&&&&&x&\\
+							5&&&x&&&&\\
+							3&&&&x&&&x\\
+							2&x&x&&x&&x&\\
+							1&x&x&x&x&x&x&x\\
+							E/F&2&4&5&6&7&8&9\\
+						\end{tblr}
+					\end{center}
+					\begin{center}
+						\begin{tikzpicture}
+							\foreach[count=\i]\lseti/\lsetmi in {E/{$1$,$2$,$3$,$5$,$8$},F/{$2$,$4$,$5$,$6$,$7$,$8$,$9$}}{
+								\begin{scope}[local bounding box=\lseti,x=6cm,y=0.75cm]
+									\foreach[count=\j]\lj in \lsetmi{
+										\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+									}
+								\end{scope}
+								\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+							}
+							\draw[pointeF](n-1-F)--(n-1-E);
+							\draw[pointeF](n-2-F)--(n-1-E);
+							\draw[pointeF](n-3-F)--(n-1-E);
+							\draw[pointeF](n-4-F)--(n-1-E);
+							\draw[pointeF](n-5-F)--(n-1-E);
+							\draw[pointeF](n-6-F)--(n-1-E);
+							\draw[pointeF](n-7-F)--(n-1-E);
+							\draw[pointeF](n-1-F)--(n-2-E);
+							\draw[pointeF](n-2-F)--(n-2-E);
+							\draw[pointeF](n-4-F)--(n-2-E);
+							\draw[pointeF](n-6-F)--(n-2-E);
+							\draw[pointeF](n-4-F)--(n-3-E);
+							\draw[pointeF](n-7-F)--(n-3-E);
+							\draw[pointeF](n-3-F)--(n-4-E);
+							\draw[pointeF](n-6-F)--(n-5-E);
+						\end{tikzpicture}
+					\end{center}
+					Le domaine de $\mathcal{R}^{-1}$ est $F=\{2;4;5;6;7;8;9\}$.\\
+					L'image de $\mathcal{R}^{-1}$ est $E=\{1;2;3;5;8\}$.
+				\end{lettre}
+			\end{correction}
+		    \item Comment nomme-t-on la relation $\mathcal{R}^{-1}$ ?
+		    \begin{correction}
+				C'est la relation \enquote{est un multiple de}.
+			\end{correction}
+		    \item Comparez $\overline{\mathcal{R}^{-1}}$ et $\left(\overline{\mathcal{R}}\right)^{-1}$.
+		    \begin{correction}
+				\begin{itemize}
+					\item $G_{\overline{\mathcal{R}^{-1}}}=\{(5;2);(7;2);(9;2);(2;3);(4;3);(5;3);(7;3);(8;3);(2;5);(4;5);(6;5);(7;5);(8;5);(9;5);(2;8);(4;8);$\\$(5;8);(6;8);(7;8);(9;8)\}$.
+					\item $G_{\left(\overline{\mathcal{R}}\right)^{-1}}=\{(5;2);(7;2);(9;2);(2;3);(4;3);(5;3);(7;3);(8;3);(2;5);(4;5);(6;5);(7;5);(8;5);(9;5);(2;8);(4;8);$\\$(5;8);(6;8);(7;8);(9;8)\}$
+				\end{itemize}
+				Donc $\overline{\mathcal{R}^{-1}}=\left(\overline{\mathcal{R}}\right)^{-1}$
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+
+
+\end{document}
+	\begin{exercice}[Plus difficile]
+		On se donne une relation binaire $\mathcal{R}$ définie dans un produit cartésien de deux ensembles non vides. Combien de relations différentes au plus peut-on construire en appliquant autant de fois (fini) que l'on veut et dans l'ordre que l'on veut les opérateurs de négation et de réciproque sur cette relation ?
+		
+		On pourra utiliser les propriétés de la réciproque et de la négation et démontrer que le résultat de la question 3 de l'exercice 5.9 est un cas particulier d'une propriété universelle pour trouver une borne supérieure puis fournir un exemple pour conclure que cette borne est atteinte.
+	\end{exercice}
+	\begin{correction}
+		On a :
+		\begin{itemize}
+			\item $\overline{\overline{\mathcal{R}}}=\mathcal{R}$
+			\item $\left(\mathcal{R}^{-1}\right)^{-1}=\mathcal{R}$
+			\item $\overline{\mathcal{R}^{-1}}=\left(\overline{\mathcal{R}}\right)^{-1}$, car :
+			\begin{itemize}[label=\star]
+				\item Supposons $(x,y)\in\overline{\mathcal{R}^{-1}}$, alors $(x,y)\notin\mathcal{R}^{-1}$, donc $(y,x)\notin\mathcal{R}$.
+				\item Supposons $(x,y)\in\left(\overline{\mathcal{R}}\right)^{-1}$, alors $(y,x)\in\overline{\mathcal{R}}$, donc $(y,x)\notin\mathcal{R}$
+			\end{itemize}
+		\end{itemize}
+		Donc, les 4 relations sont :
+		\begin{itemize}
+			\item $\mathcal{R}$
+			\item $\overline{\mathcal{R}}$
+			\item $\mathcal{R}^{-1}$
+			\item $\left(\overline{\mathcal{R}}\right)^{-1}$\\
+		\end{itemize}
+		
+		Soit $E=\{1,2\}$ et $\mathcal{R}=\{(1,1),(1,2)\}$.\\
+		Alors $E\times E=\{(1,1),(1,2),(2,1),(2,2)\}$ et :
+		\begin{itemize}
+			\item $\mathcal{R}=\{(1,1),(1,2)\}$
+			\item $\overline{\mathcal{R}}=\{(2,1),(2,2)\}$
+			\item $\mathcal{R}^{-1}=\{(1,1),(2,1)\}$
+			\item $\left(\overline{\mathcal{R}}\right)^{-1}=\{(1,2),(2,2)\}$
+		\end{itemize}
+		Comme ces 4 ensembles sont distincts, la borne supérieur est atteinte.
+	\end{correction}
+\end{document}

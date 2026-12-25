@@ -1,0 +1,40 @@
+\epreuve{Deux pommes trois pains}
+
+On dispose de 4 symboles :
+\vspace{-5mm}\begin{center}
+    \begin{tblr}{colspec={*{4}{Q[c]}}}
+         \PO{0.45}&\PA{0.45}&\PDP{0.45}&\CDP{0.45}\\
+         Une pomme (PO)&Un pain (PA)&Une pomme de pain (PDP)&Une compote de pommes (CDP)
+    \end{tblr}
+    
+    \fbox{
+        \begin{minipage}[t][3.75cm][c]{15cm}
+            Une pomme de pain vaut une pomme et deux pains :
+            \begin{center}
+                \begin{tblr}{colspec={*{4}{Q[c]}}}
+                     \PDP{0.5}&$\longrightarrow$&\PO{0.5}&\PA{0.5}\PA{0.5}\\
+                     Une pomme de pain&&1 pomme&2 pains
+                \end{tblr}
+            \end{center}
+        \end{minipage}
+    }
+    
+    \fbox{
+        \begin{minipage}[t][3.75cm][c]{15cm}
+            Une compote de pommes vaut deux pommes :
+            \begin{center}
+                \begin{tblr}{colspec={*{3}{Q[c]}}}
+                     \CDP{0.5}&$\longrightarrow$&\PO{0.5}\PO{0.5}\\
+                     Une compote de pommes&&2 pommes
+                \end{tblr}
+            \end{center}
+        \end{minipage}
+    }
+\end{center}
+
+On dispose des cartes sur la table. Il faut compter le nombre de pommes et de pains qu'il y a au total.
+$$\text{Par exemple :}\left.
+\begin{tblr}{colspec={*{4}{Q[c]}}}
+    \carteI{\CDP{0.7}}&\carteII{\PA{0.4}}{\PO{0.4}}&\carteI{\PDP{0.7}}
+\end{tblr}
+\right\}\begin{minipage}{20mm}\text{Il y a 4 pommes}\\\text{et 3 pains.}\end{minipage}$$

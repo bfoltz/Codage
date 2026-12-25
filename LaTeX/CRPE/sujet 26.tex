@@ -1,0 +1,162 @@
+\begin{exercice}
+    On considère un cube $ABCDEFGH$ (Annexe 1).\\
+    Les faces opposées sont décorées avec le même motif.
+    \begin{questions}
+        \item 
+        \begin{questions}
+            \item Décrire précisément les faces, arêtes et sommets du cube.
+            \item Préciser les relations de parallélisme et de perpendicularité entre certaines arêtes et faces.
+        \end{questions}
+        \item 
+        \begin{questions}
+            \item Décrire les axes et plans de symétrie du cube.
+            \item Expliquer en quoi le cube est un solide particulièrement symétrique.
+        \end{questions}
+        \item 
+        \begin{questions}
+            \item Nommer les faces cachées du cube et indiquer son motif de décoration.
+            \item Parmi les patrons représentés en annexe 2, quels sont ceux qui correspondent au cube ?
+        \end{questions}
+        \item Le cube $ABCDEFGH$ est scié en petits cubes identiques dont les arêtes sont 3 fois plus petites que celles du cube $ABCDEFGH$ (Annexe 3).
+        \begin{questions}
+            \item Combien de petits cubes obtient-on ?
+            \item Ces petits cubes n'ont pas tous le même nombre de faces décorées.
+            \begin{center}
+                \begin{tblr}{hlines,vlines,colspec={Q[l,5cm]*7{Q[c,1cm]}}}
+                    Nombres de faces décorées&0&1&2&3&4&5&6\\
+                    Nombre de petits cubes&&&&&&&\\
+                \end{tblr}
+            \end{center}
+        \end{questions}
+        \item Le volume du cube $ABCDEFGH$ est de 216 cm$^3$.\\
+        En déduire la longueur des arêtes de chaque petit cube et du grand cube.
+        \item On construit un autre cube similaire mais trois fois plus grand que le cube $ABCDEFGH$ (arêtes triplées).
+        \begin{questions}
+            \item Par quel facteur est multiplié le volume du nouveau cube ?
+            \item En déduire le volume $V$ de ce nouveau cube, exprimé en dm$^3$.
+            \item Comparer ce résultat avec le découpage en petits cubes réalisé à la question 4.
+        \end{questions} 
+    \end{questions}
+    \begin{center}
+        \begin{tblr}{hline{1,3,4},vlines,colspec={Q[c,5cm]Q[c,10cm]},cell{2}{2}={r=2}{}}
+            \textbf{Annexe 1}&\textbf{Annexe 2}\\
+            {
+                \begin{tikzpicture}
+                    % Sommets
+                    \coordinate(A) at (0,0);
+                    \coordinate(B) at (3,0);
+                    \coordinate(C) at (4.2,1.2);
+                    \coordinate(D) at (1.2,1.2);
+                    \coordinate(E) at (0,3);
+                    \coordinate(F) at (3,3);
+                    \coordinate(G) at (4.2,4.2);
+                    \coordinate(H) at (1.2,4.2);
+                    % Faces visibles
+                    \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](A)--(B)--(F)--(E)--cycle;
+                    \fill[gris!50](B)--(C)--(G)--(F)--cycle;
+                    \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](E)--(F)--(G)--(H)--cycle;
+                    % Arêtes
+                    \draw[thick](A)--(B)--(F)--(E)--cycle;
+                    \draw[thick](B)--(C)--(G)--(F)--cycle;
+                    \draw[thick](E)--(F)--(G)--(H)--cycle;
+                    % Sommets
+                    \node[below] at (A){$A$};
+                    \node[below] at (B){$B$};
+                    \node[right] at (C){$C$};
+                    \node[below left] at (E){$E$};
+                    \node[right] at (F){$F$};
+                    \node[above] at (G){$G$};
+                    \node[above] at (H){$H$};
+                \end{tikzpicture}
+            }
+            &
+            {
+                \begin{tikzpicture}
+                    \draw[fill=gris!50](0,1)rectangle +(1,1);
+                    \draw(0,0)rectangle +(1,1);
+                    \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](0,0)rectangle +(1,1);
+                    \draw(1,0)rectangle +(1,1);
+                    \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](1,0)rectangle +(1,1);
+                    \draw[fill=gris!50](1,-1)rectangle +(1,1);
+                    \draw(2,-1)rectangle +(1,1);
+                    \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](2,-1)rectangle +(1,1);
+                    \draw(2,-2)rectangle +(1,1);
+                    \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](2,-2)rectangle +(1,1);
+                    \begin{scope}[xshift=5cm]
+                        \draw[fill=gris!50](0,1)rectangle +(1,1);
+                        \draw(0,0)rectangle +(1,1);
+                        \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](0,0)rectangle +(1,1);
+                        \draw(1,0)rectangle +(1,1);
+                        \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](1,0)rectangle +(1,1);
+                        \draw(1,-1)rectangle +(1,1);
+                        \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](1,-1)rectangle +(1,1);
+                        \draw(2,-1)rectangle +(1,1);
+                        \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](2,-1)rectangle +(1,1);
+                        \draw[fill=gris!50](2,-2)rectangle +(1,1);
+                    \end{scope}
+                    \begin{scope}[yshift=-5cm]
+                        \draw(0,1)rectangle +(1,1);
+                        \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](0,1)rectangle +(1,1);
+                        \draw[fill=gris!50](0,0)rectangle +(1,1);
+                        \draw(0,0)rectangle +(1,1);
+                        \draw(1,0)rectangle +(1,1);
+                        \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](1,0)rectangle +(1,1);
+                        \draw(1,-1)rectangle +(1,1);
+                        \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](1,-1)rectangle +(1,1);
+                        \draw[fill=gris!50](2,-1)rectangle +(1,1);
+                        \draw(2,-2)rectangle +(1,1);
+                        \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](2,-2)rectangle +(1,1);
+                    \end{scope}
+                    \begin{scope}[xshift=5cm,yshift=-5cm]
+                        \draw[fill=gris!50](0,1)rectangle +(1,1);
+                        \draw(0,0)rectangle +(1,1);
+                        \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](0,0)rectangle +(1,1);
+                        \draw[fill=gris!50](1,0)rectangle +(1,1);
+                        \draw(1,-1)rectangle +(1,1);
+                        \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](1,-1)rectangle +(1,1);
+                        \draw(2,-1)rectangle +(1,1);
+                        \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](2,-1)rectangle +(1,1);
+                        \draw(2,-2)rectangle +(1,1);
+                        \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](2,-2)rectangle +(1,1);
+                    \end{scope}
+                \end{tikzpicture}
+            }\\
+            {
+                \textbf{Annexe 3}\\
+                \begin{tikzpicture}
+                    % Sommets
+                    \coordinate(A) at (0,0);
+                    \coordinate(B) at (3,0);
+                    \coordinate(C) at (4.2,1.2);
+                    \coordinate(D) at (1.2,1.2);
+                    \coordinate(E) at (0,3);
+                    \coordinate(F) at (3,3);
+                    \coordinate(G) at (4.2,4.2);
+                    \coordinate(H) at (1.2,4.2);
+                    % Faces visibles
+                    \fill[pattern={Lines[angle=45,distance=2mm,line width=0.5pt]}](A)--(B)--(F)--(E)--cycle;
+                    \fill[gris!50](B)--(C)--(G)--(F)--cycle;
+                    \fill[pattern={Dots[distance=3mm,radius=1.5pt]}](E)--(F)--(G)--(H)--cycle;
+                    % Arêtes
+                    \draw[thick](A)--(B)--(F)--(E)--cycle;
+                    \draw[thick](B)--(C)--(G)--(F)--cycle;
+                    \draw[thick](E)--(F)--(G)--(H)--cycle;
+                    \draw[thick]($(A)!1/3!(B)$)--($(E)!1/3!(F)$);\draw[thick]($(A)!2/3!(B)$)--($(E)!2/3!(F)$);
+                    \draw[thick]($(A)!1/3!(E)$)--($(B)!1/3!(F)$);\draw[thick]($(A)!2/3!(E)$)--($(B)!2/3!(F)$);
+                    \draw[thick]($(E)!1/3!(F)$)--($(H)!1/3!(G)$);\draw[thick]($(E)!2/3!(F)$)--($(H)!2/3!(G)$);
+                    \draw[thick]($(E)!1/3!(H)$)--($(F)!1/3!(G)$);\draw[thick]($(E)!2/3!(H)$)--($(F)!2/3!(G)$);
+                    \draw[thick]($(B)!1/3!(C)$)--($(F)!1/3!(G)$);\draw[thick]($(B)!2/3!(C)$)--($(F)!2/3!(G)$);
+                    \draw[thick]($(B)!1/3!(F)$)--($(C)!1/3!(G)$);\draw[thick]($(B)!2/3!(F)$)--($(C)!2/3!(G)$);
+                    % Sommets
+                    \node[below] at (A){$A$};
+                    \node[below] at (B){$B$};
+                    \node[right] at (C){$C$};
+                    \node[below left] at (E){$E$};
+                    \node[right] at (F){$F$};
+                    \node[above] at (G){$G$};
+                    \node[above] at (H){$H$};
+                \end{tikzpicture}
+            }\\
+        \end{tblr}
+    \end{center}
+\end{exercice}

@@ -1,0 +1,1267 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+% -----------------------------------------------------
+% Illustration des points de la carte
+% -----------------------------------------------------
+
+\tikzset{
+	point/.style={minimum size=6pt,inner sep=0pt,path picture={
+		\begin{scope}
+			\fill[black](path picture bounding box.center)circle(2pt);
+			\draw[line width=1pt]([xshift=-3pt,yshift=-3pt]path picture bounding box.center)--([xshift=3pt,yshift=3pt]path picture bounding box.center)([xshift=-3pt,yshift=3pt]path picture bounding box.center)--([xshift=3pt,yshift=-3pt]path picture bounding box.center);
+		\end{scope}
+	}},
+	pointlabel/.style 2 args={name=#1,alias=#1,label={[inner sep=2pt,#2]:$#1$},point}
+}
+
+\begin{document}
+	\Titre[TD]{Transformations du plan}[Master 2]
+	\begin{objectifs}
+		\begin{puce}{43}
+			\item Connaître les isométries : symétrie axiale, symétrie centrale, translation, rotation
+			\item Réaliser des frises, des pavages et des rosaces
+			\item Construire des figures par homothétie
+			\item Utiliser les caractéristiques des triangles semblables
+		\end{puce}
+	\end{objectifs}
+	\bandeau{LES ISOMÉTRIES}
+	\begin{exercice}[Rotations]
+		La figure ci-dessous est composée de triangles équilatéraux.
+		\begin{center}
+			\begin{tikzpicture}[
+				triangleH/.style={shape=regular polygon,regular polygon sides=3,minimum size=1.732cm,draw,color=gris,inner sep=0,anchor=center},
+				triangleB/.style={shape=regular polygon,regular polygon sides=3,minimum size=1.732cm,draw,color=gris,inner sep=0,anchor=center,rotate=180}
+			]
+				\foreach\i in {1,...,6}{
+					\node[triangleH] at (\i*1.5,0){};
+					\node[triangleB] at (\i*1.5+0.75,0.45){};
+					\node[triangleH] at (\i*1.5+0.75,1.3){};
+					\node[triangleB] at (\i*1.5,1.75){};
+					\node[triangleH] at (\i*1.5,2.6){};
+					\node[triangleB] at (\i*1.5+0.75,3.05){};
+					\node[triangleH] at (\i*1.5+0.75,3.9){};
+					\node[triangleB] at (\i*1.5,4.35){};
+				}
+				\node at (3.75,0){$D$};
+				\node at (3,1.3){$A$};
+				\node at (4.5,1.3){$B$};
+				\node at (6,1.3){$K$};
+				\node at (7.5,1.3){$I$};
+				\node at (9,1.3){$R$};
+				\node at (3.75,2.6){$C$};
+				\node at (5.25,2.6){$E$};
+				\node at (6.75,2.6){$J$};
+				\node at (8.25,2.6){$F$};
+				\node at (3,3.9){$P$};
+				\node at (4.5,3.9){$N$};
+				\node at (6,3.9){$M$};
+				\node at (7.5,3.9){$L$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{arabe}
+			\item Quelle est l'image de $B$ par la rotation de centre $K$, d'angle 60° dans le sens horaire ?
+			\item Quelle est l'image de $D$ par la rotation de centre $B$, d'angle 120° dans le sens horaire ?
+			\item Quelle est l'image de $I$ par la rotation de centre $B$, d'angle 60° dans le sens antihoraire ?
+			\item Quelle est l'image de $L$ par la rotation de centre $K$, d'angle 60° dans le sens horaire ?
+			\item Quelle est l'image de $J$ par la rotation de centre $E$, d'angle 120° dans le sens antihoraire ?
+			\item Quelle est l'image de $I$ par la rotation de centre $J$, d'angle 180° dans le sens horaire ?
+			\item Quelle est l'image de $C$ par la rotation de centre $E$, d'angle 240° dans le sens horaire ?
+			\item Quelle est l'image de $K$ par la rotation de centre $J$, d'angle 240° dans le sens antihoraire ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item E
+			\item C
+			\item M
+			\item R
+			\item N
+			\item M
+			\item K
+			\item M
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Le puzzle chinois découpé dans un carré est formé de 5 triangles rectangles isocèles (1, 2, 3, 4, 5), d'un parallélogramme 6 et d'un carré 7.
+		\begin{center}
+			\begin{tikzpicture}
+				\coordinate(A) at (0,0);
+				\coordinate(B) at (8,0);
+				\coordinate(C) at (8,8);
+				\coordinate(D) at (0,8);
+				\coordinate(E) at (4,0);
+				\coordinate(F) at (6,2);
+				\coordinate(G) at (2,2);
+				\coordinate(H) at (0,4);
+				\coordinate(I) at (2,6);
+				\coordinate(J) at (4,4);
+				\fill[orange!30](C)--(D)--(J)--cycle;
+				\fill[vert!30](B)--(J)--(C)--cycle;
+				\fill[rouge!30](A)--(E)--(H)--cycle;
+				\fill[violet!30](F)--(G)--(J)--cycle;
+				\fill[brown!30](D)--(H)--(I)--cycle;
+				\fill[bleu!30](B)--(E)--(G)--(F)--cycle;
+				\fill[cyan!30](G)--(H)--(I)--(J)--cycle;
+				\draw(0,0)grid(8,8);
+				\node[below] at (A){A};
+				\node[below] at (B){B};
+				\node[above] at (C){C};
+				\node[above] at (D){D};
+				\node[below] at (E){E};
+				\node[above right] at (F){F};
+				\node[below left] at (G){G};
+				\node[left] at (H){H};
+				\node[above right] at (I){I};
+				\node[below left] at (J){J};
+			\end{tikzpicture}
+		\end{center}
+		En observant le dessin de ce puzzle, répondre aux questions suivantes.
+		\begin{arabe}
+			\item Quelle est l'image de $B$ par la symétrie de centre $F$ ?
+			\item Quelle est l'image de $A$ par la symétrie d'axe $(BD)$ ?
+			\item Quelle est l'image de $H$ par la translation qui transforme $G$ en $F$ ?
+			\item Quelle est l'image de $I$ par la rotation de centre $J$, d'angle 90°, en tournant dans le sens contraire des aiguilles d'une montre ?
+			\item Quelle est l'image de $J$ par la symétrie de centre $G$, suivie de la symétrie de centre $H$ ?
+			\item Quelle est l'image de $H$ par la translation de qui transforme $G$ en $J$, suivie de la translation qui transforme $E$ en $G$ ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item J
+			\item C
+			\item J
+			\item G
+			\item D
+			\item D
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Construire un triangle $EFG$, rectangle en $F$ tel que $EF=FG=\np[cm]{4}$. On pourra utiliser un quadrillage.
+		\begin{arabe}
+			\item Placer le point $K$ image de $E$ par la symétrie de centre $F$.
+			\item Placer le point $L$ image de $F$ par la symétrie orthogonale d'axe $(EG)$.
+			\item Placer le point $J$ image de $G$ par la translation de qui transforme $E$ en $F$.
+			\item Placer le point $H$ image de $E$ par la translation qui transforme $G$ en $F$.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[dashed,gris](-4,-4)grid(4,4);
+				\tkzDefPoint(0,4){E}
+				\tkzDefPoint(0,0){F}
+				\tkzDefPoint(4,0){G}
+				\tkzDefPoint(-4,4){H}
+				\tkzDefPoint(4,-4){J}
+				\tkzDefPoint(0,-4){K}
+				\tkzDefPoint(4,4){L}
+				\tkzDrawPolygon[fill=bleu!40](E,F,G)
+				\tkzDrawPoints(H,J,K,L)
+				\tkzLabelPoints[above](E,H,J,K,L)
+				\tkzLabelPoints[below](F,G)
+				\draw[ultra thick,pointeF](E)--(F);
+				\draw[ultra thick,pointeF](G)--(F);
+			\end{tikzpicture}
+		\end{center}
+	\end{correction}
+	\begin{exercice}
+		On réalisera les constructions sur le quadrillage ci-dessous.
+		Sur cette figure, la ligne courbe représente la côte ; $P$ est un phare ; $C$ un clocher ; $B$ une balise ; $R$ un rocher et $V$ un voilier.\\
+		Le voilier $V$ se déplace selon les transformations suivantes :
+		\begin{itemize}
+			\item $V$ parvient en $V_1$ en effectuant une translation qui transforme $R$ en $P$ ;
+			\item puis il se déplace de $V_1$ à $V_2$ par une rotation de centre $C$ et d'angle 90° dans le sens inverse des aiguilles d'une montre ;
+			\item enfin, à partir de $V_2$, il rejoint en ligne droite la position $V_3$, image de $V_2$ par la symétrie de centre $B$.
+		\end{itemize}
+		\begin{arabe}
+			\item Placer les points $V_1$, $V_2$, $V_3$ sur le quadrillage.
+			\begin{center}
+				\begin{tikzpicture}				
+					\draw[fill=gris](8.2,10)to[in=90,out=-90](8.8,9)to[in=90,out=-90](6.8,8)to[in=90,out=-90](7.5,7)to[in=90,out=-90](8,5.8)to[in=90,out=90](8,5.8)to[in=90,out=-90](8.2,4)to[in=-90,out=-90](8.7,3.1)to[in=-90,out=90](10,3.7)--(10,10)--cycle;
+					\draw[gris](0,0)grid(10,10);
+					\node[pointlabel={B}{above left}] at (5,3) {};
+					\node[pointlabel={C}{above left}] at (9,6) {};
+					\node[pointlabel={P}{right}] at (7,8) {};
+					\node[pointlabel={R}{above left}] at (5,9) {};
+					\node[pointlabel={V}{above left}] at (2,7) {};
+					\draw[pointeDF](10.25,1)--(10.25,2)node[midway,right]{1 mille marin};
+				\end{tikzpicture}
+			\end{center}
+			\item Sachant qu'un carreau du quadrillage représente un carré de un mille marin de côté, exprimer, à l'aide de $\pi$, la mesure exacte du trajet parcouru par le voilier de $V$ à $V_3$ (on donnera la réponse en milles marins). 
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}				
+					\draw[fill=gris](8.2,10)to[in=90,out=-90](8.8,9)to[in=90,out=-90](6.8,8)to[in=90,out=-90](7.5,7)to[in=90,out=-90](8,5.8)to[in=90,out=90](8,5.8)to[in=90,out=-90](8.2,4)to[in=-90,out=-90](8.7,3.1)to[in=-90,out=90](10,3.7)--(10,10)--cycle;
+					\draw[gris](0,0)grid(10,10);
+					\node[pointlabel={B}{above left}] at (5,3) {};
+					\node[pointlabel={C}{above left}] at (9,6) {};
+					\node[pointlabel={P}{right}] at (7,8) {};
+					\node[pointlabel={R}{above left}] at (5,9) {};
+					\node[pointlabel={V}{above left}] at (2,7) {};
+					\draw[pointeDF](10.25,1)--(10.25,2)node[midway,right]{1 mille marin};
+					\draw[ultra thick,pointeF](R)--(P)node[midway,above]{$\vectu$};
+					\tkzDefPoint(4,6){V_1}\tkzDrawPoint(V_1)
+					\tkzDefPoint(9,1){V_2}\tkzDrawPoint(V_2)
+					\tkzDefPoint(1,5){V_3}\tkzDrawPoint(V_3)
+					\tkzDrawSegments[bleu](V,V_1 V_2,V_3)
+					\tkzDrawArc[R,bleu](C,5)(180,270)
+					\tkzLabelPoints[right](V_1)
+					\tkzLabelPoints[above](V_2,V_3)
+				\end{tikzpicture}
+			\end{center}
+			\item
+			\begin{itemize}[leftmargin=35mm]
+				\item[\textbf{Trajet de $V$ à $V_1$ :}]$[VV_1]$ est la diagonale d'un rectangle de longueur 2 et de largeur 1.\\
+				On peut donc appliquer le théorème de Pythagore qui donne $VV_1^2=2^2+1^2=5$ d'où $VV_1=\sqrt{5}$.
+				\item[\textbf{Trajet de $V_1$ à $V_2$ :}]L'arc allant de $V_1$ à $V_2$ peut être vu comme un quart de cercle de rayon 5.\\
+				Puisque le périmètre d'un cercle de rayon $r$ est donné par la formule $2\times\pi\times r$, on en déduit que la longueur de l'arc peut être obtenu par le calcul $2\times\pi\times 5/4=2,5\pi$.
+				\item[\textbf{Trajet de $V_2$ à $V_3$ :}]$[V_2V_3]$ est la diagonale d'un rectangle de longueur 8 et de largeur 4.\\
+				On peut donc appliquer le théorème de Pythagore qui donne $V_2V_3^2=8^2+4^2=80$ d'où $V_2V_3=\sqrt{80}$.
+			\end{itemize}
+			Le trajet de $V$ à $V_3$ est donc de $(\sqrt{5}+\sqrt{80}+2,5\pi)=5\sqrt{5}+2,5\pi$ milles marins.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		On a représenté sur un quadrillage cinq triangles rectangle de même dimensions.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[step=5mm,gris](-8,-3)grid(8,5);
+				\draw[thick](0,-3)--(0,5)node[below left]{$(d_1)$};
+				\draw[thick](-8,0)--(8,0)node[below left]{$(d_2)$};
+				\tkzDefPoint(-7.5,3){A}
+				\tkzDefPoint(-4,3){B}
+				\tkzDefPoint(-4,1.5){C}
+				\tkzDefPoint(-4,0){D}
+				\tkzDefPoint(-0.5,0){E}
+				\tkzDefPoint(0.5,0){F}
+				\tkzDefPoint(4,0){G}
+				\tkzDefPoint(4,1.5){H}
+				\tkzDefPoint(4,-1.5){K}
+				\tkzDefPoint(0.5,-1.5){L}
+				\tkzDefPoint(5.5,-1.5){M}
+				\tkzDrawPolygons[ultra thick,fill=gris!40](A,B,C C,D,E F,G,H G,K,L H,K,M)
+				\tkzLabelPoints[above](A,B,H)
+				\tkzLabelPoints[below left](C)
+				\tkzLabelPoints[below](D,E,F,K,L,M)
+				\tkzLabelPoints[below right](G)
+			\end{tikzpicture}
+		\end{center}
+		Sans justifications, répondre aux questions suivantes.
+		\begin{arabe}
+			\item Quelle est l'image du triangle $FGH$ par la symétrie d'axe $(d_1)$ ?
+			\item Quelle est l'image du triangle $GKL$ par la rotation de centre $K$, d'angle 90° dans le sens des aiguilles d'une montre ?
+			\item Quelle est la transformation par laquelle on passe du triangle $ABC$ au triangle $EDC$ ?
+			\item Quelle est la transformation par laquelle on passe du triangle $GKL$ au triangle $HGF$ ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Le triangle $CDE$.
+			\item Le triangle $HKM$.
+			\item La symétrie de centre $C$.
+			\item La translation qui transforme $G$ en $H$.
+		\end{arabe}
+	\end{correction}
+	\bandeau{LES FRISES, ROSACES ET PAVAGES}
+	\begin{exercice}[Frise]
+		\begin{definition}
+			Une frise est constituée d'un motif de base qui est reproduit, dans une seule direction par translation, plusieurs fois.\\
+			Par exemple :
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1,0.5)--(1.5,0.5)--(2,0)--(1.5,1)--(1,0.5)--(0.5,0.5)--cycle;
+					\begin{scope}[xshift=2cm]
+						\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1,0.5)--(1.5,0.5)--(2,0)--(1.5,1)--(1,0.5)--(0.5,0.5)--cycle;
+					\end{scope}
+					\begin{scope}[xshift=4cm]
+						\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1,0.5)--(1.5,0.5)--(2,0)--(1.5,1)--(1,0.5)--(0.5,0.5)--cycle;
+					\end{scope}
+					\draw[step=5mm,gris](0,0)grid(6,1);
+				\end{tikzpicture}
+			\end{center}
+			Le \textbf{motif de base} qui a été reproduit par translation est :
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1,0.5)--(1.5,0.5)--(2,0)--(1.5,1)--(1,0.5)--(0.5,0.5)--cycle;
+					\draw[step=5mm,gris](0,0)grid(2,1);
+				\end{tikzpicture}
+			\end{center}
+			Cependant, ce motif de base a été obtenu à partir d'un \textbf{motif élémentaire} :
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1,0.5)--(1,0.5)--(0.5,0.5)--cycle;
+					\draw[step=5mm,gris](0,0)grid(1,1);
+				\end{tikzpicture}
+			\end{center}
+			En effet, pour réaliser le motif de base de la frise, c'est ce motif élémentaire qui a été reproduit par symétrie centrale :
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1,0.5)--(1.5,0.5)--(2,0)--(1.5,1)--(1,0.5)--(0.5,0.5)--cycle;
+					\draw[step=5mm,gris](0,0)grid(2,1);
+					\draw[pointeF,ultra thick,rouge](-1,0.5)node[left]{\textbf{Centre de symétrie}}--(1,0.5);
+				\end{tikzpicture}
+			\end{center}
+		\end{definition}
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1.5,0)--(2,1)--(1.5,1)--(1,0)--(0.5,1)--cycle;
+				\begin{scope}[xshift=2.5cm]
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1.5,0)--(2,1)--(1.5,1)--(1,0)--(0.5,1)--cycle;
+				\end{scope}
+				\begin{scope}[xshift=5cm]
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1.5,0)--(2,1)--(1.5,1)--(1,0)--(0.5,1)--cycle;
+				\end{scope}
+				\begin{scope}[xshift=7.5cm]
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1.5,0)--(2,1)--(1.5,1)--(1,0)--(0.5,1)--cycle;
+				\end{scope}
+				\draw[step=5mm,gris](-0.25,-0.25)grid(9.75,1.25);
+			\end{tikzpicture}
+		\end{center}
+		\begin{arabe}
+			\item Repasser en rouge le motif de base qui permet de construire cette frise par translation.
+			\item Décrire cette translation en la schématisant par une flèche.
+			\item Dessiner sur le quadrillage ci-dessous, un motif élémentaire qui permet de construire le motif de base.
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[step=5mm,gris](0,0)grid(2,2);
+				\end{tikzpicture}
+			\end{center}
+			\item Quelle transformation permet de passer du motif élémentaire au motif de base ?
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1.5,0)--(2,1)--(1.5,1)--(1,0)--(0.5,1)--cycle;
+					\draw[step=5mm,gris](0,0)grid(2,1);
+				\end{tikzpicture}
+			\end{center}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1.5,0)--(2,1)--(1.5,1)--(1,0)--(0.5,1)--cycle;
+					\begin{scope}[xshift=2.5cm]
+						\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1.5,0)--(2,1)--(1.5,1)--(1,0)--(0.5,1)--cycle;
+					\end{scope}
+					\draw[step=5mm,gris](0,0)grid(4.5,1);
+					\draw[ultra thick,rouge,pointeF](0,1)--(2.5,1);
+				\end{tikzpicture}
+			\end{center}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0.5,1.5)--(1,0.5)--(1.5,0.5)--(1,1.5)--cycle;
+					\draw[step=5mm,gris](0,0)grid(2,2);
+				\end{tikzpicture}
+			\end{center}
+			\item La symétrie d'axe $(d)$.
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0.5,1.5)--(1,0.5)--(1.5,0.5)--(1,1.5)--cycle;
+					\draw[step=5mm,gris](0,0)grid(2,2);
+					\draw[ultra thick,rouge](1.5,0)--(1.5,2)node[below right]{$(d)$};
+				\end{tikzpicture}
+			\end{center}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[thick,fill=gris!40](0,1)--(4,1)--(3,0)--(1,2)--cycle;
+				\begin{scope}[xshift=4cm]
+					\draw[thick,fill=gris!40](0,1)--(4,1)--(3,0)--(1,2)--cycle;
+				\end{scope}
+				\begin{scope}[xshift=8cm]
+					\draw[thick,fill=gris!40](0,1)--(4,1)--(3,0)--(1,2)--cycle;
+				\end{scope}
+				\begin{scope}[xshift=12cm]
+					\draw[thick,fill=gris!40](0,1)--(4,1)--(3,0)--(1,2)--cycle;
+				\end{scope}
+				\draw[thick,fill=gris!40](16,1)--(18,1)--(17,2)--cycle;
+				\draw[step=5mm,gris](0,0)grid(18,2);
+			\end{tikzpicture}
+		\end{center}
+		\begin{arabe}
+			\item Repasser en rouge le motif de base qui permet de construire cette frise par translation.
+			\item Décrire cette translation en la schématisant par une flèche.
+			\item Dessiner sur le quadrillage ci-dessous, un motif élémentaire qui permet de construire le motif de base.
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[step=5mm,gris](0,0)grid(3,2);
+				\end{tikzpicture}
+			\end{center}
+			\item Quelle transformation permet de passer du motif élémentaire au motif de base ? 
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0,1)--(4,1)--(3,0)--(1,2)--cycle;
+					\draw[step=5mm,gris](0,0)grid(4,2);
+				\end{tikzpicture}
+			\end{center}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0,1)--(4,1)--(3,0)--(1,2)--cycle;
+					\begin{scope}[xshift=4cm]
+						\draw[thick,fill=gris!40](0,1)--(4,1)--(3,0)--(1,2)--cycle;
+					\end{scope}
+					\draw[step=5mm,gris](0,0)grid(8,2);
+					\draw[ultra thick,rouge,pointeF](1,2)--(5,2);
+				\end{tikzpicture}
+			\end{center}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0.5,0.5)--(2.5,0.5)--(1.5,1.5)--cycle;
+					\draw[step=5mm,gris](0,0)grid(3,2);
+				\end{tikzpicture}
+			\end{center}
+			\item La symétrie de centre $O$.
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0.5,0.5)--(2.5,0.5)--(1.5,1.5)--cycle;
+					\draw[step=5mm,gris](0,0)grid(3,2);
+					\tkzDefPoint(2.5,0.5){O}
+					\tkzDrawPoint[ultra thick,rouge](O)
+					\tkzLabelPoints[below right,rouge](O)
+				\end{tikzpicture}
+			\end{center}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}[Rosace]
+		 \begin{definition}
+		 	Une rosace est constituée d'un motif de base qui est reproduit plusieurs fois par rotation.
+		 	\begin{center}
+				\begin{tikzpicture}
+					\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+					\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+					\begin{scope}[rotate=45]
+						\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+						\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+					\end{scope}
+					\begin{scope}[rotate=90]
+						\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+						\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+					\end{scope}
+					\begin{scope}[rotate=135]
+						\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+						\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+					\end{scope}
+					\begin{scope}[rotate=180]
+						\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+						\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+					\end{scope}
+					\begin{scope}[rotate=225]
+						\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+						\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+					\end{scope}
+					\begin{scope}[rotate=270]
+						\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+						\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+					\end{scope}
+					\begin{scope}[rotate=315]
+						\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+						\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+					\end{scope}
+				\end{tikzpicture}
+			\end{center}
+			Le \textbf{motif de base} est :
+			\begin{center}
+				\begin{tikzpicture}
+					\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+					\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+				\end{tikzpicture}
+			\end{center}
+			Le motif de base de cette rosace est lui-même constitué du \textbf{motif élémentaire} :
+			\begin{center}
+				\begin{tikzpicture}
+					\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+				\end{tikzpicture}
+			\end{center}
+			En effet, pour réaliser le motif de base de la rosace, c'est ce motif élémentaire qui a été reproduit par symétrie axiale :
+			\begin{center}
+				\begin{tikzpicture}
+					\fill[bleu!30](0,0)--(2,0.828)--(4,0)--cycle;
+					\fill[bleu](0,0)--(2,-0.828)--(4,0)--cycle;
+					\draw[ultra thick,rouge](-0.5,0)--(4.5,0)node[right]{Axe de symétrie};
+				\end{tikzpicture}
+			\end{center}
+		 \end{definition}
+		 \begin{center}
+			\begin{tikzpicture}
+				\draw[step=5mm,gris](-4,-4)grid(10,4);
+				\fill[bleu](0,0)--(1,1)--(2.5,1)--(3.5,0)--cycle;
+				\fill[violet](0,0)--(1,-1)--(2.5,-1)--(3.5,0)--cycle;
+				\begin{scope}[rotate=90]
+					\fill[bleu](0,0)--(1,1)--(2.5,1)--(3.5,0)--cycle;
+					\fill[violet](0,0)--(1,-1)--(2.5,-1)--(3.5,0)--cycle;
+				\end{scope}
+				\begin{scope}[rotate=180]
+					\fill[bleu](0,0)--(1,1)--(2.5,1)--(3.5,0)--cycle;
+					\fill[violet](0,0)--(1,-1)--(2.5,-1)--(3.5,0)--cycle;
+				\end{scope}
+				\begin{scope}[rotate=270]
+					\fill[bleu](0,0)--(1,1)--(2.5,1)--(3.5,0)--cycle;
+					\fill[violet](0,0)--(1,-1)--(2.5,-1)--(3.5,0)--cycle;
+				\end{scope}
+			\end{tikzpicture}
+		\end{center}
+		 \begin{arabe}
+		 	\item Dessiner un motif de base qui a permis de construire cette rosace.
+		 	\item Dessiner un motif élémentaire qui a permis d'obtenir ce motif et décrire la transformation nécessaire à la construction de ce motif.
+		 \end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[step=5mm,gris](0,-1)grid(4,1);
+					\fill[bleu](0,0)--(1,1)--(2.5,1)--(3.5,0)--cycle;
+					\fill[violet](0,0)--(1,-1)--(2.5,-1)--(3.5,0)--cycle;
+				\end{tikzpicture}
+			\end{center}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\fill[violet](0,0)--(1,-1)--(2.5,-1)--(3.5,0)--cycle;
+					\draw[ultra thick,rouge](-0.5,0)--(4,0)node[right]{Axe de symétrie};
+				\end{tikzpicture}
+			\end{center}
+		\end{arabe}
+	\end{correction}
+	\newcommand{\pavage}{
+		\fill[violet](0,0)--(0.25,-0.75)--(1,-0.5)--(1,0.5)--(0.25,0.75)--cycle;
+		\begin{scope}[xshift=-0.5cm,yshift=1cm,rotate=-90]
+			\fill[cyan](0,0)--(0.25,-0.75)--(1,-0.5)--(1,0.5)--(0.25,0.75)--cycle;
+		\end{scope}
+		\begin{scope}[xshift=-0.5cm,yshift=-1cm,rotate=90]
+			\fill[vert](0,0)--(0.25,-0.75)--(1,-0.5)--(1,0.5)--(0.25,0.75)--cycle;
+		\end{scope}
+		\begin{scope}[xshift=-1cm,rotate=180]
+			\fill[pink](0,0)--(0.25,-0.75)--(1,-0.5)--(1,0.5)--(0.25,0.75)--cycle;
+		\end{scope}
+	}
+	\begin{exercice}[Pavage]
+		\begin{center}
+			\begin{tikzpicture}[scale=0.6]
+				\foreach\j in {0,...,3}{
+					\foreach\i in {0,...,5}{
+						\begin{scope}[xshift=3*\i cm,yshift=3*\j cm]
+							\pavage
+						\end{scope}
+					}
+					\foreach\i in {0,...,5}{
+						\pgfmathsetmacro{\x}{3*\i+1.5}
+						\pgfmathsetmacro{\y}{3*\j-1.5}
+						\begin{scope}[xshift={\x cm},yshift=\y cm]
+							\pavage
+						\end{scope}
+					}
+				}
+			\end{tikzpicture}
+		\end{center}
+		 \begin{arabe}
+		 	\item Repasser en bleu un motif de base de ce pavage (pavage du Caire).
+		 	\item Repasser en rouge un motif élémentaire qui a permis d'obtenir ce motif et décrire les trois transformations nécessaires à la construction de ce motif.
+		 \end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[step=5mm,gris](-2.5,-1.5)grid(1.5,1.5);
+					\pavage
+				\end{tikzpicture}
+			\end{center}
+			\item Une symétrie d'axe $(d)$.\\
+			Une rotation de centre $A$ et d'angle 90° dans le sens horaire.\\
+			Une rotation de centre $B$ et d'angle 90° dans le sens antihoraire.
+			\begin{center}
+				\begin{tikzpicture}
+					\draw[step=5mm,gris](-0.5,-1)grid(1.5,1);
+					\fill[violet](0,0)--(0.25,-0.75)--(1,-0.5)--(1,0.5)--(0.25,0.75)--cycle;
+					\tkzDrawPoint[ultra thick,rouge](0.25,0.75)
+					\tkzDefPoint(0.25,0.75){A}
+					\tkzDrawPoint[ultra thick,rouge](A)
+					\tkzLabelPoints[above,rouge](A)
+					\tkzDefPoint(0.25,-0.75){B}
+					\tkzDrawPoint[ultra thick,rouge](B)
+					\tkzLabelPoints[below,rouge](B)
+					\draw[ultra thick,rouge](-0.5,-1)--(-0.5,1)node[left]{$(d)$};
+				\end{tikzpicture}
+			\end{center}
+		\end{arabe}
+	\end{correction}
+	\bandeau{LES HOMOTHÉTIES}
+	\begin{exercice}
+		Indiquer pour chaque cas, en cochant la case correspondante, si le rapport de l'homothétie permet d'obtenir une figure agrandie ou réduite.
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[l,50mm]*{5}{Q[c,10mm]}},column{1}={font=\bf},rows={m,10mm}}
+				Rapport de l'homothétie	& 0,5 &	-3	& $\frac{7}{2}$ & $\frac{-4}{5}$ & 1,1\\
+				Agrandissement & & & & &\\
+				Réduction & & & & &\\
+			\end{tblr}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[l,50mm]*{5}{Q[c,10mm]}},column{1}={font=\bf},rows={m,10mm}}
+				Rapport de l'homothétie	& 0,5 &	-3	& $\frac{7}{2}$ & $\frac{-4}{5}$ & 1,1\\
+				Agrandissement & & X & X & & X\\
+				Réduction & X & & & X &\\
+			\end{tblr}
+		\end{center}
+	\end{correction}
+	\begin{exercice}
+		Construire l'image du triangle $ABC$ par l'homothétie de centre $O$ et de rapport 2.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[gris](-1,-1)grid(12,12);
+				\tkzDefPoint(0,0){O}
+				\tkzDrawPoint[ultra thick](O)
+				\tkzDefPoint(2,5){A}
+				\tkzDrawPoint[ultra thick](A)
+				\tkzDefPoint(0,3){B}
+				\tkzDrawPoint[ultra thick](B)
+				\tkzDefPoint(5,1){C}
+				\tkzDrawPoint[ultra thick](C)
+				\tkzDrawPolygon[fill=gris!40](A,B,C)
+				\tkzLabelPoints[above](A)
+				\tkzLabelPoints[below](B,C,O)
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[gris](-1,-1)grid(12,12);
+				\tkzDefPoint(0,0){O}
+				\tkzDrawPoint[ultra thick](O)
+				\tkzDefPoint(2,5){A}
+				\tkzDrawPoint[ultra thick](A)
+				\tkzDefPoint(4,10){A'}
+				\tkzDrawPoint[ultra thick](A')
+				\tkzDefPoint(0,3){B}
+				\tkzDrawPoint[ultra thick](B)
+				\tkzDefPoint(0,6){B'}
+				\tkzDrawPoint[ultra thick](B')
+				\tkzDefPoint(5,1){C}
+				\tkzDrawPoint[ultra thick](C)
+				\tkzDefPoint(10,2){C'}
+				\tkzDrawPoint[ultra thick](C')
+				\tkzDrawPolygons[fill=gris!40](A,B,C A',B',C')
+				\tkzDrawSegments[dashed](O,A' O,B' O,C')
+				\tkzLabelPoints[above](A,A')
+				\tkzLabelPoints[below](B,B',C,C',O)
+			\end{tikzpicture}
+		\end{center}
+		On a $O$, $A$ et $A’$ qui sont alignés avec $OA’=2\times OA$.\\
+		De même, on a $O$, $B$ et $B’$ qui sont alignés avec $OB’=2\times OB$ et $O$, $C$ et $C’$ qui sont alignés avec $OC’=2\times OC$.
+	\end{correction}
+	\begin{exercice}
+		Construire l'image du triangle $ABC$ par l'homothétie de centre $O$ et de rapport $\frac{3}{5}$.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[gris](-1,-1)grid(12,6);
+				\tkzDefPoint(0,0){O}
+				\tkzDrawPoint[ultra thick](O)
+				\tkzDefPoint(5,5){A}
+				\tkzDrawPoint[ultra thick](A)
+				\tkzDefPoint(2,5){B}
+				\tkzDrawPoint[ultra thick](B)
+				\tkzDefPoint(10,0){C}
+				\tkzDrawPoint[ultra thick](C)
+				\tkzDrawPolygon[fill=gris!40](A,B,C)
+				\tkzLabelPoints[above](A,B)
+				\tkzLabelPoints[below](C,O)
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[gris](-1,-1)grid(12,6);
+				\tkzDefPoint(0,0){O}
+				\tkzDrawPoint[ultra thick](O)
+				\tkzDefPoint(5,5){A}
+				\tkzDrawPoint[ultra thick](A)
+				\tkzDefPoint(3,3){A'}
+				\tkzDrawPoint[ultra thick](A')
+				\tkzDefPoint(2,5){B}
+				\tkzDrawPoint[ultra thick](B)
+				\tkzDefPoint(1.2,3){B'}
+				\tkzDrawPoint[ultra thick](B')
+				\tkzDefPoint(10,0){C}
+				\tkzDrawPoint[ultra thick](C)
+				\tkzDefPoint(6,0){C'}
+				\tkzDrawPoint[ultra thick](C')
+				\tkzDrawPolygons[fill=gris!40](A,B,C A',B',C')
+				\tkzDrawSegments[dashed](O,A O,B O,C)
+				\tkzLabelPoints[above](A,A')
+				\tkzLabelPoints[below](B,B',C,C',O)
+			\end{tikzpicture}
+		\end{center}
+	\end{correction}
+	\begin{exercice}
+		\begin{arabe}
+			\item En prenant comme unité d'aire un carreau du quadrillage ci-dessous, déterminer l'aire du triangle $ABC$.
+			\item On considère $A’B’C’$ le triangle obtenu par l'homothétie de centre $O$ à partir du triangle $ABC$ et de rapport -3.
+			\begin{lettre}
+				\item Déterminer, à partir de l'aire de $ABC$, l'aire du triangle $A’B’C’$.
+				\item Construire le triangle $A’B’C’$.
+			\end{lettre}
+		\end{arabe}			
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[gris](-1,-1)grid(12,13);
+				\tkzDefPoint(2,3){O}
+				\tkzDrawPoint[ultra thick](O)
+				\tkzDefPoint(0,2){A}
+				\tkzDrawPoint[ultra thick](A)
+				\tkzDefPoint(0,0){B}
+				\tkzDrawPoint[ultra thick](B)
+				\tkzDefPoint(2,1){C}
+				\tkzDrawPoint[ultra thick](C)
+				\tkzDrawPolygon[fill=gris!40](A,B,C)
+				\tkzLabelPoints[above](A,O)
+				\tkzLabelPoints[below](B,C)
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Pour calculer l'aire du triangle $ABC$, prenons comme base $[AB]$ et comme hauteur la perpendiculaire à $[AB]$ passant par $B$.\\
+			L'unité, étant le côté de carreau, on obtient alors que l'aire du triangle $ABC$ est $\dfrac{2\times 2}{2}=2$.
+			\item
+			\begin{lettre}
+				\item Le coefficient d'homothétie étant de -3, l'aire du triangle $A’B’C’$ sera de $2\times(-3)^2=18$.
+				\item~
+				\begin{center}
+					\begin{tikzpicture}
+						\draw[gris](-1,-1)grid(12,13);
+						\tkzDefPoint(2,3){O}
+						\tkzDrawPoint[ultra thick](O)
+						\tkzDefPoint(0,2){A}
+						\tkzDrawPoint[ultra thick](A)
+						\tkzDefPoint(8,6){A'}
+						\tkzDrawPoint[ultra thick](A')
+						\tkzDefPoint(0,0){B}
+						\tkzDrawPoint[ultra thick](B)
+						\tkzDefPoint(8,12){B'}
+						\tkzDrawPoint[ultra thick](B')
+						\tkzDefPoint(2,1){C}
+						\tkzDrawPoint[ultra thick](C)
+						\tkzDefPoint(2,9){C'}
+						\tkzDrawPoint[ultra thick](C')
+						\tkzDrawPolygons[fill=gris!40](A,B,C A',B',C')
+						\tkzDrawSegments[dashed](A,A' B,B' C,C')
+						\tkzLabelPoints[above](A,A')
+						\tkzLabelPoints[below](B,B',C,C',O)
+					\end{tikzpicture}
+				\end{center}
+			\end{lettre}
+		\end{arabe}
+	\end{correction}
+	\bandeau{LES TRIANGLES ÉGAUX ET SEMBLABLES}
+	\begin{exercice}[Triangles égaux]
+		Pour chaque situation, indiquer si les triangles sont égaux ou non. Justifier.
+		\begin{arabe}
+			\begin{minipage}[t]{9cm}
+				\item~
+				\begin{center}
+					\hspace*{-5mm}\begin{tikzpicture}
+						\tkzDefPoint(2.5,4){A}
+						\tkzDefPoint(0,0){B}
+						\tkzDefPoint(3,-1){S}
+						\tkzDefPoint(7.5,4){E}
+						\tkzDefPoint(3.5,2.5){N}
+						\tkzDefPoint(7,1){T}
+						\tkzFillAngle[vert!20](S,B,A)
+						\tkzLabelAngles[pos=1.3](S,B,A){50°}
+						\tkzFillAngle[violet!20](A,S,B)
+						\tkzLabelAngles[pos=1.25](A,S,B){45°}
+						\tkzFillAngle[vert!20](N,E,T)
+						\tkzLabelAngles[pos=1.3](N,E,T){50°}
+						\tkzFillAngle[violet!20](E,T,N)
+						\tkzLabelAngles[pos=1.25](E,T,N){45°}
+						\draw[mainlevee](A)--(B)--(S)--cycle;
+						\draw[mainlevee](E)--(N)--(T)--cycle;
+						\node[below,rotate=-15] at ($(B)!0.5!(S)$){5 cm};
+						\node[right] at ($(E)!0.5!(T)$){5 cm};
+						\tkzLabelPoints[above](A,E)
+						\tkzLabelPoints[below](B,S,T)
+						\tkzLabelPoints[left](N)
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+			\begin{minipage}[t]{9cm}
+				\item~
+				\begin{center}
+					\begin{tikzpicture}
+						\tkzDefPoint(4,4){N}
+						\tkzDefPoint(0,0){O}
+						\tkzDefPoint(1.5,3){T}
+						\tkzDefPoint(0.5,-0.5){E}
+						\tkzDefPoint(3.5,0){M}
+						\tkzDefPoint(5,3.25){S}
+						\tkzFillAngle[yellow!20](O,T,N)
+						\tkzLabelAngles[pos=0.5](O,T,N){115°}
+						\tkzFillAngle[yellow!20](S,M,E)
+						\tkzLabelAngles[pos=0.5](S,M,E){115°}
+						\draw[mainlevee](N)--(O)--(T)--cycle;
+						\draw[mainlevee](E)--(M)--(S)--cycle;
+						\node[above,rotate=22] at ($(N)!0.5!(T)$){5 cm};
+						\node[below,rotate=20] at ($(E)!0.5!(M)$){5 cm};
+						\node[left] at ($(O)!0.5!(T)$){7 cm};
+						\node[right] at ($(M)!0.5!(S)$){7 cm};
+						\tkzLabelPoints[above](T,N,S)
+						\tkzLabelPoints[below](E,O,M)
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}\\
+			\begin{minipage}[t]{9cm}
+				\item~
+				\begin{center}
+					\hspace*{-5mm}\begin{tikzpicture}
+						\tkzDefPoint(4.5,3){E}
+						\tkzDefPoint(3,-1){P}
+						\tkzDefPoint(7,3){R}
+						\tkzDefPoint(-1,2){L}
+						\tkzDefPoint(3.5,2.5){O}
+						\tkzDefPoint(2,0){U}
+						\tkzFillAngle[bleu!20](P,E,R)
+						\tkzLabelAngles[pos=1.3](P,E,R){30°}
+						\tkzFillAngle[vert!20](E,R,P)
+						\tkzLabelAngles[pos=1.3](E,R,P){50°}
+						\tkzFillAngle[bleu!20](U,L,O)
+						\tkzLabelAngles[pos=1.3](U,L,O){30°}
+						\tkzFillAngle[vert!20](L,O,U)
+						\tkzLabelAngles[pos=1.25](L,O,U){50°}
+						\draw[mainlevee](E)--(P)--(R)--cycle;
+						\draw[mainlevee](L)--(O)--(U)--cycle;
+						\node[below,rotate=26] at ($(P)!0.5!(R)$){7 cm};
+						\node[above,rotate=12] at ($(L)!0.5!(O)$){7 cm};
+						\tkzLabelPoints[above](E,L,O,R)
+						\tkzLabelPoints[below](P,U)
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+			\begin{minipage}[t]{9cm}
+				\item~
+				\begin{center}
+					\hspace*{-5mm}\begin{tikzpicture}
+						\tkzDefPoint(0,4){A}
+						\tkzDefPoint(-2.5,0){C}
+						\tkzDefPoint(1,-2){F}
+						\tkzDefPoint(5,0){E}
+						\tkzDefPoint(4,4){H}
+						\tkzDefPoint(1,1){T}
+						\tkzFillAngle[rouge!20](F,C,A)
+						\tkzLabelAngles[pos=1.3](F,C,A){70°}
+						\tkzFillAngle[bleu!20](A,F,C)
+						\tkzLabelAngles[pos=1.3](A,F,C){60°}
+						\tkzFillAngle[rouge!20](T,H,E)
+						\tkzLabelAngles[pos=1.3](T,H,E){70°}
+						\tkzFillAngle[vert!20](E,T,H)
+						\tkzLabelAngles[pos=1.3](E,T,H){50°}
+						\draw[mainlevee](A)--(C)--(F)--cycle;
+						\draw[mainlevee](E)--(H)--(T)--cycle;
+						\node[left] at ($(A)!0.5!(C)$){9 cm};
+						\node[left] at ($(H)!0.5!(T)$){9 cm};
+						\tkzLabelPoints[above](A,H)
+						\tkzLabelPoints[below](C,E,F,T)
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Les deux triangles sont égaux, car ils ont un côté de même longueur et des angles adjacents à ce côté deux à deux de même mesure.
+			\item Les deux triangles sont égaux, car ils ont un angle de même mesure compris entre des côtés deux à deux de même longueur.
+			\item Les deux triangles ne sont pas égaux, car les angles adjacents aux côtés $[LO]$ et $[PR]$ ne sont pas égaux. En effet, l'angle \Angle{OLU}=30° et l'angle $\Angle{EPR}=180°-(30°+50°)=100°$. 
+			\item Les deux triangles sont égaux, car ils ont un côté de même longueur et des angles adjacents à ce côté deux à deux de même mesure. En effet, l'angle $\Angle{CAF}=180°-(70°+60°)=50°=\Angle{ETH}$.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Soit $ABC$ un triangle tel que $AB=\np[cm]{7}, AC=\np[cm]{4}\text{ et }\Angle{BAC}=40°$.\\
+		Le point $D$ est le symétrique du point $A$ par la symétrie d'axe la droite $(BC)$.
+		\begin{arabe}
+			\item Construire le triangle $ABC$ et le point $D$.
+			\item Montrer que les triangles $ABC$ et $DBC$ sont égaux.
+			\item Déterminer la mesure de l'angle $\Angle{BDC}$. Justifier.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item~
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(7,0){B}
+					\tkzDefPoint(40:4){C}
+					\tkzDrawLine[add=0 and 0.25](A,C)
+					\tkzDrawPolygon(A,B,C)
+					\tkzCompass[dashed,delta=20](A,C)
+					\tkzFillAngle[gris](B,A,C)
+					\tkzDefPointBy[reflection=over B--C](A)\tkzGetPoint{D}
+					\tkzDrawPoint(D)
+					\tkzDrawPolygon[rouge](B,C,D)
+					\tkzLabelPoints[above](C,D)
+					\tkzLabelPoints[left](A)
+					\tkzLabelPoints[right](B)
+				\end{tikzpicture}
+			\end{center}
+			\item Par la symétrie d'axe $(BC)$, l'image du point $A$ (resp. $B$ et $C$) est $D$ (resp. $B$ et $C$).\\
+			Donc les triangles $ABC$ et $DBC$ sont symétriques c'est-à-dire sont égaux.
+			\item La mesure de $\Angle{BDC}$ est égale à la mesure de l'angle $\Angle{BAC}=40°$, car la symétrie axiale conserve les mesures des angles.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		\begin{minipage}{12cm}
+			$[AB]$ et $[CD]$ sont deux diamètres d'un cercle de centre $O$.
+			\begin{arabe}
+				\item Montrer que les triangles $OAC$ et $OBD$ sont égaux.
+				\item Qu'en déduit-on pour les segments $[AC]$ et $[BD]$ ?
+				\item Montrer que $ACBD$ est un rectangle.
+			\end{arabe}
+		\end{minipage}
+		\begin{minipage}{6cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){O}
+					\tkzDefCircle[R](O,2)\tkzGetPoint{O'}
+					\tkzDefPoint(65:2){A}
+					\tkzDefPoint(20:2){C}
+					\tkzInterLC(O,A)(O,O')\tkzGetPoints{B}{A}
+					\tkzInterLC(O,C)(O,O')\tkzGetPoints{D}{C}
+					\tkzDrawPoint(O)
+					\tkzDrawCircle(O,O')
+					\tkzDrawPolygon(A,C,D,B)
+					\tkzLabelPoints[above right](A,C)
+					\tkzLabelPoints[below](O)
+					\tkzLabelPoints[below left](D,B)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Les deux triangles $OAC$ et $OBD$ sont égaux, car ils ont un angle de même mesure compris entre des côtés deux à deux de même longueur.\\
+			En effet, les angles \Angle{AOC} et \Angle{BOD} ont la même mesure, car opposés par le sommet et les côtés $[AO]$ et $[OB]$ d'une part et $[CO]$ et $[OD]$ d'autre part sont de même longueur, car ce sont des rayons du cercle.
+			\item Les segments $[AC]$ et $[BD]$ sont de même longueur, car les triangles $OAC$ et $OBD$ sont égaux.
+			\item $ACBD$ est un rectangle, car les diagonales du quadrilatère se coupent en leur milieu et sont de même longueur.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		\begin{minipage}{12cm}
+			$KLMN$ est un carré.\\
+			On donne la figure ci-contre.
+			\begin{arabe}
+				\item Montrer que les triangles $KNE$ et $NMF$ sont égaux.
+				\item Déterminer la mesure de l'angle $\Angle{FNM}$. Justifier.
+				\item Montrer que les droites $(NF)$ et $(KE)$ sont perpendiculaires.
+			\end{arabe}
+		\end{minipage}
+		\begin{minipage}{6cm}
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(1,0){E}
+					\tkzDefPoint(4,1){F}
+					\tkzDefPoint(0,4){K}
+					\tkzDefPoint(4,4){L}
+					\tkzDefPoint(4,0){M}
+					\tkzDefPoint(0,0){N}
+					\tkzDrawPolygon(K,L,M,N)
+					\tkzDrawSegments(E,K F,N)
+					\tkzMarkSegments[mark=|](E,N F,M)
+					\tkzFillAngle[gris](N,K,E)
+					\tkzLabelAngles[pos=1.75](N,K,E){20°}
+					\tkzLabelPoints[above](K,L)
+					\tkzLabelPoints[below](E,M,N)
+					\tkzLabelPoints[right](F)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Les deux triangles $EKN$ et $FMN$ sont égaux, car ils ont un angle de même mesure compris entre des côtés deux à deux de même longueur.\\
+			En effet, les angles \Angle{ENK} et \Angle{FMN} ont la même mesure, car droits et les côtés $[KN]$ et $[MN]$ d'une part (côtés d'un carré) et $[EN]$ et $[FM]$ d'autre part (codage) sont de même longueur.
+			\item L'angle \Angle{FNM} mesure 20° car c'est l'angle correspondant à l'angle \Angle{EKN} de deux triangles égaux.
+			\item Les angles \Angle{EKN} et \Angle{FNM} ont même mesure d'après la question précédente et l'angle \Angle{KEN} est commun au deux triangles $KEN$ et $NEO$ où $O$ est le point d'intersection des droites $(NF)$ et $(KE)$.
+			Donc, d'après la somme des angles d'un triangle, les angles \Angle{KNE} et \Angle{NOE} sont égaux à 90°, c'est-à-dire droits. 
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Dans chacune des situations, démontrer que les deux triangles sont semblables, puis donner les côtés homologues.
+		\begin{arabe}
+			\begin{minipage}[t]{9cm}
+				\item~
+				\begin{center}
+					\begin{tikzpicture}
+						\tkzDefPoint(0,0){B}
+						\tkzDefPoint(3,1.5){C}
+						\tkzDefPoint(4.5,0){D}
+						\tkzDefPoint(3,-3){E}
+						\tkzDefPoint(3,0){F}
+						\tkzDrawPolygons(B,C,F D,E,F)
+						\tkzFillAngle[gris](F,B,C)
+						\tkzFillAngle[gris](D,E,F)
+						\tkzMarkRightAngle[size=0.4,fill=rouge!40](C,F,D)
+						\tkzLabelPoints[above](C)
+						\tkzLabelPoints[below](E)
+						\tkzLabelPoints[below left](F)
+						\tkzLabelPoints[left](B)
+						\tkzLabelPoints[right](D)
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+			\begin{minipage}[t]{9cm}
+				\item~
+				\begin{center}
+					\begin{tikzpicture}
+						\tkzDefPoint(-0.5,2.5){H}
+						\tkzDefPoint(0,0){I}
+						\tkzDefPoint(-2,1){J}
+						\tkzDefPoint(0.5,-2.5){K}
+						\tkzDefPoint(2,-1){L}
+						\tkzDrawPolygons(H,I,J I,K,L)
+						\tkzFillAngle[bleu!40](H,I,J)
+						\tkzLabelAngles[pos=0.75](H,I,J){47°}
+						\tkzFillAngle[rouge!40](J,H,I)
+						\tkzLabelAngles[pos=0.75](J,H,I){75°}
+						\tkzFillAngle[vert!40](L,K,I)
+						\tkzLabelAngles[pos=0.75](L,K,I){58°}
+						\tkzLabelPoints[above](H)
+						\tkzLabelPoints[below](K)
+						\tkzLabelPoints[below left](I)
+						\tkzLabelPoints[left](J)
+						\tkzLabelPoints[right](L)
+					\end{tikzpicture}
+				\end{center}
+			\end{minipage}
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item D'après le codage, les angles \Angle{CBF} et \Angle{DEF} ont la même mesure et les angles \Angle{CFB} ̂ et \Angle{DFE} sont droits donc égaux à 90°.\\
+			Comme la somme des mesures d'angles d'un triangle est égale à 180°, on en déduit que
+			$$\Angle{EDF}=180°-(\Angle{DFE}+\Angle{DEF})=180°-(\Angle{CFB}+\Angle{DFE})=\Angle{BCF}$$
+			Les deux triangles possèdent donc leurs trois angles respectivement de même mesure, ils sont donc semblables.\\
+			
+			Pour repérer les côtés homologues, il suffit de regarder les angles égaux entre lesquels ils sont compris :
+			\begin{itemize}
+				\item $[BF]$ est homologue à $[EF]$, puisque compris entre l'angle codé et l'angle droit ;
+				\item $[CF]$ est homologue à $[FD]$ ;
+				\item $[BC]$ est homologue à $[DE]$.
+			\end{itemize}
+			\item Les angles \Angle{JIH} et \Angle{KIL} étant opposés par le sommet, ils sont de même mesure donc $\Angle{JIH}=\Angle{KIL}=47°$.\\
+			En appliquant la propriété de la somme des angles d'un triangle dans chacun des triangles, on obtient que :
+			$$\Angle{KLI}=180°-(58°+47°)=75°\text{ et }\Angle{IJH}=180°-(75°+47°)=58°$$
+			Les deux triangles possèdent donc leurs trois angles respectivement de même mesure, ils sont donc semblables.\\
+			
+			Pour repérer les côtés homologues, il suffit de regarder les angles égaux entre lesquels ils sont compris :
+			\begin{itemize}
+				\item $[IH]$ est homologue à $[IL]$, puisque compris entre les angles de 75° et de 47° ;
+				\item $[IK]$ est homologue à $[IJ]$ ;
+				\item $[JH]$ est homologue à $[KL]$.
+			\end{itemize}
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		En justifiant votre réponse, donner la longueur du segment $[DF]$.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(-0.5,2.5){H}
+					\tkzDefPoint(0,-0.5){A}
+					\tkzDefPoint(5,4){B}
+					\tkzDefPoint(1.5,3){C}
+					\tkzDefPoint(12,2){D}
+					\tkzDefPoint(7,2.5){E}
+					\tkzDefPoint(5,0){F}
+					\tkzDrawPolygons(A,B,C D,E,F)
+					\tkzMarkAngle[arc=ll](A,C,B)
+					\tkzLabelAngles[pos=0.5](A,C,B){120°}
+					\tkzMarkAngle[mark=|](B,A,C)
+					\tkzLabelAngles[pos=1.5](B,A,C){29°}
+					\tkzMarkAngle[arc=ll](F,E,D)
+					\tkzLabelAngles[pos=0.5](F,E,D){120°}
+					\tkzMarkAngle[mark=|](E,D,F)
+					\tkzLabelAngles[pos=1.5](E,D,F){29°}
+					\tkzMarkAngle[mark=||](D,F,E)
+					\tkzLabelAngles[pos=1.5](D,F,E){31°}
+					\node[below] at ($(A)!0.5!(B)$){5};
+					\node[left] at ($(A)!0.5!(C)$){3};
+					\node[above] at ($(B)!0.5!(C)$){2,8};
+					\node[above] at ($(D)!0.5!(E)$){4,5};
+					\tkzLabelPoints[above](B,C,D,E)
+					\tkzLabelPoints[below](A,F)
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		D'après les codages, on obtient facilement que \Angle{CBA}=29° et que les deux triangles sont semblables.\\
+		Il existe donc un coefficient de proportionnalité permettant de passer des longueurs des côtés du triangle $ABC$ à celles des côtés homologues du triangle $DEF$.
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[l,60mm]*{3}{Q[c,10mm]}},column{1}={font=\bf}}
+				Côtés du triangles $ABC$ & $[AB]$ & $[AC]$ & $[BC]$\\
+				Valeurs & 5 & 3 & 2,8\\
+				Côtés homologues du triangle $DEF$ & $[DF]$ & $[DE]$ & $[EF]$\\
+				Valeurs & $DF$ & 4,5 & $EF$\\
+			\end{tblr}
+		\end{center}
+		Donc $DF=\dfrac{5\times 4,5}{3}=7,5$.
+	\end{correction}
+	\begin{exercice}
+		En justifiant votre réponse, donner la hauteur de la tour $[BS]$.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(-2.5,0){A}
+				\tkzDefPoint(7,0){B}
+				\tkzDefPoint(0,0){M}
+				\tkzDefPoint(7,5.25){S}
+				\tkzDefPoint(-2.5,2){T}
+				\tkzFillAngle[yellow](T,M,A)
+				\tkzFillAngle[yellow](B,M,S)
+				\node[anchor=south,inner sep=0] at (A){\includegraphics[width=0.4cm]{profil.png}};
+				\node[anchor=south,inner sep=0] at (B){\includegraphics[width=1cm]{tour.png}};
+				\tkzDrawSegments(A,T B,S)
+				\tkzMarkRightAngle[size=0.4,fill=rouge!40](T,A,M)
+				\tkzMarkRightAngle[size=0.4,fill=rouge!40](S,B,M)
+				\draw[ultra thick](-3.5,0)--(7.5,0);
+				\tkzDrawSegments[vert](T,M M,S)
+				\tkzLabelPoints[above](T,S)
+				\tkzLabelPoints[below](A,B,M)
+				\draw[pointeDF](-2.75,0)--(-2.75,2);\node[rotate=90] at (-3,1){1,84 m};
+				\draw[pointeDF](-2.5,-0.5)--(0,-0.5)node[midway,below]{7 m};
+				\draw[pointeDF](-2.5,-1)--(7,-1)node[midway,below]{94,5 m};
+			\end{tikzpicture}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		D'après les codages, on démontre facilement que les angles \Angle{ATM} et \Angle{BSM} sont de même mesure.\\
+		Les triangles sont donc semblables.\\
+		Il existe donc un coefficient de proportionnalité permettant de passer des longueurs des côtés du triangle $ATM$ à celles des côtés homologues du triangle $BMS$.
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[l,60mm]*{3}{Q[c,10mm]}},column{1}={font=\bf}}
+				Côtés du triangles $ATM$ & $[AM]$ & $[AT]$ & $[TM]$\\
+				Valeurs & 7 & 1,84 & TM\\
+				Côtés homologues du triangle $BMS$ & $[MB]$ & $[BS]$ & $[MS]$\\
+				Valeurs & 87,5 & $BS$ & $MS$\\
+			\end{tblr}
+		\end{center}
+		Donc $BS=\dfrac{87,5\times 1,84}{7}=\np[m]{23}$.
+	\end{correction}
+	\begin{exercice}
+		Répondre par vrai ou faux en justifiant.
+		\begin{arabe}
+			\item Deux triangles égaux sont semblables.
+			\item Deux triangles semblables sont égaux.
+			\item Deux triangles équilatéraux sont semblables.
+			\item Deux triangles rectangles et isocèles sont semblables.
+			\item Deux triangles isocèles sont semblables.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item VRAI, car deux triangles égaux sont superposables, ce qui implique que les angles vont être de même mesure.
+			\item FAUX, car deux triangles semblables ne se superposent pas nécessairement.
+			\item VRAI, car tous les triangles équilatéraux ont des angles de mesure égale à 60°, donc ils sont nécessairement semblables.
+			\item VRAI, car tous les triangles rectangles et isocèles ont un angle de mesure égale à 90° et deux angles de mesure égale à 45°, donc ils sont nécessairement semblables.
+			\item FAUX, car, par exemple, un triangle isocèle dont les angles valent 70°, 70° et 40° et un autre dont les angles valent 40°, 40° et 100° ne sont pas semblables.
+		\end{arabe}
+	\end{correction}
+	\begin{exercice}
+		Le triangle $ABC$ est rectangle en $B$.\\
+		$[BH]$ est la hauteur issue de $B$. $HC=\np[cm]{60}$ et $BH=\np[cm]{45}$.
+		\begin{center}
+			\begin{tikzpicture}
+				\tkzDefPoint(0,0){A}
+				\tkzDefPoint(2,3){B}
+				\tkzDefPoint(7,0){C}
+				\tkzDefPoint(2,0){H}
+				\tkzDrawPolygon(A,B,C)
+				\tkzMarkRightAngle[size=0.5,fill=gris!20](A,B,C)
+				\tkzDrawSegment(B,H)
+				\tkzMarkRightAngle[size=0.5,fill=gris!20](B,H,C)
+				\tkzLabelPoints[above](B)
+				\tkzLabelPoints[below](A,C,H)
+				\node at (3.5,-0.25){60};
+				\node at (1.75,1.5){45};
+			\end{tikzpicture}
+		\end{center}
+		\begin{arabe}
+			\item Calculer la longueur $BC$.
+			\item Démontrer que les triangles $ABC$ et $BHC$ sont semblables.
+			\item En déduire les longueurs manquantes du triangle $ABC$, puis déterminer le périmètre du triangle $ABC$.
+			\item Construire l'image $B'H'C'$ du triangle $BHC$ par la symétrie de centre $H$.\\
+			Les triangles $BHC$ et $B'H'C'$ sont-ils égaux ? Justifier.
+		\end{arabe}
+	\end{exercice}
+	\begin{correction}
+		\begin{arabe}
+			\item Dans le triangle $HBC$ rectangle en $H$, d'après le théorème de Pythagore, on a :
+			\begin{align*}
+				BC^2&=HB^2+HC^2\\
+				&=45^2+60^2=\np{2025}+\np{3600}=\np[cm^2]{5625}\\
+				BC&=\sqrt{\np{5625}}=\np[cm]{75}
+			\end{align*}
+			\item Pour montrer que les deux triangles sont semblables, il suffit de montrer que chaque angle du premier triangle a un angle de mesure égale dans le second triangle.\\
+			D'après le codage, les angles \Angle{ABC} et \Angle{BHC} sont de même mesure.\\
+			De plus l'angle \Angle{BCA} est en commun dans les deux triangles.\\
+			Finalement, la somme des angles d'un triangle valant 180° donc la troisième paire d'angles ont la même mesure et les deux triangles sont semblables.
+			\item Les deux triangles étant semblables, il existe un coefficient de proportionnalité permettant de passer des longueurs des côtés du triangle $ABC$ à celles des côtés homologues du triangle $BHC$.
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={Q[l,60mm]*{3}{Q[c,10mm]}},column{1}={font=\bf}}
+					Côtés du triangles $BHC$ & $[BH]$ & $[HC]$ & $[CB]$\\
+					Valeurs & 45 & 60 & 75\\
+					Côtés homologues du triangle $ABC$ & $[AB]$ & $[BC]$ & $[AC]$\\
+					Valeurs & $AB$ & 75 & $AC$\\
+				\end{tblr}
+			\end{center}
+			Donc $AB=\dfrac{45\times 75}{60}=\np[cm]{56,25}$ et $AC=\dfrac{75\times 75}{60}=\np[cm]{93,75}$.\\
+			Le périmètre du triangle ABC est de $75+56,25+93,75=225$ cm.
+			\item Les deux triangles seront nécessairement égaux puisque la symétrie centrale conserve les angles.
+			\begin{center}
+				\begin{tikzpicture}
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(3.375,4.5){B}
+					\tkzDefPoint(9.375,0){C}
+					\tkzDefPoint(3.375,0){H}
+					\tkzDrawPolygon(A,B,C)
+					\tkzMarkRightAngle[size=0.5,fill=gris!20](A,B,C)
+					\tkzDrawSegment(B,H)
+					\tkzMarkRightAngle[size=0.5,fill=gris!20](B,H,C)
+					\tkzDefPointBy[symmetry=center H](B)\tkzGetPoint{B'}
+					\tkzDefPointBy[symmetry=center H](C)\tkzGetPoint{C'}
+					\tkzDrawPolygon[rouge](B',H,C')
+					\tkzLabelPoints[above](B)
+					\tkzLabelPoints[below](A,C,B',C')
+					\tkzLabelPoints[below right](H)
+				\end{tikzpicture}
+			\end{center}
+		\end{arabe}
+	\end{correction}
+\end{document}

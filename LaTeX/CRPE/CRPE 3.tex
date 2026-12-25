@@ -1,0 +1,78 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/article/exercices.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            CRPE BAC + 3\\
+        \end{Large}
+        \bigskip
+        Sujet 3 / Première épreuve d’admission\\
+        \bigskip
+        \begin{large}
+            \textbf{Notion : Résolution de problèmes arithmétiques}
+        \end{large}
+    \end{center}
+    \textbf{Questions :}
+    \begin{questions}
+        \item Un enseignant a proposé le problème ci-dessous (Document A) à des élèves de cours moyen.\\
+        Analyser la réponse de l'élève (Document B) en termes de réussites et d'erreurs.
+        \item Résoudre le problème présenté dans le document A à l'aide d'une mise en équation.\\
+        On pourra noter $R$, la distance parcourue par Raphaël, $A$, la distance parcourue par Ali et $E$, la distance parcourue par Elsa.
+        \item Un enseignant souhaite travailler la notion \enquote{résoudre des problèmes arithmétiques} avec des élèves de cours moyen.\\
+        À cette fin, il propose les deux problèmes présentés dans le document C.\\
+        Résoudre ces problèmes et identifier, pour chacun d'eux, l'intérêt qu'ils présentent pour travailler cette notion.
+    \end{questions}
+    \textbf{Documents :}
+    \begin{enumerate}[label=Document~\Alph*~:,leftmargin=25mm]
+        \item La course
+        \begin{cadre}{14 cm}
+            Raphaël, Ali et Elsa ont effectué une course de coopération (chacun court la distance dont il est capable et passe le relais à l'autre coureur pour finalement couvrir une distance finale d'équipe).\\
+            Raphaël a parcouru la moitié de la distance parcourue par Ali et Ali a parcouru le tiers de la distance parcourue par Elsa.\\
+            À eux trois, ils ont couru \np{1800} m.\\
+            Quelle distance a parcourue chaque enfant ? 
+        \end{cadre}
+        \bigskip
+        \item Réponse d'un élève
+        \begin{cadre}{14 cm}
+            On sait que Raphaël court la moitié de ce qu'Ali a couru, donc Ali court plus que Raphaël. Et Ali court le tiers de ce qu'Elsa a couru, donc Elsa court le plus.\\
+            
+            Je commence par Elsa. Comme ils ont couru \np{1800} m en tout, je partage par 3 parce qu'ils sont trois : $\np{1800}\div 3=600$ m.\\
+            Donc Elsa a couru 600 m.\\
+
+            Ali a couru le tiers de ce qu'Elsa a couru, alors je fais $600\div 3=200$ m.\\
+            Ali a couru 200 m.\\
+
+            Raphaël a couru la moitié de ce qu'Ali a couru, donc $200\div 2=100$ m.\\
+            Raphaël a couru 100 m.\\
+
+            Je vérifie $600+200+100=900$ m.\\
+            Ça ne fait pas \np{1800} m mais je pense que c'est quand même juste parce que j'ai bien utilisé la moitié et le tiers.\\
+
+            Donc Elsa a couru 600 m, Ali a couru 200 m et Raphaël a couru 100 m.
+        \end{cadre}
+        \pagebreak
+        \item ~
+        \begin{cadre}{14 cm}
+            \begin{enumerate}[label=Problème~\arabic*~:,leftmargin=25mm]
+                \item La randonnée en deux jours.\\
+                \medskip
+                Sohan a fait une randonnée de deux jours et il a parcouru 29 km.\\
+                Le jour 2, il a fait 5 km de plus que le jour 1.\\
+                Quelle distance a-t-il parcourue le jour 1 et le jour 2 ?
+                \item La randonnée en trois jours.\\
+                \medskip
+                Malo a fait une randonnée de trois jours et il a parcouru 45 km.\\
+                Le jour 2, il a fait 5 km de plus que le jour 1.\\
+                Le jour 3, il a parcouru le double de la distance du jour 1.\\
+                Quelle distance a-t-il parcourue chaque jour de sa randonnée ?
+            \end{enumerate}
+        \end{cadre}
+    \end{enumerate}
+\end{document}

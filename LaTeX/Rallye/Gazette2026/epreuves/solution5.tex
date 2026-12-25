@@ -1,0 +1,228 @@
+\epreuve{Transformations et déformations}
+\question{1}
+Complète les déformations et les transformations du modèle ci-dessous, en utilisant 3 couleurs :\\
+
+\begin{minipage}{60mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \fill[gris](1.5,3.5)--(2.5,3.5)--(2.5,3)--(3,3)--(3,2.5)--(2,2.5)--(2,3)--(1.5,3)--cycle;
+            \fill(0.5,1.5)--(0.5,2)--(1,2)--(1,2.5)--(1.5,2.5)--(1.5,1)--(1,1)--(1,1.5)--cycle;
+            \fill[gris!40](1.5,1)rectangle(2,2.5);
+            \fill(2,1)rectangle(2.5,2.5);
+            \fill[gris!40](2.5,1)rectangle(4,2.5);
+            \fill(3,1.5)rectangle(3.5,2);
+            \draw[step=5mm](0,0)grid(4.5,4.5);
+            \fill(0.25,0.25)circle(0.15);
+            \fill[gris!40](0.25,4.25)circle(0.15);
+            \fill(4.1,0.1)rectangle(4.4,0.4);
+            \fill[gris!40](4.1,4.1)rectangle(4.4,4.4);
+        \end{tikzpicture}
+        
+        Modèle
+    \end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \def\n{9}
+            \def\k{0.2}
+            \pgfmathtruncatemacro{\p}{\n-1}
+            \def\xa{0}\def\ya{0}
+            \def\xb{5}\def\yb{0}
+            \def\xc{4}\def\yc{3.5}
+            \def\xd{1}\def\yd{3.5}
+            \draw(\xa,\ya)--(\xb,\yb)--(\xc,\yc)--(\xd,\yd)--cycle;
+            \foreach\i in {1,...,\p} {
+                \coordinate(a\i) at ({(\i/\n)*\xb+(1-\i/\n)*\xa},{(\i/\n)*\yb+(1-\i/\n)*\ya});
+                \coordinate(c\i) at ({(\i/\n)*\xc+(1-\i/\n)*\xd},{(\i/\n)*\yc+(1-\i/\n)*\yd});
+            }
+            \foreach\i in {1,...,\p} {
+                t=ln(1+k*i)/ln(1+k*n)
+                \pgfmathsetmacro{\t}{ln(1+\k*\i)/ln(1+\k*\n)}
+                \coordinate(b\i) at ({(1-\t)*\xb+\t*\xc},{(1-\t)*\yb+\t*\yc});
+                \coordinate(d\i) at ({(1-\t)*\xa+\t*\xd},{(1-\t)*\ya+\t*\yd});
+            }
+            \foreach\i in {1,...,\p}{
+                \foreach\j in {1,...,\p}{
+                    \path[name path global={ac\i}](a\i)--(c\i);
+                    \path[name path global={bd\j}](b\j)--(d\j);
+                    \path[name intersections={of={ac\i} and {bd\j},by={e\i\j}}];
+                }
+            }
+            \fill[violet](e13)--(e23)--(e22)--(e32)--(e35)--(e25)--(e24)--(e14)--cycle;
+            \fill[rouge!40](e32)--(e42)--(e45)--(e35)--cycle;
+            \fill[violet](e42)--(e52)--(e55)--(e45)--cycle;
+            \fill[rouge!40](e52)--(e82)--(e85)--(e55)--cycle;
+            \fill[violet](e63)--(e73)--(e74)--(e64)--cycle;
+            \fill[rouge!90](e45)--(e65)--(e66)--(e56)--(e57)--(e37)--(e36)--(e46)--cycle;
+            \foreach\i in {1,...,\p}{
+                \draw(a\i)--(c\i);
+                \draw(b\i)--(d\i);
+            }
+            \fill($(a8)+(0.08,0.15)$)--(\xb-0.15,\yb+0.15)--($(b1)-(0.08,0.15)$)--($(e81)+(0.15,-0.15)$)--cycle;
+            \fill($(\xa,\ya)!0.5!(e11)$)circle(0.15);
+            \fill[gris!40]($(b8)+(-0.08,0.05)$)--(\xc-0.05,\yc-0.05)--($(c8)+(0.08,-0.05)$)--($(e88)+(0.05,0.05)$)--cycle;
+            \fill[gris!40]($(\xd,\yd)!0.5!(e18)$)circle(0.08);
+        \end{tikzpicture}
+        
+        Transformation \no 1
+    \end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \def\n{9}
+            \def\k{0.2}
+            \pgfmathtruncatemacro{\p}{\n-1}
+            \def\xa{3.5}\def\ya{0}
+            \def\xb{3.5}\def\yb{5}
+            \def\xc{0}\def\yc{4}
+            \def\xd{0}\def\yd{1}
+            \draw(\xa,\ya)--(\xb,\yb)--(\xc,\yc)--(\xd,\yd)--cycle;
+            \foreach\i in {1,...,\p} {
+                \coordinate(a\i) at ({(\i/\n)*\xb+(1-\i/\n)*\xa},{(\i/\n)*\yb+(1-\i/\n)*\ya});
+                \coordinate(c\i) at ({(\i/\n)*\xc+(1-\i/\n)*\xd},{(\i/\n)*\yc+(1-\i/\n)*\yd});
+            }
+            \foreach\i in {1,...,\p} {
+                t=ln(1+k*i)/ln(1+k*n)
+                \pgfmathsetmacro{\t}{ln(1+\k*\i)/ln(1+\k*\n)}
+                \coordinate(b\i) at ({(1-\t)*\xb+\t*\xc},{(1-\t)*\yb+\t*\yc});
+                \coordinate(d\i) at ({(1-\t)*\xa+\t*\xd},{(1-\t)*\ya+\t*\yd});
+            }
+            \foreach\i in {1,...,\p}{
+                \foreach\j in {1,...,\p}{
+                    \path[name path global={ac\i}](a\i)--(c\i);
+                    \path[name path global={bd\j}](b\j)--(d\j);
+                    \path[name intersections={of={ac\i} and {bd\j},by={e\i\j}}];
+                }
+            }
+            \fill[violet](e38)--(e37)--(e27)--(e26)--(e56)--(e57)--(e47)--(e48)--cycle;
+            \fill[rouge!40](e26)--(e25)--(e55)--(e56)--cycle;
+            \fill[violet](e25)--(e24)--(e54)--(e55)--cycle;
+            \fill[rouge!40](e24)--(e21)--(e51)--(e54)--cycle;
+            \fill[violet](e32)--(e42)--(e43)--(e33)--cycle;
+            \fill[rouge!90](e55)--(e53)--(e63)--(e64)--(e74)--(e76)--(e66)--(e65)--cycle;
+            \foreach\i in {1,...,\p}{
+                \draw(a\i)--(c\i);
+                \draw(b\i)--(d\i);
+            }
+            \fill($(a1)-(0.15,0.08)$)--(\xa-0.15,\ya+0.15)--($(d1)+(0.15,0.08)$)--($(e11)+(0.15,-0.15)$)--cycle;
+            \fill($(\xd,\yd)!0.5!(e18)$)circle(0.08);
+            \fill[gris!40]($(b1)+(0.15,-0.08)$)--(\xb-0.15,\yb-0.15)--($(a8)+(-0.15,+0.08)$)--($(e81)+(0.15,0.15)$)--cycle;
+            \fill[gris!40]($(\xc,\yc)!0.5!(e88)$)circle(0.08);
+        \end{tikzpicture}
+        
+        Transformation \no 2
+    \end{center}
+\end{minipage}\\
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}[rotate=90,scale=\scale]
+            \fill[rouge!90](1.5,3.5)--(2.5,3.5)--(2.5,3)--(3,3)--(3,2.5)--(2,2.5)--(2,3)--(1.5,3)--cycle;
+            \fill[violet](0.5,1.5)--(0.5,2)--(1,2)--(1,2.5)--(1.5,2.5)--(1.5,1)--(1,1)--(1,1.5)--cycle;
+            \fill[rouge!40](1.5,1)rectangle(2,2.5);
+            \fill[violet](2,1)rectangle(2.5,2.5);
+            \fill[rouge!40](2.5,1)rectangle(4,2.5);
+            \fill[violet](3,1.5)rectangle(3.5,2);
+            \draw[step=5mm](0,0)grid(4.5,4.5);
+            \fill(0.25,0.25)circle(0.15);
+            \fill[gris!40](0.25,4.25)circle(0.15);
+            \fill(4.1,0.1)rectangle(4.4,0.4);
+            \fill[gris!40](4.1,4.1)rectangle(4.4,4.4);
+        \end{tikzpicture}
+        
+        Transformation \no 1
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}[rotate=180,scale=\scale]
+            \fill[rouge!90](1.5,3.5)--(2.5,3.5)--(2.5,3)--(3,3)--(3,2.5)--(2,2.5)--(2,3)--(1.5,3)--cycle;
+            \fill[violet](0.5,1.5)--(0.5,2)--(1,2)--(1,2.5)--(1.5,2.5)--(1.5,1)--(1,1)--(1,1.5)--cycle;
+            \fill[rouge!40](1.5,1)rectangle(2,2.5);
+            \fill[violet](2,1)rectangle(2.5,2.5);
+            \fill[rouge!40](2.5,1)rectangle(4,2.5);
+            \fill[violet](3,1.5)rectangle(3.5,2);
+            \draw[step=5mm](0,0)grid(4.5,4.5);
+            \fill(0.25,0.25)circle(0.15);
+            \fill[gris!40](0.25,4.25)circle(0.15);
+            \fill(4.1,0.1)rectangle(4.4,0.4);
+            \fill[gris!40](4.1,4.1)rectangle(4.4,4.4);
+        \end{tikzpicture}
+        
+        Transformation \no 2
+    \end{center}
+\end{minipage}
+\question{2}
+Complète les figures ci-dessous en utilisant 3 couleurs :\\
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.75]
+            \TrameTriangulaire{8}{6}
+            \fill[rouge!90](e14)--(e25)--(e24)--cycle;
+            \fill[rouge!40](e25)--(e41)--(e71)--(e72)--(e73)--(e62)--(e42)--(e35)--cycle;
+            \fill[violet](e42)--(e62)--(e73)--(e74)--(e64)--(e63)--(e43)--cycle;
+            \fill(1.85,4.75)circle(0.1);
+            \GrilleTriangulaire{8}{6}
+            \fill(0.5,0.3)circle(0.25);
+            \fill[gris!40](0.5,5.7)circle(0.25);
+            \fill(7.25,0.2)--(7.75,0.2)--(7.5,0.7)--cycle;
+            \fill[gris!40](7.25,5.8)--(7.75,5.8)--(7.5,5.3)--cycle;
+        \end{tikzpicture}
+        
+        Modèle
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \includegraphics[scale=0.9]{e5-2.png}
+        
+        Transformation \no 1
+    \end{center}
+\end{minipage}
+\vspace*{-3mm}\begin{center}
+    \includegraphics[scale=0.5]{e5-3sol.png}
+    
+    Transformation \no 2
+\end{center}
+\vspace*{-3mm}\question{3}
+Complète les figures ci-dessous en utilisant 3 couleurs :\\
+
+\begin{minipage}{60mm}
+    \begin{center}
+        \begin{tikzpicture}[scale=\scale]
+            \draw[fill=rouge!40](0.5,3)--(1.5,3)--(1.5,4.5)--(1,4.5)--(1,3.5)--(0.5,3.5)--cycle;
+            \draw[fill=rouge!40](3,1)--(3.5,1)--(3.5,2.5)--(2.5,2.5)--(2.5,2)--(3,2)--cycle;
+            \draw[fill=rouge!40](3,6)--(2,6)--(2,5)--(2.5,5)--(2.5,5.5)--(3,5.5)--cycle;
+            \draw[fill=rouge!40](4,5)--(4,4)--(3,4)--(3,4.5)--(3.5,4.5)--(3.5,5)--cycle;
+            \draw[fill=rouge!90](1.5,4.5)--(3,4.5)--(3,4)--(2.5,4)--(2.5,3)--(2,3)--(2,4)--(1.5,4)--cycle;
+            \draw[fill=rouge!40](2,4.5)rectangle(2.5,5);
+            \draw[fill=rouge!40](1,1)--(2,1)--(2,2.5)--(1.5,2.5)--(1.5,1.5)--(1,1.5)--cycle;
+            \fill[gris](0.5,0.5)rectangle(1,1.5);
+            \fill[gris](3,0.5)rectangle(4,1);
+            \fill(2,2)rectangle(2.5,3);
+            \fill(1.5,5)--(1.5,6.5)--(2.5,6.5)--(2.5,6)--(2,6)--(2,5)--cycle;
+            \draw[step=5mm](0,0)grid(4.5,7);
+            \fill(0.25,0.25)circle(0.15);
+            \fill[gris!40](0.25,6.75)circle(0.15);
+            \fill(4.1,0.1)rectangle(4.4,0.4);
+            \fill[gris!40](4.1,6.6)rectangle(4.4,6.9);
+        \end{tikzpicture}
+        
+        Modèle
+    \end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+    \begin{center}
+        \includegraphics[scale=0.5]{e5-4sol.png}
+        
+        Transformation \no 1
+    \end{center}
+\end{minipage}
+\begin{minipage}{60mm}
+    \begin{center}
+        \includegraphics[scale=0.5]{e5-5sol.png}
+        
+        Transformation \no 2
+    \end{center}
+\end{minipage}

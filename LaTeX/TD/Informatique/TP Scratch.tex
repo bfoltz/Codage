@@ -1,0 +1,238 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+	\input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+	\Titre[TP]{SCRATCH 3}[Master MEEF]
+	\begin{exercice}[DNB - Polynésie française Septembre 2017]
+		\begin{minipage}[t]{0.50\linewidth}
+			\begin{questions}
+				\item Montrer que si on choisit 2 comme nombre de départ, alors le programme renvoie -5.Quelles sont les coordonnées du point de départ du tracé ?
+				\item Que renvoie le programme, si on choisit au départ :
+				\begin{questions}
+					\item le nombre 5 ?
+					\item le nombre -4 ?
+				\end{questions}
+				\item Déterminer les nombres qu'il faut choisir au départ pour que le programme renvoie 0.
+			\end{questions}
+		\end{minipage}\hfill
+		\begin{minipage}[t]{0.50\linewidth}
+			\begin{center}
+				\vspace*{-12mm}
+				\begin{scratch}
+					\blockinit{quand \greenflag est cliqué}
+					\blocklook{montrer}
+					\blockmove{aller à x: \ovalnum{0} y: \ovalnum{0}}
+					\blocksensing{demander \ovalnum{Choisir un nombre} et attendre}
+					\blockvariable{mettre \selectmenu{x} à \ovalsensing{réponse}}
+					\blockvariable{mettre \selectmenu{y} à \ovaloperator{\ovaloperator{\ovalvariable{x} * \ovalvariable{x}} - \ovalnum{9}}}
+					\blocklook{dire \ovalnum{En choisissant} pendant \ovalnum{1} secondes}
+					\blocklook{dire \ovalvariable{x} pendant \ovalnum{1} secondes}
+					\blocklook{dire \ovalnum{on obtient : } pendant \ovalnum{1} secondes}
+					\blocklook{dire \ovalvariable{y}}
+				\end{scratch}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{exercice}
+		\begin{cadre}{14cm}
+			\begin{center}
+				\textbf{Énoncé de la conjecture\footnote{En mathématiques, on appelle \textbf{conjecture}, une règle qui a été vérifiée sur des exemples mais qui n'a jamais été prouvée.} de Syracuse\footnote{La \textbf{conjecture de Syracuse} a été découverte par le mathématicien allemand Lothar Collatz en 1930.}}
+			\end{center}
+			 
+			Prendre un nombre entier :
+			\begin{itemize}
+				\item Si ce nombre est pair, le diviser par 2.
+				\item Si ce nombre est impair, prendre le triple et ajouter 1.
+			\end{itemize}
+			On obtient un nouveau nombre entier.\\
+			On recommence le processus précédent avec les entiers successifs obtenus et on s'arrête dès qu'on obtient 1.\\
+			
+			La conjecture de Syracuse dit qu'on obtient toujours 1.
+		\end{cadre}
+		\begin{questions}
+			\item Tester cet algorithme avec les nombres 10 ; 13 et 21.
+			\item Programmer cet algorithme sur Scratch.
+		\end{questions}
+	\end{exercice}
+	\newpage
+	\begin{exercice}[DNB - Métropole Juin 2017]
+		On donne le programme suivant qui permet de tracer plusieurs triangles équilatéraux de tailles différentes.\\
+		Ce programme comporte une variable nommée \enquote{\textbf{côté}}. Les longueurs sont données en pixels.\\
+	On rappelle que l'instruction \begin{scratch}\blockmove{s'orienter à \ovalnum{90}}\end{scratch} signifie que l'on se dirige vers la droite.
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,6cm]Q[c,7cm]},row{1}={m,10mm}}
+				Script&Le bloc \textbf{triangle}\\
+				{\begin{scratch}[num blocks]
+					\blockinit{quand \greenflag est cliqué}
+					
+					\blockmove{aller à x:\ovalnum{-200} y: \ovalnum{-100}}
+					\blockmove{s'orienter à \ovalnum{90}}
+					\blockvariable{mettre \selectmenu{côté} à \ovalnum{100}}
+					\blockrepeat{répéter \ovalnum{5} fois}{
+						\blockmoreblocks{triangle}
+						\blockmove{avancer de \ovalvariable{côté} pas}
+						\blockvariable{ajouter \ovalnum{-20} à \selectmenu{côté}}
+					}
+				\end{scratch}}
+				&
+				{\begin{scratch}
+					\initmoreblocks{définir \namemoreblocks{triangle}}
+					\blockpen{stylo en position écriture}
+					\blockrepeat{répéter \ovalnum{3} fois}{
+						\blockmove{avancer de \ovalvariable{côté} pas}
+						\blockmove{tourner \turnleft{} de \ovalnum{120} degrés}
+					}
+					\blockpen{relever le stylo}
+				\end{scratch}}\\
+			\end{tblr}
+		\end{center}
+		\begin{minipage}{0.6\linewidth}
+			\begin{questions}
+				\item Quelles sont les coordonnées du point de départ du tracé ?
+				\item Combien de triangles sont dessinés par le script ?
+				\item
+				\begin{questions}
+					\item Quelle est la longueur (en pixels) du côté du deuxième triangle tracé ?
+					\item Tracer à main levée l'allure de la figure obtenue quand on exécute ce script.
+				\end{questions}
+				\item On modifie le script initial pour obtenir la figure ci-contre.\\
+				Indiquer le numéro d'une instruction du script \textbf{après laquelle} on peut placer l'instruction \begin{scratch}\blockmove{tourner \turnleft{} de \ovalnum{60} degrés}\end{scratch} pour obtenir cette nouvelle figure.
+			\end{questions}
+		\end{minipage}
+		\hspace*{10mm}\begin{minipage}{0.4\linewidth}
+			\begin{tikzpicture}[scale=0.75]
+				\def\equilateral[#1]{
+					\tkzDefPoint(0,0){A}
+					\tkzDefPoint(#1,0){B}
+					\tkzDefEquilateral(A,B)\tkzGetPoint{C}
+					\tkzDrawPolygon[color=blue](A,B,C)
+				}
+				\equilateral[5]
+				\begin{scope}[shift={(5,0)},rotate=60]
+					\equilateral[4]
+				\end{scope}
+				\begin{scope}[shift={(7,3.464)},rotate=120]
+					\equilateral[3]
+				\end{scope}
+				\begin{scope}[shift={(5.5,6.062)},rotate=180]
+					\equilateral[2]
+				\end{scope}
+				\begin{scope}[shift={(3.5,6.062)},rotate=240]
+					\equilateral[1]
+				\end{scope}
+			\end{tikzpicture}
+		\end{minipage}
+	\end{exercice}
+	\newpage
+	\begin{exercice}[DNB - Asie Juin 2017]
+		Margot a écrit le programme suivant. Il permet de dessiner avec trois touches du clavier.
+		\begin{center}
+			\begin{tabular}{*{3}{c}}
+				\begin{scratch}
+					\blockinit{quand \greenflag est cliqué}
+					\blockmoreblocks{Initialisation}
+				\end{scratch}
+				&
+				\begin{scratch}[scale=0.8]
+					\initmoreblocks{définir \namemoreblocks{Initialisation}}
+					\blockmove{aller à x:\ovalnum{0} y: \ovalnum{0}}
+					\blockpen{effacer tout}
+					\blockpen{relever le stylo}
+					\blockpen{mettre la couleur du stylo à \pencolor{black}}
+					\blockpen{mettre la taille du stylo à \ovalnum{4}}
+				\end{scratch}
+				&
+				\begin{scratch}[scale=0.8]
+					\blockinit{quand la touche \selectmenu{flèche bas} est pressée}
+					\blockmove{s'orienter à \ovalnum{180}}
+					\blockpen{stylo en position d'écriture}
+					\blockmove{avancer de \ovalnum{50} pas}
+					\blockpen{relever le stylo}
+				\end{scratch}\\
+				&
+				\begin{scratch}[scale=0.8]
+					\blockinit{quand la touche \selectmenu{flèche haut} est pressée}
+					\blockmove{s'orienter à \ovalnum{0}}
+					\blockpen{stylo en position d'écriture}
+					\blockmove{avancer de \ovalnum{50} pas}
+					\blockpen{relever le stylo}
+				\end{scratch}
+				&
+				\begin{scratch}[scale=0.8]
+					\blockinit{quand la touche \selectmenu{flèche droite} est pressée}
+					\blockmove{s'orienter à \ovalnum{90}}
+					\blockpen{stylo en position d'écriture}
+					\blockmove{avancer de \ovalnum{50} pas}
+					\blockpen{relever le stylo}
+				\end{scratch}
+			\end{tabular}
+		\end{center}
+		\begin{questions}
+			\item Parmi les trois dessins suivants, un seul ne pourra pas être réalisé avec ce programme. Lequel ? Expliquer.
+			\begin{center}
+				\begin{tblr}{hlines,vlines,colspec={*{3}{Q[c,55mm]}}}
+					Dessin 1&Dessin 2&Dessin 3\\
+					{\begin{tikzpicture}[scale=0.7]
+						\draw(0,0)--(3,0)--(3,1)--(4,1)--(4,-1)--(4.5,-1)node at(4.675,-0.9){\rotatebox{180}{\ding{48}}};
+					\end{tikzpicture}}
+					&
+					{\begin{tikzpicture}[scale=0.7]
+						\draw(0,0)--(3,0)--(3,1)--(5,1)--(5,-1)--(4,-1)--(4,0)--(5,0)node at(5.175,0.1){\rotatebox{180}{\ding{48}}};
+					\end{tikzpicture}}
+					&
+					{\begin{tikzpicture}[scale=0.7]
+						\draw(0,0)--(0,1)--(1,1)--(1,2)--(2,2)--(2,3)--(3,3)--(3,2)node at (3.175,2.1){\rotatebox{180}{\ding{48}}};
+					\end{tikzpicture}}\\
+				\end{tblr}
+			\end{center}
+			\item Julie a modifié le programme de Margot.
+			\begin{center}
+				\begin{tabular}{*{3}{c}}
+					\begin{scratch}
+						\blockinit{quand \greenflag est cliqué}
+						\blockmoreblocks{Initialisation}
+					\end{scratch}
+					&
+					\begin{scratch}[scale=0.8]
+						\initmoreblocks{définir \namemoreblocks{Initialisation}}
+						\blockmove{aller à x:\ovalnum{0} y: \ovalnum{0}}
+						\blockpen{effacer tout}
+						\blockpen{relever le stylo}
+						\blockpen{mettre la couleur du stylo à \pencolor{black}}
+						\blockpen{mettre la taille du stylo à \ovalnum{4}}
+					\end{scratch}
+					&
+					\begin{scratch}[scale=0.8]
+						\blockinit{quand la touche \selectmenu{flèche bas} est pressée}
+						\blockmove{s'orienter à \ovalnum{180}}
+						\blockpen{stylo en position d'écriture}
+						\blockmove{avancer de \ovalnum{50} pas}
+						\blockpen{relever le stylo}
+					\end{scratch}\\
+					&
+					\begin{scratch}[scale=0.8]
+						\blockinit{quand la touche \selectmenu{flèche haut} est pressée}
+						\blockmove{s'orienter à \ovalnum{0}}
+						\blockpen{stylo en position d'écriture}
+						\blockmove{avancer de \ovalnum{50} pas}
+						\blockpen{relever le stylo}
+					\end{scratch}
+					&
+					\begin{scratch}[scale=0.8]
+						\blockinit{quand la touche \selectmenu{flèche droite} est pressée}
+						\blockmove{s'orienter à \ovalnum{90}}
+						\blockmove{avancer de \ovalnum{50} pas}
+					\end{scratch}
+				\end{tabular}
+			\end{center}
+			Que devient alors le dessin 3 avec le programme modifié par Julie?
+		\end{questions}
+	\end{exercice}
+\end{document}

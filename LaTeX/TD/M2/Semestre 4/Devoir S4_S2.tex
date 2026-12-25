@@ -1,0 +1,213 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LaTeX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/article/pagination.tex}
+	\input{D:/Codage/LaTeX/commun/article/structure.tex}
+	\input{D:/Codage/LaTeX/commun/article/exercices.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LaTeX/commun/personnalisation/UPEC.tex}
+
+\bareme\detail
+
+\begin{document}
+	\Examen{2024-2025}{4}{2}{20}{20.1}{Mathématiques et didactique des mathématiques}{Vendredi 5 juin 2026}{3}{40}
+	\begin{Large}
+		\begin{center}
+			\textbf{PARTIE THÉORIE (20 Pts)}
+		\end{center}
+	\end{Large}
+	\begin{exercice}
+		On considère la figure suivante, où toutes les longueurs sont données en centimètre.\\
+			Les points C, A et E sont alignés et les points B, A et D sont alignés.\\
+		\begin{minipage}{10cm}
+			\begin{questions}
+				\item\brm{1} Prouver que le segment [AB] mesure 5 cm.
+				\item\brm{1.5} En utilisant la question précédente, démontrer que les droites (BC) et (DE) sont parallèles.
+				\item\brm{1} En déduire que la droite (DB) est perpendiculaire à la droite (DE).
+				\item\brm{1.5} Calculer la longueur DE.
+			\end{questions}
+		\end{minipage}
+		\hspace*{5mm}
+		\begin{minipage}{7cm}
+			\begin{tikzpicture}[scale=1]
+				\tkzDefPoint(0,0){A}
+				\tkzLabelPoint[above left](A){$A$}
+				\tkzDefPoint(0,-1.5){B}
+				\tkzLabelPoint[below](B){$B$}
+				\tkzDefPoint(-2,-1.5){C}
+				\tkzLabelPoint[left](C){$C$}
+				\tkzMarkRightAngle(A,B,C)
+				\tkzDefPoint(0,3){D}
+				\tkzLabelPoint[above](D){$D$}
+				\tkzDrawSegments(B,C B,D)
+				\tkzDefLine[parallel=through D](C,B)\tkzGetPoint{d'}
+				\tkzInterLL(C,A)(D,d')\tkzGetPoint{E}
+				\tkzLabelPoint[right](E){$E$}
+				\tkzDrawSegments(C,E D,E)
+				\draw(-1,-1.5)node[below]{12};
+				\draw(0,1.5)node[left]{12};
+				\draw(A)--(C)node[above left,pos=0.5]{13};
+				\draw(A)--(E)node[below right,pos=0.5]{31.2};
+			\end{tikzpicture}
+			{\small La figure n'est pas représentée en vraie grandeur.}
+		\end{minipage}
+	\end{exercice}
+	\begin{exercice}	
+		Pour filmer les étapes d'une course cycliste, les réalisateurs de télévision utilisent des caméras installées sur deux motos et d'autres dans deux hélicoptères. Un avion relais, plus haut dans le ciel, recueille les images et joue le rôle d'une antenne relais. On considère que les deux hélicoptères se situent à la même altitude et que le peloton des coureurs roule sur une route horizontale.\\
+		
+		Le schéma ci-dessous illustre cette situation :
+		\begin{center}
+			\includegraphics[scale=1]{S4-S2-Exo2.png}
+		\end{center}
+		L'avion relais (point A), le premier hélicoptère (point L) et la première moto (point N) sont alignés. De la même manière, l'avion relais (point A), le deuxième hélicoptère (point H) et la deuxième moto (point M) sont également alignés.\\
+		On sait que : $AM = AN = 1$ km ; $HL = 270$ m et $AH = AL = 720$ m.
+		\begin{questions}
+			\item\brm{1} Relever la phrase de l'énoncé qui permet d'affirmer que les droites $(LH)$ et $(MN)$ sont parallèles.
+			\item\brm{2} Calculer la distance $MN$ entre les deux motos.
+		\end{questions}
+	\end{exercice}
+	\newpage
+	\begin{exercice}
+		On modélise les boules de glace réalisées avec la cuillère à glace par des boules de 4,2 cm de diamètre.\\
+		
+		\begin{minipage}[t]{10cm}
+			\begin{center}
+				\textbf{Dimension de la cuillère à glace}\\
+			\end{center}
+			\begin{minipage}{5cm}
+				\begin{center}
+					\includegraphics[scale=0.8]{S4-S2-Exo3.png}
+				\end{center}
+			\end{minipage}
+			\hspace*{5mm}
+			\begin{minipage}{5cm}
+				\begin{tikzpicture}[scale=1]
+					\draw(0,0)circle(1cm);
+					\draw(-1,0)arc(180:360:1cm and 0.45cm);
+					\draw[dashed](1,0)arc(0:180:1cm and 0.45cm);
+					\fill[fill=black](0,0)circle(1pt);
+					\draw[dashed](0,0)--node[below]{$r$}(1,0);
+				\end{tikzpicture}
+			\end{minipage}
+		\end{minipage}
+		\hspace*{5mm}
+		\begin{minipage}[t]{7.5cm}
+			\begin{center}
+				\textbf{Rappels}
+			\end{center}
+			Le volume d'une boule de rayon $r$ est $V=\frac{4}{3}\times\pi\times r^3$\\
+			
+			1 dm $^3$ = 1 L
+		\end{minipage}
+		\begin{questions}
+			\item\brm{1.5} Montrer que le volume d'une boule de glace est d'environ 39 cm$^3$
+			\item\brm{1.5} Le vendeur utilise des bacs de glace contenant 10 L chacun. Combien peut-il faire de boules de glace, au maximum, avec la glace contenue dans un bac ?
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Pour servir ses jus de fruits, un restaurateur a le choix entre deux types de verres : un verre cylindrique A de hauteur 10 cm et de rayon 3 cm et un verre conique B de hauteur 10 cm et de rayon 5,2 cm.
+		\begin{center}
+			\includegraphics[scale=1]{S4-S2-Exo4.png}
+		\end{center}
+		\begin{questions}
+			\item\brm{1} Pour le verre A, quel est le volume de jus de fruit, arrondi au dixième, si la hauteur est de 5 cm ?
+			\item\brm{1} Quelle est la hauteur, de jus de fruits, arrondie au dixième, si on verse 50 cm$^3$ dans le verre B ?
+			\item\brm{2} Montrer que les deux verres ont le même volume total à 1 cm$^3$ près.
+		\end{questions}
+	\end{exercice}
+	\vspace*{5mm}
+	\textbf{Formulaire de calcul des volumes :}
+	\begin{center}
+		\begin{tblr}{colspec={*{5}{Q[c,3cm]}},cell{5}{1}={c=5,wd=150mm}}
+			Prisme droit&Cylindre droit&Pyramide&Cône droit&Sphère\\
+			\begin{tikzpicture}[scale=1]
+				\draw[fill=gris!40](0,0,0)--(1.5,0,0)--(3,0,2.25)--(0,0,2.25)--cycle;
+				\draw(0,2.25,0)--(1.5,2.25,0)--(3,2.25,2.25)--(0,2.25,2.25)--cycle;
+				\draw(0,2.25,2.25)--(0,0,2.25);
+				\draw(3,2.25,2.25)--(3,0,2.25);
+				\draw[dashed](1.5,0,0)--(1.5,2.25,0);
+				\draw[dashed](0,2.25,0)--(0,0,0);
+				\draw[dashed](1.25,0,1.125)--(1.25,2.25,1.125);
+				\path(1.25,1.125,1.125)node[left]{h};
+				\path(1,0,1.25)node{B};
+			\end{tikzpicture}
+			&
+			\begin{tikzpicture}[scale=1]
+				\draw(-1,0)--(-1,2.25)arc(180:360:1cm and 0.45cm)--(1,0);
+				\draw(-1,2.25)arc(180:0:1cm and 0.45cm);
+				\draw(-1,0)arc(180:360:1cm and 0.45cm);
+				\draw[dashed](-1,0)arc(180:0:1cm and 0.45cm);
+				\draw[dashed](1,0)--node[below]{$r$}(0,0)--node[left]{h}(0,2.25);
+			\end{tikzpicture}
+			&
+			\begin{tikzpicture}[scale=1]
+				\draw[fill=gris!40](0,0,0)--(2.25,0,0)--(2.25,0,2.25)--(0,0,2.25)--cycle;
+				\draw(1.125,2.25,1.125)--(0,0,2.25);
+				\draw(1.125,2.25,1.125)--(2.25,0,2.25);
+				\draw(1.125,2.25,1.125)--(2.25,0,0);
+				\draw[dashed](1.125,2.25,1.125)--(0,0,0);
+				\draw[dashed](1.125,0,1.125)--(1.125,2.25,1.125);
+				\path(1.25,1.125,1.25)node[left]{h};
+				\path(1,0,1.25)node{B};
+			\end{tikzpicture}
+			&
+			\begin{tikzpicture}[scale=1]
+				\draw(-1,0)arc(180:360:1cm and 0.45cm)--(0,2.25)--cycle;
+				\draw[dashed](-1,0)arc(180:0:1cm and 0.45cm);
+				\draw[dashed](1,0)--node[below]{$r$}(0,0)--node[left]{h}(0,2.25);
+			\end{tikzpicture}
+			&
+			\begin{tikzpicture}[scale=1]
+				\draw(0,0)circle(1cm);
+				\draw(-1,0)arc(180:360:1cm and 0.45cm);
+				\draw[dashed](1,0)arc(0:180:1cm and 0.45cm);
+				\fill[fill=black](0,0)circle(1pt);
+				\draw[dashed](0,0)--node[below]{$r$}(1,0);
+			\end{tikzpicture}\\
+			$V=B\times h$&$V=\pi\times r^2\times h$&$V=\frac{1}{3}\times B\times h$&$V=\frac{1}{3}\times\pi\times r^2\times h$&$V=\frac{4}{3}\times\pi\times r^3$\\
+			\\
+			$B$ désigne l'aire du polygone de base\\
+		\end{tblr}
+	\end{center}
+	\newpage\nodetail
+	\begin{exercice}\brm{5}
+		La figure ci-dessous est composée de triangles équilatéraux.
+		\begin{center}
+			\includegraphics[scale=1]{S4-S2-Exo5.png}
+		\end{center}
+		\begin{questions}
+			\item Quelle est l'image de $B$ par la rotation de centre $K$, d'angle 60\degre~ dans le sens horaire ?
+			\item Quelle est l'image de $D$ par la symétrie de centre $B$ ?
+			\item Quelle est l'image de $C$ par la translation qui transforme $P$ en $M$ ?
+			\item Quelle est l'image de $N$ par la symétrie d'axe $(MD)$ ?
+			\item Quelle est l'image de $I$ par la rotation de centre $B$, d'angle 120\degre~ dans le sens antihoraire ?
+		\end{questions}
+	\end{exercice}
+	\begin{Large}
+		\begin{center}
+			\textbf{PARTIE DOSSIER (20 Pts)}
+		\end{center}
+	\end{Large}
+	\textbf{L'apprentissage des fractions au CM1.}\\
+	En vous appuyant sur les documents proposés, vous envisagerez la fin d'une séquence d'apprentissage. À partir de la séance proposée dans le document 2, vous proposerez l'activité d'appropriation du problème correspondant à la séance 2 : \enquote{comprendre ce que signifie quatre tiers}.\\
+	Vous présenterez aussi l'intérêt d'aborder très tôt dans l'année l'apprentissage des fractions.\\
+	
+	\textbf{Document 1 : }Repères de progressivité du cycle 3, Partie \enquote{nombres et calculs}, Éduscol.
+	\begin{center}
+		\includegraphics[scale=0.525]{S4-S2-Dossier1.png}
+	\end{center}
+	\newpage
+	\textbf{Document 2 : }Extrait du guide pédagogique \enquote{Maths au CM1}, Éditions Accès.
+	\begin{center}
+		\includegraphics[scale=0.95]{S4-S2-Dossier2.png}
+	\end{center}
+	\newpage
+	\textbf{Document 3 : }Extrait du document ressource \enquote{Fractions et nombres décimaux au cycle 3}, Éduscol.
+	\begin{center}
+		\includegraphics[scale=0.95]{S4-S2-Dossier3.png}
+	\end{center}
+\end{document}

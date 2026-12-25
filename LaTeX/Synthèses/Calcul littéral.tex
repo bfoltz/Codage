@@ -1,0 +1,152 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LE CALCUL LITTÉRAL}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[50mm]{Qu'est-ce que le calcul littéral ?}{bleu}
+            Une expression littérale contient des nombres, des lettres et des opérations.\\
+            Les lettres représentent des nombres. Elles peuvent désigner des nombres inconnus ou variables.\\[5mm]
+            \textbf{Exemples :}
+            \[3x+5\qquad 2a^2-4a\qquad(x+3)(x-2)\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[50mm]{Simplifier l'écriture}{rose}
+            On utilise des conventions pour alléger l'écriture :
+            \[\begin{aligned}
+                1\times a&=a\\[4mm]
+                3\times a&=3a\\[4mm]
+                a\times b&=ab\\[4mm]
+                a\times a&=a^2\\
+            \end{aligned}\]
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[50mm]{Calculer une expression}{vert}      
+            Pour calculer une expression littérale, on donne une valeur aux lettres.\\[5mm]
+            \textbf{Exemples :}
+                \begin{itemize}
+                    \item Pour $x=2$, on a $3x+5=3\times2+5=11$.\\
+                    \item Pour $x=-1$, on a $3x+5=3\times(-1)+5=2$.
+                \end{itemize}
+            \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[50mm]{Priorités de calcul}{violet}
+            Dans une expression, on effectue les calculs dans l'ordre suivant :\\
+            \begin{enumerate}
+                \item Parenthèses ;
+                \item Puissances ;
+                \item Multiplications et divisions ;
+                \item Additions et soustractions.
+            \end{enumerate}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[125mm]{Réduire une expression}{jaune}
+            Réduire une expression, c'est regrouper les termes semblables.\\[5mm]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                3x+5x  &=8x\\
+                7a-2a  &=5a\\
+                3x+4+2x&=5x+4
+            \end{aligned}\]
+            \textbf{Attention : }\\
+            \centering\couleur{rouge}{$3x+4$ ne peut pas être réduit.}\\[5mm]
+            \textbf{Ne pas confondre :}
+            \[\begin{aligned}
+                3x+2x&=5x\\
+                3x\times2x&=6x^2
+            \end{aligned}\]
+            On ne peut additionner que des termes semblables.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[125mm]{La distributivité}{orange}
+            \textbf{Distributivité simple :}\\
+            On distribue le facteur $k$ à chaque terme de la parenthèse.
+            \[\boxed{k(a+b)=ka+kb}\]
+            \textbf{Exemple :}
+            \[\begin{aligned}
+                3(x+4)&=3x+3\times4=3x+12\\
+                -(x-3)&=-1\times(x+3)=-x-3\\
+            \end{aligned}\]
+            \vspace*{5mm}
+            \textbf{Double distributivité :}\\
+            On distribue chaque terme du premier facteur à chaque terme du second.
+            \[\boxed{(a+b)(c+d)=ac+ad+bc+bd}\]
+            \textbf{Exemple :}
+            \[\begin{aligned}
+                (x+2)(x+3)
+                &=x\times x+x\times3+2\times x+2\times 3\\
+                &=x^2+3x+2x+6\\
+                &=x^2+5x+6\text{\quad\small Expression réduite}
+            \end{aligned}\]
+        \end{bloc}
+    \end{minipage}
+    \newpage
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[125mm]{Développer et factoriser}{marron}
+            \textbf{Développer :}\\
+            Développer, c'est transformer un produit en somme ou en différence.
+            \[\boxed{a(b+c)=ab+ac}\qquad\boxed{a(b-c)=ab-ac}\]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                3(x+4)&=3x+12\\
+                5(2x-3)&=10x-15\\
+                -2(x+5)&=-2x-10
+            \end{aligned}\]
+            \textbf{Factoriser :}\\
+            Factoriser, c'est transformer une somme ou une différence en produit.
+            \[\boxed{ab+ac=a(b+c)}\qquad\boxed{ab-ac=a(b-c)}\]
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                3x+12&=3(x+4)\\
+                5x-15&=5(x-3)\\
+                4x^2+4x&=4x(x+1)
+            \end{aligned}\]
+            \textbf{À retenir :}\\
+            Développer et factoriser sont deux transformations inverses.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[125mm]{Les identités remarquables}{rouge}
+            Trois formules à connaître :\\
+            \[\begin{array}{c}
+                \overset{\text{\small Développement}}{\longrightarrow}\\[2mm]
+                \boxed{(a+b)^2=a^2+2ab+b^2}\\[4mm]
+                \boxed{(a-b)^2=a^2-2ab+b^2}\\[4mm]
+                \boxed{(a+b)(a-b)=a^2-b^2}\\[4mm]
+                \underset{\text{\small Factorisation}}{\longleftarrow}
+            \end{array}\]
+            \vspace*{5mm}\\
+            \textbf{Exemples :}
+            \[\begin{aligned}
+                (x+3)^2&=x^2+6x+9\\
+                (x-4)^2&=x^2-8x+16\\
+                (x+5)(x-5)&=x^2-25
+            \end{aligned}\]
+        \end{bloc}
+    \end{minipage}
+\end{document}

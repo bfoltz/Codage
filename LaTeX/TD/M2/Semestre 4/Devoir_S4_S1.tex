@@ -1,0 +1,305 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+	\input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LateX/commun/personnalisation/UPEC.tex}
+
+\bareme\detail
+
+\begin{document}
+	\Controle{Semestre 4 - UE 20.1}{M 24}
+	\begin{exercice}
+		On considère la figure ci-contre :\\
+		\begin{minipage}{120mm}
+			\begin{questions}
+				\item\brm{2} Calculer $BC$
+				\begin{correction}
+					On sait que le triangle $ABC$ est rectangle en $A$.\\
+					D’après le théorème de Pythagore,
+					\begin{align*}
+						BC^2&=AC^2+AB^2\\
+						&=21^2-15^2\\
+						&=441-225=216
+					\end{align*} 
+					Donc $BC=\sqrt{216}\approx\np[cm]{14.7}$
+				\end{correction}
+				\item\brm{2} On donne $AD = 18$ cm et $CD = 11$ cm.\\
+				Le triangle $CDA$ est-il rectangle ?
+				\begin{correction}
+					D'une part $AD^2+CD^2=18^2+11^2=324+121=445$\\
+					D'autre part $AC^2=21^2=441$\\
+					Comme $AD^2+CD^2\neq AC^2$, le triangle $CDA$ n’est pas rectangle, d'après la contraposée du théorème de Pythagore.
+				\end{correction}
+			\end{questions}
+		\end{minipage}
+		\begin{minipage}{60mm}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.8]
+					\tkzDefPoint(5,0){A}
+					\tkzDefPoint(0,0){B}
+					\tkzDefPoint(0,2.5){C}
+					\tkzDefPoint(4,3.5){D}
+					\tkzDrawPolygon(A,B,C)
+					\tkzMarkRightAngle(A,B,C)
+					\draw[dashed](A)--(D);
+					\draw[dashed](D)--(C);
+					\tkzLabelPoints[below](A,B)
+					\tkzLabelPoints[above left](C)
+					\tkzLabelPoints[above](D)
+					\path(2.5,-0.35)node{15 cm};
+					\path(2.5,1.65)node[rotate=-25]{21 cm};
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{exercice}
+		On considère la figure ci-contre pour laquelle :\\
+		\begin{minipage}{120mm}
+			\begin{itemize}
+				\item Les points E, A et C sont alignés ;
+				\item Les points F, A et B sont alignés ;
+				\item $AF = 12$ cm ; $AC = 5$ cm ; $AB = 7,5$ cm et $AE = 8$ cm.
+			\end{itemize}
+			\medskip
+			\begin{questions}
+				\item\brm{2} Montrer que les droites $(BC)$ et $(EF)$ sont parallèles.
+				\begin{correction}
+					Les points $E, A, C$ sont alignés et les points $F, A, B$ sont alignés, dans le même ordre.\\
+					Calculons les rapports :
+					$$\frac{AE}{AC}=\frac{8}{5}=1.6\qquad\frac{AF}{AB}=\frac{12}{7.5}=1.6$$
+					Les rapports sont égaux.\\
+					D’après la réciproque du théorème de Thalès, les droites $(EF)$ et $(BC)$ sont parallèles.
+				\end{correction}
+				\item\brm{2} Calculer la longueur $EF$ sachant que $BC = 5,5$ cm. Justifier la réponse.
+				\begin{correction}
+					On sait que $BC=\np[cm]{5.5}$.\\
+					Comme les droites $(EF)$ et $(BC)$ sont parallèles, d'après le théorème de Thalès, on a :
+					$$\frac{AE}{AC}=\frac{AF}{AB}=\frac{EF}{BC}$$
+					Donc :
+					\begin{align*}
+						\frac{AE}{AC}&=\frac{EF}{BC}\\
+						EF&=BC\times\frac{AE}{AC}\\
+						&=5.5\times\frac{8}{5}=\np[cm]{8.8}
+					\end{align*}
+					La longueur $EF$ est de 8.8 cm.
+				\end{correction}
+			\end{questions}
+		\end{minipage}
+		\begin{minipage}{60mm}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.6]
+					\tkzDefPoint(-2.6,1.5){A}
+					\tkzDefPoint(0.7,1.8){B}
+					\tkzDefPoint(-1,-1){C}
+					\tkzDefPoint(-6,5){E}
+					\tkzDefPoint(-9,0){F}
+					\draw(E)--(F)--(B)--(C)--(E);
+					\tkzLabelPoints[above](A)
+					\tkzLabelPoints[right](B,C)
+					\tkzLabelPoints[left](E,F)
+				\end{tikzpicture}
+			\end{center}
+		\end{minipage}
+	\end{exercice}
+	\begin{exercice}
+		\begin{questions}
+			\item\brm{2} Le motif élémentaire d'une frise a été tracé ci-dessous.\\
+			Trace le symétrie du motif élémentaire par rapport au centre $O$ pour obtenir le motif de base.
+			\item\brm{2} Complète la frise, en transformant le motif de base, par la translation schématisée par la flèche.
+		\end{questions}
+		\begin{tikzpicture}[scale=1]
+			\draw[gris!60](0,0)grid[step=0.5](18,3.5);
+			\tkzDefPoint(0,1.5){A}
+			\tkzDefPoint(2,1.5){O}
+			\draw[line width=0.75mm](1,0.5)--(A)--(1,3)--(1.5,2)--(2,2)--(O);
+			\draw[bleu,->](0,3.65)--(4,3.65);
+			\tkzLabelPoints[left](A)
+			\tkzLabelPoints[right](O)
+		\end{tikzpicture}
+		\begin{correction}
+			\hspace*{-5mm}\begin{tikzpicture}[scale=0.95]
+				\draw[gris!60](0,0)grid[step=0.5](18,3.5);
+				\tkzDefPoint(0,1.5){A}
+				\tkzDefPoint(2,1.5){O}
+				\draw[line width=0.75mm](1,0.5)--(A)--(1,3)--(1.5,2)--(2,2)--(O);
+				\draw[line width=0.75mm,rouge](O)--(2,1)--(2.5,1)--(3,0)--(4,1.5)--(3,2.5);
+				\begin{scope}[xshift=4cm]
+					\draw[line width=0.75mm,vert](1,0.5)--(0,1.5)--(1,3)--(1.5,2)--(2,2)--(2,1.5);
+					\draw[line width=0.75mm,vert](2,1.5)--(2,1)--(2.5,1)--(3,0)--(4,1.5)--(3,2.5);
+				\end{scope}
+				\begin{scope}[xshift=8cm]
+					\draw[line width=0.75mm,vert](1,0.5)--(0,1.5)--(1,3)--(1.5,2)--(2,2)--(2,1.5);
+					\draw[line width=0.75mm,vert](2,1.5)--(2,1)--(2.5,1)--(3,0)--(4,1.5)--(3,2.5);
+				\end{scope}
+				\begin{scope}[xshift=12cm]
+					\draw[line width=0.75mm,vert](1,0.5)--(0,1.5)--(1,3)--(1.5,2)--(2,2)--(2,1.5);
+					\draw[line width=0.75mm,vert](2,1.5)--(2,1)--(2.5,1)--(3,0)--(4,1.5)--(3,2.5);
+				\end{scope}
+				\begin{scope}[xshift=16cm]
+					\draw[line width=0.75mm,vert](1,0.5)--(0,1.5)--(1,3)--(1.5,2)--(2,2)--(2,1.5);
+					\draw[line width=0.75mm,vert](2,1.5)--(2,1);
+				\end{scope}
+				\draw[bleu,->](0,3.65)--(4,3.65);
+				\tkzLabelPoints[left](A)
+				\tkzLabelPoints[right](O)
+			\end{tikzpicture}
+		\end{correction}
+	\end{exercice}
+	\begin{exercice}
+		Sur la figure ci-dessous, on a un cône de révolution tel que $SA = 12$ cm.\\
+		Un plan parallèle à la base coupe ce cône tel que $SA' = 3$ cm.
+		\begin{tikzpicture}[scale=0.8]
+			\draw(-1,2.5)arc(180:360:1cm and 0.25cm);
+			\draw[dashed](-1,2.5)arc(180:0:1cm and 0.25cm);
+			\draw(-2,0)arc(180:360:2cm and 0.5cm)--(0,5)--cycle;
+			\draw[dashed](-2,0)arc(180:0:2cm and 0.5cm);
+			\draw[line width=0.5mm,dotted](0,0)--(0,5);
+			\path(0,0)node{+}node[left]{$A$};
+			\path(0,2.5)node{+}node[left]{$A'$};
+			\path(0,5)node[above]{$S$};
+		\end{tikzpicture}
+		\begin{center}
+			\begin{small}
+				La figure n'est pas à l'échelle.
+			\end{small}
+		\end{center}
+		\begin{questions}
+			\item\brm{2} Le rayon du disque de base du grand cône est de 7 cm.\\
+			Calculer la valeur exacte du volume du grand cône.
+			\begin{correction}
+				Le rayon de la base est $r=7$ cm.\\
+				La formule du volume d’un cône est $V=\frac{1}{3}\times\pi\times r^2\times h$.\\
+				Donc $V=\frac{1}{3}\times\pi\times 7^2\times 12=\np[cm^3]{196}\pi$.
+			\end{correction}
+			\item\brm{1} Quel est le coefficient de réduction qui permet de passer du grand cône au petit cône ?
+			\begin{correction}
+				Le coefficient de réduction est $k=\frac{SA'}{SA}=\frac{3}{12}=\frac{1}{4}$.
+			\end{correction}
+			\item\brm{1} Calculer la valeur exact du volume du petit cône, sans utiliser la formule de calcul du volume.
+			\begin{correction}
+				Les volumes sont proportionnels au cube du coefficient de réduction : $V_{\text{petit}}=V_{\text{grand}}\times k^3$.
+				$$V_{\text{petit}}=196\pi\times\left(\frac{1}{4}\right)^3=\frac{196\pi}{64}=\frac{49}{16}\pi\text{cm}^3$$
+			\end{correction}
+		\end{questions}
+		\medskip
+		\textbf{Formulaire de calcul des volumes :}
+		\begin{center}
+			\begin{tblr}{colspec={*{5}{Q[c,3cm]}},cell{5}{1}={c=5,wd=150mm}}
+				Prisme droit&Cylindre droit&Pyramide&Cône droit&Sphère\\
+				\begin{tikzpicture}[scale=1]
+					\draw[fill=gris!40](0,0,0)--(1.5,0,0)--(3,0,2.25)--(0,0,2.25)--cycle;
+					\draw(0,2.25,0)--(1.5,2.25,0)--(3,2.25,2.25)--(0,2.25,2.25)--cycle;
+					\draw(0,2.25,2.25)--(0,0,2.25);
+					\draw(3,2.25,2.25)--(3,0,2.25);
+					\draw[dashed](1.5,0,0)--(1.5,2.25,0);
+					\draw[dashed](0,2.25,0)--(0,0,0);
+					\draw[dashed](1.25,0,1.125)--(1.25,2.25,1.125);
+					\path(1.25,1.125,1.125)node[left]{h};
+					\path(1,0,1.25)node{B};
+				\end{tikzpicture}
+				&
+				\begin{tikzpicture}[scale=1]
+					\draw(-1,0)--(-1,2.25)arc(180:360:1cm and 0.45cm)--(1,0);
+					\draw(-1,2.25)arc(180:0:1cm and 0.45cm);
+					\draw(-1,0)arc(180:360:1cm and 0.45cm);
+					\draw[dashed](-1,0)arc(180:0:1cm and 0.45cm);
+					\draw[dashed](1,0)--node[below]{$r$}(0,0)--node[left]{h}(0,2.25);
+				\end{tikzpicture}
+				&
+				\begin{tikzpicture}[scale=1]
+					\draw[fill=gris!40](0,0,0)--(2.25,0,0)--(2.25,0,2.25)--(0,0,2.25)--cycle;
+					\draw(1.125,2.25,1.125)--(0,0,2.25);
+					\draw(1.125,2.25,1.125)--(2.25,0,2.25);
+					\draw(1.125,2.25,1.125)--(2.25,0,0);
+					\draw[dashed](1.125,2.25,1.125)--(0,0,0);
+					\draw[dashed](1.125,0,1.125)--(1.125,2.25,1.125);
+					\path(1.25,1.125,1.25)node[left]{h};
+					\path(1,0,1.25)node{B};
+				\end{tikzpicture}
+				&
+				\begin{tikzpicture}[scale=1]
+					\draw(-1,0)arc(180:360:1cm and 0.45cm)--(0,2.25)--cycle;
+					\draw[dashed](-1,0)arc(180:0:1cm and 0.45cm);
+					\draw[dashed](1,0)--node[below]{$r$}(0,0)--node[left]{h}(0,2.25);
+				\end{tikzpicture}
+				&
+				\begin{tikzpicture}[scale=1]
+					\draw(0,0)circle(1cm);
+					\draw(-1,0)arc(180:360:1cm and 0.45cm);
+					\draw[dashed](1,0)arc(0:180:1cm and 0.45cm);
+					\fill[fill=black](0,0)circle(1pt);
+					\draw[dashed](0,0)--node[below]{$r$}(1,0);
+				\end{tikzpicture}\\
+				$V=B\times h$&$V=\pi\times r^2\times h$&$V=\frac{1}{3}\times B\times h$&$V=\frac{1}{3}\times\pi\times r^2\times h$&$V=\frac{4}{3}\times\pi\times r^3$\\
+				\\
+				$B$ désigne l'aire du polygone de base\\
+			\end{tblr}
+		\end{center}
+	\end{exercice}
+	\begin{exercice}
+		\begin{minipage}{95mm}
+			On réalise un pavage du plan en partant du motif initial et en utilisant différentes transformations du plan.\\
+			Dans chacun des quatre cas suivants, donner sans justifier une transformation du plan qui permet de passer :
+			\begin{questions}
+				\item\brm{1} du Motif 1 au Motif 2.\\
+				\begin{correction}
+					Rotation de centre $B$, d'angle 90° dans le sens horaire. 
+				\end{correction}
+				\item\brm{1} du Motif 1 au Motif 3.\\
+				\begin{correction}
+					Translation qui transforme $A$ en $K$
+				\end{correction}
+				\item\brm{1} du Motif 1 au Motif 4.\\
+				\begin{correction}
+					Symétrie de centre B.
+				\end{correction}
+				\item\brm{1} du Motif 2 au Motif 3.\\
+				\begin{correction}
+					Symétrie d'axe $(GH)$
+				\end{correction}
+			\end{questions}
+			Pour chaque transformation, vous donnerez toutes les précisions nécessaires (centre, axe, ...)
+		\end{minipage}
+		\hspace*{10mm}
+		\begin{minipage}{95mm}
+			\begin{tikzpicture}[scale=0.25]
+				\draw(0,0)--(5,0)--(5,5)--(2.5,7.5)--(0,5)--cycle;
+				\draw(5,0)--(10,0)--(12.5,2.5)--(10,5)--(5,5)--cycle;
+				\draw(12.5,2.5)--(15,0)--(20,0)--(20,5)--(15,5)--cycle;
+				\draw(2.5,7.5)--(5,5)--(10,5)--(10,10)--(5,10)--cycle;
+				\draw[line width=1mm,fill=gris!40](12.5,2.5)--(15,5)--(15,10)--(10,10)--(10,5)--cycle;
+				\draw[line width=1mm,fill=gris!40](15,5)--(20,5)--(20,10)--(17.5,12.5)--(15,10)--cycle;
+				\draw(20,5)--(25,5)--(27.5,7.5)--(25,10)--(20,10)--cycle;
+				\draw(2.5,7.5)--(5,10)--(5,15)--(0,15)--(0,10)--cycle;
+				\draw[line width=1mm,fill=gris!40](5,10)--(10,10)--(10,15)--(7.5,17.5)--(5,15)--(5,10)--cycle;
+				\draw[line width=1mm,fill=gris!40](10,10)--(15,10)--(17.5,12.5)--(15,15)--(10,15)--cycle;
+				\draw(17.5,12.5)--(20,10)--(25,10)--(25,15)--(20,15)--cycle;
+				\draw(0,15)--(5,15)--(7.5,17.5)--(5,20)--(0,20)--cycle;
+				\draw(7.5,17.5)--(10,20)--(10,25)--(5,25)--(5,20)--cycle;
+				\draw(7.5,17.5)--(10,15)--(15,15)--(15,20)--(10,20)--cycle;
+				\draw(17.5,12.5)--(20,15)--(20,20)--(15,20)--(15,15)--cycle;
+				\path(5,10)node[below]{A};
+				\path(10,10)node[below left]{B};
+				\path(10,15)node[above right]{C};
+				\path(7.5,17.5)node[above]{D};
+				\path(5,15)node[above left]{E};
+				\path(15,15)node[above left]{F};
+				\path(15,10)node[below right]{G};
+				\path(17.5,12.5)node[above]{H};
+				\path(20,10)node[below right]{I};
+				\path(20,5)node[below right]{J};
+				\path(15,5)node[below right]{K};
+				\path(12.5,2.5)node[below]{L};
+				\path(10,5)node[below left]{M};
+				\path(7.5,13.25)node{Motif 1};
+				\path(13.75,12.5)node{Motif 2};
+				\path(17.5,7.5)node{Motif 3};
+				\path(12.5,6.25)node{Motif 4};
+			\end{tikzpicture}
+		\end{minipage}
+	\end{exercice}
+\end{document}

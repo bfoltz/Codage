@@ -1,0 +1,568 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+	\input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/decorations.tex}
+	\input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+	\Titre[Type]{Titre}[Groupe]
+	Pour un titre avec un type de document et nom de groupe \verb"\Titre[Type]{Titre}[Groupe]"\\
+	Pour un titre avec un type de document \verb"\Titre[Type]{Titre}"\\
+	Pour un titre simple centré \verb"\Titre{Titre}"\\
+	\bigskip
+	\section{Titre de la section}
+	\subsection{Titre de la sous-section}
+	\subsubsection{Titre de la sous-sous-section}
+	\begin{verbatim}
+		\section{Titre de la section}
+		\subsection{Titre de la sous-section}
+		\subsubsection{Titre de la sous-sous-section}
+	\end{verbatim}
+	\bigskip
+	\begin{itemize}
+		\item Niveau 1
+		\begin{itemize}
+			\item Niveau 2
+			\begin{itemize}
+				\item Niveau 3
+			\end{itemize}
+		\end{itemize}
+	\end{itemize}
+	\begin{verbatim}
+		\begin{itemize}
+			\item Niveau 1
+			\begin{itemize}
+				\item Niveau 2
+				\begin{itemize}
+					\item Niveau 3
+				\end{itemize}
+			\end{itemize}
+		\end{itemize}
+	\end{verbatim}
+	\bigskip
+	\begin{Large}
+		Listes personnalisées :\\
+	\end{Large}
+	
+	\medskip
+	\begin{minipage}{6cm}
+		\begin{lettre}
+			\item Item 1
+			\item Item 2
+		\end{lettre}
+		\begin{verbatim}
+			\begin{lettre}
+				\item Item 1
+				\item Item 2
+			\end{lettre}
+		\end{verbatim}
+	\end{minipage}
+	\begin{minipage}{6cm}
+		\begin{arabe}
+			\item Item 1
+			\item Item 2
+		\end{arabe}
+		\begin{verbatim}
+			\begin{arabe}
+				\item Item 1
+				\item Item 2
+			\end{arabe}
+		\end{verbatim}
+	\end{minipage}
+	\begin{minipage}{6cm}
+		\begin{romain}
+			\item Item 1
+			\item Item 2
+		\end{romain}
+		\begin{verbatim}
+			\begin{romain}
+				\item Item 1
+				\item Item 2
+			\end{romain}
+		\end{verbatim}
+	\end{minipage}
+	
+	\medskip
+	\begin{large}
+		Pour obtenir un triangle avant le numéro d'une des 3 listes numérotées précédentes :\\
+	\end{large}
+	\begin{minipage}[t]{9cm}
+		\begin{lettre}
+		    \item Item 1
+		    \prefixitem Item 2
+		    \prefixitem[$\star$] Item 3
+		\end{lettre}
+	\end{minipage}
+	\begin{minipage}[t]{9cm}
+		\begin{verbatim}
+			\begin{lettre}
+		    	\item Item 1
+			    \prefixitem Item 2
+			    \prefixitem[$\star$] Item 3
+			\end{lettre}
+		\end{verbatim}
+	\end{minipage}
+
+	\bigskip
+	\begin{minipage}[t]{9cm}
+		\begin{dialogue}{Personne 1}{Personne 2}
+			\dialogueitem Texte
+			\dialogueitem Texte
+			\dialogueitem Texte 
+			\dialogueitem Texte
+		\end{dialogue}
+	\end{minipage}
+	\begin{minipage}[t]{9cm}
+		\begin{verbatim}
+			\begin{dialogue}{Personne 1}{Personne 2}
+				\dialogueitem Texte
+				\dialogueitem Texte
+				\dialogueitem Texte 
+				\dialogueitem Texte
+			\end{dialogue}
+		\end{verbatim}
+	\end{minipage}
+
+	\bigskip
+	\begin{Large}
+		Encadrements personnalisés :\\
+	\end{Large}
+	\medskip
+	\begin{minipage}{11cm}
+		\begin{cadre}{10cm}
+			Texte
+		\end{cadre}
+	\end{minipage}
+	\begin{minipage}{7cm}
+		\begin{verbatim}
+			\begin{cadre}{10cm}
+				Texte
+			\end{cadre}
+		\end{verbatim}
+	\end{minipage}
+	\begin{minipage}{11cm}
+		\begin{cadre}[rouge]{10cm}
+			Texte
+		\end{cadre}
+	\end{minipage}
+	\begin{minipage}{7cm}
+		\begin{verbatim}
+			\begin{cadre}[rouge]{10cm}
+				Texte
+			\end{cadre}
+		\end{verbatim}
+	\end{minipage}
+	\begin{minipage}{11cm}
+		\begin{cadre}[rouge][rouge!15]{10cm}
+			Texte
+		\end{cadre}
+	\end{minipage}
+	\begin{minipage}{7cm}
+		\begin{verbatim}
+			\begin{cadre}[rouge][rouge!15]{10cm}
+				Texte
+			\end{cadre}
+		\end{verbatim}
+	\end{minipage}
+
+	\bigskip
+	\begin{minipage}{85mm}
+		\begin{carte}[bleu][9cm]{Titre}
+			Texte
+		\end{carte}
+	\end{minipage}
+	\hspace*{5mm}\begin{minipage}{85mm}
+		\begin{verbatim}
+			\begin{carte}{Titre}
+				Texte
+			\end{carte}
+		\end{verbatim}
+		\begin{large}
+			Par défaut, la couleur est le bleu et la hauteur est 13.25 cm.
+			
+			Pour changer la couleur :\\
+			\verb"\begin{carte}[couleur]{Titre}"
+			
+			Pour changer la taille :\\
+			\verb"\begin{carte}[bleu][taille]{Titre}"
+			
+			Pour changer la couleur et la taille :\\
+			\verb"\begin{carte}[couleur][taille]{Titre}"
+		\end{large}
+	\end{minipage}
+
+	\bigskip
+	\begin{minipage}{85mm}
+		\begin{objectifs}
+			\begin{puce}{43}
+				\item Objectif 1
+				\item Objectif 2
+			\end{puce}
+		\end{objectifs}
+	\end{minipage}
+	\hspace*{5mm}\begin{minipage}{85mm}
+		\begin{verbatim}
+			\begin{objectifs}
+				\begin{puce}{43}
+					\item Objectif 1
+					\item Objectif 2
+				\end{puce}
+			\end{objectifs}
+		\end{verbatim}
+	\end{minipage}
+	\newpage
+	\bandeau{TITRE}
+	
+	\medskip
+	\verb"\bandeau{TITRE}"
+	
+	\medskip	
+	\begin{Large}
+		Éléments de cours :\\
+	\end{Large}
+	
+	\medskip
+	\begin{minipage}{85mm}
+		\begin{activite}
+			Texte de l'activité
+		\end{activite}
+		\begin{verbatim}
+			\begin{activite}
+				Texte de l'activité
+			\end{activite}
+		\end{verbatim}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{definition}
+			Texte de la définition
+		\end{definition}
+		\begin{verbatim}
+			\begin{definition}
+				Texte de la définition
+			\end{definition}
+		\end{verbatim}
+	\end{minipage}
+	\begin{minipage}{85mm}
+		\begin{methode}
+			Texte de la méthode
+		\end{methode}
+		\begin{verbatim}
+			\begin{methode}
+				Texte de la méthode
+			\end{methode}
+		\end{verbatim}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{theoreme}
+			Texte du théorème
+		\end{theoreme}
+		\begin{verbatim}
+			\begin{theoreme}
+				Texte du théorème
+			\end{theoreme}
+		\end{verbatim}
+	\end{minipage}
+	
+	\medskip
+	\begin{minipage}{85mm}
+		\begin{demonstration}
+			Texte de la démonstration
+		\end{demonstration}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{verbatim}
+			\begin{demonstration}
+				Texte de la démonstration
+			\end{demonstration}
+		\end{verbatim}
+	\end{minipage}
+	
+	\bigskip
+	\begin{large}
+		Pour ne pas numéroter les environnements précédents :\\
+	\end{large}
+	
+	\begin{minipage}{85mm}
+		\begin{theoreme*}
+			Texte du théorème sans numéro
+		\end{theoreme*}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85cm}
+		\begin{verbatim}
+			\begin{theoreme*}
+				Texte du théorème sans numéro
+			\end{theoreme*}
+		\end{verbatim}
+	\end{minipage}
+	
+	\bigskip
+	\begin{minipage}{9cm}
+		\begin{exemple}
+			Texte de l'exemple
+		\end{exemple}
+		\begin{verbatim}
+			\begin{exemple}
+				Texte de l'exemple
+			\end{exemple}
+		\end{verbatim}
+	\end{minipage}
+	\begin{minipage}{9cm}
+		\begin{remarque}
+			Texte de la remarque
+		\end{remarque}
+		\begin{verbatim}
+			\begin{remarque}
+				Texte de la remarque
+			\end{remarque}
+		\end{verbatim}
+	\end{minipage}
+	
+	\bigskip
+	\begin{large}
+		Pour obtenir une précision dans les environnements précédents :\\
+	\end{large}
+	
+	\begin{minipage}{85mm}
+		\begin{theoreme}[Nom du théorème]
+			Texte du théorème de ...
+		\end{theoreme}
+	\end{minipage}
+	\hspace*{10mm}
+	\begin{minipage}{85mm}
+		\begin{verbatim}
+			\begin{theoreme}[Nom du théorème]
+				Texte du théorème de ...
+			\end{theoreme}
+		\end{verbatim}
+	\end{minipage}
+	\newpage
+	\begin{large}
+		Pour écrire du texte en couleur \couleur{violet}{violet} : \verb"\couleur{violet}{texte}"\\
+		Pour écrire du texte en couleur \couleur{vert}{vert} \, : \verb"\couleur{vert}{texte}"\\
+		Pour écrire du texte en couleur \couleur{bleu}{bleu} \, : \verb"\couleur{rouge}{texte}"\\
+		Pour écrire du texte en couleur \couleur{rouge}{rouge} : \verb"\couleur{rouge}{texte}"\\
+	\end{large}
+	
+	\medskip
+	\begin{minipage}[t]{9cm}
+		\bareme\detail
+		Note sur \totalgal points
+		\begin{exercice}
+			Énoncé
+			\partie{Première partie}
+			\brm{2} Calcul
+			\partie{Seconde partie}
+			\begin{questions}
+				\item\brm{2} Question 1
+				\item Question 2
+				\begin{questions} 
+					\item\brm{1.5} Question 2.1
+					\item\brm{2.5} Question 2.2
+				\end{questions}
+			\end{questions}
+		\end{exercice}
+	\end{minipage}
+	\begin{minipage}[t]{9cm}
+		\begin{verbatim}
+			\bareme\detail
+			Note sur \totalgal points
+			\begin{exercice}
+				Énoncé
+				\partie{Première partie}
+				\brm{2} Calcul
+				\partie{Seconde partie}
+				\begin{questions}
+					\item\brm{2} Question 1
+					\item Question 2
+					\begin{questions} 
+						\item\brm{1.5} Question 2.1
+						\item\brm{2.5} Question 2.2
+					\end{questions}
+				\end{questions}
+			\end{exercice}
+		\end{verbatim}
+	\end{minipage}
+	
+	\medskip\corrige
+	\begin{correction}
+		Texte
+	\end{correction}
+	\begin{verbatim}
+		\corrige
+		\begin{correction}
+			Texte
+		\end{correction}
+	\end{verbatim}
+	
+	\bigskip
+	\begin{attention}
+		Texte de l'alerte
+	\end{attention}
+	\begin{verbatim}
+		\begin{attention}
+			Texte de l'alerte
+		\end{attention}
+	\end{verbatim}
+	
+	\medskip
+	\video{Titre de la vidéo}{Adresse internet de la vidéo}
+	\verb"\video{Titre de la vidéo}{Adresse internet de la vidéo}"
+	
+	\bigskip
+	\aideformateur
+	\begin{formateur}
+		Texte
+	\end{formateur}
+	\noaideformateur
+	\begin{verbatim}
+		\aideformateur
+		\begin{formateur}
+			Texte
+		\end{formateur}
+		\noaideformateur
+	\end{verbatim}
+	\newpage
+	\begin{Large}
+		Décorations de page :\\
+	\end{Large}
+	
+	\medskip
+	\reponse{10cm}\\
+	
+	\begin{large}
+		Pour insérer un espace de $x$ cm : \verb"\reponse{x cm}"\\
+	\end{large}
+	
+	\medskip
+	\reponse{0}
+	
+	\begin{large}
+		Pour insérer une ligne entière de pointillés : \verb"\reponse{0}"\\
+	\end{large}
+	
+	\medskip
+	\ciseaux
+	
+	\begin{large}
+		Pour insérer une ligne de découpe : \verb"\ciseaux"\\
+	\end{large}
+	
+	\medskip
+	\papiermillimetre{10}{5}
+	
+	\begin{large}
+		Pour obtenir un espace de papier millimétré de longueur 10 cm et de hauteur 5 cm :\\
+		\verb"\papiermillimetre{10}{5}"\\
+	\end{large}
+	
+	\medskip
+	\feuillePtKRo{5}
+	
+	\begin{large}
+		Pour obtenir un espace de petits carreaux (5 mm) de hauteur 5 carreaux sur toute la longueur :\\
+		\verb"\feuillePtKRo{5}"\\
+	\end{large}
+
+	\medskip
+	\feuillePtKRo[10]{5}
+
+	\begin{large}
+		Pour obtenir un espace de petits carreaux (5 mm) de longueur 10 carreaux et de hauteur 5 carreaux :\\
+		\verb"\feuillePtKRo[10]{5}"\\
+	\end{large}
+	\newpage
+	\feuilleSeyes{5}
+	
+	\begin{large}
+		Pour obtenir un espace de carreaux Seyes de hauteur 5 carreaux  :\\
+		\verb"\feuilleSeyes{5}"\\
+	\end{large}
+	
+	\medskip
+	\papierPointe{10}{5}
+	
+	\begin{large}
+		Pour obtenir un espace de papier pointé de longueur 10 points et de hauteur 5 points :\\
+		\verb"\papierPointe{10}{5}"\\
+	\end{large}
+	
+	\medskip
+	\begin{Large}
+		Tableaux :\\
+	\end{Large}
+	
+	\medskip
+	\begin{minipage}{75mm}
+		\begin{tblr}{
+			hlines,
+			vlines,vline{2}={2pt},
+			columns={c,15mm},rows={m,5mm},
+			row{odd}={bleu!40},row{even}={violet!40},
+			column{1}={l,gris!40},row{1}={gris!40},
+			cell{4}{2}={c=2}{c},cell{3}{4}={r=2}{m,vert!20}
+		}
+			   & C1 & C2 & C3 \\
+			L1 &  0 &  0 &  0 \\
+			L2 &  1 &  1 &  1 \\
+			L3 &  2 &  2 &  2 \\
+			L4 &  3 &  3 &  3 \\
+		\end{tblr}
+	\end{minipage}
+	\begin{minipage}{90mm}
+		\begin{verbatim}
+			\begin{tblr}{
+				hlines,
+				vlines,vline{2}={2pt},
+				columns={c,15mm},rows={m,5mm},
+				row{odd}={bleu!40},row{even}={violet!40},
+				column{1}={l,gris!40},row{1}={gris!40},
+				cell{4}{2}={c=2}{c},cell{3}{4}={r=2}{m,vert!20}
+			}
+				& C1 & C2 & C3 \\
+				L1 &  0 &  0 &  0 \\
+				L2 &  1 &  1 &  1 \\
+				L3 &  2 &  2 &  2 \\
+				L4 &  3 &  3 &  3 \\
+			\end{tblr}
+		\end{verbatim}
+	\end{minipage}
+	
+	\medskip
+	\begin{Large}
+		Géométrie :\\
+	\end{Large}
+	
+	\medskip
+	\begin{minipage}{9cm}
+		\echelle{0.8}
+		\begin{tikzpicture}[scale=\scale]
+			\Origine
+			\axeX{-2}{3}
+			\axeY{-2}{3}
+			\gX{1}\gX{2}
+			\gY{1}
+		\end{tikzpicture}
+	\end{minipage}
+	\begin{minipage}{9cm}
+		\begin{verbatim}
+			\echelle{1}
+			\begin{tikzpicture}[scale=\scale]
+				\Origine
+				\axeX{-2}{3}
+				\axeY{-2}{3}
+				\gX{1}\gX{2}
+				\gY{1}
+			\end{tikzpicture}
+		\end{verbatim}
+	\end{minipage}
+\end{document}

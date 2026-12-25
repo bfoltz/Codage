@@ -1,0 +1,540 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 6 : Relations d'ordre et d'équivalence}
+	\end{center}
+	\begin{exercice}
+		Soit $E$ un ensemble et $\mathcal{R}$ une relation interne binaire de $E$. Écrire formellement les énoncés suivants :
+		\begin{questions}
+		    \item $\mathcal{R}$ n'est pas réflexive.
+		    \begin{correction}
+				$\neg(\forall x\in E,(x\mathcal{R}x))\iff\exists x\in E, (x\cancel{\mathcal{R}}x)$.
+			\end{correction}
+		    \item Il n'y a qu'un unique élément de $E$ en relation avec lui-même par $\mathcal{R}$.
+		    \begin{correction}
+				$\exists! x\in E, x\mathcal{R}x$
+			\end{correction}
+		    \item $\mathcal{R}$ n'est ni symétrique ni antisymétrique.
+		    \begin{correction}
+				$\neg(\forall x,y\in E,(x\mathcal{R}y\implies y\mathcal{R}x))\land\neg(\forall x,y\in E,(x\mathcal{R} y\land y\mathcal{R}x\implies x=y))$\\
+				Il existe au moins une paire $(x,y)$ telle que $x\mathcal{R}y$ mais $y\cancel{\mathcal{R}}x$, et il existe une autre paire $(a,b)$ avec $a\mathcal{R}b\land b\mathcal{R}a$.
+			\end{correction}
+		    \item $\mathcal{R}$ n'est pas transitive.
+		    \begin{correction}
+				$\neg(\forall x,y,z\in E, (x\mathcal{R}y\land y\mathcal{R}z\implies x\mathcal{R}z))$\\
+				Il existe un triplet $(x,y,z)$ pour laquelle $x\mathcal{R}y\land y\mathcal{R}z$ mais $x\cancel{\mathcal{R}}z$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Déterminer l'ensemble des relations binaires que l'on peut définir sur un ensemble à deux éléments $\{a,b\}$.
+		Quelles sont celles qui sont réflexives ?\quad symétriques ?\quad antisymétriques ?\quad transitives ?
+	\end{exercice}
+	\begin{correction}
+		Un ensemble à deux éléments $E=\{a,b\}$ permet de définir $2^{2\times 2}=16$ relations binaires possibles :
+		\begin{enumerate}
+			\begin{minipage}{80mm}
+				\item $\varnothing$ (relation vide : aucun couple.)
+				\item $\{(a,a)\}$
+				\item $\{(a,b)\}$
+				\item $\{(b,a)\}$
+				\item $\{(b,b)\}$
+				\item $\{(a,a),(a,b)\}$
+				\item $\{(a,a),(b,a)\}$
+				\item $\{(a,a),(b,b)\}$ (identité : chaque élément est en relation avec lui-même.)	
+			\end{minipage}\hspace*{10mm}
+			\begin{minipage}{80mm}
+				\item $\{(a,b),(b,a)\}$ (relation diagonale croisée.)
+				\item $\{(a,b),(b,b)\}$
+				\item $\{(b,a),(b,b)\}$
+				\item $\{(a,a),(a,b),(b,a)\}$
+				\item $\{(a,a),(a,b),(b,b)\}$
+				\item $\{(a,a),(b,a),(b,b)\}$
+				\item $\{(a,b),(b,a),(b,b)\}$
+				\item $\{(a,a),(a,b),(b,a),(b,b)\}$ (relation universelle.)
+			\end{minipage}
+		\end{enumerate}
+		\begin{itemize}
+			\item\textbf{Réflexive} : $\forall x\in\E, x\mathcal{R}x$.\\
+			Les relations 8, 13, 14 et 16 sont réflexives.
+			\item\textbf{Symétrique} : $\forall (x,y)\in E^{2}, x\mathcal{R}y\implies y\mathcal{R}x$.\\
+			Les relations 1, 2, 4, 5, 8, 9, 11, 12, 14, 15 et 16 sont symétriques.
+			\item\textbf{Antisymétrique} : $\forall (x,y)\in E^{2}, x\mathcal{R}y\land y\mathcal{R}x\implies x=y$.\\
+			Les relations 1, 2, 4, 5, 6, 7, 8, 10, 11, 13 et 14 sont antisymétriques.
+			\item\textbf{Transitive} : $\forall (x,y,z)\in E^{3}, x\mathcal{R}y\land y\mathcal{R}z\implies x\mathcal{R}z$.\\
+			Les relations 1, 2, 4, 5, 7, 8, 10, 11, 13, 14 et 16 sont transitives.
+		\end{itemize}
+	\end{correction}
+	\begin{exercice}
+		Soit $X=\{1,2,3,4\}$ et $\mathcal{R}$ la relation sur $X$ de graphe
+		$$G_{\mathcal{R}}=\{(1,1),(1,2),(2,1),(2,2),(2,3),(2,4),(3,4),(4,2),(4,3),(4,4)\}$$
+		\begin{questions}
+		    \item Déterminer $G_{\mathcal{R}^{-1}}$ et $G_{\mathcal{R}\circ\mathcal{R}}$.
+		    \begin{correction}
+				$G_{\mathcal{R}^{-1}}=\{(1,1),(2,1),(1,2),(2,2),(3,2),(4,2),(4,3),(2,4),(3,4),(4,4)\}$\\
+				$G_{\mathcal{R}\circ\mathcal{R}}=\{(1;1);(1;2);(1;3);(1;4);(2;1);(2;2)(2;3);(2,4);(3;2);(3;3);(3;4)(4;1)(4;2);(4;3);(4;4)\}$
+			\end{correction}
+		    \item Représenter $\mathcal{R}$ par un graphe sagittal et un tableau cartésien.
+		    \begin{correction}
+				Son tableau cartésien est :
+					\begin{center}
+						\begin{tblr}{colspec={*{5}{c}},hline{1-Y},vline{2-Z}}
+							\hline
+							4&&x&x&x\\
+							\hline
+							3&&x&&x\\
+							\hline
+							2&x&x&&x\\
+							\hline
+							1&x&x&&\\
+							\hline
+							E/E&1&2&3&4\\
+						\end{tblr}
+					\end{center}
+					Sa représentation sagittale est :
+					\vspace*{-10mm}\begin{center}
+						\begin{tikzpicture}
+							\SetGraphUnit{3}
+							\tikzset{VertexStyle/.style={circle,draw=blue!75,fill=blue!20}}
+							\Vertex[x=0,y=0]{1}
+							\Vertex[x=1.5,y=-1.5]{2}
+							\Vertex[x=3,y=0]{3}
+							\Vertex[x=1.5,y=1.5]{4}
+							\Loop[dist=1cm,dir=SOWE](1)
+							\Loop[dist=1cm,dir=SOWE](2)
+							\Loop[dist=1cm,dir=NOEA](4)
+							\tikzset{EdgeStyle/.style={pointeF,bend left=20}}
+							\Edge(1)(2)
+							\Edge(2)(1)\Edge(2)(3)\Edge(2)(4)
+							\Edge(3)(4)
+							\Edge(4)(2)\Edge(4)(3)
+						\end{tikzpicture}
+					\end{center}
+			\end{correction}
+		    \item $\mathcal{R}$ est-elle réflexive ?
+		    \begin{correction}
+				$\mathcal{R}$ n'est pas réflexive, car $3\cancel{\mathcal{R}}3$.
+			\end{correction}
+		    \item $\mathcal{R}$ est-elle symétrique ?
+		    \begin{correction}
+				$\mathcal{R}$ n'est pas symétrique, car $2\mathcal{R}3$ mais $3\cancel{\mathcal{R}}2$.
+			\end{correction}
+		    \item $\mathcal{R}$ est-elle transitive?
+		    \begin{correction}
+				$\mathcal{R}$ n'est pas transitive, car $1\mathcal{R}2$ et $2\mathcal{R}3$ mais $1\cancel{\mathcal{R}}3$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}[Vrai-Faux.]
+		L'énoncé suivant est-il vrai ou faux ? Justifier.\\
+		Considérons la relation d'ordre $\ppq$ usuelle sur $\R$. La relation binaire $\perp$ sur $\R$ donnée par le graphe $\Gamma_{\perp}=\left\{(x,y)\in\R^{2} ; x^{2}\ppq y^{2}+1\right\}$ est antisymétrique.		
+	\end{exercice}
+	\begin{correction}
+		Une relation $\mathcal{R}$ est antisymétrique si $\forall(x,y)\in\R^{2},x\mathcal{R}y\land y\mathcal{R}x\implies x=y$.\\
+		
+		Faux, la relation $\perp$ n'est pas antisymétrique, car pour $x=0$ et $y=0$, on a $0^{2}\ppq 1^{2}+1$ et $1^{2}\ppq 0^{2}+1$, mais $0\neq 1$.
+	\end{correction}
+	\begin{exercice}
+		\begin{questions}
+		    \item Dans $\Z$ on définit la relation $\equiv_{2}$ par $a\equiv_{2} b\iff\exists c\in\Z, b-a=2c$. Montrer que $\equiv_{2}$ est une relation d'équivalence. Déterminer ses classes d'équivalence.
+		    \begin{correction}
+				$\equiv_{2}$ est une relation d'équivalence, car :
+				\vspace*{-2mm}\begin{itemize}
+					\item\textbf{Réflexive} : $\forall a\in\Z, a\equiv_{2}a$, car $a\equiv_{2}a=a-a=2\times 0$.
+					\item\textbf{Symétrique} : Comme $a\equiv_{2}b$, on a $b-a=2c$ pour $c\in\Z$, donc $b\equiv_{2}a$, car $a-b=2(-c)$.
+					\item\textbf{Transitive} : Comme $a\equiv_{2}b$ et $b\equiv_{2}c$, on a $b-a=2c_{1}$ et $c-b=2c_{2}$ pour $c_{1},c_{2}\in\Z$, donc $a\equiv_{2}c$, car $c-a=(c-b)+(b-a)=2c_{1}+2c_{2}=2(c_{1}+c_{2})$.\\
+				\end{itemize}
+				$0\equiv_{2}2\equiv_{2}-2\equiv_{2}4\equiv_{2}-4\ldots$ donne la classe des nombres pairs $\overline{0}=\{n\in\Z, n\text{ est pair}\}$\\
+				$1\equiv_{2}-1\equiv_{2}3\equiv_{2}-3\ldots$ donne la classe des impairs $\overline{1}=\{n\in\Z, n\text{ est impair}\}$
+			\end{correction}
+		    \item Généraliser à $\equiv_{k} k\in\N$ quelconque (sans oublier 0 et 1).
+		    \begin{correction}
+				\begin{itemize}
+					\item $\equiv_{0}$ est la relation d'équivalence $=$, car $a\equiv_{0}b\iff a=b$.\\
+					Il y a une infinité de classes, autant que de nombres $a\in\Z$.
+					\item $\equiv_{1}$ est une relation d'équivalence, car $a\equiv_{1}b\iff\exists c\in\Z, b-a=c$.\\
+					Il y a une seule classe $\bar{0}=\Z$.
+					\item Soit $k\in\N$.\\
+					$\equiv_k$ est une relation d'équivalence, car $a\equiv_{k}b\iff\exists c\in\Z, b-a=kc$.\\
+					Il y a $k$ classes d'équivalence différentes :
+					\begin{itemize}[label=\star]
+						\item $\overline{0}=\{n\in\Z, n\equiv 0\bmod k\}$
+						\item $\overline{1}=\{n\in\Z, n\equiv 1\bmod k\}$
+						\item \ldots
+						\item $\overline{k-1}=\{n\in\Z, n\equiv k-1\bmod k\}$
+					\end{itemize}										
+				\end{itemize}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Sur $\R^{2}$, on définit la relation $\R$ par
+		$$\forall(a_{1},a_{2})\in\R^{2},\forall(b_{1},b_{2})\in\R^{2}, (a_{1},a_{2})\mathcal{R}(b_{1},b_{2})\iff (a_{1}<b_{1})\lor (a_{1}=b_{1}\land a_{2}\ppq b_{2})$$
+		\begin{lettre}
+		    \item Montrer que la relation $\mathcal{R}$ définit une relation d'ordre sur $\R^{2}$.
+		    \begin{correction}
+				$\mathcal{R}$ est une relation d'ordre, car :
+				\begin{itemize}
+					\item\textbf{Réflexive} : $\forall (a,b)\in\R^{2},(a,b)\mathcal{R}(a,b)$, car $a=a$ et $b\ppq b $.
+					\item\textbf{Antisymétrique} : Comme $(a_{1},a_{2})\mathcal{R}(b_{1},b_{2})$ et $(b_{1},b_{2})\mathcal{R}(a_{1},a_{2})$, on a :
+					\begin{itemize}[label=\star]
+						\item Soit $a_{1}<b_{1}$ et $b_{1}<a_{1}$, ce qui est impossible.
+						\item Soit $a_{1}=b_{1}$ et ($a_{2}\ppq b_{2}$ et $b_{2}\ppq a_{2}$, c'est-à-dire $a_{2}=b_{2}$).
+					\end{itemize}
+					Donc $(a_{1},a_{2})=(b_{1},b_{2})$.
+					\item\textbf{Transitive} : Comme $(a_{1},a_{2})\mathcal{R}(b_{1},b_{2})$ et $(b_{1},b_{2})\mathcal{R}(c_{1},c_{2})$, on a :
+					\begin{itemize}[label=\star]
+						\item $a_{1}<b_{1}$ ou $(a_{1}= b_{1}\land a_{2}\ppq b_{2})$ ;
+						\item $b_{1}<c_{1}$ ou $(b_{1}=c_{1}\land b_{2}\ppq c_{2})$.
+					\end{itemize}
+					Donc, $(a_{1},a_{2})\mathcal{R}(c_{1},c_{2})$, car on a $a_{1}<c_{1}$ ou ($a_{1}=c_{1}\land a_{2}\ppq b_{2})$, par transitivité de l'égalité et de l'inégalité $\ppq$.
+				\end{itemize}
+			\end{correction}
+		    \item Est-ce une relation d'ordre total ?
+		    \begin{correction}
+		    	Une relation d'ordre $\mathcal{R}$ est total si $\forall(a_{1},a_{2}),(b_{1},b_{2})\in\R^{2}, (a_{1},a_{2})\mathcal{R}(b_{1},b_{2})\lor(b_{1},b_{2})\mathcal{R}(a_{1},a_{2})$.\\
+		    	 
+				Oui c'est une relation d'ordre total, car :
+				\begin{itemize}
+					\item Si $a_{1}<b_{1}$, alors $(a_{1},a_{2})\mathcal{R}(b_{1},b_{2})$.
+					\item Si $a_{1}>b_{1}$, alors $(b_{1},b_{2})\mathcal{R}(a_{1},a_{2})$.
+					\item Si $a_{1}=b_{1}$, alors soit $a_{2}\ppq b_{2}$ et $(a_{1},a_{2})\mathcal{R}(b_{1},b_{2})$, soit $b_{2}<a_{2}$ et $(b_{1},b_{2})\mathcal{R}(a_{1},a_{2})$.
+				\end{itemize}
+			\end{correction}
+		\end{lettre}
+	\end{exercice}
+	\begin{exercice}
+		Déterminez si les relations suivantes sont réflexives, symétriques, antisymétriques, transitives.
+		\begin{itemize}
+		    \item $\forall(x,y)\in\Z\times\Z, x\mathcal{R}y\iff x=-y$;
+		    \item $\forall(x,y)\in\R\times\R, x\mathcal{S}y\iff |x|\ppq|y|$;
+		    \item $\forall(x,y)\in\R[*]\times\R[*], x\mathcal{T}y\iff xy>0$ ;
+		    \item $\forall(x,y)\in\R\times\R, x\mathcal{U}y\iff |x-y|\ppq 1$ ;
+		    \item $\forall(x,y)\in\R\times\R, x\mathcal{V}y\iff x^{2}-y^{2}=x-y$.
+		\end{itemize}
+		Pour chacune de ces relations,
+		\begin{questions}
+		    \item Faites une esquisse du graphe de la relation dans un plan muni d'axes de coordonnées.
+		    \begin{correction}
+				\begin{itemize}
+					\item $\mathcal{R}$
+					\begin{center}
+						\begin{tikzpicture}[scale=0.5]
+							\draw[pointeF](-5,0)--(5,0)node[right]{$x$};
+							\draw[pointeF](0,-5)--(0,5)node[left]{$y$};
+							\foreach\x in{-5,-4,...,5}
+							\fill[rouge](\x,-\x)circle(3pt);
+							\Origine\gX{1}\gY{1}
+						\end{tikzpicture}
+					\end{center}
+					\item $\mathcal{S}$
+					\begin{center}
+						\begin{tikzpicture}[scale=0.5]
+							\fill[rouge!25](-5,5)--(0,0)--(5,5)--cycle;
+							\fill[rouge!25](-5,-5)--(0,0)--(5,-5)--cycle;
+							\draw[rouge,ultra thick](-5,5)--(5,-5);
+							\draw[rouge,ultra thick](-5,-5)--(5,5);
+							\draw[pointeF](-5,0)--(5,0)node[right]{$x$};
+							\draw[pointeF](0,-5)--(0,5)node[left]{$y$};
+							\Origine\gX{1}\gY{1}
+						\end{tikzpicture}
+					\end{center}
+					\item $\mathcal{T}$
+					\begin{center}
+						\begin{tikzpicture}[scale=0.5]
+							\fill[rouge!25](0,5)--(0,0)--(5,0)--(5,5)--cycle;
+							\fill[rouge!25](-5,0)--(0,0)--(0,-5)--(-5,-5)--cycle;
+							\draw[pointeF](-5,0)--(5,0)node[right]{$x$};
+							\draw[pointeF](0,-5)--(0,5)node[left]{$y$};
+							\Origine\gX{1}\gY{1}
+						\end{tikzpicture}
+					\end{center}
+				\end{itemize}
+			\end{correction}
+			\begin{correction}
+				\begin{itemize}
+					\item $\mathcal{U}$
+					\begin{center}
+						\begin{tikzpicture}[scale=0.5]
+							\fill[rouge!25](-4,-5)--(6,5)--(4,5)--(-6,-5)--cycle;
+							\draw[rouge,ultra thick](-4,-5)--(6,5);
+							\draw[rouge,ultra thick](-6,-5)--(4,5);
+							\draw[pointeF](-6,0)--(6,0)node[right]{$x$};
+							\draw[pointeF](0,-5)--(0,5)node[left]{$y$};
+							\Origine\gX{1}\gY{1}
+						\end{tikzpicture}
+					\end{center}
+					\item $\mathcal{V}$
+					\begin{center}
+						\begin{tikzpicture}[scale=0.5]
+							\draw[rouge,ultra thick](-5,-5)--(5,5);
+							\draw[rouge,ultra thick](-4,5)--(6,-5);
+							\draw[pointeF](-5,0)--(6,0)node[right]{$x$};
+							\draw[pointeF](0,-5)--(0,5)node[left]{$y$};
+							\Origine\gX{1}\gY{1}
+						\end{tikzpicture}
+					\end{center}
+				\end{itemize}
+			\end{correction}
+		    \item Étudier les propriétés de la relation.
+		    \begin{correction}
+		    	\begin{itemize}
+		    		\item $\mathcal{R}$
+		    		\begin{itemize}
+		    			\item\textbf{Réflexive ?} Non, car $x=-x$ seulement pour $x=0$ et non tous entiers relatifs.
+		    			\item\textbf{Symétrique ?} Oui, car si $x=-y$ alors $y=-x$.
+		    			\item\textbf{Antisymétrique ?} Non, car $x=-y$ et $y=-x$ mais $x\neq y$.
+		    			\item\textbf{Transitive ?} Non, car $2\mathcal{R}-2$ et $-2\mathcal{R}2$ mais $2\cancel{\mathcal{R}}2$. 
+		    		\end{itemize}
+		    		\item $\mathcal{S}$
+		    		\begin{itemize}
+		    			\item\textbf{Réflexive ?} Oui, car $|x|\ppq|x|$ pour tous les réels.
+		    			\item\textbf{Symétrique ?} Non, car $|2|\ppq|3|$ mais $|3|\ppq|2|$.
+		    			\item\textbf{Antisymétrique ?} Non, car $|2|\ppq|-2|$ et $|-2|\ppq|2|$ mais $2\neq-2$.
+		    			\item\textbf{Transitive ?} Oui, car si $|x|\ppq|y|$ et $|y|\ppq|z|$ alors $|x|\ppq|z|$. 
+		    		\end{itemize}
+		    		\item $\mathcal{T}$
+		    		\begin{itemize}
+		    			\item\textbf{Réflexive ?} Oui, car $x\times x=x^{2}>0$ pour tous les réels non nuls.
+		    			\item\textbf{Symétrique ?} Oui, car si $x\times y>0$ alors $y\times x>0$.
+		    			\item\textbf{Antisymétrique ?} Non, car $2\mathcal{T}3$ et $3\mathcal{T}2$ mais $2\neq 3$.
+		    			\item\textbf{Transitive ?} Oui, car si $x\mathcal{T}y$ et $y\mathcal{T}z$ alors $x\times z>0$, car $x$, $y$ et $z$ sont de même signe.
+		    		\end{itemize}
+		    		\item $\mathcal{U}$
+		    		\begin{itemize}
+		    			\item\textbf{Réflexive ?} Oui, car $|x-x|=0\ppq 1$ pour tous les réels.
+		    			\item\textbf{Symétrique ?} Oui, car $|x-y|=|y-x|$.
+		    			\item\textbf{Antisymétrique ?} Non, car $|1-0|\ppq 1$ et $|0-1|\ppq 1$ mais $1\neq 0$.
+		    			\item\textbf{Transitive ?} Non, car $0\mathcal{U}1$ et $1\mathcal{U}2$ mais $0\cancel{\mathcal{U}}2$ ($|0-2|=2\pgq 1$). 
+		    		\end{itemize}
+		    	\end{itemize}
+		    \end{correction}
+		    \begin{correction}
+				\begin{itemize}
+		    		\item $\mathcal{V}$
+		    		\begin{itemize}
+		    			\item\textbf{Réflexive ?} Oui, car $x^{2}-x^{2}=x-x=0$.
+		    			\item\textbf{Symétrique ?} Oui, car si $x^{2}-y^{2}=x-y$ alors $y^{2}-x^{2}=-(x-y)=y-x$.
+		    			\item\textbf{Antisymétrique ?} Non, car $x^{2}-y^{2}=x-y$ et $y^{2}-x^{2}=y-x$ mais $x=y$ ou $x+y=1$.
+		    			\item\textbf{Transitive ?} Oui, car si $x^{2}-y^{2}=x-y$ et $y^{2}-z^{2}=y-z$ alors $x^{2}-z^{2}=(x^{2}-y^{2})+(y^{2}-z^{2})=(x-y)+(y-z)=x-z$. 
+		    		\end{itemize}
+		    	\end{itemize}
+			\end{correction}
+		    \item Si la relation est une relation d'ordre, est-elle totale ? possède-t-elle un plus grand élément, un plus petit élément ?
+		    \begin{correction}
+				
+			\end{correction}
+		    \item Si la relation est une relation d'équivalence, déterminer les classes d'équivalence de $0,-1,\frac{1}{2}$.
+		    \begin{correction}
+				$\mathcal{T}$ est une relation d'équivalence.
+				\begin{itemize}
+					\item $\overline{0}$ n'existe pas, car $0\notin\R[*]$.
+					\item $\overline{-1}=\R[*-]$, car $-1\times y>0$.
+					\item $\overline{\frac{1}{2}}=\R[*+]$, car $\frac{1}{2}\times y>0$.\\
+				\end{itemize}
+				$\mathcal{V}$ est une relation d'équivalence.\\
+				\vspace*{-5mm}\begin{itemize}
+					\item $\overline{0}=\{0;1\}$, car $y^2=y$.
+					\item $\overline{-1}=\{-1;2\}$, car $-y^2+y+2=0$.
+					\item $\overline{\frac{1}{2}}=\{\frac{1}{2}\}$, car $y^2-y+\frac{1}{4}$.
+				\end{itemize}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit $E$ un ensemble non vide et $A$ une partie de $E$. Dans $\parties{E}$ on définit la relation $\mathcal{R}$ par
+		$$\forall(X,Y)\in\parties{E}^{2},\quad X\mathcal{R} Y\iff(A\cap X=A\cap Y)$$
+		\begin{questions}
+			\item Prouver que $\mathcal{R}$ est une relation d'équivalence et donner la classe d'équivalence de $\varnothing$.
+			\begin{correction}
+			$\mathcal{R}$ est une relation d'équivalence, car
+			\begin{itemize}
+				\item\textbf{Réflexive} : $\forall X\in\parties{E}, X\mathcal{R}X$, car $A\cap X=A\cap X$.
+				\item\textbf{Symétrique} : Comme $A\cap X=A\cap Y$, on a $A\cap Y=A\cap X$.
+				\item\textbf{Transitive} : Comme $A\cap X=A\cap Y$ et $A\cap Y=A\cap Z$, on a $A\cap X= A\cap Z$.\\
+			\end{itemize}
+			
+			$\overline{\varnothing}=\{X\subseteq E, A\cap X=\varnothing\}$ (ensemble des parties disjointes de $A\quad\parties{E\setminus A}$), car $A\cap X=\varnothing\implies X\subseteq E\setminus A$.
+			\end{correction}
+		    \item On rappelle que $X\Delta Y=(X\setminus Y)\cup(Y\setminus X)$. Montrer que $X$ et $Y$ sont dans la même classe d'équivalence si et seulement si $(X\Delta Y)\cap A=\varnothing$.
+		    \begin{correction}
+		    	Supposons que $A\cap X=A\cap Y$ et soit $x\in(X\Delta Y)\cap A$, alors $z\in A$ et $z\in X\Delta Y$, donc $z\in X\setminus Y$ ou $z\in Y\setminus X$.
+		    	\begin{itemize}
+		    		\item Si $z\in X\setminus Y$, alors $z\in X$ et $z\notin Y$.\\
+		    		Or $z\in A$, d'où $z\in A\cap X=A\cap Y$, donc $z\in Y$. Contradiction.
+		    		\item Si $z\in Y\setminus X$, alors $z\in Y$ et $z\notin X$.\\
+		    		Or $z\in A$, d'où $z\in A\cap Y=A\cap X$, donc $z\in X$. Contradiction.
+		    	\end{itemize}
+		    	Donc $(X\Delta y)\cap A=\varnothing$.\\
+		    	
+		    	Supposons que $(X\Delta Y)\cap A=\varnothing$, alors $(A\cap X)\setminus Y=\varnothing$ et $(A\cap Y)\setminus X=\varnothing$, d'où $A\cap X\subseteq Y$ et $A\cap Y\subseteq X$.\\
+		    	Donc $A\cap X=A\cap Y$.
+		    	
+		    	$$X\mathcal{R}Y\iff(X\Delta Y)\cap A=\varnothing$$
+			\end{correction}
+		    \item Quelle est la relation $\mathcal{R}$ dans le cas où $A=\varnothing$ ?
+		    \begin{correction}
+		    	Si $A=\varnothing$, alors $\forall X\subseteq E, A\cap X=\varnothing\cap X=\varnothing$.\\
+		    	Donc $\forall X,Y\subseteq E, A\cap X=A\cap Y=\varnothing\implies X\mathcal{R}Y$, autrement dit, toutes les parties de $E$ sont équivalentes entre elles.\\
+		    	
+		    	La relation $\mathcal{R}$ est la relation universelle sur $\parties{E}$ ($\mathcal{R}=\parties{E}^{2}$. Il n'existe alors qu'une seule classe d'équivalence $\overline{0}=\parties{E}$.
+			\end{correction}
+		    \item Quelle est la relation $\mathcal{R}$ dans le cas où $A=E$ ?
+		    \begin{correction}
+				Si $A=E$, alors $\forall X\subseteq E, A\cap X=E\cap X=X$.\\
+		    	Donc $X\mathcal{R}Y\iff A\cap X=A\cap Y\iff X=Y$, autrement dit, chaque partie de $E$ est seulement équivalente à elle-même.\\
+		    	
+		    	La relation $\mathcal{R}$ est la relation diagonale sur $\parties{E}$ ($\mathcal{R}=\{(X,X),X\in\parties{E}\})$. Chaque classe d'équivalence est réduite à un singleton $\overline{X}=\{X\}$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Étudier les propriétés de la relation de divisibilité dans $\N$
+		\begin{questions}
+		    \item défini par $a\mid b:=\exists c\in\N ; (c\notin\{0,1\})\land(b=ac)$.
+		    \begin{correction}
+				\begin{itemize}
+		    		\item\textbf{Réflexive ?} Non, car $a\mid a\implies c=1$ ce qui est exclu.
+		    		\item\textbf{Antisymétrique ?} Non, car on ne peut avoir $\forall a,b\in\N, a\mid b\land b\mid a\implies a=b$. En effet, comme $b=ac$ et $a=bc'$, alors $a=acc'$ et $cc'=1$ ce qui est impossible car $c\neq 1$ et $c'\neq 1$.
+		    		\item\textbf{Transitive ?} Oui, car si $a\mid b$ et $b\mid d$, alors $b=ac$ avec $c\notin\{0,1\}$ et $d=bc'$ avec $c'\notin\{0,1\}$, donc $d=a(cc')$ avec $cc'\notin\{0,1\}$.
+		    	\end{itemize}
+			\end{correction}
+			\item défini par $a\mid b:=\exists c\in\N ; (c\neq 0)\land(b=ac)$.
+			\begin{correction}
+		    	\begin{itemize}
+		    		\item\textbf{Réflexive ?} Oui, car $a\mid a\implies c=1$ et $1\in\N[*]$
+		    		\item\textbf{Antisymétrique ?} Oui, car si $\forall a,b\in\N, a\mid b\land b\mid a$, alors on a $b=ac$ et $a=bc'$, d'où $a=acc'$ et $cc'=1$, c'est-à-dire $c=c'=1\in\N$, donc $a=b$.
+		    		\item\textbf{Transitive ?} Oui, car si $a\mid b$ et $b\mid d$, alors $b=ac$ avec $c\notin\{0,1\}$ et $d=bc'$ avec $c'\notin\{0,1\}$, donc $d=a(cc')$ avec $cc'\notin\{0,1\}$.
+		    	\end{itemize}
+		    	L'opération $\mid$ est une relation d'ordre (partiel).
+			\end{correction}
+		    \item défini par $a\mid b:=\exists c\in\N ; b=ac$.
+		    \begin{correction}
+				\begin{itemize}
+		    		\item\textbf{Réflexive ?} Oui, car $a\mid a\implies c=1$ et $1\in\N$
+		    		\item\textbf{Antisymétrique ?} Non, car on a $0\mid 0$, car $0=0\times c$ et on a $a\mid b$ pour tout $a\in\N$, car $0=a\times 0$.
+		    		\item\textbf{Transitive ?} Oui, car si $a\mid b$ et $b\mid d$, alors $b=ac$ avec $c\notin\{0,1\}$ et $d=bc'$ avec $c'\notin\{0,1\}$, donc $d=a(cc')$ avec $cc'\notin\{0,1\}$.
+		    	\end{itemize}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Une balance mesure les masses à 2 g près. On définit entre les masses la relation suivante : $m_{1}\mathcal{R}m_{2}\iff\text{mesure}\left(m_{1}\right)=\text{mesure}\left(m_{2}\right)$. Étudiez les propriétés de la relation $\mathcal{R}$.
+	\end{exercice}
+	\begin{correction}
+		\begin{itemize}
+			\item\textbf{Réflexive ?} Oui, car chaque masse a la même mesure qu'elle-même.
+		    \item\textbf{Symétrique ?} Oui, car si $m_{1}$ a la même mesure que $m_{2}$, alors $m_{2}$ a la même mesure que $m_{1}$.
+		    \item\textbf{Antisymétrique ?} Non, car $m_{1}$ et $m_{2}$ peuvent avoir la même mesure sans être égaux si, par exemple, $m_{1}=50.1$ g et $m_{2}=50.2$ g.
+		    \item\textbf{Transitive ?} Oui, car si $m_{1}$ a la même mesure que $m_{2}$ et $m_{2}$ a la même mesure que $m_{3}$, alors $m_{1}$ a la même mesure que $m_{3}$.
+		\end{itemize}
+		Donc, c'est une relation d'équivalence (réflexive, symétrique, transitive) qui regroupe les masses dans des classes d'équivalence selon leur mesure arrondie à 2 g près.
+	\end{correction}
+	\begin{exercice}
+		On considère sur $\N$ la relation $\sharp$ définie pour tous $a,b\in\N$ par $a\sharp b\iff\left(\exists k\in \N, b=2^{k}a\right)$. Rappel : $2^{0}=1$.
+		\begin{questions}
+		    \item Montrez que $\sharp$ est une relation d'ordre sur $\N$.
+		    \begin{correction}
+		    	\vspace*{-2mm}$\sharp$ est une relation d'ordre, car
+		    	\begin{itemize}
+		    		\item\textbf{Réflexive :} Oui $a\sharp a$, car $a=2^{0}a$.
+		    		\item\textbf{Antisymétrique :} Oui, comme $a\sharp b$ et $b\sharp a$, alors $b=2^{k}a$ et $a=2^{m}b$.\\
+		    		Or, $a=2^{m}(2^{k}a)=2^{m+k}a$, donc $2^{m+k}=1$, $m=k=0$ et $a=b$.
+		    		\item\textbf{Transitive :} Oui, comme $a\sharp b$ et $b\sharp c$, alors $b=2^{k}a$ et $c=2^{m} b$, donc $c=2^{m+k}a$ et $a\sharp c$.
+		    	\end{itemize}
+			\end{correction}
+		    \item La relation $\sharp$ est-elle un ordre total sur $\N$ ? Justifiez votre réponse.
+		    \begin{correction}
+				$\sharp$ n'est pas un ordre total, car 3 et 5 ne sont pas comparables, il n'existe aucun $k\in\N$, tel que $5=2^k\times 5$.
+			\end{correction}
+		    \item Donnez en extension l'ensemble $G=\{n\in\N ; n\sharp 24\}$.
+		    \begin{correction}
+				Il s'agit des $n\in\N$ tels que $24=2^{k}\times n$.\\
+				\begin{itemize}
+					\item[$k=0$] $n=24$
+					\item[$k=1$] $n=12$
+					\item[$k=2$] $n=6$
+					\item[$k=3$] $n=3$
+					\item[$k=4$] $n=1.5\notin\N$
+				\end{itemize}
+				Donc $G=\{3,6,12,24\}$.
+			\end{correction}
+		    \item Indiquez si les sous-ensembles de $\N$ suivants admettent un minimum pour la relation d'ordre $\sharp$, et si oui précisez de quel élément il s'agit : $A=\{0,1,2,4\},\quad B=\left\{n\in\N ; \exists k\in\N, n=3 \times 2^{k}\right\}\quad\text{et}\quad C=\N^{*}$.
+		    \begin{correction}
+		    	Un minimum pour l'ordre $\sharp$ dans $E\subset\N$ est un élément $m\in E$ tel que $\forall x\in E, m\sharp x$.
+				\begin{itemize}
+					\item $A$ n'admet pas de minimum, car
+					\begin{itemize}[label=\star]
+						\item $0\sharp x\iff x=0$, donc 0 n'est pas un minimum pour tous les $x\in A$.
+						\item $1\sharp 1$ par réflexivité ; $1\sharp 2$, car $2=2^{1}\times 1$ ; $1\sharp 4$, car $4=2^{2}\times 1$ mais $1\cancel{\sharp}0$.
+					\end{itemize}
+					\item $B=\{3,6,12,24,\dots\}$ admet 3 comme minimum, car $\forall n=3\times 2^k\in B, 3\sharp n$.
+					\item $C$ n'admet pas de minimum, car supposons qu'il existe un minimum $m\in\N[*]$, alors $\forall n\in\N[*], m\sharp n\implies n=2^{k}m$.\\
+					Absurde, car pour tout $m$, il existe des entiers qui ne sont pas multiples d'une puissance de 2 ($3\neq 2^{k}\times 1)$
+				\end{itemize}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Montrer qu'il existe des relations
+		\begin{enumerate}
+		    \item réflexives et symétriques qui ne sont pas transitives.
+		    \item réflexives et antisymétriques qui ne sont pas transitives.
+		    \item réflexives et transitives qui ne sont pas symétriques.
+		    \item réflexives et transitives qui ne sont pas antisymétriques.
+		    \item symétriques et transitives qui ne sont pas réflexives.
+		    \item antisymétriques et transitives qui ne sont pas réflexives.
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item $x\mathcal{R}y\iff|x-y|\ppq 1$ est :
+			\begin{itemize}
+				\item\textbf{Réflexive} : $|x-x|=0$
+				\item\textbf{Symétrique} : $|x-y|=|y-x|$
+				\item\textbf{Non transitive} : $1\mathcal{R}2$ et $2\mathcal{R}3$ mais $1\cancel{\mathcal{R}}3$
+			\end{itemize}
+			\item $x\mathcal{R}y\iff x\ppq y\land |x-y|\ppq 1$ est :
+			\begin{itemize}
+				\item\textbf{Réflexive} : $x\ppq x$
+				\item\textbf{Antisymétrique} : $x\ppq y\land y\ppq x\implies x=y$
+				\item\textbf{Non transitive} : $1\mathcal{R}2$ et $2\mathcal{R}3$ mais $1\cancel{\mathcal{R}}3$
+			\end{itemize}
+			\item $x\mathcal{R}y\iff x\ppq y$ est :
+			\begin{itemize}
+				\item\textbf{Réflexive} : $x\ppq x$
+				\item\textbf{Transitive} : $x\ppq y\land y\ppq z\implies x\ppq z$
+				\item\textbf{Non symétrique} : $2\ppq 3$ mais 3 n'est pas inférieur à 2
+			\end{itemize}
+			\item $x\mathcal{R}y\iff x\mid y$
+			\begin{itemize}
+				\item\textbf{Réflexive} : $x\mid x$
+				\item\textbf{Transitive} : $x\mid y\land y\mid z\implies x\mid z$
+				\item\textbf{Non antisymétrique} : $2\mid 4$ mais $4$ ne divise pas $2$ 
+			\end{itemize}
+			\item $x\mathcal{R} y\iff x\neq y$ et $x,y$ ont la même parité
+			\begin{itemize}
+				\item\textbf{Symétrique} : si $x$ a la même parité que $y$ alors $y$ a la même parité que $x$ 
+				\item\textbf{Transitive} : si $x$ a la même parité que $y$ et $y$ a la même parité que $z$ alors $x$ a la parité que $z$
+				\item\textbf{Non réflexive} : $x$ a la même parité que $x$ mais $x=x$
+			\end{itemize}
+			\item $x\mathcal{R}y\iff x<y$
+			\begin{itemize}
+				\item\textbf{Antisymétrique} : $x<y\land y<x\implies x=y$
+				\item\textbf{Transitive} : $x<y\land y<z\implies x<z$
+				\item\textbf{Non réflexive} : $x$ n'est pas strictement inférieur à $x$
+			\end{itemize}
+		\end{enumerate}
+	\end{correction}
+\end{document}

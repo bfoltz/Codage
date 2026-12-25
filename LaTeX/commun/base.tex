@@ -1,0 +1,182 @@
+% =====================================================
+% Socle minimal et transversal pour tous les documents
+% =====================================================
+
+% -----------------------------------------------------
+% Packages fondamentaux
+% -----------------------------------------------------
+
+% Programmation LaTeX
+\usepackage{xparse}                                     % Définition de commandes robustes avec arguments évolués
+\usepackage{etoolbox}                                   % Programmation LaTeX avancée (patch, booléens, hooks)
+\usepackage{xfp}                                        % Calculs numériques en virgule flottante
+\usepackage{xstring}                                    % Manipulation de chaînes de caractères
+\usepackage{environ}                                    % Création d'environnements avec récupération du corps
+% Personnalisation
+\usepackage{marginnote}                                 % Notes dans la marge, indépendantes des flottants
+\usepackage{pifont}                                     % Symboles divers (dingbats)
+
+% -----------------------------------------------------
+% Typographie
+% -----------------------------------------------------
+
+\usepackage{fontspec}                                   % Gestion des polices OpenType/TrueType
+    \setmainfont{Noto Serif}                            % Police texte principale du document
+    \setsansfont{Noto Sans}                             % Police texte sans-serif
+    \setmonofont{Noto Sans Mono}                        % Police texte monospace
+\usepackage{microtype}                                  % Améliore la typographie
+\usepackage{lua-ul}                                     % Soulignement moderne
+\usepackage{frcursive}                                  % Cursive scolaire
+\usepackage{fourier-orns}                               % Ornements typographiques
+\usepackage{fontawesome5}                               % Caractères spéciaux
+
+% -----------------------------------------------------
+% Langue
+% -----------------------------------------------------
+
+\usepackage[french]{babel}
+    \frenchsetup{StandardLayout=true}
+\usepackage[style=french]{csquotes}
+\usepackage[np]{numprint}
+
+% -----------------------------------------------------
+% Couleurs personnelles
+% -----------------------------------------------------
+
+\usepackage[x11names,dvipsnames,svgnames,table]{xcolor}
+    \definecolor{bleu}{RGB}{0,0,255}
+    \definecolor{gris}{RGB}{105,105,105}
+    \definecolor{jaune}{RGB}{245,230,30}
+    \definecolor{marron}{RGB}{139,69,19}
+    \definecolor{orange}{RGB}{255,115,0}
+    \definecolor{rose}{RGB}{255,141,161}
+    \definecolor{rouge}{RGB}{228,37,53}
+    \definecolor{vert}{RGB}{0,128,0}
+    \definecolor{violet}{RGB}{128,0,128}
+
+% Texte en couleur
+\newcommand{\couleur}[2]{%
+    % #1 : Couleur du texte
+	% #2 : Texte
+    \textcolor{#1}{\textbf{#2}}
+}
+
+% -----------------------------------------------------
+% Tableaux et références croisées
+% -----------------------------------------------------
+
+\usepackage{array}
+\usepackage{tabularray}
+    \UseTblrLibrary{
+        amsmath,
+        booktabs,
+        counter,
+        functional,
+        diagbox,
+        nameref,
+        siunitx,
+        varwidth,
+        zref
+    }
+\usepackage{siunitx}
+
+% -----------------------------------------------------
+% Encadrements
+% -----------------------------------------------------
+
+\usepackage{tcolorbox}
+    \tcbuselibrary{
+        breakable,
+        listings,
+        skins
+    }
+    \tcbset{
+        % Barre verticale de couleur à gauche
+        barrestyle/.style 2 args={
+            % #1 : Titre
+            % #2 : Couleur de la barre verticale à gauche
+            enhanced,
+            breakable,
+            colback=#2!10,
+            colframe=#2!10,
+            borderline west={2pt}{0pt}{#2},
+            left=6pt,
+            before skip=10pt,
+            after skip=10pt,
+            coltitle=#2,
+            fonttitle=\bfseries,
+            title={#1},
+        },
+        % Zigzag vertical gris à gauche
+        zigzagstyle/.style 2 args={
+            % #1 : Titre
+            % #2 : Couleur du zigzag
+            enhanced,
+            breakable,
+            colback=white,
+            colframe=white,
+            borderline west={
+            {1.5pt}{0pt}{
+                #2,
+                decorate,
+                decoration={zigzag,segment length=8pt,amplitude=2pt}
+            }
+            },
+            left=6pt,
+            before skip=10pt,
+            after skip=10pt,
+            coltitle=#2,
+            fonttitle=\bfseries,
+            fontupper=\itshape,
+            title={#1},
+        },
+    }
+
+% -----------------------------------------------------
+% Graphiques et TikZ
+% -----------------------------------------------------
+
+\usepackage{graphicx}
+    \graphicspath{{images/}}
+\usepackage{svg}
+    \svgpath{{images/}}
+\usepackage{pgfplots}
+    \pgfplotsset{compat=1.18}
+\usepackage{tikz}
+    \usetikzlibrary{
+        angles,
+        arrows.meta,
+        calc,
+        positioning,graphs,
+        graphs.standard,
+        decorations.markings,
+        decorations.pathmorphing,
+        matrix,
+        patterns,
+        patterns.meta,
+        quotes,
+        shapes.geometric,
+        overlay-beamer-styles
+    }
+\usepackage{tkz-grapheur}
+\usepackage{tkz-base,tkz-fct,tkz-elements,tkz-graph,tkz-tab}
+\usepackage[lua]{tkz-euclide}
+\usepackage{tikz-3dplot,tikz3d-fr}
+\usepackage{tikzsymbols}
+
+% -----------------------------------------------------
+% Hyperliens et références PDF
+% -----------------------------------------------------
+
+\usepackage{bookmark}
+\usepackage{pdfpages}
+\usepackage{hyperref}
+    \hypersetup{
+        pdfstartview={XYZ null null 1.00},
+        colorlinks=true,
+        linkcolor=bleu,
+        urlcolor=bleu,
+        citecolor=bleu,
+        pdfencoding=auto,
+        psdextra
+    }

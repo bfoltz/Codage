@@ -1,0 +1,180 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\newcommand{\EtapeEq}[5]{%
+    \[\begin{tikzpicture}[baseline=(eq.base)]
+        \node(g1) at (1.4,0){$#1$};
+        \node(eq) at (3.3,0){$=$};
+        \node(d1) at (5.2,0){$#2$};
+        \node(g2) at (1.4,-1){$#3$};
+        \node at (3.3,-1){$=$};
+        \node(d2) at (5.2,-1){$#4$};
+        \draw[pointeF,rouge]
+            (g1.south) to[out=-90,in=90]
+            node[midway,left,text=rouge]{$#5$}(g2.north);
+        \draw[pointeF,rouge]
+            (d1.south) to[out=-90,in=90]
+            node[midway,right,text=rouge]{$#5$}(d2.north);
+    \end{tikzpicture}\]
+}
+\newcommand{\ResolutionEq}[8]{%
+    \[\begin{tikzpicture}[baseline=(eq0.base)]
+        \node (g0) at (1.4,0){$#1$};
+        \node (eq0) at (3.3,0){$=$};
+        \node (d0) at (5.2,0){$#2$};
+        \node (g1) at (1.4,-1){$#3$};
+        \node (eq1) at (3.3,-1){$=$};
+        \node (d1) at (5.2,-1){$#4$};
+        \node (g2) at (1.4,-2){$#5$};
+        \node (eq2) at (3.3,-2){$=$};
+        \node (d2) at (5.2,-2){$#6$};
+        \node (g3) at (1.4,-3){$#7$};
+        \node (eq3) at (3.3,-3){$=$};
+        \node (d3) at (5.2,-3){$#8$};
+        \draw[pointeF,rouge]
+            (g0.south) to[out=-90,in=90]
+            node[midway,left,text=rouge]{$-cx$}(g1.north);
+        \draw[pointeF,rouge]
+            (d0.south) to[out=-90,in=90]
+            node[midway,right,text=rouge]{$-cx$}(d1.north);
+        \draw[pointeF,rouge]
+            (g1.south) to[out=-90,in=90]
+            node[midway,left,text=rouge]{$-b$}(g2.north);
+        \draw[pointeF,rouge]
+            (d1.south) to[out=-90,in=90]
+            node[midway,right,text=rouge]{$-b$}(d2.north);
+        \draw[pointeF,rouge]
+            (g2.south) to[out=-90,in=90]
+            node[midway,left,text=rouge]{$\div(a-c)$}(g3.north);
+        \draw[pointeF,rouge]
+            (d2.south) to[out=-90,in=90]
+            node[midway,right,text=rouge]{$\div(a-c)$}(d3.north);
+    \end{tikzpicture}\]
+}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES ÉQUATIONS}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[110mm]{Définition}{bleu}
+            Une \textbf{égalité} est une expression mathématique constituée de deux membres séparés par le signe \enquote{$=$}.\\
+            \[\underbrace{3x+2}_{\text{1er membre}}=\underbrace{11}_{\text{2nd membre}}\]\\[5mm]
+            Une \textbf{équation} est une égalité qui comporte une ou plusieurs inconnues, généralement représentées par une lettre.\\[5mm]
+            \textbf{Résoudre une équation}, c'est déterminer toutes les valeurs de l'inconnue qui rendent l'égalité vraie.\\[5mm]
+            Une \textbf{solution} est une valeur de l'inconnue qui rend l'égalité vraie.\\[5mm]
+            L'ensemble de ces valeurs est appelé \textbf{ensemble des solutions} et est noté $S$.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[110mm]{Vérifier une égalité}{rose}
+            Pour vérifier une égalité, on calcule séparément les deux membres, puis on compare les résultats.\\
+
+            \textbf{Exemples :}\\
+            L'égalité $12+5=20-3$ est-elle vraie ?
+            \[\left\{\begin{array}{rcl}
+                12+5&=&17\\
+                20-3&=&17\\
+            \end{array}\right.\]
+            L'égalité est vraie.\\[5mm]
+            Pour vérifier qu'une valeur est solution d'une équation, on calcule séparément les deux membres, en remplaçant l'inconnue par cette valeur.\\
+            
+            \textbf{Exemples :}\\
+            $x=3$ est-il solution de $2x+1=10-x$ ?
+            \[\left\{\begin{aligned}
+                2\times3+1&=7\\
+                10-3&=7
+            \end{aligned}\right.\]
+            L'égalité est vraie, donc $3$ est une solution.
+        \end{bloc}
+    \end{minipage}
+    \vspace{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[95mm]{Équations du premier degré : cas général}{vert}
+            On considère une équation de la forme :
+            \[ax+b=cx+d\]
+            Pour conserver une égalité, on effectue la même opération sur les deux membres.\\
+            \ResolutionEq{ax+b}{cx+d}{(a-c)x+b}{d}{(a-c)x}{d-b}{x}{\dfrac{d-b}{a-c}}
+            Si $a-c\neq 0$, l'équation admet l'unique solution
+            \[\boxed{x=\dfrac{d-b}{a-c}}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[95mm]{Équations du premier degré : cas particuliers}{violet}
+            \textbf{Équation de la forme $x+a=b$} :
+            \EtapeEq{x+a}{b}{x}{b-a}{-a}
+            \textbf{Équation de la forme $ax=b$ avec $a\neq0$} :
+            \EtapeEq{ax}{b}{x}{\dfrac{b}{a}}{\div a}
+            \vspace*{5mm}\\
+            \textbf{Cas particuliers :}
+            \[\begin{array}{rcl}
+                0x=0         &\Longrightarrow& S=\mathbb R\\[1mm]
+                0x=k,\ k\neq0&\Longrightarrow& S=\varnothing
+            \end{array}\]
+        \end{bloc}
+    \end{minipage}
+    \newpage
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[115mm]{Équations-produit}{jaune}
+            Une \textbf{équation-produit} est une équation dans laquelle un produit de facteurs est égal à zéro.\\
+            \begin{bloc}[40mm]{Propriété du produit nul}{jaune}
+                Un produit est nul si et seulement si au moins l'un de ses facteurs est nul.
+                \[A(x)\times B(x)=0\Longleftrightarrow
+                \begin{cases}
+                    A(x)=0\\
+                    \text{ou}\\
+                    B(x)=0\\
+                \end{cases}\]
+            \end{bloc}
+            
+            \vspace*{5mm}\textbf{Exemple :}\\
+            Résoudre $(2x-6)(x+4)=0$.\\
+            D'après la propriété du produit nul :
+            \[\begin{aligned}
+                2x-6=0&\quad\text{ou}\quad x+4=0\\
+                2x=6  &\quad\text{ou}\quad x=-4\\
+                x=3   &\quad\text{ou}\quad x=-4
+            \end{aligned}\]
+            \[\boxed{S=\{-4\,;\,3\}}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[115mm]{Équations simples du second degré}{orange}
+            \[x^2=a\]
+            On transforme l'équation pour obtenir un membre nul :
+            \[x^2-a=0\]
+            On utilise la différence de deux carrés, si $a>0$ :
+            \[(x-\sqrt a)(x+\sqrt a)=0\]
+            D'après la propriété du produit nul :
+            \[\begin{aligned}
+                x-\sqrt a=0&\quad\text{ou}\quad x+\sqrt a=0\\
+                x=\sqrt a  &\quad\text{ou}\quad x=-\sqrt a
+            \end{aligned}\]
+            \[\boxed{S=\{-\sqrt a\,;\,\sqrt a\}}\]
+            \vspace*{5mm}\\
+            \textbf{Les trois cas à retenir :}
+            \[\begin{array}{c|c}
+                \text{Condition}&\text{Solutions dans }\R\\
+                \hline
+                a>0& S=\{-\sqrt a\,;\sqrt a\}\\
+                a=0& S=\{0\}\\
+                a<0& S=\varnothing
+            \end{array}\]
+        \end{bloc}
+    \end{minipage}
+\end{document}

@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES VECTEURS}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[90mm]{Définition}{bleu}
+            Un vecteur $\overrightarrow{AB}$ représente le déplacement de $A$ vers $B$.\\[5mm]
+            Deux vecteurs sont \textbf{égaux} s'ils ont :
+            \begin{itemize}
+                \item la même \textbf{direction} (droites parallèles) ;
+                \item le même \textbf{sens} ;
+                \item la même \textbf{norme} (longueur).
+            \end{itemize}
+            \vspace{2mm}
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(2.5,0.6);
+                    \coordinate(C)at(0.8,-1.2);
+                    \coordinate(D)at(3.3,-0.6);
+                    \draw[dashed,gris](A)--(C)(B)--(D);
+                    \draw[pointeF,thick,bleu](A)--(B)node[midway,above]{$\overrightarrow{AB}$};
+                    \draw[pointeF,thick,bleu](C)--(D)node[midway,below]{$\overrightarrow{CD}$};
+                    \node[left]at(A){$A$};
+                    \node[right]at(B){$B$};
+                    \node[left]at(C){$C$};
+                    \node[right]at(D){$D$};
+                \end{tikzpicture}
+            \end{center}
+            \begin{bloc}[20mm]{Égalité de vecteurs}{bleu}
+                $\overrightarrow{AB}=\overrightarrow{CD}$\ssi$ABDC$ est un parallélogramme.
+            \end{bloc}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[90mm]{Particularités}{rose}
+            Le \textbf{vecteur nul} représente un déplacement nul (origine et extrémité confondues).\\
+            Il n'a ni direction ni sens.
+            \[\overrightarrow{AA}=\overrightarrow{0}\]
+            \vspace*{5mm}\\
+            La \textbf{norme du vecteur} $\overrightarrow{AB}$ est la longueur, toujours positive, du déplacement de $A$ vers $B$.\\
+            \[\left\|\overrightarrow{AB}\right\|=AB\]
+            \vspace*{5mm}\\
+            L'\textbf{opposé du vecteur} $\overrightarrow{AB}$ est le vecteur de même direction, même norme, mais de sens contraire.
+            \[\overrightarrow{BA}=-\overrightarrow{AB}\]
+        \end{bloc}
+    \end{minipage}
+    \vspace*{10mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[60mm]{Addition et soustraction}{vert}
+            Pour tous vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ :\\
+            \begin{itemize}[itemsep=1em]
+                \item\textbf{Commutativité :} $\vec{u}+\vec{v}=\vec{v}+\vec{u}$
+                \item\textbf{Associativité :} $(\vec{u}+\vec{v})+\vec{w}=\vec{u}+(\vec{v}+\vec{w})$
+                \item\textbf{Élément neutre :} $\vec{u}+\overrightarrow{0}=\vec{u}$
+            \end{itemize}
+            \vspace{5mm}
+            Soustraire un vecteur revient à ajouter son opposé.
+            \[\vec{u}-\vec{v}=\vec{u}+(-\vec{v})\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[60mm]{Multiplication par un scalaire}{violet}
+            Soit $\vec{u}\neq\overrightarrow{0}$ et $k\in\mathbb{R}^*$.\\[2mm]
+            Le vecteur $k\vec{u}$ a :
+            \begin{itemize}[itemsep=3pt]
+                \item la \textbf{même direction} que $\vec{u}$ ;
+                \item le \textbf{même sens}, si $k>0$\\
+                un \textbf{sens contraire}, si $k<0$ ;
+                \item $\left\|k\vec{u}\right\|=|k|\times\left\|\vec{u}\right\|$.
+            \end{itemize}
+            \vspace{5mm}
+            \textbf{Règles de calcul :}
+            \[k(\vec{u}+\vec{v})=k\vec{u}+k\vec{v}\quad\text{et}\quad(k + k')\vec{u}=k\vec{u}+k'\vec{u}\]
+        \end{bloc}
+    \end{minipage}
+    \vspace*{10mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[70mm]{Construction de la somme}{jaune}
+            À partir d'une même origine $A$, la somme $\overrightarrow{AB}+\overrightarrow{AC}$ est la diagonale $\overrightarrow{AD}$ du parallélogramme $ABDC$.\\[5mm]
+            \begin{center}
+                \begin{tikzpicture}[scale=0.85]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(2.6,0);
+                    \coordinate(C)at(0.9,1.4);
+                    \coordinate(D)at(3.5,1.4);
+                    \draw[dashed,gris](B)--(D)--(C);
+                    \draw[pointeF,thick,bleu](A)--(B)node[midway,below]{$\overrightarrow{AB}$};
+                    \draw[pointeF,thick,vert](A)--(C)node[midway,left]{$\overrightarrow{AC}$};
+                    \draw[pointeF,very thick,rouge](A)--(D)node[midway,above left]{$\overrightarrow{AD}$};
+                    \node[left]at(A){$A$};
+                    \node[right]at(B){$B$};
+                    \node[left]at(C){$C$};
+                    \node[right]at(D){$D$};
+                \end{tikzpicture}
+            \end{center}
+            \vspace*{5mm}
+            \[\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AD}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[70mm]{4. Relation de Chasles}{orange}
+            Pour tous points $A$, $B$ et $C$
+            \[\boxed{\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}}\]
+            {\centering Enchaînement de déplacements}\\[5mm]
+            \textbf{Utilité :}
+            \begin{itemize}
+                \item\textbf{Réduire une somme} :
+                \[\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}=\overrightarrow{AD}\]
+                \item\textbf{Décomposer un vecteur} en intercalant un point $M$ :
+                \[\overrightarrow{AB}=\overrightarrow{AM}+\overrightarrow{MB}\]
+            \end{itemize}
+        \end{bloc}
+    \end{minipage}
+\end{document}

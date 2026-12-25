@@ -1,0 +1,61 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\section*{Triangle connaissant 3 longueurs}
+	\begin{tikzpicture}
+		\tkzDefPoint(0,0){A}\tkzLabelPoint[left](A){$A$}
+		\tkzDefPoint(7,0){B}\tkzLabelPoint[right](B){$B$}
+		\tkzDefCircle[R](A,6)\tkzGetPoint{a}
+		\tkzDefCircle[R](B,4)\tkzGetPoint{b}
+		\tkzInterCC(A,a)(B,b)\tkzGetPoints{C}{c}\tkzLabelPoint[above](C){$C$}
+		\tkzDrawPolygon(A,B,C)
+		% Traits de construction
+		\tkzCompass[dashed,delta=15](A,C)
+		\tkzCompass[dashed,delta=15](B,C)
+		% Longueurs des côtés
+		\tkzLabelSegment[below](A,B){7 cm}
+		\tkzLabelSegment[above,rotate=34.8](A,C){6 cm}
+		\tkzLabelSegment[above,rotate=-58.8](B,C){4 cm}
+	\end{tikzpicture}
+	\section*{Triangle connaissant 2 longueurs et un angle}
+	\begin{tikzpicture}
+		\tkzDefPoint(0,0){A}\tkzLabelPoint[left](A){$A$}
+		\tkzDefPoint(7,0){B}\tkzLabelPoint[right](B){$B$}
+		\tkzDefPoint(35:6){C}\tkzLabelPoint[above](C){$C$}
+		\tkzDrawPolygon(A,B,C)
+		% Traits de construction
+		\tkzDrawLines[add=0 and 0.1](A,C)
+		\tkzCompass[dashed,delta=15](A,C)
+		% Longueurs des côtés
+		\tkzLabelSegment[below](A,B){7 cm}
+		\tkzLabelSegment[above,rotate=34.8](A,C){6 cm}
+		% Mesure de l'angle
+		\tkzFindAngle(B,A,C)\tkzGetAngle{angleBAC}
+		\edef\angleBAC{\fpeval{round(\angleBAC)}}
+		\tkzMarkAngle(B,A,C)\tkzLabelAngle[right](B,A,C){\angleBAC$^\circ$}
+	\end{tikzpicture}
+	\section*{Triangle connaissant 1 longueur et 2 angles}
+	\begin{tikzpicture}
+		\tkzDefPoint(0,0){A}\tkzLabelPoint[left](A){$A$}
+		\tkzDefPoint(7,0){B}\tkzLabelPoint[right](B){$B$}
+		\tkzDefTriangle[two angles=50 and 30](A,B)\tkzGetPoint{C}\tkzLabelPoint[above](C){$C$}
+		\tkzDrawPolygon(A,B,C)
+		% Traits de construction
+		\tkzDrawLines[add=0 and 0.1](A,C)
+		\tkzDrawLines[add=0 and 0.1](B,C)
+		% Longueurs des côtés
+		\tkzLabelSegment[below](A,B){7 cm}
+		% Mesure de l'angle
+		\tkzFindAngle(B,A,C)\tkzGetAngle{angleBAC}
+		\edef\angleBAC{\fpeval{round(\angleBAC)}}
+		\tkzMarkAngle(B,A,C)\tkzLabelAngle[right](B,A,C){\angleBAC$^\circ$}
+		\tkzFindAngle(C,B,A)\tkzGetAngle{angleCBA}
+		\edef\angleCBA{\fpeval{round(\angleCBA)}}
+		\tkzMarkAngle(C,B,A)\tkzLabelAngle[left](C,B,A){\angleCBA$^\circ$}
+	\end{tikzpicture}
+\end{document}

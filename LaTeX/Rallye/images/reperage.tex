@@ -1,0 +1,44 @@
+\newcommand{\trame}{
+	\tkzDefPoint(0,0){O}
+    \foreach\n[count=\i] in {90,150,...,450}{
+    	\tkzDefPoint(\n:3){A\i}
+    }
+    \foreach\i in {1,...,6}{
+		\pgfmathtruncatemacro{\j}{ifthenelse(\i<6,\i+1,1)}
+		\tkzDefMidPoint(A\i,A\j)\tkzGetPoint{B\i}
+	}
+	\foreach\i in {1,...,6}{
+		\tkzDefBarycentricPoint(O=2,B\i=1)\tkzGetPoint{C\i}
+		\tkzDefBarycentricPoint(O=1,B\i=2)\tkzGetPoint{D\i}
+	}
+	\foreach\i in {1,...,6}{
+		\pgfmathtruncatemacro{\j}{ifthenelse(\i>1,\i-1,6)}
+		\tkzInterLL(O,A\i)(B\i,B\j)\tkzGetPoint{E\i}
+		\tkzInterLL(O,A\i)(C\i,C\j)\tkzGetPoint{F\i}
+		 
+	}
+	\foreach \i in {1,...,6}{
+  		\pgfmathtruncatemacro{\j}{ifthenelse(\i<6,\i+1,1)}
+		\tkzInterLL(O,B\i)(D\i,D\j)\tkzGetPoint{G\i}
+	}
+	\tkzDrawPolygon(A1,A2,A3,A4,A5,A6)
+    \tkzDrawSegments(A1,A4 A2,A5 A3,A6)
+    \tkzDrawPolygon(B1,B2,B3,B4,B5,B6)
+    \tkzDrawSegments(B1,B4 B2,B5 B3,B6)
+	\tkzDrawPolygon(C1,C2,C3,C4,C5,C6)
+	\tkzDrawPolygon(D1,D2,D3,D4,D5,D6)
+}
+\begin{center}
+    \begin{minipage}{4cm}
+	    \begin{tikzpicture}[scale=\scale]
+	        \trame
+	        \tkzDrawPolygon[thick,fill=rouge](E1,G1,E2,G2,E3,G3,E4,G4,E5,G5,E6,G6)
+	        \tkzDrawPolygon[thick,fill=orange](F1,B1,F2,B2,F3,B3,F4,B4,F5,B5,F6,B6)
+	    \end{tikzpicture}
+	\end{minipage}
+	\hspace*{15mm}\begin{minipage}{4cm}
+	    \begin{tikzpicture}[scale=\scale]
+	        \trame
+	    \end{tikzpicture}
+	\end{minipage}
+\end{center}

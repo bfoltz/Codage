@@ -1,0 +1,83 @@
+\begin{exercice}[(23 points)]
+	Cette année, les professeurs d'EPS proposent aux élèves un aquathlon (course à pied et natation).\\
+	
+	\textbf{Partie A : La course à pied}
+	
+	Le parcours de la course à pied est représenté par le dessin ci-dessous (le dessin n'est pas à l'échelle).\\
+	Le parcours est représenté par $ACDEB$ avec le départ au point $A$ et l'arrivée au point $B$.\\
+	\begin{minipage}{7cm}
+		Les points $A$, $C$, $B$ sont alignés.\\
+		Les points $A$, $D$, $E$ sont alignés.\\
+		$ADC$ est un triangle rectangle en $A$.\\
+		$AC$ = 480 m\qquad$CB$ = 120 m\\
+		$AE$ = 250 m\qquad$DE$ = 50 m
+	\end{minipage}
+	\begin{minipage}{10cm}
+		\begin{tikzpicture}[rotate=6,>=latex]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (7,0);
+			\coordinate (C) at (4.5,0);
+			\coordinate (D) at (0,-2);
+			\coordinate (E) at (0,-3.5);
+			\node[left] at (A) {A};
+			\node[right] at (B) {B};
+			\node[above] at (C) {C};
+			\node[left] at (D) {D};
+			\node[below] at (E) {E};
+			\draw (A)--(C)--(D)--(E)--(B);
+			\draw[dashed] (A)--(D)(C)--(B);
+			\draw[line width=1.2pt,<->] (0,0.5)--(4.5,0.5)node[pos=0.5,above,rotate=6]{480 m};
+			\draw[line width=1.2pt,<->] (4.5,0.5)--(7,0.5)node[pos=0.5,above,rotate=6]{120 m};
+			\draw[line width=1.2pt,<->] (-0.5,-2)--(-0.5,-3.5)node[pos=0.5,left,rotate=6]{50 m};
+			\draw[line width=1.2pt,<->] (-1.5,0)--(-1.5,-3.5)node[pos=0.5,left,rotate=6]{250 m};
+			\draw[red,line width=0.8pt] (0,-0.3)--(0.3,-0.3)--(0.3,0);
+			\draw[red,line width=0.8pt] (3.7,0)arc(180:204:0.8);
+		\end{tikzpicture}
+	\end{minipage}
+	\begin{enumerate}
+		\item Justifier que $AD=\np[m]{200}$.
+		\item Calculer la longueur $CD$.
+		\item Pour que le parcours soit validé il est nécessaire que les droites $(CD)$ et $(BE)$ soient parallèles et que la mesure de l'angle $\widehat{ACD}$ soit supérieure à 20\degres.
+		\begin{lettre}
+			\item Les droites $(CD)$ et $(BE)$ sont-elles parallèles ?
+			\item La mesure de l'angle $\widehat{ACD}$ est-elle supérieure à 20\degres ?
+			\item Le parcours est-il validé ?\\
+		\end{lettre}
+	\end{enumerate}
+	
+	\textbf{Partie B : La natation}
+
+	Concernant l'épreuve de natation, il s'agit de nager une distance de \np[m]{200}.\\
+	Voici les temps de 9 élèves : 5~min~30~s~;~5~min~45~s~;~5~min~49~s~;~5~min~50~s~;~6~min~;~6~min~11~s~;~6~min~12~s~;~6~min~20~s~;~6~min~40~s.
+	\begin{enumerate}
+		\item Quel est le temps médian de cette série ?
+		\item Un poisson rouge nage à la vitesse de \np[km/h]{5}.\\
+		Nage-t-il plus vite que l'élève le plus rapide ?
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\textbf{Partie A : La Course à pied}
+	
+	\begin{enumerate}
+		\item On a $AD=AE-DE=250-50=200$~m.
+		\item Dans le triangle $ADC$ rectangle en $A$, le théorème de Pythagore permet d'écrire l'égalité : $$DC^2=DA^2+AC^2=200^2+480^2=\np{40000}+\np{230400}=520^2$$
+		Donc $DC=520$.
+		\item
+		\begin{lettre}
+			\item Si les droites $(CD)$ et $(BE)$ sont parallèles, les points $A$, $C$, $B$ étant alignés dans cet ordre et les points $A$, $D$, $E$ étant alignés dans cet ordre, on a une configuration de Thalès si en particulier on a l'égalité des rapports $\dfrac{AC}{AD}$ et $\dfrac{AD}{AE}$, soit d'une part $\dfrac{480}{480+120}=\dfrac{480}{600}$ et d'autre part $\dfrac{200}{250}=\dfrac{4}{5}$ ou encore en multipliant chaque terme par $12=\dfrac{48}{60}$.\\
+			Ces deux quotients sont de façon évidente égaux : les droites $(CD)$ et $(BE)$ sont donc parallèles d'après la réciproque du théorème de Thalès.
+			\item On a par exemple dans le triangle $ACD$ rectangle en $A$, $\tan\widehat{ACD}=\dfrac{CA}{DA}=\dfrac{200}{480}=\dfrac{20}{48}=\dfrac{5}{12}$.\\
+			La calculatrice donne $\widehat{ACD}\approx 22,6\degres$.\\
+			
+			Conclusion : les droites $(CD)$ et $(BE)$ sont parallèles et l'angle $\widehat{ACD}$ a une mesure supérieure à $20\degres$, donc le parcours sera validé.\\
+		\end{lettre}
+	\end{enumerate}
+	
+	\textbf{Partie B : La natation}
+	
+	\begin{enumerate}
+		\item Il y a 9 temps rangés dans l'ordre croissant. Comme $\dfrac{9-1}{2}=4$, le 5\up{e} temps 6~min partage l'effectif des temps en deux séries de quatre temps : 4 inférieurs à 6 min et 4 supérieurs à 6 min : ce temps de 6~min est la médiane de la série.
+		\item L'élève le plus rapide parcourt 200~m en 5~min 30 ou $5\times 60+30=330~$s.\\
+		Sa vitesse est donc égale à $\dfrac{200}{330}=\dfrac{20}{33}$~m/s soit $\dfrac{20}{33}\times\np{3600}$~m/h soit environ \np[m/h]{2181,8} et enfin environ 2,2~km/h. Le poisson rouge nage plus de deux fois plus vite que l'élève le plus rapide !
+	\end{enumerate}
+\end{correction}

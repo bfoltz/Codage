@@ -1,0 +1,6 @@
+# This file records the segment order used by Manim.
+file 'file:D:/Codage/Programmes/Videos/media/videos/axiale/480p15/partial_movie_files/SymetrieAxialeOblique/fd9237d31cedd60b5bb9db131d0cc920884a2436eaf73fef270de79aa2ed01cb.mp4'
+file 'file:D:/Codage/Programmes/Videos/media/videos/axiale/480p15/partial_movie_files/SymetrieAxialeOblique/37bed6cc1ce9fb05307fd958c0f285bf732ef5e357892900dc1190784d606949.mp4'
+file 'file:D:/Codage/Programmes/Videos/media/videos/axiale/480p15/partial_movie_files/SymetrieAxialeOblique/4e47a75a5bc76addbecba9e7c1deb29f794cf05b993753ac9ef685becfff8012.mp4'
+file 'file:D:/Codage/Programmes/Videos/media/videos/axiale/480p15/partial_movie_files/SymetrieAxialeOblique/9c926e0222d79feed82b055fe86b052b5921fbb1857d47a7caba222b41da67c0.mp4'
+file 'file:D:/Codage/Programmes/Videos/media/videos/axiale/480p15/partial_movie_files/SymetrieAxialeOblique/c5d77792e3a9b54421b8f801eb1bb95de0f5a51849c3302bf42c9cece107cbbc.mp4'

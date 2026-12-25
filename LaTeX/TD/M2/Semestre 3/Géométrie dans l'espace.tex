@@ -1,0 +1,548 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\Titre[Cours]{Géométrie dans l'espace}[Master 2]
+	Ce cours est inspiré de :
+	\begin{itemize}
+		\item Charnay, R. et Mante, M. (2012) Mathématiques, Épreuve orale, Hatier
+		\item Charnay, R. et Mante, M. (1997) Mathématiques, Concours de professeur des écoles, Hatier.
+	\end{itemize}
+	\section{Aspects mathématiques}
+	\subsection{Les polyèdres}
+	\begin{definition}
+		Un \textbf{polyèdre} est un solide délimité par des faces qui sont toutes des polygones. Le mot vient du grec \textit{poly} : plusieurs et de \textit{èdre} : face.\\
+		L'intersection de faces est \textbf{une arête}. Une arête est donc \textbf{un segment}.\\
+		L'intersection de deux arêtes est \textbf{un sommet}. Un sommet est donc \textbf{un point}.\\
+		
+		Un polyèdre est convexe s'il est situé tout entier d'un même côté de tout plan contenant une quelconque de ses faces.
+		\begin{center}
+			\begin{tikzpicture}[x={(1cm,0cm)},y={(1cm,0.25cm)},z={(0cm,1cm)}]
+				\coordinate(A) at (0,0,3);
+				\coordinate(B) at (2,0,3);
+				\coordinate(C) at (2,5,3);
+				\coordinate(D) at (0,5,3);
+				\coordinate(E) at (0,0,0);
+				\coordinate(F) at (3,0,0);
+				\coordinate(G) at (3,5,0);
+				\coordinate(H) at (3,5,1);
+				\coordinate(I) at (3,0,1);
+				\coordinate(J) at (2,0,1);
+				\coordinate(K) at (2,5,1);
+				\foreach\p in {A,B,E,F,I,J}\node[font=\small,below left] at (\p){\p};
+				\foreach\p in {C,D,G,H,K}\node[font=\small,above right] at (\p){\p};
+				\draw(A)--(B)--(C)--(D)--cycle;
+				\draw(A)--(B)--(J)--(I)--(F)--(E)--cycle;
+				\draw(H)--(I)--(J)--(K)--cycle;
+				\draw(F)--(G)--(H)--(I)--cycle;
+				\draw[fill=gris!30](B)--(C)--(K)--(J)--cycle;
+				\draw[line width=2pt](F)--(G);
+				% Annotations
+				\draw[pointeD](E)--(-0.5,-0.5,0)node[left]{\small Le sommet E};
+				\draw[pointeD]($(F)!0.5!(G)$)--(4,2.5,-0.5)node[right]{\small L'arête [FG]};
+				\draw[pointeD]($(B)!0.5!(K)$)--(6,2.5,3)node[right]{\small La face BCKJ};
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\subsection{Polyèdres particuliers}
+	\begin{definition}
+		Le \textbf{cube} est un polyèdre qui a 6 faces carrées.
+		\begin{center}
+			\begin{tikzpicture}[x={(1cm,0cm)},y={(0.5cm,0.5cm)},z={(0cm,1cm)}]
+				\coordinate(A) at (0,0,1.5);
+				\coordinate(B) at (1.5,0,1.5);
+				\coordinate(C) at (1.5,1.5,1.5);
+				\coordinate(D) at (0,1.5,1.5);
+				\coordinate(E) at (0,0,0);
+				\coordinate(F) at (1.5,0,0);
+				\coordinate(G) at (1.5,1.5,0);
+				\coordinate(H) at (0,1.5,0);
+				\draw(A)--(B)--(C)--(D)--cycle;
+				\draw(A)--(B)--(F)--(E)--cycle;
+				\draw(B)--(C)--(G)--(F)--cycle;
+				\draw[dashed](D)--(H)--(E)(H)--(G);
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{definition}
+		Le \textbf{parallélépipède rectangle} (ou pavé droit) est un polyèdre qui a 6 faces rectangulaires.
+		\begin{center}
+			\begin{tikzpicture}[x={(1cm,0cm)},y={(0.5cm,0.25cm)},z={(0cm,1cm)}]
+				\coordinate(A) at (0,0,1.5);
+				\coordinate(B) at (4,0,1.5);
+				\coordinate(C) at (4,3,1.5);
+				\coordinate(D) at (0,3,1.5);
+				\coordinate(E) at (0,0,0);
+				\coordinate(F) at (4,0,0);
+				\coordinate(G) at (4,3,0);
+				\coordinate(H) at (0,3,0);
+				\draw(A)--(B)--(C)--(D)--cycle;
+				\draw(A)--(B)--(F)--(E)--cycle;
+				\draw(B)--(C)--(G)--(F)--cycle;
+				\draw[dashed](D)--(H)--(E)(H)--(G);
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{definition}
+		Le \textbf{prisme droit} est un polyèdre qui a deux faces superposables, les autres sont des rectangles.
+		\begin{center}
+			\begin{tikzpicture}[x={(1cm,0cm)},y={(1cm,0.25cm)},z={(0cm,1cm)}]
+				\coordinate(A) at (0,0,2);
+				\coordinate(B) at (4,0,2);
+				\coordinate(C) at (4,1,2);
+				\coordinate(D) at (1.5,1,2);
+				\coordinate(E) at (1.5,2,2);
+				\coordinate(F) at (0,2,2);
+				\coordinate(G) at (0,0,0);
+				\coordinate(H) at (4,0,0);
+				\coordinate(I) at (4,1,0);
+				\coordinate(J) at (1.5,1,0);
+				\coordinate(K) at (1.5,2,0);
+				\coordinate(L) at (0,2,0);
+				\draw[fill=gris!30](A)--(B)--(C)--(D)--(E)--(F)--cycle;
+				\draw[dashed,fill=gris!30](G)--(H)--(I)--(J)--(K)--(L)--cycle;
+				\draw(A)--(B)--(H)--(G)--cycle;
+				\draw(B)--(C)--(I)--(H)--cycle;
+				\draw[dashed](D)--(J)(E)--(K)(F)--(L);
+				\draw[pointeDF](4.5,1,2)--(4.5,1,0)node[midway,right]{\small hauteur};
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{remarque}
+		Un pavé droit est un prisme droit particulier.
+	\end{remarque}
+	\begin{definition}
+		Le \textbf{tétraèdre} est un polyèdre qui a 4 faces triangulaires.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(0,0)--(1.5,-1)--(3,0.5);
+				\draw[dashed](0,0)--(3,0.5);
+				\draw(0,0)--(1,2.5)--(1.5,-1)(1,2.5)--(3,0.5);
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{definition}
+		La \textbf{pyramide} est un polyèdre, dont une face est un polygone convexe (appelé base de la pyramide), et toutes les autres faces sont des triangles, dont un coté est un côté de la base et qui ont tous un sommet en commun (appelé sommet de la pyramide).
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(0,0)--(2,0)--(2.5,0.75);
+				\draw[dashed](2.5,0.75)--(0.5,0.75)--(0,0);
+				\draw(0,0)--(1,2.5)--(2,0)(1,2.5)--(2.5,0.75);
+				\draw[dashed](1,2.5)--(0.5,0.75);
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{remarque}
+		\begin{itemize}
+			\item Le mot \enquote{\textbf{prisme}} est associé à plusieurs polyèdres : prisme à base carrée (cube) ou rectangulaire (parallélépipède rectangle), prisme à base triangulaire, prise à base hexagonale etc. et le mot \enquote{\textbf{pyramide}} est associé à plusieurs polyèdres : pyramide à base triangulaire ; pyramide à base carrée, pyramide à base hexagonale, etc..
+			\item Si le base d'une pyramide est un polygone régulier et si la projection orthogonale de son sommet est le centre de la base, on dit que la pyramide est régulière. 
+		\end{itemize}
+	\end{remarque}
+	\begin{definition}
+		Un \textbf{polyèdre régulier}(ou \textbf{solide de Platon}) est un solide régulier dont toutes les faces sont des polygones réguliers et identiques et qui sont inscriptibles dans une sphère.
+	\end{definition}
+	Il existe 5 solides de Platon :
+	\begin{itemize}
+		\item Le \textbf{tétraèdre} : 4 faces triangulaires.
+		\item Le \textbf{cube} : 6 faces carrées.
+		\item L'\textbf{octaèdre} : 8 faces triangulaires.
+		\item Le \textbf{dodécaèdre} : 12 faces pentagonales.
+		\item L'\textbf{icosaèdre} : 20 faces triangulaires.
+	\end{itemize}
+	\subsection{Autres solides}
+	Tous les solides ne sont pas des polyèdres, en voici trois :
+	\begin{definition}
+		Le \textbf{cylindre} est obtenu en faisant tourner un rectangle autour de l'un des ses cotés.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(0,0)ellipse(1.5 and 0.4);
+				\draw[dashed](1.5,-2.5)arc(0:180:1.5 and 0.4);
+				\draw(-1.5,-2.5)arc(180:360:1.5 and 0.4);
+				\draw(-1.5,0)--(-1.5,-2.5);
+				\draw(1.5,0)--(1.5,-2.5);
+				\draw[dashed](0,-3.25)--(0,0.75)node[left]{\small axe};
+				\draw[pointeDF](2,0)--(2,-2.5)node[midway,right]{\small hauteur};
+				\draw[dashed](0,-2.5)--(1.25,-2.25);
+				\draw[pointeD](0.625,-2.375)--(2.5,-3)node[right]{\small rayon du cylindre};
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{definition}
+		Le \textbf{cône} est obtenu en faisant tourner un triangle rectangle autour de l'un de ses côtés perpendiculaires.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[dashed](1.5,-2.5)arc(0:180:1.5 and 0.4);
+				\draw(-1.5,-2.5)arc(180:360:1.5 and 0.4);
+				\draw(-1.5,-2.5)--(0,0)--(1.5,-2.5);
+				\draw[dashed](0,-3.25)--(0,0.75)node[left]{\small axe};
+				\draw[pointeDF](2,0)--(2,-2.5)node[midway,right]{\small hauteur};
+				\draw[dashed](0,-2.5)--(1.25,-2.25);
+				\draw[pointeD](0.625,-2.375)--(2.5,-3)node[right]{\small rayon du cône};
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\begin{definition}
+		La \textbf{sphère} de centre $O$ et de rayon $r$ est l'ensemble des points $M$ de l'espace situés à une distance égale à $r$ de $O$.\\
+		
+		La \textbf{boule} de centre $O$ et de rayon $r$ est l'ensemble des points $M$ de l'espace situés à une distance inférieure ou égale à $r$ de $O$.\\
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(0,0)circle(2);
+				\draw[dashed](2,0)arc(0:180:2 and 0.6);
+				\draw(-2,0)arc(180:360:2 and 0.6);
+				\draw(-0.1,-0.1)--(0.1,0.1);\draw(-0.1,0.1)--(0.1,-0.1);
+				\node[left] at (0,0){$O$};
+				\draw(0,0)--(1.2,1.6)node[midway,right]{$r$};
+			\end{tikzpicture}
+		\end{center}
+	\end{definition}
+	\subsection{Représentations dans le plan d'un solide}
+	Il y a plusieurs façons de représenter les solides de l'espace.
+	Les plus utilisées à l'école sont :
+	\begin{itemize}
+		\item\textbf{Une représentation en perspective cavalière}
+		\begin{center}
+			\begin{tikzpicture}[x={(1cm,0cm)},y={(0.5cm,0.25cm)},z={(0cm,1cm)}]
+				\coordinate(A) at (0,0,1.5);
+				\coordinate(B) at (4,0,1.5);
+				\coordinate(C) at (4,3,1.5);
+				\coordinate(D) at (0,3,1.5);
+				\coordinate(E) at (0,0,0);
+				\coordinate(F) at (4,0,0);
+				\coordinate(G) at (4,3,0);
+				\coordinate(H) at (0,3,0);
+				\draw(A)--(B)--(C)--(D)--cycle;
+				\draw[fill=gris!20](A)--(B)--(F)--(E)--cycle;
+				\draw(B)--(C)--(G)--(F)--cycle;
+				\draw[dashed](D)--(H)--(E)(H)--(G);
+				\pic[draw,angle radius=0.75cm,angle eccentricity=1.2]{angle=B--A--D};
+				\draw[pointeD](0.5,0.25,1.5)--(-1.5,2.75,1.5)node[above]{\small Angle généralement de 45\degre avec l'horizontale};
+				\draw[pointeD]($(G)!0.25!(H)$)--(4.5,2.5,0.5)node[right]{\small Une arête cachée en pointillés};
+				\draw[pointeD]($(F)!0.5!(G)$)--(4,2.5,-0.5)node[right]{\small Une arête fuyante};
+				\draw[pointeD]($(A)!0.6!(F)$)--(1,0,-0.5)node[below]{\small La face avant identique à celle du solide};
+			\end{tikzpicture}
+		\end{center}
+		\item\textbf{Une représentation grâce aux vues de face, de dessus, de gauche ou de droite}
+		\begin{center}
+			\begin{tikzpicture}[x={(1cm,0cm)},y={(0.5cm,0.25cm)},z={(0cm,1cm)}]
+				\coordinate(A) at (0,0,0);
+				\coordinate(B) at (3,0,0);
+				\coordinate(C) at (3,0,1);
+				\coordinate(D) at (2,0,1);
+				\coordinate(E) at (2,0,0.5);
+				\coordinate(F) at (0,0,0.5);
+				\coordinate(G) at (3,2,0);
+				\coordinate(H) at (3,2,2);
+				\coordinate(I) at (3,0.5,2);
+				\coordinate(J) at (3,0.5,1);
+				\coordinate(K) at (2,2,2);
+				\coordinate(L) at (2,0.5,2);
+				\coordinate(M) at (2,0.5,1);
+				\coordinate(N) at (0,2,0.5);
+				% Axes
+				\draw(-1,0,-0.5)--(8.5,0,-0.5);
+				\draw(-1,0,-0.5)--(-1,-4,-0.5);
+				\draw(-1,0,-0.5)--(-1,0,5);
+				% Vue de droite
+				\node at (-3.5,1.5,2.5){Vue de droite};
+				\coordinate(Ad) at (-3,0,0);
+				\coordinate(Bd) at (-3,2,0);
+				\coordinate(Cd) at (-3,2,2);
+				\coordinate(Dd) at (-3,0.5,2);
+				\coordinate(Ed) at (-3,0.5,1);
+				\coordinate(Fd) at (-3,0,1);
+				\draw[fill=gris!40](Ad)--(Bd)--(Cd)--(Dd)--(Ed)--(Fd)--cycle;
+				\draw[dashed](A)--(Ad)(G)--(Bd)(H)--(Cd)(I)--(Dd)(J)--(Ed)(N)--(Fd);
+				% Vue de dessus
+				\node at (1.5,0,-2.5){Vue de dessus};
+				\coordinate(Ae) at (0,0,-2);
+				\coordinate(Be) at (3,0,-2);
+				\coordinate(Ce) at (3,2,-2);
+				\coordinate(De) at (0,2,-2);
+				\draw[fill=gris!40](Ae)--(Be)--(Ce)--(De)--cycle;
+				\draw[dashed](A)--(Ae)(B)--(Be)(G)--(Ce)(N)--(De);
+				% Vue de face
+				\node at (5.5,1.5,4.5){Vue de face};
+				\coordinate(Af) at (4,1.5,2);
+				\coordinate(Bf) at (7,1.5,2);
+				\coordinate(Cf) at (7,1.5,4);
+				\coordinate(Df) at (6,1.5,4);
+				\coordinate(Ef) at (6,1.5,2.5);
+				\coordinate(Ff) at (4,1.5,2.5);
+				\draw[fill=gris!40](Af)--(Bf)--(Cf)--(Df)--(Ef)--(Ff)--cycle;
+				\draw[dashed](A)--(Af)(G)--(Bf)(H)--(Cf)(K)--(Df)(E)--(Ef)(N)--(Ff);
+				% Solide
+				\draw[fill=white](A)--(B)--(C)--(D)--(E)--(F)--cycle;
+				\draw[fill=white](B)--(G)--(H)--(I)--(J)--(C)--cycle;
+				\draw(H)--(K)--(L)--(I)--cycle;
+				\draw[fill=white](L)--(M)--(J)--(I)--cycle;
+				\draw(D)--(M);
+				\draw[fill=white](F)--(N)--(D)--(E)--cycle;
+				
+			\end{tikzpicture}
+		\end{center}
+		\item\textbf{Un patron}
+		\begin{definition}
+			Le \textbf{patron d'un solide} est une figure géométrique plane telle que les faces du solide sont en dimension réelle et que le solide peut être reconstitué par pliages sans qu'aucune des parties du patron ne se chevauche.
+		\end{definition}
+		\begin{remarque}
+			La sphère n'a pas de patron.
+		\end{remarque}
+	\end{itemize}
+	\subsection{Sections planes d'un solide}
+	\begin{itemize}
+		\item Sections de pavé droit\\
+		\begin{minipage}{85mm}
+			\textbf{Section parallèle à une arête}
+			\begin{center}
+				\Solide[Nom=pave,Sommets=false,
+					Section="arete",Distance=100,Phi=70,couleurSection=gris]
+			\end{center}
+		\end{minipage}
+		\begin{minipage}{85mm}
+			\textbf{Section parallèle à une face}
+			\begin{center}
+				\Solide[Nom=pave,Sommets=false,Longueur=0.75,Hauteur=1,Profondeur=0.5,
+					Section="face",ObjetSection={0.6,B,G,G,H,E,F},Distance=100,Phi=70,couleurSection=gris]
+			\end{center}
+		\end{minipage}
+		\item Section de pyramide
+		\begin{center}
+			\Solide[Nom=pyramide,SommetsPyramide=6,Sommets=false,
+				Section,CoefSection=0.6,Distance=70,Phi=70,couleurSection=gris]
+		\end{center}
+		\item Sections de cylindre\\
+		\begin{minipage}{85mm}
+			\begin{center}
+				\Solide[Nom=cylindre,Sommet=false,Axes,
+					Section="face",Distance=50,CoefSection=0.3,couleurSection=gris]
+			\end{center}
+		\end{minipage}
+		\begin{minipage}{85mm}
+			\begin{center}
+				\Solide[Nom=cylindre,Sommet=false,Axes,
+					Section="parallele",Distance=50,CoefSection=-0.3,couleurSection=gris]
+			\end{center}
+		\end{minipage}
+		\item Section de cône
+		\begin{center}
+			\Solide[Nom=cone,Sommet=false,Axes,Anglex=-50,
+				Section,Distance=60,CoefSection=0.7,couleurSection=gris]
+		\end{center}
+		\item Section de sphère
+		\begin{center}
+			\Solide[Nom=sphere,Sommet=false,Axes,Anglex=50,
+				Section,Distance=70,CoefSection=0.5,couleurSection=gris]
+		\end{center}
+	\end{itemize}
+	\subsection{Volumes d'un solide}
+	\begin{itemize}
+		\item Prisme droit : $V=B\times h$ où $B$ désigne l'aire du polygone de base.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[fill=gris!40](0,0,0)--(1.5,0,0)--(3,0,2.25)--(0,0,2.25)--cycle;
+				\draw(0,2.25,0)--(1.5,2.25,0)--(3,2.25,2.25)--(0,2.25,2.25)--cycle;
+				\draw(0,2.25,2.25)--(0,0,2.25);
+				\draw(3,2.25,2.25)--(3,0,2.25);
+				\draw[dashed](1.5,0,0)--(1.5,2.25,0);
+				\draw[dashed](0,2.25,0)--(0,0,0);
+				\draw[dashed](1.25,0,1.125)--(1.25,2.25,1.125);
+				\path(1.25,1.125,1.125)node[left]{h};
+				\path(1,0,1.25)node{B};
+			\end{tikzpicture}
+		\end{center}
+		\item Pyramide : $V=\frac{1}{3}\times B\times h$ où $B$ désigne l'aire du polygone de base.
+		\begin{center}
+			\begin{tikzpicture}
+				\draw[fill=gris!40](0,0,0)--(2.25,0,0)--(2.25,0,2.25)--(0,0,2.25)--cycle;
+				\draw(1.125,2.25,1.125)--(0,0,2.25);
+				\draw(1.125,2.25,1.125)--(2.25,0,2.25);
+				\draw(1.125,2.25,1.125)--(2.25,0,0);
+				\draw[dashed](1.125,2.25,1.125)--(0,0,0);
+				\draw[dashed](1.125,0,1.125)--(1.125,2.25,1.125);
+				\path(1.25,1.125,1.25)node[left]{h};
+				\path(1,0,1.25)node{B};
+			\end{tikzpicture}
+		\end{center}
+		\item Cylindre : $V=\pi\times r^2\times h$
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(-1,0)--(-1,2.25)arc(180:360:1cm and 0.45cm)--(1,0);
+				\draw(-1,2.25)arc(180:0:1cm and 0.45cm);
+				\draw(-1,0)arc(180:360:1cm and 0.45cm);
+				\draw[dashed](-1,0)arc(180:0:1cm and 0.45cm);
+				\draw[dashed](1,0)--node[below]{$r$}(0,0)--node[left]{h}(0,2.25);
+			\end{tikzpicture}
+		\end{center}
+		\item Cône : $V=\frac{1}{3}\times\pi\times r^2\times h$
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(-1,0)arc(180:360:1cm and 0.45cm)--(0,2.25)--cycle;
+				\draw[dashed](-1,0)arc(180:0:1cm and 0.45cm);
+				\draw[dashed](1,0)--node[below]{$r$}(0,0)--node[left]{h}(0,2.25);
+			\end{tikzpicture}
+		\end{center}
+		\item Sphère : $V=\frac{4}{3}\times\pi\times r^3$
+		\begin{center}
+			\begin{tikzpicture}
+				\draw(0,0)circle(1cm);
+				\draw(-1,0)arc(180:360:1cm and 0.45cm);
+				\draw[dashed](1,0)arc(0:180:1cm and 0.45cm);
+				\fill[fill=black](0,0)circle(1pt);
+				\draw[dashed](0,0)--node[below]{$r$}(1,0);
+			\end{tikzpicture}
+		\end{center}
+	\end{itemize}
+	\section{Aspects didactiques}
+	\subsection{Repérage dans l'espace}
+	L'enseignement du repérage joue un rôle important à l'école car il représente une interface entre les connaissances spatiales et géométriques. Se repérer dans l'espace fait appel à des connaissances spatiales qui nécessitent d'organiser et de structurer cet espace. Cet apprentissage relève de nombreuses disciplines : éducation physique, géographie, mathématiques, arts visuels, ...
+	\subsubsection{Classification des problèmes}
+	Il existe une très grande diversité de problèmes qui font appel au repérage dans l'espace :
+	\begin{itemize}
+		\item Décrire, représenter, communiquer des positions ou des déplacements.
+		\item Demander des informations pour reproduire une situation spatiale ou effectuer un déplacement.
+		\item Reproduire une organisation spatiale ou un déplacement.
+		\item Construire ou compléter une organisation spatiale ou organiser un déplacement d'après une description.
+	\end{itemize}
+	Les problèmes sont aussi fonction de ce qu'on repère : cela peut être un objet ou une personne qu'il faut localiser, un chemin que l'on cherche à communiquer ou à trouver à partir d'indications fournies.
+	\subsubsection{Les variables didactiques de situation de repérage}
+	\begin{itemize}
+		\item\textbf{Les dimensions de l'espace}\\
+		\begin{itemize}
+			\item\textbf{Dimension 1 : }Chercher à repérer, dans un lot d'étiquettes suspendues à un fil, l'une d'entre elles.
+			\item\textbf{Dimension 2 : }Demander de décrire un trajet pour se rendre d'un point à un autre de l'école en réalisant un plan.
+			\item\textbf{Dimension 3 : }Demander d'indiquer la position d'un objet par rapport à soit (devant / derrière).
+		\end{itemize}
+		\item\textbf{La nature de l'espace}
+		Trois sortes d'espaces selon Guy Brousseau :
+		\begin{itemize}
+			\item\textbf{Micro-espace : }Proche de l'observateur, mais à l'extérieur de lui : celui-ci peut y voir, toucher ou déplacer tous les objets sans avoir à se déplacer (espace de la feuille de papier, de sa table de travail, ...)
+			\item\textbf{Meso-espace : }Totalement accessibles à partir de la position de l'observateur : celui-ci est un des éléments de cet espace (espace de la salle de classe, ...) et il y a des repères fixes (porte, fenêtre,...).
+			\item\textbf{Macro-espace : }Espace dont on ne peut avoir que des perceptions locales : l'observateur en est un des éléments et il doit coordonner des informations partielles pour le reconstituer mentalement, avec l'aide éventuelle d'un plan, d'une carte ou d'une maquette.
+		\end{itemize}
+		\item\textbf{La présence ou non de repères fixes facilement identifiables ou de directions privilégiées}\\
+		Dans l'espace de la classe : la porte, le bureau, ...\\
+		Dans l'espace de la feuille rectangulaire : sa position portrait ou paysage. La présence d'un quadrillage peut induire l'utilisation d'un système de coordonnées.\\
+		
+		Les connaissances en jeu dans les tâches de repérage :
+		\begin{itemize}
+			\item Connaissances spatiales associées à un vocabulaire spécifique \enquote{devant}, \enquote{à droite de}, etc.
+			\item Connaissances géométriques comme celles d'alignement, de cercle (par exemple recherche d'un objet situé à 3 m de cet arbre et à 2 m de celui-ci).
+		\end{itemize}
+		\item\textbf{Le moyen de communication}
+		Dans le cas d'un repérage établi pour quelqu'un d'autre, le moyen de communication peut être :
+		\begin{itemize}
+			\item Un message oral ou écrit qui utilise des mots du type au-dessus, devant, à gauche de, proche de ou un système de coordonnées.
+			\item Un schéma à main levée, un plan ou une carte à l'échelle.
+		\end{itemize}
+		\item\textbf{La place des locuteurs (émetteur et récepteur)}\\
+		Ils sont situés au même endroit ou non de l'espace considéré, ils ont la même orientation ou non. 
+	\end{itemize}
+	\subsubsection{Les difficultés rencontrées par les élèves}
+	Deux types de difficultés :
+	\begin{itemize}
+		\item\textbf{Difficultés à se décentrer : }Lorsque les deux personnes n'occupent pas la même position, l'élève fait alors comme si son interlocuteur avait le même point de vue que lui.
+		\item\textbf{Difficultés à rendre congruente l'orientation d'un plan et celle de l'espace dans lequel on travaille : } Positionner le plan de façon à ce qu'il ait la même orientation par rapport à l'observateur que la réalité.
+	\end{itemize}
+	Pour le repérage sur quadrillage, il peut y avoir des difficultés au niveau du décompte des carreaux pour déterminer les coordonnées, de la coordination de deux dimensions (abscisses et ordonnées) et de la communication de ces coordonnées dans le bon ordre.
+	\subsection{Les solides}
+	L'enseignement de la géométrie dans l'espace à l'école primaire vise à aider les élèves à mettre en relation :
+	\begin{itemize}
+		\item\textbf{Le solide avec ses propriétés : }Nombre et nature des faces, nombre d'arêtes et de sommets.
+		\item\textbf{Le solide avec ses patrons : }Construire un patron, identifier si un dessin est un patron d'un solide donné.
+		\item\textbf{Le solide et sa représentation en perspective cavalière : }Pas dans les programmes mais représentation présente dans de nombreux manuels et jeux de construction.
+	\end{itemize}
+	\textbf{Classification des problèmes :}
+	\begin{itemize}
+		\item Identifier les propriétés d'un polyèdre.
+		\item Reconnaître un patron d'un polyèdre.
+		\item Construire un patron d'un polyèdre.
+		\item Représenter un solide dans le plan.
+	\end{itemize}
+	\subsubsection{Identifier les propriétés d'un polyèdre}
+	\begin{itemize}
+		\item Si l'élève a le polyèdre en main :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[l,85mm]Q[l,85mm]},row{1}={c,font=\bfseries},row{2}={m,60mm}}
+				Procédure & Variables, erreurs et difficultés\\
+				{L'élève doit reconnaître la nature de chacune des faces, puis les dénombrer}
+				&
+				{\vspace*{-5mm}\begin{itemize}
+					\item La familiarité qu'a l'élève avec le solide : si le solide lui est familier, il aura le plus de facilité à réussir la tâche
+					\item Le nombre de faces, sommets, arêtes : s'il y a beaucoup de faces, sommets et arêtes, l'élève aura plus de difficulté à effectuer un dénombrement correct ; il pourra en effet facilement compter deux fois la même face (ou arête ou sommet) ou en oublier.
+					\item La nature des faces : sont-elles des polygones connus de l'élève ?
+					\item Difficulté : les faces ne sont pas toutes visibles d'un coup; il faut donc manipuler le polyèdre, sans oublier des faces.\\
+				\end{itemize}}
+			\end{tblr}
+		\end{center}
+		\item Si l'élève n'a pas le polyèdre en main mais qu'il le voit :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[l,85mm]Q[l,85mm]},row{1}={c,font=\bfseries},row{2}={m}}
+				Procédure & Variables, erreurs et difficultés\\
+				{L'élève doit arriver à imaginer ce qu'il y a derrière la face avant de ce solide. Il doit donc déjà avoir eu l'occasion de manipuler ce solide, sinon la tâche est impossible à réaliser.} & {On retrouve les mêmes variables que précédemment.}\\
+			\end{tblr}
+		\end{center}
+		\item Si l'élève a seulement le dessin en perspective du polyèdre :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[l,85mm]Q[l,85mm]},row{1}={c,font=\bfseries},row{2}={m,60mm}}
+				Procédure & Variables, erreurs et difficultés\\
+				{L'élève doit, à l'aide des conventions de tracé des arêtes (traits pleins pour les arêtes visibles et traits en pointillés pour les arêtes cachées), arriver à identifier les faces en tenant compte du faire que certaines ne sont pas déformées (faces avant et arrière) et que certaines le sont.\\ Par exemple, une face latérale rectangulaire est représentation en perspective cavalière par un parallélogramme. Mais il y a toujours une incertitude concernant la nature des faces latérales, car une face qui a la forme d'un parallélogramme est également représentée par un parallélogramme en perspective cavalière.}
+				&
+				{\vspace{5mm}\begin{itemize}
+					\item Les mêmes que précédemment.
+					\item Difficulté supplémentaire : identifier la nature des faces latérales. Dans ce cas, si on ne donne pas à l'élève le nom du solide, il ne peut pas répondre avec certitude.
+				\end{itemize}}\\
+			\end{tblr}
+		\end{center}
+	\end{itemize}
+	\subsubsection{Reconnaître un patron d'un polyèdre}
+	Situation où d'une part, le solide est connu des élèves ou, si ce n'est pas le cas, ils ont la possibilité de visualiser ce solide et, d'autre part, l'élève ne peut pas découper et plier le dessin.
+	\begin{itemize}
+		\item\textbf{Procédures}\\
+		L'élève doit s'assurer que :
+		\begin{enumerate}[label=\bf Condition~\arabic*~:~,leftmargin=30mm]
+			\item Toutes les faces du solide, et elles seulement, sont bien représentées, ce qui suppose de connaître leur nombre et leurs caractéristiques.
+			\item Les côtés des différents polygones qui représentent les faces et qui se correspondent après pliage sont de même dimension (propriété d'incidence).
+			\item Deux faces ne se superposeront pas.
+		\end{enumerate}
+		\item\textbf{Variables didactiques}\\
+		Nature du solide et familiarité que l'élève a avec ce solide, la présence ou non du solide.
+		\item\textbf{Les erreurs de reconnaissance}
+		\begin{itemize}
+\item[\textbullet]	\textbf{L'élève ne s'assure que d'une condition} : surcharge cognitive ou non-appropriation de l'intérêt des autres conditions suite aux exercices proposés par le maître qui jusqu'à présent pouvaient être résolus en ne travaillant que sur une seule condition
+\item[\textbullet] \textbf{L'élève n'arrive pas à vérifier mentalement les conditions 2 et 3} : cette vérification suppose en effet qu'il puisse effectuer mentalement des rotations de plusieurs polygones autour d'axes, tâche très complexe que nous-mêmes adultes avons parfois de la difficulté à résoudre.
+\item[\textbullet] \textbf{L'élève pense que le patron d'un solide a toujours la même forme} : par exemple, la forme d'une croix pour le pavé droit ou le cube.
+\end{itemize}	
+	\end{itemize}
+	\subsection{Construire un patron d'un polyèdre}
+	\textbf{Variable didactique : }Le fait d'avoir ou non à sa disposition l'objet dont il faut construire le patron.
+	\begin{itemize}
+		\item\textbf{Si l'objet est présent :}
+		\begin{itemize}
+			\item\textbf{L'élève a le droit de manipuler l'objet : }Il peut construire le patron en le faisant rouler sur sa feuille et en traçant l'empreinte de chaque face. La seule difficulté consiste à s'assurer qu'il a bien tracé toutes les faces, seulement elles et jamais deux fois la même et qu'elles \enquote{se tiennent par des côtés} et non par des sommets.
+			\item\textbf{L'élève n'a pas le droit de manipuler l'objet : }Il peut construire le patron en \enquote{étalant} mentalement les différentes faces de cet objet. On retrouve alors ici des difficultés liées à la manipulation d'images mentales auxquelles peuvent s'ajouter des difficultés de construction des faces.
+		\end{itemize}
+		\item\textbf{Si l'objet est absent du regard de l'élève :}
+		\begin{itemize}
+			\item\textbf{Si cet objet est représenté par un tracé en perspective cavalière : }L'élève devra se représenter mentalement les différentes faces de cet objet. On retrouve alors ici les difficultés liées à la manipulation d'images mentales auxquelles peuvent s'ajouter des difficultés de construction des faces.
+			\item\textbf{Si cet objet n'est pas représenté : }Il ne pourra s'agir que d'un objet familier : cube, pavé, etc.
+		\end{itemize}
+	\end{itemize}
+	Enfin, beaucoup d'élèves s'imaginent qu'un solide n'a qu'un seul patron, ce qui peut bien entendu créer des difficultés pour la résolution de certains exercices.
+	\subsection{Représenter un solide dans le plan}
+	La représentation d'un solide dans le plan pose des problèmes spécifiques dans la mesure où l'objet est dans un espace de dimension 3 et le dessin dans un espace de dimension 2. La troisième dimension est évoquée dans le plan de la feuille à l'aide d'indices de profondeur.\\
+	Ainsi, il y a une différence importante entre la lecture du dessin d'un objet du plan et celle d'un dessin d'un objet de l'espace.\\
+	Dans les programmes de l'école primaire, on ne parle pas de représentation en perspective cavalière d'un solide. Par contre les élèves sont tout de même confrontés à la lecture de représentations dans les manuels :
+	\begin{itemize}
+		\item Mettre en relation des solides avec des représentations en perspectives cavalières.
+		\item Mettre en relation des solides que les élèves ont sous les yeux avec des vues de faces, de dessus, de côté.
+	\end{itemize}
+\end{document}

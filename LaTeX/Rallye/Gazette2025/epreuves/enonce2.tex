@@ -1,0 +1,30 @@
+\echelle{0.75}
+\epreuve{Tétonor}
+
+Voici une liste de nombres :
+\vspace*{-5mm}\begin{center}
+    \begin{tikzpicture}[scale=0.8]
+        \listeA{3}{5}{6}{8}
+    \end{tikzpicture}
+\end{center}
+Avec ces nombres, vous devrez remplir les grilles suivantes :
+\begin{center}
+    \grille{9}{}{}{}\hspace{15mm}\grille{13}{}{}{}\hspace{15mm}\grille{18}{}{}{}\hspace{15mm}\grille{40}{}{}{}
+\end{center}
+Pour remplir ces grilles, vous devrez réaliser une addition et une multiplication, avec deux nombres de la liste, pour trouver deux valeurs de grilles.\\
+On peut associer 3 et 6, car 3+6=9 et 3 $\times$ 6 = 18, deux valeurs de grilles.
+\begin{center}
+    \grille{9}{3}{\huge +}{6}\hspace{15mm}\grille{13}{}{}{}\hspace{15mm}\grille{18}{3}{$\times$}{6}\hspace{15mm}\grille{40}{}{}{}
+\end{center}
+Désormais vous ne pouvez plus utiliser les nombres 3 et 6 de la liste.
+\begin{center}
+    \begin{tikzpicture}[scale=0.8]
+        \listeA{3}{5}{6}{8}
+        \barre{0}{1}
+        \barre{2}{3}
+    \end{tikzpicture}
+\end{center}
+On peut associer 5 et 8, car 5+8=13 et 5 $\times$ 8 = 40, les deux valeurs restantes :
+\begin{center}
+    \grille{9}{3}{\huge +}{6}\hspace{15mm}\grille{13}{5}{\huge +}{8}\hspace{15mm}\grille{18}{3}{$\times$}{6}\hspace{15mm}\grille{40}{5}{$\times$}{8}
+\end{center}

@@ -1,0 +1,178 @@
+\epreuve{Pliages}
+
+\question1
+
+Découpez et pliez les deux bandes de papier A et B pour obtenir les formes suivantes :
+
+\begin{minipage}{0.5\linewidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \tkzDefPoint(0,0){A}
+            \tkzDefPoint(4.2,0){B}
+            \tkzDefPoint(4.2,4.2){C}
+            \tkzDefPoint(4.45,3.95){C1}
+            \tkzDefPoint(3.95,4.45){C2}
+            \tkzDefPoint(0,4.2){D}
+            \tkzDefPoint(2.1,2.1){O}
+            \tkzDefPoint(2.25,2.25){O1}
+            \tkzDefPoint(2.25,2.25){O2}
+            \tkzDrawPolygon[fill=red!25](A,B,D)
+            \tkzDrawPolygon[fill=red!25](B,C1,O1)
+            \tkzDrawPolygon[fill=red!25](D,C2,O2)
+            \tkzDrawSegment[dashed](A,O)
+            \tkzDrawPolygon[fill=white](A,C1,B)
+            \tkzDrawPolygon[fill=white](A,D,C2)
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\linewidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \tkzDefPoint(0,0){A}
+            \tkzDefPoint(4.2,0){B}
+            \tkzDefPoint(4.45,-0.25){B'}
+            \tkzDefPoint(6.65,-1.85){C}
+            \tkzDefPoint(6.4,2.1){D}
+            \tkzDefPoint(2.1,2.1){E}
+            \tkzDefPoint(1.85,2.35){E'}
+            \tkzDefPoint(-0.25,3.95){F}
+            \tkzDrawPolygon[fill=red!25](A,B,D,E)
+            \tkzDrawSegment[dashed](B,E)
+            \tkzDrawPolygon[fill=red!25](C,B',D)
+            \tkzDrawPolygon[fill=white](E,C,D)
+            \tkzDrawPolygon[fill=red!25](A,E',F)
+            \tkzDrawPolygon[fill=white](B,A,F)
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+
+\pagebreak
+\question2
+
+Découpez et pliez les deux bandes de papier C et D pour obtenir les formes suivantes :
+
+\begin{minipage}{0.5\linewidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \tkzDefPoint(0,0){A}
+            \tkzDefPoint(8.4,0){B}
+            \tkzDefPoint(8.4,4.2){C}
+            \tkzDefPoint(8.4,4.45){C'}
+            \tkzDefPoint(10.5,6.3){D}
+            \tkzDefPoint(6.3,6.3){E}
+            \tkzDefPoint(6.3,2.1){F}
+            \tkzDefPoint(6.15,2.1){F1}
+            \tkzDefPoint(6.45,2.1){F2}
+            \tkzDefPoint(2.1,2.1){G}
+            \tkzDefPoint(2.1,1.85){G'}
+            \tkzDefPoint(4.2,0){H}
+            \tkzDrawPolygon[fill=red!25](A,H,G)
+            \tkzDrawPolygon[fill=red!25](H,B,C)
+            \tkzDrawPolygon[fill=red!25](C,D,E)
+            \draw[dashed](H)--(2.1,2);
+            \draw[dashed](B)--(6.3,2.1);
+            \draw[dashed](E)--(8.4,4.3);
+            \tkzDrawPolygon[fill=white](A,H,G')
+            \tkzDrawPolygon[fill=white](H,B,F1,G)
+            \tkzDrawPolygon[fill=white](B,C,E,F2)
+            \tkzDrawPolygon[fill=white](C',D,E)
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\linewidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \tkzDefPoint(0,0){A}
+            \tkzDefPoint(4.2,0){B}
+            \tkzDefPoint(4.2,8.4){C}
+            \tkzDefPoint(0,4.2){D}
+            \tkzDefPoint(0.25,4.2){D'}
+            \tkzDefPoint(4.2,4.2){E}
+            \tkzDefPoint(2.1,6.3){F}
+            \tkzDefPoint(2.35,6.3){F'}
+            \tkzDefPoint(2.1,2.1){O}
+            \tkzDefPoint(2.25,2.25){O1}
+            \tkzDrawPolygon[fill=red!25](A,O,F,D)
+            \tkzDrawPolygon[fill=red!25](E,C,F)
+            \draw[dashed](O)--(0.1,4.2);
+            \draw[dashed](E)--(2.2,6.3);
+            \tkzDrawPolygon[fill=white](A,B,D)
+            \tkzDrawPolygon[fill=white](B,E,F,O)
+            \tkzDrawPolygon[fill=white](O,F,D')
+            \tkzDrawPolygon[fill=white](E,C,F')
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+
+\question3
+
+Découpez et pliez les deux bandes de papier E et F pour obtenir les formes suivantes :
+
+\begin{center}
+    \begin{tikzpicture}
+        \tkzDefPoint(0,4.5){A}
+        \tkzDefPoint(4.5,0){B}
+        \tkzDefPoint(6.75,2.25){C}
+        \tkzDefPoint(6.65,2.35){C1}
+        \tkzDefPoint(6.85,2.35){C2}
+        \tkzDefPoint(9,0){D}
+        \tkzDefPoint(11.25,2.25){E}
+        \tkzDefPoint(11.1,2.25){E1}
+        \tkzDefPoint(11.4,2.25){E2}
+        \tkzDefPoint(13.5,2.25){F}
+        \tkzDefPoint(11.25,4.5){G}
+        \tkzDefPoint(9,2.25){H}
+        \tkzDefPoint(8.85,2.1){H1}
+        \tkzDefPoint(9.15,2.1){H2}
+        \tkzDefPoint(6.75,4.5){I}
+        \tkzDefPoint(4.5,2.25){J}
+        \tkzDefPoint(4.35,2.1){J1}
+        \tkzDefPoint(4.65,2.1){J2}
+        \tkzDefPoint(2.25,4.5){K}
+        \tkzDefPoint(2.05,4.35){K'}
+        \tkzDefPoint(2.25,2.35){L}
+        \tkzDrawPolygon[fill=red!25](A,L,K)
+        \tkzDrawPolygon[fill=red!25](L,B,C1)
+        \tkzDrawPolygon[fill=red!25](H1,I,J2)
+        \tkzDrawPolygon[fill=red!25](C2,D,E1)
+        \tkzDrawPolygon[fill=red!25](H2,F,G)
+        \draw[dashed](L)--(2.2,4.5);
+        \draw[dashed](B)--(J);
+        \draw[dashed](C)--(I);
+        \draw[dashed](D)--(H);
+        \draw[dashed](E)--(G);
+        \tkzDrawPolygon[fill=white](A,L,K')
+        \tkzDrawPolygon[fill=white](K,L,B,J1)
+        \tkzDrawPolygon[fill=white](B,C1,I,J2)
+        \tkzDrawPolygon[fill=white](C2,D,H1,I)
+        \tkzDrawPolygon[fill=white](D,E1,G,H2)
+        \tkzDrawPolygon[fill=white](E2,F,G)
+    \end{tikzpicture}
+\end{center}
+\vspace{5mm}
+\begin{center}
+    \begin{tikzpicture}
+        \tkzDefPoint(2.1,0){A}
+        \tkzDefPoint(4.2,0){B}
+        \tkzDefPoint(6.3,2.1){C}
+        \tkzDefPoint(6.3,4.2){D}
+        \tkzDefPoint(4.2,6.3){E}
+        \tkzDefPoint(4.05,6.15){E'}
+        \tkzDefPoint(2.1,6.3){F}
+        \tkzDefPoint(0,4.2){G}
+        \tkzDefPoint(0,2.1){H}
+        \tkzDefPoint(2.2,2.2){I}
+        \tkzDefPoint(4.1,2.2){J}
+        \tkzDefPoint(4.2,4.2){K}
+        \tkzDefPoint(2.1,4.2){L}
+        \tkzDrawPolygon[fill=red!25](K,F,G)
+        \tkzDrawPolygon[fill=red!25](A,B,C,H)
+        \tkzDrawPolygon[fill=red!25](D,E,F,K)
+	    \tkzDrawPolygon[fill=white](I,J,K,F)
+        \tkzDrawPolygon[fill=white](F,G,H,A)
+        \tkzDrawPolygon[fill=white](B,C,D,E)
+        \tkzDrawPolygon[fill=white](F,K,E')
+    \end{tikzpicture}
+\end{center}

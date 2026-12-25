@@ -1,0 +1,15 @@
+\begin{tikzpicture}[every pic/.style={transform shape}]
+	\pic[name prefix=A-,rotate around={90:(9.25,4.5)}] at (0,0){pieceD};
+	\pic[name prefix=B-]at($(A-point)+(-2.5cm,-6cm)$){pieceC};
+	\pic[name prefix=C-,rotate around={90:(9.25,4.5)}]at($(A-point)+(1.5cm,-1.25cm)$){pieceD};
+	\pic[name prefix=D-]at($(A-point)+(-3cm,-9cm)$){pieceA};
+	\pic[name prefix=E-]at($(D-point)+(8.5cm,0.5cm)$){pieceB};
+	\pic[name prefix=F-]at($(D-point)+(-2cm,-9cm)$){pieceC};
+	\pic[name prefix=G-]at($(F-point)+(-11.5cm,-7.5cm)$){pieceC};
+	\pic[name prefix=H-,rotate around={90:(9.25,4.5)}]at($(F-point)+(-2cm,-3cm)$){pieceD};
+	\pic[name prefix=I-]at($(G-point)+(-2.5cm,-10.5cm)$){pieceA};
+	\pic[name prefix=J-]at($(I-point)+(8.5cm,2cm)$){pieceB};
+	\pic[name prefix=K-]at($(J-point)+(0,-9cm)$){pieceB};
+	\pic[name prefix=L-]at($(I-point)+(0cm,-10.5cm)$){pieceA};
+	\pic[name prefix=M-]at($(I-point)+(8.25cm,-2cm)$){pieceE};
+\end{tikzpicture}

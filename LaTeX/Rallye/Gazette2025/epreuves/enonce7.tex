@@ -1,0 +1,75 @@
+\epreuve{Dessins sur trames}
+
+\vspace*{5mm}
+Vous disposez de deux cartes que l'on place l'une sur l'autre.\\
+Vous devez colorier, dans chacun des cas, le mélange obtenu. Attention, la carte n°1 se place au-dessus de la carte n°2.
+
+\begin{tblr}{colspec={Q[l,45mm]Q[l,60mm]Q[l,60mm]}}
+    Les deux cartes :&Vous les placez l'une sur l'autre :&Vous obtenez le résultat suivant :\\
+\end{tblr}
+
+\begin{minipage}{5cm}
+    \begin{tikzpicture}[scale=1]
+        \draw(0,4.5)rectangle(1,5.5)node[midway]{\LARGE 1};
+        \draw(1.5,3.5) rectangle(4.5,6.5);
+        \fill[black!40](2.5,3.5)rectangle(3.5,6.5);
+        \fill[black!40](1.5,4.5)rectangle(4.5,5.5);
+        \draw[line width=2pt](1.5,4.5)--(2.5,4.5);
+        \draw[line width=2pt](2.5,4.5)--(2.5,3.5);
+        \draw[line width=2pt](3.5,4.5)--(4.5,4.5);
+        \draw[line width=2pt](3.5,4.5)--(3.5,3.5);
+        \draw[line width=2pt](1.5,5.5)--(2.5,5.5);
+        \draw[line width=2pt](2.5,5.5)--(2.5,6.5);
+        \draw[line width=2pt](3.5,5.5)--(4.5,5.5);
+        \draw[line width=2pt](3.5,5.5)--(3.5,6.5);
+        \draw(0,1)rectangle(1,2)node[midway]{\LARGE 2};
+        \draw(1.5,0)rectangle(4.5,3);
+        \fill[black!80](3,1.5)circle(1.25cm);
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{6cm}
+    \begin{tikzpicture}[scale=1]
+        \begin{scope}[shift={(0.25,2.9)}]
+            \draw[fill=white](0,1)rectangle(1,2)node[midway]{\LARGE 2};
+        \end{scope}
+        \draw[fill=white](0,4.5)rectangle(1,5.5)node[midway]{\LARGE 1};
+        \begin{scope}[shift={(0.5,2.65)}]
+            \draw(1.5,0)rectangle(4.5,3);
+            \fill[black!80](3,1.5)circle(1.25cm);
+        \end{scope}
+        \draw(1.5,3.5) rectangle(4.5,6.5);
+        \fill[black!40](2.5,3.5)rectangle(3.5,6.5);
+        \fill[black!40](1.5,4.5)rectangle(4.5,5.5);
+        \draw[line width=2pt](1.5,4.5)--(2.5,4.5);
+        \draw[line width=2pt](2.5,4.5)--(2.5,3.5);
+        \draw[line width=2pt](3.5,4.5)--(4.5,4.5);
+        \draw[line width=2pt](3.5,4.5)--(3.5,3.5);
+        \draw[line width=2pt](1.5,5.5)--(2.5,5.5);
+        \draw[line width=2pt](2.5,5.5)--(2.5,6.5);
+        \draw[line width=2pt](3.5,5.5)--(4.5,5.5);
+        \draw[line width=2pt](3.5,5.5)--(3.5,6.5);
+    \end{tikzpicture}
+\end{minipage}
+\begin{minipage}{6cm}
+    \begin{tikzpicture}[scale=1]
+        \begin{scope}[shift={(0.15,3.35)}]
+            \draw[fill=white](0,1)rectangle(1,2)node[midway]{\LARGE 2};
+        \end{scope}
+        \draw[fill=white](0,4.5)rectangle(1,5.5)node[midway]{\LARGE 1};
+        \begin{scope}[shift={(0,3.5)}]
+            \draw(1.5,0)rectangle(4.5,3);
+            \fill[black!80](3,1.5)circle(1.25cm);
+        \end{scope}
+        \draw(1.5,3.5) rectangle(4.5,6.5);
+        \fill[black!40](2.5,3.5)rectangle(3.5,6.5);
+        \fill[black!40](1.5,4.5)rectangle(4.5,5.5);
+        \draw[line width=2pt](1.5,4.5)--(2.5,4.5);
+        \draw[line width=2pt](2.5,4.5)--(2.5,3.5);
+        \draw[line width=2pt](3.5,4.5)--(4.5,4.5);
+        \draw[line width=2pt](3.5,4.5)--(3.5,3.5);
+        \draw[line width=2pt](1.5,5.5)--(2.5,5.5);
+        \draw[line width=2pt](2.5,5.5)--(2.5,6.5);
+        \draw[line width=2pt](3.5,5.5)--(4.5,5.5);
+        \draw[line width=2pt](3.5,5.5)--(3.5,6.5);
+    \end{tikzpicture}
+\end{minipage}

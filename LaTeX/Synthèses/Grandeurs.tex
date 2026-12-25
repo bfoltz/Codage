@@ -1,0 +1,164 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES GRANDEURS}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{bloc}[48mm]{Périmètre}{bleu}
+        Le périmètre d’une figure est la longueur de son contour.\\[5mm]
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{center}
+                Rectangle\\[2mm]
+                \begin{tikzpicture}[scale=0.4]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(5,0);
+                    \coordinate(C)at(5,3);
+                    \coordinate(D)at(0,3);
+                    \draw[thick,rouge!70!black](A)rectangle(C);
+                    \draw(0.3,0)--(0.3,0.3)--(0,0.3);
+                    \draw[pointeDF,thick](0,-0.4)--(5,-0.4)node[midway,below]{$L$};
+                    \draw[pointeDF,thick](-0.4,0)--(-0.4,3)node[midway,left]{$l$};
+                \end{tikzpicture}
+                \vspace*{-5mm}\[\mathcal{P}=2\times(L+l)\]
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{center}
+                Disque\\[2mm]
+                \begin{tikzpicture}[scale=0.4]
+                    \draw[thick,rouge!70!black](0,0)circle(2);
+                    \draw[pointeDF,thick](0,0)--(1.8,0)node[midway,below]{$r$};
+                    \fill[rouge!70!black](0,0)circle(2pt);
+                \end{tikzpicture}
+                \vspace*{-2mm}\[\mathcal{P}=2\times\pi\times r\]
+            \end{center}
+        \end{minipage}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[63mm]{Aire}{rose}
+        L’aire d’une figure est l'espace qu'une figure renferme.\\
+        \begin{center}
+            \tikzset{every picture/.style={baseline=(current bounding box.center)}}
+            \begin{tblr}{colspec={*{5}{Q[c,3cm]}},rowsep=4pt}
+                Triangle&Rectangle&Parallélogramme&Trapèze&Disque\\
+                \begin{tikzpicture}[scale=0.5]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(5,0);
+                    \coordinate(C)at(3.5,3);
+                    \coordinate(H)at(3.5,0);
+                    \fill[rouge!15](A)--(B)--(C)--cycle;
+                    \draw[thick,rouge!70!black](A)--(B)--(C)--cycle;
+                    \draw[dashed,thick](C)--(H)node[midway,right]{$h$};
+                    \draw(3.5,0.25)--(3.25,0.25)--(3.25,0);
+                    \draw[pointeDF,thick](0,-0.4)--(5,-0.4)node[midway,below]{$b$};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.5]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(5,0);
+                    \coordinate(C)at(5,3);
+                    \coordinate(D)at(0,3);
+                    \fill[rouge!15](A)rectangle(C);
+                    \draw[thick,rouge!70!black](A)rectangle(C);
+                    \draw(0.3,0)--(0.3,0.3)--(0,0.3);
+                    \draw[pointeDF,thick](0,-0.4)--(5,-0.4)node[midway,below]{$L$};
+                    \draw[pointeDF,thick](-0.4,0)--(-0.4,3)node[midway,left]{$l$};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.5]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(4,0);
+                    \coordinate(C)at(5.2,2.8);
+                    \coordinate(D)at(1.2,2.8);
+                    \coordinate(H)at(1.2,0);
+                    \fill[rouge!15](A)--(B)--(C)--(D)--cycle;
+                    \draw[thick,rouge!70!black](A)--(B)--(C)--(D)--cycle;
+                    \draw[dashed,thick](D)--(H)node[midway,right]{$h$};
+                    \draw(1.2,0.35)--(0.85,0.35)--(0.85,0);
+                    \draw[pointeDF,thick](0,-0.45)--(4,-0.45)node[midway,below]{$b$};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.5]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(4.8,0);
+                    \coordinate(C)at(3.8,2.8);
+                    \coordinate(D)at(1.2,2.8);
+                    \coordinate(H)at(1.2,0);
+                    \fill[rouge!15](A)--(B)--(C)--(D)--cycle;
+                    \draw[thick,rouge!70!black](A)--(B)--(C)--(D)--cycle;
+                    \draw[dashed,thick](D)--(H)node[midway,right]{$h$};
+                    \draw(1.2,0.35)--(0.85,0.35)--(0.85,0);
+                    \draw[pointeDF,thick](0,-0.45)--(4.8,-0.45)node[midway,below]{$B$};
+                    \draw[pointeDF,thick](1.2,3.25)--(3.8,3.25)node[midway,above]{$b$};
+                \end{tikzpicture}
+                &
+                \begin{tikzpicture}[scale=0.5]
+                    \draw[thick,rouge!70!black,fill=rouge!15](0,0)circle(2);
+                    \draw[pointeDF,thick](0,0)--(1.8,0)node[midway,below]{$r$};
+                    \fill[rouge!70!black](0,0)circle(2pt);
+                \end{tikzpicture}\\
+                $\mathcal{A}=\dfrac{b\times h}{2}$&$\mathcal{A}=L\times l$&$\mathcal{A}=b\times h$&$\mathcal{A}=\dfrac{(B+b)\times h}{2}$&$\mathcal{A}=\pi\times r^2$\\
+            \end{tblr}
+        \end{center}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[60mm]{Les préfixes scientifiques}{vert}
+        Les préfixes utilisées dans les unités de mesure.\\
+        \begin{center}
+            \begin{tblr}{hlines,vlines,colspec={Q[c,m,30mm]*{7}{Q[c,m,15mm]}}}
+                Préfixe & kilo & hecto & deca & unité & déci & centi & milli\\
+                Symbole & k & h & da & u & d & c & m\\
+                Valeur décimale & \np{1000} & 100 & 10 & 1 & 0,1 & 0,01 & \np{0,001}\\
+            \end{tblr}
+            \[\np[m]{1}=\np[dm]{10}\quad |\quad\np[m^2]{1}=\np[dm^2]{100}\quad |\quad\np[m^3]{1}=\np[dm^3]{1000}\]
+        \end{center}
+        \vspace*{2mm}
+        \textbf{Correspondance surfaces agraires / surfaces : }$\np[a]{1}=\np[m^2]{100}$\\[2mm]
+        \textbf{Correspondance volumes / contenances : }$\np[dm^3]{1}=\np[L]{1}$
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[50mm]{Grandeurs produit et quotient}{violet}
+            Une \textbf{grandeur produit} s'obtient en multipliant deux grandeurs.\\[5mm]
+            \textbf{Exemple :}\\
+            L'énergie consommée (kWh) est le produit de la puissance (kW) et de la durée (h).
+            \[\np[kW]{2}\times\np[h]{3}=\np[kWh]{6}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[50mm]{Grandeurs produit et quotient}{jaune}
+            Une \textbf{grandeur quotient} s'obtient en divisant deux grandeurs.\\[5mm]
+            \textbf{Exemple :}\\
+            La masse volumique $\rho$ (g/dm$^3$) est le quotient de la masse (g) par le volume (dm$^3$).
+            \[\rho=\dfrac{\np[g]{54}}{\np[cm^3]{20}}=\np[g/cm^3]{2,7}\]
+        \end{bloc}
+    \end{minipage}
+    \newpage
+    \begin{bloc}[62mm]{Calculs de durées}{orange}
+        Les durées fonctionnent en \textbf{base 60} : $\np[h]{1}=\np[min]{60}=\np[s]{3600}$.\\[5mm]
+        \textbf{Convertir des heures décimales en heures-minutes :}\\
+        On multiplie la partie décimale par 60.\\[2mm]
+        \textbf{Exemple :}
+        \[\np[h]{2,4}=\np[h]{2}+0,4\times 60\text{ min}=2\text{ h }24\text{ min}\]
+        \vspace*{2mm}\\
+        \textbf{Convertir des minutes en heures-minutes :}\\
+        On effectue la division euclidienne par 60.\\
+        \textbf{Exemple :}
+        \[\np[min]{145}=2\times 60+25=2\text{ h }25\text{ min}\]
+    \end{bloc}
+\end{document}

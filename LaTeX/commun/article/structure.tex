@@ -1,0 +1,142 @@
+% =====================================================
+% Mise en page générale et structure du document
+% =====================================================
+
+% -----------------------------------------------------
+% Format de page
+% -----------------------------------------------------
+
+\usepackage[a4paper,margin=15mm,footskip=10mm]{geometry}
+\usepackage{pdflscape}									% Orientation de la page (Portrait / Paysage)
+
+% -----------------------------------------------------
+% Paragraphes
+% -----------------------------------------------------
+
+\usepackage{parskip}
+	\setlength{\parskip}{\baselineskip}					% Espacement = 1 ligne
+	\setlength{\parindent}{0pt} 						% Pas d'indentation
+
+% -----------------------------------------------------
+% Titre
+% -----------------------------------------------------
+
+\usepackage{titlesec}
+	\titlelabel{\thetitle}
+
+	\NewDocumentCommand{\Titre}{o m o}{%
+		% #1 : Type de document
+		% #2 : Titre du document
+		% #3 : Nom du groupe
+		\clearpage
+		\pagestyle{fancy}
+		\begin{tcolorbox}[boxsep=8pt,top=2pt,bottom=8pt,height fixed for=all]
+			% Ligne supérieure : type / groupe
+			\IfNoValueTF{#3}{%
+				\IfNoValueTF{#1}{}{%
+					{\Large\sffamily #1\par}
+				}%
+			}{%
+				{\Large\sffamily #1\hfill #3\par}
+			}
+			\medskip
+			\centering
+			{\LARGE\bfseries\sffamily #2}
+		\end{tcolorbox}
+		\fancyfoot[R]{#2}
+	}
+
+% -----------------------------------------------------
+% Sections
+% -----------------------------------------------------
+
+% Sections
+\renewcommand{\thesection}{\Alph{section}-~}
+	\titleformat*{\section}{\Large\sffamily\bfseries\color{bleu}}
+	\titlespacing{\section}{0pt}{1.5ex plus .5ex minus .2ex}{1ex plus .2ex}
+% Sous-sections
+\renewcommand{\thesubsection}{\arabic{subsection}-~}
+	\titleformat*{\subsection}{\large\sffamily\bfseries\color{bleu}}
+	\titlespacing{\subsection}{20pt}{1.5ex plus .5ex}{1ex}
+% Sous-sous-sections
+\renewcommand{\thesubsubsection}{%
+	\arabic{subsection}.\arabic{subsubsection}-~}
+	\titleformat*{\subsubsection}{\normalsize\sffamily\bfseries\color{bleu}}
+	\titlespacing{\subsubsection}{40pt}{1.5ex plus .5ex}{1ex}
+
+% -----------------------------------------------------
+% Listes
+% -----------------------------------------------------
+
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+	\setlist{
+		itemsep=2mm,
+		parsep=0pt,
+		leftmargin=15mm
+	}
+
+% -----------------------------------------------------
+% Listes non numérotées
+% -----------------------------------------------------
+
+	\setlist[itemize,1]{label=$\bullet$}
+	\setlist[itemize,2]{label=\tiny$\blacksquare$}
+	\setlist[itemize,3]{label=$\star$}
+% Listes avec une puce
+\newenvironment{puce}[1]{
+	\begin{itemize}[font=\color{rouge},label=\ding{#1}]
+}{
+	\end{itemize}
+}
+
+% -----------------------------------------------------
+% Listes numérotées
+% -----------------------------------------------------
+
+% 
+\newcommand{\numberformat}{\arabic*}					% Format avec des chiffres arabes par défaut
+%\renewcommand{\numberformat}{\alph*} 					% Format avec des lettres
+%\renewcommand{\numberformat}{\roman*} 					% Format avec des chiffres romains
+
+% Préfixe commun des labels (remplacer \item par \prefixitem)
+\newcommand{\labelprefix}{}%
+\newcommand{\labelprefixsymbol}{$\blacktriangleright$}%
+\newcommand{\resetlabelprefix}{\gdef\labelprefix{}}%
+% Commande \prefixitem
+\newcommand{\prefixitem}[1][]{%
+    \ifblank{#1}{%
+        \renewcommand{\labelprefix}{\labelprefixsymbol}%
+    }{%
+        \renewcommand{\labelprefix}{#1}%
+    }%
+    \item[\labelprefix~\csname numberformat\endcsname.]%
+}
+
+% Listes avec chiffres arabes
+\newenvironment{arabe}[1][]{%
+    \renewcommand{\numberformat}{\arabic*}%
+    \begin{enumerate}[label=\protect\labelprefix~\numberformat., leftmargin=10mm, #1]%
+}{%
+    \end{enumerate}%
+    \resetlabelprefix%
+}
+
+% Listes avec des lettres
+\newenvironment{lettre}[1][]{%
+    \renewcommand{\numberformat}{\alph*}%
+    \begin{enumerate}[label=\protect\labelprefix~(\numberformat), leftmargin=10mm, #1]%
+}{%
+    \end{enumerate}%
+    \resetlabelprefix%
+}
+
+% Listes avec chiffres romains
+\newenvironment{romain}[1][]{%
+    \renewcommand{\numberformat}{\roman*}%
+    \begin{enumerate}[label=\protect\labelprefix~(\numberformat), leftmargin=10mm, #1]%
+}{%
+    \end{enumerate}%
+    \resetlabelprefix%
+}

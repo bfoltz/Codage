@@ -1,0 +1,175 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 11 : Les cardinaux}
+	\end{center}
+	\begin{exercice}
+		Soient $\ell\text{ et }p\in\N$ fixés. On note $\mathcal{A}(\ell,p)$ l'ensemble des applications de $[[1,\ell]]$ dans $[[1,p]]$. Montrez que chacun des ensembles ci-dessous est fini ; calculez son cardinal à l'aide d'une bijection explicite avec $[[1,m]]$ pour $m\in\N$ (vous devrez peut-être distinguez des cas) :
+		\begin{enumerate}[label=\Alph*~=]
+	    	\item $\{n\in\N : \ell\ppq n\ppq p\}$
+	    	\item $\{n\in\N : n\ppq p\land 2\mid n\}$
+	    	\item $[[1,p]]\times\{1\}$
+	    	\item $[[1,p]]\times[[1,5]]$
+	   		\item $[[5,12]]\times([[1,n]]\cup[[\ell,7]])$
+	    	\item $\{f\in\mathcal{A}(\ell,p),f(1)=1\}$
+	    	\item $\{(a,b)\in\N\times\N\: 1\ppq a\ppq p, 1\ppq b\ppq a\}$
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}[label=\Alph*~=]
+			\item Ce sont les entiers consécutifs compris entre $\ell$ et $p$, donc leur nombre est $p-\ell+1$.
+			\item Ce sont les entiers pairs plus petit que $p$, donc leur nombre est $\entiere{\dfrac{p}{2}}+1$.
+			\item C'est en bijection avec $[[1,p]]$, donc $\card(C)=p$.
+			\item Chaque $i\in[[1,p]]$ est associé à $5$ choix, donc $\card(D)=5p$.
+			\item Cela dépend de la valeur de $n$ et $\ell$. En général, on a $8\times\card([[1,n]]\cup[[\ell,7]])$, car $12-5+1=8$.
+			\item Une fois $f(1)$ fixé, il reste $\ell-1$ valeurs à attribuer dans $[[1,p]]$, donc $\card(F)=p^{\ell-1}$.
+			\item Pour chaque $a$, il y a $a$ choix possibles pour $b$, donc $\card(G)=1+2+\cdots+p=\frac{p(p+1)}{2}$.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		Soient $E$ et $F$ deux ensembles finis. Donnez une formule pour le cardinal de $E\Delta F$ en fonction de $\card(E)$, $\card(F)$ et $\card(E\cap F)$.
+	\end{exercice}
+	\begin{correction}
+		On a $E\Delta F=(E\setminus F)\cup(F\setminus F)$, alors $\card(E\Delta F)=\card(E)+\card(F)-2\card(E\cap F)$.
+	\end{correction}
+	\begin{exercice}
+		Soit $E$ un ensemble fini de cardinal $n$ et $\mathcal{B}$ l'ensemble des bijections de $E$ dans $E$. Soit $A\subset E$ de cardinal $p$.
+		\begin{questions}
+			\item Quel est le cardinal de $\mathcal{B}$ ?
+			\begin{correction}
+				 Le nombre de bijections $E\to E$ est $n!$.
+			\end{correction}
+    		\item Calculer le cardinal de $\{f\in\mathcal{B}, f(A)=A\}$.
+    		\begin{correction}
+    			Le nombre de bijections de $A$ vers $A$ est $p!$, car $A$ a $p$ éléments et $p!$ façons de les permuter.\\
+    			Le nombre de bijections de $E\setminus A$ vers lui-même est $(n-p)!$, car $E\setminus A$ a $(n-p)$ éléments et $(n-p)!$ façons de les permuter.\\
+    			Donc le nombre de bijections qui envoient $A$ sur $A$ et $E\setminus A$ sur $E\setminus A$ est $p!\times(n-p)!$.
+			\end{correction}
+    	\end{questions}
+    \end{exercice}
+	\begin{exercice}
+		Soit $E$ un ensemble et $(A_i)_{i\in\N}$ des sous-ensembles finis. Démontrer que
+		$$(\forall i\in\N, \card(A_i)\ppq i)\implies\forall i\in\N, \card(A_0\cup A_1\cup\dots\cup A_i)\ppq\frac{i(i+1)}{2}$$.
+	\end{exercice}
+	\begin{correction}
+		On a $\forall i\in\N, \card(A_i)\ppq i$, alors $\card\left(\bigcup_{j=0}^iA_j\right)\ppq\sum_{j=0}^i \card(A_j)\ppq\sum_{j=0}^ij=\frac{i(i+1)}{2}$.\\
+		Démonstration par récurrence sur $i$ que $\card(A_0\cup A_1\cup\ldots\cup A_i)\ppq\dfrac{i(i+1)}{2}$.
+		\begin{itemize}
+			\item\textbf{Initialisation : }On a $\card(A_0)=0$, car $A_0=\vide$ et $\dfrac{0(0+1)}{2}=0$, donc l'initialisation est vraie.
+			\item\textbf{Hérédité : }Supposons la propriété vraie pour tout $j\ppq i$.\\
+			On a $\card((A_0\cup\ldots\cup A_i)\cup A_{i+1})\ppq\card(A_0\cup\ldots\cup A_i)+\card(A_{i+1})$, car le cardinal d'une union est inférieur ou égal à la somme des cardinaux.\\
+			Alors, par hypothèse de récurrence, on a $\card(A_0\cup\ldots\cup A_i)\ppq\dfrac{i(i+1)}{2}$.\\
+			Or $\card(A_{i+1})\ppq i+1$.\\
+			Donc $\card(A_0\cup\ldots\cup A_{i+1})\ppq\dfrac{i(i+1)}{2}+(i+1)=\dfrac{(i+1)(i+2)}{2}$​
+		\end{itemize}
+		Par le principe de récurrence, $\forall i\in\N, \card(A_0\cup A_1\cup\ldots\cup A_i)\ppq\dfrac{i(i+1)}{2}$.
+	\end{correction}
+	\begin{exercice}
+		Soit $X_n$ l'ensemble des parties de $[[1,n]]$ n'ayant pas deux nombres consécutifs, et $u_n=\card(X_n)$.
+		\begin{questions}
+			\item Déterminer $X_n$ et $u_n$ pour $1\ppq n\ppq 6$.
+			\begin{correction}
+				On a\\
+				\begin{tabular}{ll}
+					$X_1=\{\vide,\{1\}\}$&$u_1=2$,\\
+					$X_2=\{\vide,\{1\},\{2\}\}$&$u_2=3$,\\
+					$X_3=\{\vide,\{1\},\{2\},\{3\},\{1,3\}\}$&$u_3=5$,\\
+					$X_4=\{\vide,\{1\},\{2\},\{3\},\{4\},\{1,3\},\{1,4\},\{2,4\}\}$&$u_4=8$,\\
+					$X_5=\{\vide,\{1\},\{2\},\{3\},\{4\},\{5\},\{1,3\},\{1,4\},\{1,5\},\{2,4\},\{2,5\},\{3,5\},\{1,3,5\}\}$&$u_5=13$.
+				\end{tabular}
+			\end{correction}
+			\item Montrer que $\forall n\in[[3,\infty], X_n=X_{n-1}\sqcup X_{n-2}^{n}$ où $X_{n-2}^{n}=\{A\sqcup\{n\}, A\in X_{n-2}\}$.
+			\begin{correction}
+				Soit $A\in X_{n}$, on a
+				\begin{itemize}
+					\item Si $n\notin A$, alors $A\subset[[1,n-1]]$ et $A$ ne contient pas de nombres consécutifs, car $A\subset X_{n-1}$, donc $A \in X_{n-1}$.
+					\item Si $n\in A$, alors $n-1\notin A$, car sinon les entiers consécutifs $n-1$ et $n$ seraient tous les deux dans $A$ (contradiction), d'où $A\setminus\{n\}$ est une partie de $[[1,n-2]]$, sans éléments consécutifs, donc $A\setminus\{n\}\in X_{n-2}$.
+				\end{itemize}
+				Réciproquement,
+				\begin{itemize}
+					\item Si $A\in X_{n-1}$, alors $A\in X_n$, car on n'a pas ajouté $n$.
+					\item Si $A\in X_{n-2}$, alors $A\cup\{n\}\in X_n$, car $n-1\notin A$ (pas de problème de nombres consécutifs).
+				\end{itemize}
+				$X_n=X_{n-1}\sqcup\{A\sqcup\{n\},A\in X_{n-2}\}$.
+			\end{correction}
+			\item En déduire une formule de récurrence pour calculer $u_n$. Reconnaissez-vous cette suite ?
+			\begin{correction}
+				Les deux parties de l'union sont disjointes (aucun ensemble de $X_{n−1}$ ne contient $n$ et tous ceux de $X_{n-2}^{n}$ contiennent $n$), donc $u_n=u_{n-1}+u_{n-2}$ : c'est la suite de Fibonacci $(F_n)_{n\pgq 0}$ définie par $F_0=0, F_1=1\text{ et }F_{n+2}=F_{n+1}+F_n$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit $E$ un ensemble quelconque et $A$ un sous-ensemble de $E$. On appelle application caractéristique de $A$ dans $E$, l'application
+		\begin{align*}
+			\delta_{A}~:~E&\longrightarrow\{0,1\}\\
+			x&\longmapsto\begin{cases} 1 & \text{si } x \in A \\ 0 & \text{si } x \notin A \end{cases}
+		\end{align*}
+		Notons $\{0,1\}^{E}$ l'ensemble des applications de $E$ dans $\{0,1\}$.\\
+		Montrer que l'application
+		\begin{align*}
+			\varphi~:~\parties{E}&\longrightarrow\{0,1\}^E\\
+			A&\longmapsto\delta_{A}
+		\end{align*}
+		est une bijection.
+	\end{exercice}
+	\begin{correction}
+		\begin{itemize}
+			\item $\varphi$ est injective, car\\
+			Si $\varphi(A)=\varphi(B)$ pour deux parties $A,B\subseteq E$, c'est-à-dire que $\forall x\in E, \delta_A(x)=\delta_B(x)$.
+			Or, par définition de l'application caractéristique, on a :
+			\begin{itemize}
+				\item Si $x\in A$, alors $\delta_A(x)=1$, or  $\delta_A(x)=\delta_B(x)$, donc $\delta_B(x)=1$ et $x\in B$.
+				\item Si $x\notin A$, alors $\delta_A(x)=0$, or  $\delta_A(x)=\delta_B(x)$, donc $\delta_B(x)=0$ et $x\notin B$.
+			\end{itemize}
+			Donc $\forall x\in E, x\in A\iff x\in B$ c'est-à-dire $A=B$.
+			\item $\varphi$ est surjective, car\\
+			Soit $f\in\{0,1\}^{E}$ autrement dit une fonction de $E$ dans $\{0,1\}$.\\
+			Posons $A=f^{−1}(\{1\})=\{x\in E, f(x)=1\}$.\\
+			Alors $x\in A\iff f(x)=1$, donc $\forall 𝑥\in E, \delta_A(x)=f(x)$, c'est-à-dire $\varphi(A)=f$.
+		\end{itemize}
+		Donc $\varphi$ est une bijection.
+	\end{correction}
+	\begin{exercice}
+		Pour $k\in\N$ donné, considérons l'ensemble $A_{k}=\{(m,n)\in\N\times\N\,;\,m+n\ppq k\}$.
+		\begin{lettre}
+			\item Dans un tableau pour $\N\times\N$, esquissez les sous-ensembles $A_0,A_1,A_2,A_3$ de $\N^2$. Quel est leur cardinal ?
+			\item Donnez une formule pour $\card(A_k)$, en fonction de $k$ et démontrez-la.
+			\item Donnez une famille de bijections explicites $f_k : [[1,\card(A_k)]]\to A_k$, telles que pour tout $k\ppq 0,\, f_k$ soit la restriction de $f_{k+1}$ de $[[1,\card(A_k)]]$ dans $A_k$.
+			\item À l'aide de (c), donnez une bijection $f\,:\,\N\to\N\times\N$.
+		\end{lettre}
+	\end{exercice}
+	\begin{correction}
+		\begin{lettre}
+			\item
+			\begin{itemize}
+				\item $A_0=\{(0,0)\}$, donc $\card(A_0)=1$.
+				\item $A_1=\{(0,0),(0,1),(1,0)\}$, donc $\card(A_1)=3$.
+				\item $A_2=\{(0,0),(0,1),(0,2),(1,0),(1,1),(2,0)\}$, donc $\card(A_2)=6$.
+				\item $A_3=\{(0,0),(0,1),(0,2),(0,3),(1,0),(1,1),(1,2),(2,0),(2,1),(3,0)\}$, donc $\card
+(A_3)=10$.
+			\end{itemize}
+			\item Pour chaque somme $s\in\{0,1,\ldots,k\}$, il y a $s+1$ couples $(m,n)$ avec $m+n=s$.\\
+			Donc $\card(A_k)=\sum_{i=0}^{k}(i+1)=\dfrac{(k+1)(k+2)}{2}$.
+			\item On peut construire $f_k$, en parcourant les couples $(m,n)$ dans l'ordre croissant de $m+n$ et, à somme égale, par ordre lexicographique en $m$.\\
+			Par exemple, pour $k=2$, on a $\{(0,0),(0,1),(0,2),(1,0),(1,1),(2,0)\}$, alors :
+			$$f_k(1)=(0,0),\quad f_k(2)=(0,1),\quad f_k(3)=(1,0),\quad f_k(4)=(0,2),\quad f_k(5)=(1,1),\quad f_k(6)=(2,0)$$
+			\item On utilise les bijections $f_k$ pour construire la bijection $f$, de la manière suivante :
+			\begin{enumerate}
+				\item On associe, à chaque couple $(m,n)\in\N^2$, son $k=m+n$.
+				\item On trouve la position du couple $(m,n)$ dans $A_{k}$ à l'aide de $f_k$.
+			\end{enumerate}
+			Alors $f:\N\to\N^2$ est une bijection, car chaque couple $(m,n)\in\N^2$ appartient à un unique $A_k$, avec $k=m+n$. De plus, on connaît l'ordre des éléments dans $A_k$, à l'aide de la famille de bijections explicites $f_k$.
+		\end{lettre}
+	\end{correction}
+\end{document}

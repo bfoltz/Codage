@@ -1,0 +1,119 @@
+\epreuve{Grilles décimales}
+Dans cette épreuve, vous allez lire les lignes et les colonnes d'une grille dans un sens ou dans l'autre pour obtenir des nombres.\\
+
+Dans la grille ci-dessous, on a donné quelques exemples :
+\begin{center}
+    \begin{tikzpicture}
+        \draw(0,0)grid(4,4);
+        \foreach \i/\j/\n in {
+            0/0/6,1/0/{,},2/0/4,3/0/3,0/1/{,},1/1/1,2/1/5,3/1/6,0/2/4,1/2/9,2/2/{,},3/2/7,0/3/0,1/3/3,2/3/8,3/3/{,}
+        }{
+            \node at (\i+0.5,\j+0.5){\Large\n};
+        }
+        \draw[pointeF](0.5,0)--(0.5,-0.5)node[below]{\bf 4,6};
+        \draw[pointeF](4,1.5)--(4.5,1.5)node[right]{\bf 0,156};
+        \draw[pointeF](0,2.5)--(-0.5,2.5)node[left]{\bf 7,94};
+        \draw[pointeF](4,2.5)--(4.5,2.5)node[right]{\bf 49,7};
+        \draw[pointeF](0.5,4)--(0.5,4.5)node[above]{\bf 6,4};
+        \draw[pointeF](3.5,4)--(3.5,4.5)node[above]{\bf 367};
+    \end{tikzpicture}
+\end{center}
+En lisant la deuxième ligne de gauche à droite on obtient le nombre 49,7. En la lisant de droite à gauche on obtient le nombre 7,94.\\
+
+Il arrive que les zéros soient inutiles, comme dans la première colonne : en la lisant de haut en bas on obtient 04,6 qui peut s'écrire 4,6. En la lisant de bas en haut, on obtient 6,40 qui peut s'écrire 6,4.\\
+
+Si le nombre obtenu commence par une virgule, on ajoutera un zéro avant la virgule, comme dans la troisième ligne lue de gauche à droite : \enquote{,156} signifie 0,156.\\
+
+Si le nombre obtenu finit par une virgule, on effacera celle-ci, comme pour la quatrième colonne lue de bas en haut : on obtient \enquote{367,} qui signifie 367.\\
+
+\question{1}
+Écris les nombres a, b, c, d sans zéro inutile.\\
+
+\medskip
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}
+            \draw(0,0)grid(4,4);
+            \foreach \i/\j/\n in {
+                0/0/6,1/0/{,},2/0/4,3/0/3,
+                0/1/{,},1/1/1,2/1/5,3/1/6,
+                0/2/4,1/2/9,2/2/{,},3/2/7,
+                0/3/0,1/3/3,2/3/8,3/3/{,}
+            }{
+                \node at (\i+0.5,\j+0.5){\Large\n};
+            }
+            \draw[pointeF](4,3.5)--(4.5,3.5)node[right]{\bf a};
+            \draw[pointeF](2.5,4)--(2.5,4.5)node[above]{\bf b};
+            \draw[pointeF](0,1.5)--(-0.5,1.5)node[left]{\bf c};
+            \draw[pointeF](1.5,4)--(1.5,4.5)node[above]{\bf d};
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+            Nombre a & \\
+            Nombre b & \\
+            Nombre c & \\
+            Nombre d & \\
+        \end{tblr}
+    \end{center}
+\end{minipage}
+\pagebreak
+\question{2}
+Quel est le plus grand nombre que l'on peut lire dans cette grille ? Quel est le plus petit ?\\
+
+\medskip
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}
+            \draw(0,0)grid(5,5);
+            \foreach \i/\j/\n in {
+                0/0/{,}, 1/0/0,	  2/0/9,   3/0/0,   4/0/0,
+                0/1/9,	 1/1/7,	  2/1/{,}, 3/1/8,   4/1/1,
+                0/2/0,   1/2/0,   2/2/5,   3/2/1,   4/2/{,},
+                0/3/1,   1/3/6,   2/3/0,   3/3/{,}, 4/3/5,
+                0/4/0,   1/4/{,}, 2/4/0,   3/4/9,   4/4/6
+            }{
+                \node at (\i+0.5,\j+0.5){\Large\n};
+            }
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+            Plus petit nombre & \\
+            Plus grand nombre & \\
+        \end{tblr}
+    \end{center}
+\end{minipage}
+\question{3}
+Quel est le plus grand nombre que l'on peut lire dans cette grille ? Quel est le plus petit ?\\
+
+\medskip
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}
+            \draw(0,0)grid(6,6);
+            \foreach \i/\j/\n in {
+                0/0/{,}, 1/0/0,   2/0/2,   3/0/7,   4/0/2,   5/0/0,
+                0/1/2,   1/1/2,   2/1/{,}, 3/1/3,   4/1/9,   5/1/0,
+                0/2/0,   1/2/7,   2/2/0,   3/2/1,   4/2/{,}, 5/2/9,
+                0/3/8,   1/3/2,   2/3/0,   3/3/{,}, 4/3/0,   5/3/0,
+                0/4/0,   1/4/3,   2/4/1,   3/4/8,   4/4/1,   5/4/{,},
+                0/5/0,   1/5/{,}, 2/5/0,   3/5/2,   4/5/8,   5/5/0
+            }{
+                \node at (\i+0.5,\j+0.5){\Large\n};
+            }
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+            Plus petit nombre & \\
+            Plus grand nombre & \\
+        \end{tblr}
+    \end{center}
+\end{minipage}

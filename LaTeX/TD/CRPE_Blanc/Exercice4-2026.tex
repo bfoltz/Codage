@@ -1,0 +1,53 @@
+\begin{exercice}
+    On donne le programme ci-dessous où l’on considère deux lutins.\\
+    Pour chaque lutin, on a écrit un script correspondant à un programme de calcul différent.\\
+    \begin{minipage}[t]{87mm}
+        \begin{cadre}{87mm}
+            \centering\textbf{Lutin \no 1}\\
+            \begin{scratch}
+                \blockinit{Quand \greenflag est cliqué}
+                \blocksensing{demander \ovalnum{Saisir un nombre} et attendre}
+                \blockcontrol{mettre \selectmenu{x} à \ovaloperator{\ovalmove{réponse} + \ovalnum{5}}}
+                \blockcontrol{mettre \selectmenu{x} à \ovaloperator{\ovalcontrol{x} * \ovalnum{2}}}
+                \blockcontrol{mettre \selectmenu{x} à \ovaloperator{\ovalcontrol{x} - \ovalmove{réponse}}}
+                \blocklook{dire \ovaloperator{regrouper \ovalnum{Le programme de calcul donne} et \ovalcontrol{x}}}
+            \end{scratch}
+        \end{cadre}
+    \end{minipage}
+    \hspace*{5mm}
+    \begin{minipage}[t]{87mm}
+        \begin{cadre}{87mm}
+            \centering\textbf{Lutin \no 2}\\
+            \begin{scratch}
+                \blockinit{Quand je reçois \selectmenu{nombre saisi}}
+                \blockcontrol{mettre \selectmenu{x} à \ovaloperator{\ovalnum{7} * \ovalmove{réponse}}}
+                \blockcontrol{mettre \selectmenu{x} à \ovaloperator{\ovalcontrol{x} - \ovalnum{8}}}
+                \blocklook{dire \ovaloperator{regrouper \ovalnum{Le programme de calcul donne} et \ovalcontrol{x}}}
+            \end{scratch}
+         \end{cadre}
+    \end{minipage}
+    \begin{questions}
+        \item Vérifier que si on saisit 10 comme nombre, le lutin \no 1 affiche comme résultat 20.
+        \item Quel résultat affiche le lutin \no 2 si on saisit le nombre – 5 ?
+        \item Si on appelle $x$ le nombre saisi, écrire en fonction de $x$ l’expression qui traduit le programme de calcul de chacun des deux lutins.\\
+        Simplifier et réduire ces expressions au maximum.
+        \item Paul a saisi un nombre pour lequel les lutins \no 1 et \no 2 affichent le même résultat.\\
+        Quel est ce nombre ?
+    \end{questions}
+\end{exercice}
+\begin{correction}
+    \begin{questions}
+        \item Réponse = 10 \rightarrow $10+5=15$ \rightarrow $15\times 2=30$ \rightarrow $50-30=20$.
+        \item Réponse = -5 \rightarrow $7\times(-5)=35$ \rightarrow $-35-8=-43$.\\
+        Le programme de calcul donne $-43$.
+        \item Lutin \no 1 : $(x+5)\times 2-x=2x+10-x=x+10$.\\
+        Lutin \no 2 : $7\times x-8=7x-8$.
+        \item On cherche le nombre $x$ pour lequel on a $x+10=7x-8$.
+        \begin{align*}
+            x+10\couleur{rouge}{ - 7x}\couleur{bleu}{ - 10}&=7x–8 \couleur{rouge}{ - 7x}\couleur{bleu}{ - 10}\\
+            -6x&=-18\\
+            x&=\dfrac{-18}{-6}=3
+        \end{align*}
+        On peut vérifier que pour chaque lutin, le nombre 3 donnera un affichage de 13.
+    \end{questions}
+\end{correction}

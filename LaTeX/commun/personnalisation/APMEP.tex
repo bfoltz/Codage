@@ -1,0 +1,36 @@
+% -----------------------------------------------------
+% Packages spécifiques
+% -----------------------------------------------------
+
+\usepackage{fancybox}               % Cadres décoratifs
+\usepackage{tabularx}               % Tableaux
+\usepackage{colortbl}               % Tableaux colorés
+\usepackage{diagbox}                % Écrire en diagonale dans un tableau
+\usepackage{dcolumn}                % Aligner les nombres d'une colonne sur la virgule décimale
+\usepackage{multirow}               % Fusionner plusieurs lignes dans un tableau
+\usepackage{multicol}               % Créer des sections sur plusieurs colonnes.
+\usepackage{amsmath}                % Mathématiques avancées
+\usepackage{makeidx}                % Créer des index
+\usepackage{pstricks,pst-plot,pst-tree,pstricks-add}
+\usepackage{scratch3}
+
+% -----------------------------------------------------
+% Commandes spécifiques
+% -----------------------------------------------------
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\euro}{\eurologo{}}
+\newcommand{\vect}[1]{\overrightarrow{\,\mathstrut#1\,}}
+\def\Oij{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath}\right)$}
+\def\Oijk{$\left(\text{O}~;~\vect{\imath},~\vect{\jmath},~\vect{k}\right)$}
+\def\Ouv{$\left(\text{O}~;~\vect{u},~\vect{v}\right)$}
+
+\renewcommand{\theenumi}{\textbf{\arabic{enumi}}}
+\renewcommand{\labelenumi}{\textbf{\theenumi.}}
+\renewcommand{\theenumii}{\textbf{\alph{enumii}}}
+\renewcommand{\labelenumii}{\textbf{\theenumii.}}

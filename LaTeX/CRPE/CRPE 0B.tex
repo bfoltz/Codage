@@ -1,0 +1,47 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/article/exercices.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            CRPE BAC + 3\\
+        \end{Large}
+        \bigskip
+        Sujet 0B / Première épreuve d’admission\\
+        \bigskip
+        \begin{large}
+            \textbf{Notion : Grandeurs et mesures}
+        \end{large}
+    \end{center}
+    Un professeur des écoles souhaite faire construire aux 25 élèves de sa classe un cadre photo pour une photographie qu’ils apporteront.\\
+    Le cadre sera constitué de deux carrés en papier cartonné de côté 15 cm : un pour la partie avant, dans laquelle une découpe permettra de voir la photo ; un pour la partie arrière.\\
+    La photo sera collée entre ces deux parties.
+    \begin{center}
+        \begin{tikzpicture}
+            \draw[fill=gris!25](0,0)rectangle(5,5);
+            \draw[fill=gris!25](6,0)rectangle(11,5);
+            \draw[fill=white](2.5,2.5)circle(2cm);
+            \node at (2.5,5.5){Partie avant du cadre};
+            \node at (8.5,5.5){Partie arrière du cadre};
+        \end{tikzpicture}
+    \end{center}
+    \textbf{Questions :}
+    \begin{questions}
+        \item Les élèves devront découper dans la face avant un disque de diamètre 9 cm qui correspondra à la partie visible de la photo.
+        \begin{questions}
+            \item Quelle est l’aire de la partie cartonnée de la face avant du cadre ?\\
+            Donner la valeur exacte en cm$^2$ puis une valeur approchée au dixième de cm$^2$ près.
+            \item Un élève apporte une photo de dimensions 10 cm $\times$ 15 cm qui sera découpée avant de la coller dans le cadre.
+            Par rapport à la photo avant découpe, quelle proportion de l’aire de la photo sera visible ?\\
+            Donner une valeur approchée au centième de cette proportion.
+        \end{questions}
+        \item Pour décorer le cadre et cacher les bords des feuilles cartonnées, le professeur propose aux élèves de coller un fin ruban autour du cadre et autour de la partie circulaire découpée dans la face avant.\\
+        Le professeur dispose d’un rouleau de 20 m de ruban. Cela sera-t-il suffisant pour décorer l’ensemble des 25 cadres des élèves ?
+        \item Combien de feuilles de carton au format A1 (59,4 cm $\times$ 84,1 cm) l’enseignant doit-il commander pour réaliser les 25 cadres ?
+    \end{questions}
+\end{document}

@@ -1,0 +1,579 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+    \begin{cadre}{16 cm}
+        Tracez un rectangle de 16 cm de largeur sur 20 cm de longueur.\\
+        Sur chaque côté, faites un repère tous les 4 cm et construisez ainsi un quadrillage à mailles carrées.\\
+        Tracez les diagonales de chacun des carrés obtenus.
+    \end{cadre}
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \draw[thick](0,0)rectangle(16,20);
+            \foreach\x in {4,8,12}{
+                \draw[thin](\x,0)--(\x,20);
+            }
+            \foreach\y in {4,8,12,16}{
+                \draw[thin](0,\y)--(16,\y);
+            }
+            \foreach\x in {0,4,8,12}{
+                \foreach\y in {0,4,8,12,16}{
+                    \draw[thin](\x,\y)--(\x+4,\y+4);
+                    \draw[thin](\x,\y+4)--(\x+4,\y);
+                }
+            }
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{center}
+        \begin{tikzpicture}[x=1cm, y=1cm]
+            \foreach\x in {0,4,8,12}{
+                \foreach\y in {0,4,8,12,16}{
+                    \pgfmathsetmacro{\cx}{\x+2}
+                    \pgfmathsetmacro{\cy}{\y+2}
+                    \pgfmathtruncatemacro{\test}{mod(\x/4+\y/4,2)}
+                    \ifnum\test=0
+                        \fill[bleu!30](\x,\y)--(\x+4,\y)--(\cx,\cy)--cycle;
+                        \fill[bleu!30](\x,\y+4)--(\x+4,\y+4)--(\cx,\cy)--cycle;
+                        \fill[rouge!30](\x,\y)--(\x,\y+4)--(\cx,\cy)--cycle;
+                        \fill[rouge!30](\x+4,\y)--(\x+4,\y+4)--(\cx,\cy)--cycle;
+                    \else
+                        \fill[rouge!30](\x,\y)--(\x+4,\y)--(\cx,\cy)--cycle;
+                        \fill[rouge!30](\x,\y+4)--(\x+4,\y+4)--(\cx,\cy)--cycle;
+                        \fill[bleu!30](\x,\y)--(\x,\y+4)--(\cx,\cy)--cycle;
+                        \fill[bleu!30](\x+4,\y)--(\x+4,\y+4)--(\cx,\cy)--cycle;
+                    \fi
+                }
+            }
+            \draw[thick](0,0)rectangle(16,20);
+            \foreach\x in {4,8,12}{
+                \draw[thin](\x,0)--(\x,20);
+            }
+            \foreach\y in {4,8,12,16}{
+                \draw[thin](0,\y)--(16,\y);
+            }
+            \foreach\x in {0,4,8,12}{
+                \foreach\y in {0,4,8,12,16}{
+                    \draw[thin](\x,\y)--(\x+4,\y+4);
+                    \draw[thin](\x,\y+4)--(\x+4,\y);
+                }
+            }
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{cadre}{16 cm}
+        Tracez un carré (ABCD) de 13 cm de côté. \\
+        Sur [AB] placez le point I à 3 cm de A, puis J à 1 cm de 1, K à 1 cm de J, L à 3 cm de K, M à 1 cm de L, N à 1 cm de M.\\
+        Tracez les parallèles à (AD) passant par ces points.\\
+        Faites les mêmes constructions à partir du côté [AD].
+    \end{cadre}
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \coordinate(A) at (0,13);
+            \coordinate(B) at (13,13);
+            \coordinate(C) at (13,0);
+            \coordinate(D) at (0,0);
+            \draw[thick](A)--(B)--(C)--(D)--cycle;
+            \node[above left] at (A){A};
+            \node[above right] at (B){B};
+            \node[below right] at (C){C};
+            \node[below left] at (D){D};
+            \def\positions{3,4,5,8,9,10}
+            \foreach\x in\positions{
+                \draw[thin](\x,13)--(\x,0);
+            }
+            \node[above] at (3,13){I};
+            \node[above] at (4,13){J};
+            \node[above] at (5,13){K};
+            \node[above] at (8,13){L};
+            \node[above] at (9,13){M};
+            \node[above] at (10,13){N};
+            \foreach\y in\positions {
+                \draw[thin](0,13-\y)--(13,13-\y);
+            }
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \def\coord{0,3,4,5,8,9,10,13}
+            \foreach\i[count=\col] in {0,3,4,5,8,9,10}{
+                \foreach\j[count=\lig] in {0,3,4,5,8,9,10}{\pgfmathsetmacro{\nextX}{(\col == 1 ? 3 : (\col == 2 ? 4 : (\col == 3 ? 5 : (\col == 4 ? 8 : (\col == 5 ? 9 : (\col == 6 ? 10 : 13))))))}
+                    \pgfmathsetmacro{\nextY}{(\lig==1?3:(\lig==2?4:(\lig==3?5:(\lig==4?8:(\lig==5?9:(\lig==6?10:13))))))}
+                    \pgfmathtruncatemacro{\test}{mod(\col+\lig,2)}
+                    \ifnum\test=0
+                        \fill[bleu!30](\i,\j)rectangle(\nextX,\nextY);
+                    \else
+                        \fill[rouge!30](\i,\j)rectangle(\nextX,\nextY);
+                    \fi
+                }
+            }
+            \coordinate(A) at (0,13);
+            \coordinate(B) at (13,13);
+            \coordinate(C) at (13,0);
+            \coordinate(D) at (0,0);
+            \draw[thick](A)--(B)--(C)--(D)--cycle;
+            \def\positions{3,4,5,8,9,10}
+            \foreach\x in\positions{
+                \draw[thin](\x,13)--(\x,0);
+            }
+            \foreach\y in\positions {
+                \draw[thin](0,13-\y)--(13,13-\y);
+            }
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{cadre}{16 cm}
+        Tracez un rectangle de 14 cm de largeur et 20 cm de longueur.\\
+        Placez des repères tous les 2 cm sur la largeur et tous les 4 cm sur la longueur et tracez un quadrillage à mailles rectangulaires.\\
+        Tracez les deux diagonales de chaque rectangle obtenu.
+    \end{cadre}
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \foreach\x in {2,4,6,8,10,12}{
+                \draw[dotted](\x,0)--(\x,20);
+            }
+            \foreach\y in {4,8,12,16}{
+                \draw[dotted](0,\y)--(14,\y);
+            }
+            \foreach\x in {0,2,4,6,8,10,12}{
+                \foreach\y in {0,4,8,12,16}{
+                    \draw[thin](\x,\y)--(\x+2,\y+4);
+                    \draw[thin](\x,\y+4)--(\x+2,\y);
+                }
+            }
+            \draw[thick](0,0)rectangle(14,20);
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \foreach\x in {0,2,4,6,8,10,12}{
+                \foreach\y in {0,4,8,12,16}{
+                    \pgfmathsetmacro{\cx}{\x+1}
+                    \pgfmathsetmacro{\cy}{\y+2}
+                    \draw[bleu!30,fill=bleu!30](\x,\y)--(\x+2,\y)--(\cx,\cy)--cycle;
+                    \draw[bleu!30,fill=bleu!30](\x,\y+4)--(\x+2,\y+4)--(\cx,\cy)--cycle;
+                    \draw[rouge!30,fill=rouge!30](\x,\y)--(\x,\y+4)--(\cx,\cy)--cycle;
+                    \draw[rouge!30,fill=rouge!30](\x+2,\y)--(\x+2,\y+4)--(\cx,\cy)--cycle;
+                }
+            }
+            \foreach\x in {0,2,4,6,8,10,12}{
+                \foreach\y in {0,4,8,12,16}{
+                    \draw[thin](\x,\y)--(\x+2,\y+4);
+                    \draw[thin](\x,\y+4)--(\x+2,\y);
+                }
+            }
+            \draw[thick](0,0)rectangle(14,20);
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{cadre}{16 cm}
+        Sur une droite (D), placez deux segments [AB] et [BC] mesurant chacun 7 cm.\\
+        Tracez les médiatrices de chacun de ces segments qui coupent la droite (D) respectivement en O et O'.\\
+        De part et d'autre de O et O', placez les points I, J, K, L, M, distants de 2 cm, 4 cm, 6 cm, 8 cm et 10 cm du point O.\\
+        Joignez ces points aux extrémités du segment.
+    \end{cadre}
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \draw(-1,0)--(15,0)node[right]{$(D)$};
+            \coordinate(A) at (0,0);
+            \coordinate(B) at (7,0);
+            \coordinate(C) at (14,0);
+            \node[below left] at (A){A};
+            \node[below,yshift=-3mm] at (B){B};
+            \node[below right] at (C){C};
+            \coordinate(O) at (3.5,0);
+            \node[below left] at (O){O};
+            \draw(3.5,-11)--(3.5,11);
+            \draw[dashed,rouge](A)+(60:10)arc(60:75:10);
+            \draw[dashed,rouge](B)+(105:10)arc(105:120:10);
+            \draw[dashed,rouge](A)+(-60:10)arc(-60:-75:10);
+            \draw[dashed,rouge] (B)+(-105:10) arc(-105:-120:10);
+            \coordinate(O') at (10.5,0);
+            \node[below right] at (O') {O'};
+            \draw(10.5,-11)--(10.5,11);
+            \draw[dashed,rouge](B)+(60:10)arc(60:75:10);
+            \draw[dashed,rouge](C)+(105:10)arc(105:120:10);
+            \draw[dashed,rouge](B)+(-60:10)arc(-60:-75:10);
+            \draw[dashed,rouge](C)+(-105:10)arc(-105:-120:10);
+            \foreach\d/\name in {2/I,4/J,6/K,8/L,10/M}{
+                \coordinate(\name-up) at (3.5,\d);
+                \draw[thin](A)--(\name-up)--(B);
+                \node[above right] at (\name-up){\name};
+                \coordinate(\name-down) at (3.5,-\d);
+                \draw[thin](A)--(\name-down)--(B);
+            }
+            \foreach\d/\name in {2/I,4/J,6/K,8/L,10/M}{
+                \coordinate(\name-up) at (10.5,\d);
+                \draw[thin](B)--(\name-up)--(C);
+                \coordinate (\name-down) at (10.5, -\d);
+                \draw[thin](B)--(\name-down)--(C);
+            }
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \coordinate(A) at (0,0);
+            \coordinate(B) at (7,0);
+            \coordinate(C) at (14,0);
+            \coordinate(O) at (3.5,0);
+            \coordinate(O') at (10.5,0);
+            % Définition de tous les points sur la médiatrice de [AB]
+            \coordinate(I1-up) at (3.5,2); \coordinate(I1-down) at (3.5,-2);
+            \coordinate(J1-up) at (3.5,4); \coordinate(J1-down) at (3.5,-4);
+            \coordinate(K1-up) at (3.5,6); \coordinate(K1-down) at (3.5,-6);
+            \coordinate(L1-up) at (3.5,8); \coordinate(L1-down) at (3.5,-8);
+            \coordinate(M1-up) at (3.5,10);\coordinate(M1-down) at (3.5,-10);
+            % Définition de tous les points sur la médiatrice de [BC]
+            \coordinate(I2-up) at (10.5,2); \coordinate(I2-down) at (10.5,-2);
+            \coordinate(J2-up) at (10.5,4); \coordinate(J2-down) at (10.5,-4);
+            \coordinate(K2-up) at (10.5,6); \coordinate(K2-down) at (10.5,-6);
+            \coordinate(L2-up) at (10.5,8); \coordinate(L2-down) at (10.5,-8);
+            \coordinate(M2-up) at (10.5,10);\coordinate(M2-down) at (10.5,-10);
+            \foreach \pA/\pB in {M1-up/L1-up,K1-up/J1-up,I1-up/O,I1-down/J1-down,K1-down/L1-down}{
+                \fill[bleu!30](A)--(\pA)--(\pB)--cycle;
+                \fill[rouge!30](B)--(\pA)--(\pB)--cycle;
+            }
+            \foreach \pA/\pB in {L1-up/K1-up,J1-up/I1-up,O/I1-down,J1-down/K1-down,L1-down/M1-down}{
+                \fill[rouge!30](A)--(\pA)--(\pB)--cycle;
+                \fill[bleu!30](B)--(\pA)--(\pB)--cycle;
+            }
+            \foreach \pA/\pB in {M2-up/L2-up,K2-up/J2-up,I2-up/O',I2-down/J2-down,K2-down/L2-down}{
+                \fill[rouge!30](B)--(\pA)--(\pB)--cycle;
+                \fill[bleu!30](C)--(\pA)--(\pB)--cycle;
+            }
+            \foreach \pA/\pB in {L2-up/K2-up,J2-up/I2-up,O'/I2-down,J2-down/K2-down,L2-down/M2-down}{
+                \fill[bleu!30](B)--(\pA)--(\pB)--cycle;
+                \fill[rouge!30](C)--(\pA)--(\pB)--cycle;
+            }
+            \draw(A)--(C);
+            \draw[thin,black](3.5,-10)--(3.5,10);
+            \draw[thin,black](10.5,-10)--(10.5,10);
+            \foreach\d/\name in {2/I,4/J,6/K,8/L,10/M}{
+                \coordinate(\name-up) at (3.5,\d);
+                \draw[thin](A)--(\name-up)--(B);
+                \coordinate(\name-down) at (3.5,-\d);
+                \draw[thin](A)--(\name-down)--(B);
+            }
+            \foreach\d/\name in {2/I,4/J,6/K,8/L,10/M}{
+                \coordinate(\name-up) at (10.5,\d);
+                \draw[thin](B)--(\name-up)--(C);
+                \coordinate (\name-down) at (10.5, -\d);
+                \draw[thin](B)--(\name-down)--(C);
+            }
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+     \begin{cadre}{16 cm}
+        Tracez deux segments [AB] et [CD] de 10 cm de longueur et sécants en leur milieu au point O.\\
+        Graduez ces deux segments tous les centimètres.\\
+        Soit E, F, G, H, I, J, K, L les points sur [AB] et M, N, P, Q, R, S, T, U, sur [CD].\\
+        Tracez l'arc de cercle de centre B et de rayon [BA] puis celui de centre A et de même rayon jusqu'à leur point de concours.\\
+        Recommencez avec l'arc de cercle de centre L et de rayon [LE], etc.\\
+        Refaire ensuite le même dessin en traçant des arcs de cercle de centre respectivement C, M, N, P, Q d'une part, et D, U, T, S, R d'autre part.
+    \end{cadre}
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \coordinate(O) at (0,0);
+            \node[above left] at (O){O};
+            \coordinate(A) at (-5,0);
+            \coordinate(B) at (5,0);
+            \coordinate(C) at (0,-5);
+            \coordinate(D) at (0,5);
+            \coordinate(E) at (-4,0);
+            \coordinate(F) at (-3,0);
+            \coordinate(G) at (-2,0);
+            \coordinate(H) at (-1,0);
+            \coordinate(I) at (1,0);
+            \coordinate(J) at (2,0);
+            \coordinate(K) at (3,0);
+            \coordinate(L) at (4,0);
+            \coordinate(M) at (0,-4);
+            \coordinate(N) at (0,-3);
+            \coordinate(P) at (0,-2);
+            \coordinate(Q) at (0,-1);
+            \coordinate(R) at (0,1);
+            \coordinate(S) at (0,2);
+            \coordinate(T) at (0,3);
+            \coordinate(U) at (0,4);
+            \draw[dotted](A)--(B);
+            \draw[dotted](C)--(D);
+            \node[above left] at (A){A};
+            \node[above left] at (B){B};
+            \node[above left] at (C){C};
+            \node[above left] at (D){D};
+            \foreach\x/\label in {-4/E,-3/F,-2/G,-1/H,1/I,2/J,3/K,4/L}{
+                \node[above left] at (\x,0){\label};
+            }
+            \foreach\y/\label in {-4/M,-3/N,-2/P,-1/Q,1/R,2/S,3/T,4/U}{
+                \node[above left] at (0,\y){\label};
+            }
+            % Arcs de cercle verticaux
+            \foreach\c/\r in {5/10,4/8,3/6,2/4,1/2}{
+                \draw(\c,0)++(120:\r)arc(120:180:\r);
+                \draw(-\c,0)++(0:\r)arc(0:60:\r);
+                \draw(\c,0)++(180:\r)arc(180:240:\r);
+                \draw(-\c,0)++(-60:\r)arc(-60:0:\r);
+            }
+            % Arcs de cercle horizontaux
+            \foreach \c/\r in {5/10,4/8,3/6,2/4,1/2}{
+                \draw(0,\c)++(-150:\r)arc(-150:-90:\r);
+                \draw(0,-\c)++(90:\r)arc(90:150:\r);
+                \draw(0,\c)++(-90:\r)arc(-90:-30:\r);
+                \draw(0,-\c)++(30:\r)arc(30:90:\r);
+            }
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \fill[bleu!30,even odd rule] 
+                \foreach \c/\r in {5/10,4/8,3/6,2/4,1/2}{
+                    (\c,0) ++(120:\r) arc(120:240:\r) arc(-60:60:\r) -- cycle
+                    (0,\c) ++(-150:\r) arc(-150:-30:\r) arc(30:150:\r) -- cycle
+                };
+            \foreach \c/\r in {5/10,4/8,3/6,2/4,1/2}{ 
+                \draw(\c,0)++(120:\r)arc(120:180:\r); 
+                \draw(-\c,0)++(0:\r)arc(0:60:\r); 
+                \draw(\c,0)++(180:\r)arc(180:240:\r); 
+                \draw(-\c,0)++(-60:\r)arc(-60:0:\r); 
+            }
+            \foreach \c/\r in {5/10,4/8,3/6,2/4,1/2}{ 
+                \draw(0,\c)++(-150:\r)arc(-150:-90:\r); 
+                \draw(0,-\c)++(90:\r)arc(90:150:\r); 
+                \draw(0,\c)++(-90:\r)arc(-90:-30:\r); 
+                \draw(0,-\c)++(30:\r)arc(30:90:\r); 
+            }
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{cadre}{16 cm}
+        Tracez un carré (ABCD) de 16 cm de côté dont les diagonales se coupent en O.\\
+        Soient I, J, K, L les milieux des côtés [AB], [BC], [CD], [AD].\\
+        Tracez un demi cercle de centre I et de rayon 8 cm, puis de centre J, K et L et de même rayon.\\
+        Tracez les quarts de cercle de centre A, B, C et D et de rayon 8 cm.\\
+        Tracez un cercle de centre O et de rayon 8 cm.\\
+        Tracez ensuite les mêmes cercles de rayon 7,5 cm.
+    \end{cadre}
+    \bigskip
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \path[use as bounding box](0,0)rectangle(16,16);
+            \coordinate(O) at (8,8);
+            \coordinate(A) at (0,16);
+            \coordinate(B) at (16,16);
+            \coordinate(C) at (16,0);
+            \coordinate(D) at (0,0);
+            \coordinate(I) at (8,16);
+            \coordinate(J) at (16,8);
+            \coordinate(K) at (8,0);
+            \coordinate(L) at (0,8);
+            \draw[thick](D)rectangle(B);
+            \node[below left] at (D){D};
+            \node[below right] at (C){C};
+            \node[above right] at (B){B};
+            \node[above left] at (A){A};
+            \node[above] at (I){I};
+            \node[right] at (J){J};
+            \node[below] at (K){K};
+            \node[left] at (L){L};
+            \node[above right] at (O){O};
+            \draw[thin](O)circle(8);
+            \draw[thin](O)circle(7.5);
+            % Quarts de cercle (Centres: A, B, C, D)
+            \foreach\cx/\cy/\start/\fin in {0/16/-90/0,16/16/180/270,16/0/90/180,0/0/0/90}{
+                \draw[thin](\cx,\cy)++(\start:8)arc(\start:\fin:8);
+                \draw[thin](\cx,\cy)++(\start:7.5)arc(\start:\fin:7.5);
+            }
+            % Demi-cercles (Centres: I, J, K, L)
+            \foreach\cx/\cy/\start/\fin in {8/16/180/360,16/8/90/270,8/0/0/180,0/8/-90/90}{
+                \draw[thin](\cx,\cy)++(\start:8)arc(\start:\fin:8);
+                \draw[thin](\cx,\cy)++(\start:7.5)arc(\start:\fin:7.5);
+            }
+            \tikzset{
+                efface/.style={
+                    white, 
+                    line width=1.8pt, 
+                    postaction={draw,dashed,dash pattern=on 2pt off 2pt,ultra thick,black}
+                }
+            }
+            % --- Centre O (Rayon 8) ---
+            \foreach\ang/\pas in {56/4,146/4,236/4,326/4}{
+                \draw[efface](O)++(\ang:8)arc(\ang:\ang+\pas:8);
+            }
+            % --- Centre O (Rayon 7.5) ---
+            \foreach\ang/\pas in {0/4,58/4,90/4,148/4,180/4,238/4,270/4,328/4}{
+                \draw[efface](O)++(\ang:7.5)arc(\ang:\ang+\pas:7.5);
+            }
+            % --- Centre I (Rayon 8) ---
+            \foreach\ang/\pas in {236/4,326/4}{
+                \draw[efface](I)++(\ang:8)arc(\ang:\ang+\pas:8);
+            }
+            % --- Centre I (Rayon 7.5) ---
+            \foreach\ang/\pas in {180/4,238/4,270/4,328/4}{
+                \draw[efface](I)++(\ang:7.5)arc(\ang:\ang+\pas:7.5);
+            }
+            % --- Centre J (Rayon 8) ---
+            \foreach\ang/\pas in {146/4,236/4}{
+                \draw[efface](J)++(\ang:8)arc(\ang:\ang+\pas:8);
+            }
+            % --- Centre J (Rayon 7.5) ---
+            \foreach\ang/\pas in {58/4,90/4,148/4,180/4,238/4}{
+                \draw[efface](J)++(\ang:7.5)arc(\ang:\ang+\pas:7.5);
+            }
+            % --- Centre K (Rayon 8) ---
+            \foreach\ang/\pas in {56/4,146/4}{
+                \draw[efface](K)++(\ang:8)arc(\ang:\ang+\pas:8);
+            }
+            % --- Centre K (Rayon 7.5) ---
+            \foreach\ang/\pas in {0/4, 58/4, 90/4, 148/4}{
+                \draw[efface](K)++(\ang:7.5)arc(\ang:\ang+\pas:7.5);
+            }
+            % --- Centre L (Rayon 8) ---
+            \foreach\ang/\pas in {56/4,-34/4}{
+                \draw[efface](L)++(\ang:8)arc(\ang:\ang+\pas:8);
+            }
+            % --- Centre L (Rayon 7.5) ---
+            \foreach\ang/\pas in {-90/4,-32/4,0/4,58/4}{
+                \draw[efface](L)++(\ang:7.5)arc(\ang:\ang+\pas:7.5);
+            }
+            % --- Centre A (Rayon 8) ---
+            \foreach\ang/\pas in {326/4}{
+                \draw[efface](A)++(\ang:8)arc(\ang:\ang+\pas:8);
+            }
+            % --- Centre A (Rayon 7.5) ---
+            \foreach\ang/\pas in {270/4,328/4}{
+                \draw[efface](A)++(\ang:7.5)arc(\ang:\ang+\pas:7.5);
+            }
+            % --- Centre B (Rayon 8) ---
+            \foreach\ang/\pas in {236/4}{
+                \draw[efface](B)++(\ang:8)arc(\ang:\ang+\pas:8);
+            }
+            % --- Centre B (Rayon 7.5) ---
+            \foreach\ang/\pas in {180/4,238/4}{
+                \draw[efface](B)++(\ang:7.5)arc(\ang:\ang+\pas:7.5);
+            }
+            % --- Centre C (Rayon 8) ---
+            \foreach\ang/\pas in {146/4}{
+                \draw[efface](C)++(\ang:8)arc(\ang:\ang+\pas:8);
+            }
+            % --- Centre C (Rayon 7.5) ---
+            \foreach\ang/\pas in {90/4,148/4}{
+                \draw[efface](C)++(\ang:7.5)arc(\ang:\ang+\pas:7.5);
+            }
+            % --- Centre D (Rayon 8) ---
+            \foreach\ang/\pas in {56/4}{
+                \draw[efface](D)++(\ang:8)arc(\ang:\ang+\pas:8);
+            }
+            % --- Centre D (Rayon 7.5) ---
+            \foreach\ang/\pas in {0/4,58/4}{
+                \draw[efface](D)++(\ang:7.5)arc(\ang:\ang+\pas:7.5);
+            }
+        \end{tikzpicture}
+    \end{center}
+    \newpage
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \path[use as bounding box](0,0) rectangle (16,16);
+            \fill[bleu!30] (0,0) rectangle (16,16);
+            \coordinate(O) at (8,8);
+            \coordinate(A) at (0,16);
+            \coordinate(B) at (16,16);
+            \coordinate(C) at (16,0);
+            \coordinate(D) at (0,0);
+            \coordinate(I) at (8,16);
+            \coordinate(J) at (16,8);
+            \coordinate(K) at (8,0);
+            \coordinate(L) at (0,8);
+            \tikzset{
+                bandeBlanche/.style={draw=white, line width=0.5cm}
+            }
+            \draw[bandeBlanche] (O) circle(7.75);
+            \draw[bandeBlanche] (A) ++(-90:7.75) arc(-90:0:7.75);
+            \draw[bandeBlanche] (B) ++(180:7.75) arc(180:270:7.75);
+            \draw[bandeBlanche] (C) ++(90:7.75) arc(90:180:7.75);
+            \draw[bandeBlanche] (D) ++(0:7.75) arc(0:90:7.75);
+            \draw[bandeBlanche] (I) ++(180:7.75) arc(180:360:7.75);
+            \draw[bandeBlanche] (J) ++(90:7.75) arc(90:270:7.75);
+            \draw[bandeBlanche] (K) ++(0:7.75) arc(0:180:7.75);
+            \draw[bandeBlanche] (L) ++(-90:7.75) arc(-90:90:7.75);
+            % --- Centre O (Rayon 8) ---
+            \foreach\ang/\pas in {30/5,120/5,210/5,300/5}{
+                \draw[bleu!30,line width=1mm](O)++(\ang:8.05)arc(\ang:\ang+\pas:8.05);
+            }
+            % --- Centre O (Rayon 7.5) ---
+            \foreach\ang/\pas in {27/5,85/5,117/5,175/5,207/5,265/5,297/5,355/5}{
+                \draw[bleu!30,line width=1mm](O)++(\ang:7.45)arc(\ang:\ang+\pas:7.45);
+            }
+            % --- Centre I (Rayon 8) ---
+            \foreach\ang/\pas in {210/5,300/5}{
+                \draw[bleu!30,line width=1mm](I)++(\ang:8.05)arc(\ang:\ang+\pas:8.05);
+            }
+            % --- Centre I (Rayon 7.5) ---
+            \foreach\ang/\pas in {207/5,266/4,297/5}{
+                \draw[bleu!30,line width=1mm](I)++(\ang:7.45)arc(\ang:\ang+\pas:7.45);
+            }
+            % --- Centre J (Rayon 8) ---
+            \foreach\ang/\pas in {120/5,210/5}{
+                \draw[bleu!30,line width=1mm](J)++(\ang:8.05)arc(\ang:\ang+\pas:8.05);
+            }
+            % --- Centre J (Rayon 7.5) ---
+            \foreach\ang/\pas in {117/5,176/4,208/5}{
+                \draw[bleu!30,line width=1mm](J)++(\ang:7.45)arc(\ang:\ang+\pas:7.45);
+            }
+            % --- Centre K (Rayon 8) ---
+            \foreach\ang/\pas in {30/5,86/8,120/5}{
+                \draw[bleu!30,line width=1mm](K)++(\ang:8.05)arc(\ang:\ang+\pas:8.05);
+            }
+            % --- Centre K (Rayon 7.5) ---
+            \foreach\ang/\pas in {27/5,86/4,117/5}{
+                \draw[bleu!30,line width=1mm](K)++(\ang:7.45)arc(\ang:\ang+\pas:7.45);
+            }
+            % --- Centre L (Rayon 8) ---
+            \foreach\ang/\pas in {-60/5,-4/8,30/5}{
+                \draw[bleu!30,line width=1mm](L)++(\ang:8.05)arc(\ang:\ang+\pas:8.05);
+            }
+            % --- Centre L (Rayon 7.5) ---
+            \foreach\ang/\pas in {-63/5,-4/4,27/5}{
+                \draw[bleu!30,line width=1mm](L)++(\ang:7.45)arc(\ang:\ang+\pas:7.45);
+            }
+            % --- Centre A (Rayon 8) ---
+            \foreach\ang/\pas in {-60/5,-4/4,30/5}{
+                \draw[bleu!30,line width=1mm](A)++(\ang:8.05)arc(\ang:\ang+\pas:8.05);
+            }
+            % --- Centre A (Rayon 7.5) ---
+            \foreach\ang/\pas in {-63/5,-4/4,27/5}{
+                \draw[bleu!30,line width=1mm](A)++(\ang:7.45)arc(\ang:\ang+\pas:7.45);
+            }
+            % --- Centre B (Rayon 8) ---
+            \foreach\ang/\pas in {210/5,265/5}{
+                \draw[bleu!30,line width=1mm](B)++(\ang:8.05)arc(\ang:\ang+\pas:8.05);
+            }
+            % --- Centre B (Rayon 7.5) ---
+            \foreach\ang/\pas in {207/5,265/5}{
+                \draw[bleu!30,line width=1mm](B)++(\ang:7.45)arc(\ang:\ang+\pas:7.45);
+            }
+            % --- Centre C (Rayon 8) ---
+            \foreach\ang/\pas in {120/5,175/5}{
+                \draw[bleu!30,line width=1mm](C)++(\ang:8.05)arc(\ang:\ang+\pas:8.05);
+            }
+            % --- Centre C (Rayon 7.5) ---
+            \foreach\ang/\pas in {117/5,175/5}{
+                \draw[bleu!30,line width=1mm](C)++(\ang:7.45)arc(\ang:\ang+\pas:7.45);
+            }
+            % --- Centre D (Rayon 8) ---
+            \foreach\ang/\pas in {30/5,85/5}{
+                \draw[bleu!30,line width=1mm](D)++(\ang:8.05)arc(\ang:\ang+\pas:8.05);
+            }
+            % --- Centre D (Rayon 7.5) ---
+            \foreach\ang/\pas in {27/5,85/5}{
+                \draw[bleu!30,line width=1mm](D)++(\ang:7.45)arc(\ang:\ang+\pas:7.45);
+            }
+        \end{tikzpicture}
+    \end{center}
+\end{document}

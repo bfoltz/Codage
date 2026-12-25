@@ -1,0 +1,309 @@
+% ============================================================
+% COMPETENCES PROFESSIONNELLES
+% Référentiel des compétences des métiers du professorat
+% ============================================================
+
+% ------------------------------------------------------------
+% Présentation générale
+% ------------------------------------------------------------
+
+\newcommand{\CompetenceEntete}[2]{%
+    \par\medskip
+    \noindent
+    \textbf{#1 -- #2}
+}
+\newcommand{\CompetenceExemples}[1]{%
+    \begin{itemize}
+        {\small #1}
+    \end{itemize}
+    \medskip
+}
+
+% ------------------------------------------------------------
+% Commande d'appel d'une compétence
+% Utilisation : \Competence{C1} ou \Competence{P3}
+% ------------------------------------------------------------
+
+\newcommand{\Competence}[1]{%
+    \ifcsname competence@#1\endcsname
+        \csname competence@#1\endcsname
+    \else
+        \textbf{Compétence inconnue : #1}
+    \fi
+}
+
+% ============================================================
+% COMPETENCES COMMUNES
+% ============================================================
+
+% ------------------------------------------------------------
+% C1
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C1\endcsname{%
+    \CompetenceEntete{C1}{Faire partager les valeurs de la République}
+    \CompetenceExemples{
+        \item Savoir transmettre et faire partager les principes de la vie démocratique ainsi que les valeurs de la République : la liberté, l'égalité, la fraternité ; la laïcité ; le refus de toutes les discriminations.
+        \item Aider les élèves à développer leur esprit critique, à distinguer les savoirs des opinions ou des croyances, à savoir argumenter et à respecter la pensée des autres.
+    }
+}
+
+% ------------------------------------------------------------
+% C2
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C2\endcsname{%
+    \CompetenceEntete{C2}{Inscrire son action dans le cadre des principes fondamentaux du système éducatif et du cadre réglementaire de l'école}
+    \CompetenceExemples{
+        \item Connaître la politique éducative de la France, les principales étapes de l'histoire de l'École, ses enjeux et ses défis, les principes fondamentaux du système éducatif et de son organisation en comparaison avec d'autres pays européens.
+        \item Connaître les grands principes législatifs qui régissent le système éducatif, le cadre réglementaire de l'École et de l'établissement scolaire, les droits et obligations des fonctionnaires ainsi que les statuts des professeurs et des personnels d'éducation.
+    }
+}
+
+% ------------------------------------------------------------
+% C3
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C3\endcsname{%
+    \CompetenceEntete{C3}{Connaître les élèves et les processus d'apprentissage}
+    \CompetenceExemples{
+        \item Connaître les concepts fondamentaux de la psychologie de l'enfant, de l'adolescent et du jeune adulte.
+        \item Connaître les processus et les mécanismes d'apprentissage, en prenant en compte les apports de la recherche.
+        \item Tenir compte des dimensions cognitive, affective et relationnelle de l'enseignement et de l'action éducative.
+    }
+}
+
+% ------------------------------------------------------------
+% C4
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C4\endcsname{%
+    \CompetenceEntete{C4}{Prendre en compte la diversité des élèves}
+    \CompetenceExemples{
+        \item Adapter son enseignement et son action éducative à la diversité des élèves.
+        \item Travailler avec les personnes ressources en vue de la mise en œuvre du « projet personnalisé de scolarisation » des élèves en situation de handicap.
+        \item Déceler les signes du décrochage scolaire afin de prévenir les situations difficiles.
+    }
+}
+
+% ------------------------------------------------------------
+% C5
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C5\endcsname{%
+    \CompetenceEntete{C5}{Accompagner les élèves dans leur parcours de formation}
+    \CompetenceExemples{
+        \item Participer à la construction des parcours des élèves sur les plans pédagogique et éducatif.
+        \item Contribuer à la maîtrise par les élèves du socle commun de connaissances, de compétences et de culture.
+        \item Participer aux travaux de différents conseils (conseil des maîtres, conseil de cycle, conseil de classe, conseil pédagogique, etc.), en contribuant notamment à la réflexion sur la coordination des enseignements et des actions éducatives.
+        \item Participer à la conception et à l'animation, au sein d'une équipe pluriprofessionnelle, des séquences pédagogiques et éducatives permettant aux élèves de construire leur projet de formation et leur orientation.
+    }
+}
+
+% ------------------------------------------------------------
+% C6
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C6\endcsname{%
+    \CompetenceEntete{C6}{Agir en éducateur responsable et selon des principes éthiques}
+    \CompetenceExemples{
+        \item Accorder à tous les élèves l'attention et l'accompagnement appropriés.
+        \item Éviter toute forme de dévalorisation à l'égard des élèves, des parents, des pairs et de tout membre de la communauté éducative.
+        \item Apporter sa contribution à la mise en œuvre des éducations transversales, notamment l'éducation à la santé, l'éducation à la citoyenneté, l'éducation au développement durable et l'éducation artistique et culturelle.
+        \item Se mobiliser et mobiliser les élèves contre les stéréotypes et les discriminations de tout ordre, promouvoir l'égalité entre les filles et les garçons, les femmes et les hommes.
+        \item Contribuer à assurer le bien-être, la sécurité et la sûreté des élèves, à prévenir et à gérer les violences scolaires, à identifier toute forme d'exclusion ou de discrimination, ainsi que tout signe pouvant traduire des situations de grande difficulté sociale ou de maltraitance.
+        \item Contribuer à identifier tout signe de comportement à risque et contribuer à sa résolution.
+        \item Respecter et faire respecter le règlement intérieur et les chartes d'usage.
+        \item Respecter la confidentialité des informations individuelles concernant les élèves et leurs familles.
+    }
+}
+
+% ------------------------------------------------------------
+% C7
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C7\endcsname{%
+    \CompetenceEntete{C7}{Maîtriser la langue française à des fins de communication}
+    \CompetenceExemples{
+        \item Utiliser un langage clair et adapté aux différents interlocuteurs rencontrés dans son activité professionnelle.
+        \item Intégrer dans son activité l'objectif de maîtrise de la langue orale et écrite par les élèves.
+    }
+}
+
+% ------------------------------------------------------------
+% C8
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C8\endcsname{%
+    \CompetenceEntete{C8}{Utiliser une langue vivante étrangère dans les situations exigées par son métier}
+    \CompetenceExemples{
+        \item Maîtriser au moins une langue vivante étrangère au niveau B2 du cadre européen commun de référence pour les langues.
+        \item Participer au développement d'une compétence interculturelle chez les élèves.
+    }
+}
+
+% ------------------------------------------------------------
+% C9
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C9\endcsname{%
+    \CompetenceEntete{C9}{Intégrer les éléments de la culture numérique nécessaires à l'exercice de son métier}
+    \CompetenceExemples{
+        \item Tirer le meilleur parti des outils, des ressources et des usages numériques, en particulier pour permettre l'individualisation des apprentissages et développer les apprentissages collaboratifs.
+        \item Aider les élèves à s'approprier les outils et les usages numériques de manière critique et créative.
+        \item Participer à l'éducation des élèves à un usage responsable d'Internet.
+        \item Utiliser efficacement les technologies pour échanger et se former.
+    }
+}
+
+% ------------------------------------------------------------
+% C10
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C10\endcsname{%
+    \CompetenceEntete{C10}{Coopérer au sein d'une équipe}
+    \CompetenceExemples{
+        \item Inscrire son intervention dans un cadre collectif, au service de la complémentarité et de la continuité des enseignements comme des actions éducatives.
+        \item Collaborer à la définition des objectifs et à leur évaluation.
+        \item Participer à la conception et à la mise en œuvre de projets collectifs, notamment, en coopération avec les psychologues scolaires ou les conseillers d'orientation psychologues, le parcours d'information et d'orientation proposé à tous les élèves.
+    }
+}
+
+% ------------------------------------------------------------
+% C11
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C11\endcsname{%
+    \CompetenceEntete{C11}{Contribuer à l'action de la communauté éducative}
+    \CompetenceExemples{
+        \item Savoir conduire un entretien, animer une réunion et pratiquer une médiation en utilisant un langage clair et adapté à la situation.
+        \item Prendre part à l'élaboration du projet d'école ou d'établissement et à sa mise en œuvre.
+        \item Prendre en compte les caractéristiques de l'école ou de l'établissement, ses publics, son environnement socio-économique et culturel, et identifier le rôle de tous les acteurs.
+        \item Coordonner ses interventions avec les autres membres de la communauté éducative.
+    }
+}
+
+% ------------------------------------------------------------
+% C12
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C12\endcsname{%
+    \CompetenceEntete{C12}{Coopérer avec les parents d'élèves}
+    \CompetenceExemples{
+        \item Œuvrer à la construction d'une relation de confiance avec les parents.
+        \item Analyser avec les parents les progrès et le parcours de leur enfant en vue d'identifier ses capacités, de repérer ses difficultés et coopérer avec eux pour aider celui-ci dans l'élaboration et la conduite de son projet personnel, voire de son projet professionnel.
+        \item Entretenir un dialogue constructif avec les représentants des parents d'élèves.
+    }
+}
+
+% ------------------------------------------------------------
+% C13
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C13\endcsname{%
+    \CompetenceEntete{C13}{Coopérer avec les partenaires de l'école}
+    \CompetenceExemples{
+        \item Coopérer, sur la base du projet d'école ou d'établissement, le cas échéant en prenant en compte le projet éducatif territorial, avec les autres services de l'État, les collectivités territoriales, l'association sportive de l'établissement, les associations complémentaires de l'école, les structures culturelles et les acteurs socio-économiques, en identifiant le rôle et l'action de chacun de ces partenaires.
+        \item Connaître les possibilités d'échanges et de collaborations avec d'autres écoles ou établissements et les possibilités de partenariats locaux, nationaux, voire européens et internationaux.
+        \item Coopérer avec les équipes pédagogiques et éducatives d'autres écoles ou établissements, notamment dans le cadre d'un environnement numérique de travail et en vue de favoriser la relation entre les cycles et entre les degrés d'enseignement.
+    }
+}
+
+% ------------------------------------------------------------
+% C14
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@C14\endcsname{%
+    \CompetenceEntete{C14}{S'engager dans une démarche individuelle et collective de développement professionnel}
+    \CompetenceExemples{
+        \item Compléter et actualiser ses connaissances scientifiques, didactiques et pédagogiques.
+        \item Se tenir informé des acquis de la recherche afin de pouvoir s'engager dans des projets et des démarches d'innovation pédagogique visant à l'amélioration des pratiques.
+        \item Réfléchir sur sa pratique -- seul et entre pairs -- et réinvestir les résultats de sa réflexion dans l'action.
+        \item Identifier ses besoins de formation et mettre en œuvre les moyens de développer ses compétences en utilisant les ressources disponibles.
+    }
+}
+
+% ============================================================
+% COMPETENCES PROFESSEURS
+% ============================================================
+
+% ------------------------------------------------------------
+% P1
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@P1\endcsname{%
+    \CompetenceEntete{P1}{Maîtriser les savoirs disciplinaires et leur didactique}
+    \CompetenceExemples{
+        \item Tirer parti de sa polyvalence pour favoriser les continuités entre les domaines d'activités à l'école maternelle et assurer la cohésion du parcours d'apprentissage à l'école élémentaire.
+        \item Ancrer les apprentissages des élèves sur une bonne maîtrise des savoirs fondamentaux définis dans le cadre du socle commun de connaissances, de compétences et de culture.
+    }
+}
+
+% ------------------------------------------------------------
+% P2
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@P2\endcsname{%
+    \CompetenceEntete{P2}{Maîtriser la langue française dans le cadre de son enseignement}
+    \CompetenceExemples{
+        \item Utiliser un langage clair et adapté aux capacités de compréhension des élèves.
+        \item Intégrer dans son enseignement l'objectif de maîtrise par les élèves de la langue orale et écrite.
+        \item Décrire et expliquer simplement son enseignement à un membre de la communauté éducative ou à un parent d'élève.
+        \item Offrir un modèle linguistique pertinent pour faire accéder tous les élèves au langage de l'école.
+        \item Repérer chez les élèves les difficultés relatives au langage oral et écrit (la lecture notamment) pour construire des séquences d'apprentissage adaptées ou alerter des personnels spécialisés.
+    }
+}
+
+% ------------------------------------------------------------
+% P3
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@P3\endcsname{%
+    \CompetenceEntete{P3}{Construire, mettre en œuvre et animer des situations d'enseignement et d'apprentissage prenant en compte la diversité des élèves}
+    \CompetenceExemples{
+        \item Savoir préparer les séquences de classe et, pour cela, définir des programmations et des progressions ; identifier les objectifs, contenus, dispositifs, obstacles didactiques, stratégies d'étayage, modalités d'entraînement et d'évaluation.
+        \item Différencier son enseignement en fonction des rythmes d'apprentissage et des besoins de chacun. Adapter son enseignement aux élèves à besoins éducatifs particuliers.
+        \item Prendre en compte les préalables et les représentations sociales (genre, origine ethnique, socio-économique et culturelle) pour traiter les difficultés éventuelles dans l'accès aux connaissances.
+        \item Sélectionner des approches didactiques appropriées au développement des compétences visées.
+        \item Favoriser l'intégration de compétences transversales (créativité, responsabilité, collaboration) et le transfert des apprentissages par des démarches appropriées.
+        \item Tirer parti de l'importance du jeu dans le processus d'apprentissage.
+        \item Maîtriser les approches didactiques et pédagogiques spécifiques aux élèves de maternelle, en particulier dans les domaines de l'acquisition du langage et de la numération.
+    }
+}
+
+% ------------------------------------------------------------
+% P4
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@P4\endcsname{%
+    \CompetenceEntete{P4}{Organiser et assurer un mode de fonctionnement du groupe favorisant l'apprentissage et la socialisation des élèves}
+    \CompetenceExemples{
+        \item Installer avec les élèves une relation de confiance et de bienveillance.
+        \item Maintenir un climat propice à l'apprentissage et un mode de fonctionnement efficace et pertinent pour les activités.
+        \item Rendre explicites pour les élèves les objectifs visés et construire avec eux le sens des apprentissages.
+        \item Favoriser la participation et l'implication de tous les élèves et créer une dynamique d'échanges et de collaboration entre pairs.
+        \item Instaurer un cadre de travail et des règles assurant la sécurité au sein des plateformes techniques, des laboratoires, des équipements sportifs et artistiques.
+        \item Recourir à des stratégies adéquates pour prévenir l'émergence de comportements inappropriés et pour intervenir efficacement s'ils se manifestent.
+        \item À l'école maternelle, savoir accompagner l'enfant et ses parents dans la découverte progressive de l'école, de ses règles et de son fonctionnement, voire par une adaptation de la première scolarisation, en impliquant, le cas échéant, d'autres partenaires.
+        \item Adapter, notamment avec les jeunes enfants, les formes de communication en fonction des situations et des activités (posture, interventions, consignes, conduites d'étayage).
+        \item Apporter les aides nécessaires à l'accomplissement des tâches proposées, tout en laissant aux enfants la part d'initiative et de tâtonnement propice aux apprentissages.
+        \item Gérer le temps en respectant les besoins des élèves, les nécessités de l'enseignement et des autres activités, notamment dans les classes maternelles et les classes à plusieurs niveaux.
+        \item Gérer l'espace pour favoriser la diversité des expériences et des apprentissages, en toute sécurité physique et affective, spécialement pour les enfants les plus jeunes.
+    }
+}
+
+% ------------------------------------------------------------
+% P5
+% ------------------------------------------------------------
+
+\expandafter\def\csname competence@P5\endcsname{%
+    \CompetenceEntete{P5}{Évaluer les progrès et les acquisitions des élèves}
+    \CompetenceExemples{
+        \item En situation d'apprentissage, repérer les difficultés des élèves afin de mieux assurer la progression des apprentissages.
+        \item Construire et utiliser des outils permettant l'évaluation des besoins, des progrès et du degré d'acquisition des savoirs et des compétences.
+        \item Analyser les réussites et les erreurs, concevoir et mettre en œuvre des activités de remédiation et de consolidation des acquis.
+        \item Faire comprendre aux élèves les principes de l'évaluation afin de développer leurs capacités d'auto-évaluation.
+        \item Communiquer aux élèves et aux parents les résultats attendus au regard des objectifs et des repères contenus dans les programmes.
+        \item Inscrire l'évaluation des progrès et des acquis des élèves dans une perspective de réussite de leur projet d'orientation.
+    }
+}

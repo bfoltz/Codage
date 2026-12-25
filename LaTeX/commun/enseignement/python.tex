@@ -1,0 +1,99 @@
+% =====================================================
+% Python dans LaTeX
+% =====================================================
+
+% -----------------------------------------------------
+% Afficher du code python et la console python
+% -----------------------------------------------------
+
+\usepackage{listings}
+
+% -----------------------------------------------------
+% Couleurs spécifiques
+% -----------------------------------------------------
+
+\definecolor{codegreen}{RGB}{0,153,0}
+\definecolor{codegray}{RGB}{128,128,128}
+\definecolor{codepurple}{RGB}{148,0,209}
+\definecolor{backcolor}{RGB}{242,242,235}
+
+% -----------------------------------------------------
+% PythonTeX pour exécuter du code Python
+% -----------------------------------------------------
+
+\usepackage[pygments=false]{pythontex}
+
+% -----------------------------------------------------
+% Code Python (Algorithme)
+% -----------------------------------------------------
+
+\lstdefinestyle{python}{
+    language=Python,
+    backgroundcolor=\color{backcolor},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=python}
+
+\newtcblisting{codepython}{%
+    listing only,
+    listing options={style=python, gobble=4},
+    title=Code Python,
+    colback=backcolor,
+    colframe=black!80,
+    breakable,
+    boxrule=0.5pt,
+    top=0pt,
+    bottom=0pt,
+    left=7pt,
+    right=5pt,
+    arc=4pt,
+    boxsep=5pt,
+    fonttitle=\bfseries,
+}
+
+% -----------------------------------------------------
+%  Console Python
+% -----------------------------------------------------
+
+\lstdefinestyle{console}{
+    backgroundcolor=\color{backcolor},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    numbers=none,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\newtcblisting{consolepython}{%
+    listing only,
+    listing options={style=console, gobble=4, numbers=none},
+    title=Console Python,
+    colback=backcolor,
+    colframe=black!80,
+    breakable,
+    boxrule=0.5pt,
+    top=0pt,
+    bottom=0pt,
+    left=5pt,
+    right=5pt,
+    arc=4pt,
+    boxsep=5pt,
+    fonttitle=\bfseries,
+}

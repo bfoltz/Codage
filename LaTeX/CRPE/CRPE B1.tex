@@ -1,0 +1,66 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/article/exercices.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            CRPE BAC + 3\\
+        \end{Large}
+        \bigskip
+        Sujet 5 / Première épreuve d’admission\\
+        \bigskip
+        \begin{large}
+            \textbf{Notion : Probabilités}
+        \end{large}
+    \end{center}
+    Le jeu du quinquenove se joue à deux joueurs et deux dés à 6 faces classiques, un seul lance les dés (le banquier), l’autre est l’adversaire.\\
+    
+    Le banquier lance une première fois les dés :
+    \begin{itemize}
+        \item S’il fait un double ou si la somme des deux dès est 3 ou 11, le banquier gagne ;
+        \item Si la somme est 5 ou 9, c’est l’adversaire qui gagne.
+        \item Dans les autres cas, le banquier relance
+    \end{itemize}
+    Dans les lancers qui suivent :
+    \begin{itemize}
+        \item Si la somme est 5 ou 9, c’est l’adversaire qui gagne.
+        \item Pour gagner, le banquier doit refaire la somme obtenue la première fois.
+        \item Dans les autres cas, le banquier relance jusqu'à gagner ou perdre.
+    \end{itemize}
+    \textbf{Questions :}
+    \begin{questions}
+        \item À la question \enquote{au premier tour, quelle est la probabilité que le banquier perde ?}, un élève propose la réponse suivante :\\
+        \begin{cadre}{14 cm}
+            Réponse d’un élève :\\
+            \enquote{
+                Les sommes possibles vont de 2 à 12.\\
+
+                Pour faire 2, il faut faire 1 et 1\\
+                Pour faire 3, il faut faire 1 et 2\\
+                Pour faire 4, il faut faire 1 et 3 ou 2 et 2\\
+                Pour faire 5, il faut faire 1 et 4 ou 2 et 3\\
+                Pour faire 6, il faut faire 1 et 5 ou 2 et 4 ou 3 et 3\\
+                Pour faire 7, il faut faire 1 et 6 ou 2 et 5 ou 3 et 4\\
+                Pour faire 8, il faut faire 2 et 6 ou 3 et 5 ou 4 et 4\\
+                Pour faire 9, il faut faire 3 et 6 ou 4 et 5\\
+                Pour faire 10, il faut faire 4 et 6 ou 5 et 5\\
+                Pour faire 11, il faut faire 5 et 6\\
+                Pour faire 12, Pour faire 6 et 6\\
+
+                Donc 4 possibilités sur 21 de perdre, la probabilité est $\dfrac{4}{21}\approx 0,19$.
+            }
+        \end{cadre}
+        \item Au premier tour, vaut-il mieux être le banquier ou son adversaire ?
+        \item Au premier tour, le banquier fait un 7.
+        \begin{itemize}
+            \item Quelle est la probabilité que le banquier gagne au second tour ?
+            \item Quelle est la probabilité que le jeu se termine au second tour ?
+        \end{itemize}
+        \item Peut-on affirmer que le jeu se termine toujours au bout d'un nombre fini de lancers ?
+    \end{questions}
+\end{document}

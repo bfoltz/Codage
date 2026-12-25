@@ -1,0 +1,91 @@
+\begin{exercice}[(24 points)]
+	\begin{center}
+		\begin{minipage}{80mm}
+			Dans la figure ci-contre qui n'est pas représentée en vraie grandeur :
+			\begin{itemize}
+				\item Les points $G$, $C$ et $E$ sont alignés. 
+				\item Les points $F$, $C$ et $D$ sont alignés.
+				\item Les droites $(GF)$ et $(DE)$ sont parallèles.
+				\item Le triangle $CDE$ est rectangle en $D$.
+				\item $CD$=\np[cm]{21,6}, $CE$=\np[cm]{29,1}, $FC$=\np[cm]{17,2}.
+			\end{itemize}
+		\end{minipage}
+		\hspace*{10mm}
+		\begin{minipage}{80mm}
+			\begin{tikzpicture}[scale=0.5]
+				\tkzDefPoints{0/0/C,5/0/D,5/-5/E,-3/0/F,-3/3/G}
+				\tkzDrawPolygon(F,D,E,G)
+				\tkzLabelPoint[above right](C){$C$}
+				\tkzLabelPoint[above right](D){$D$}
+				\tkzLabelPoint[below right](E){$E$}
+				\tkzLabelPoint[below left](F){$F$}
+				\tkzLabelPoint[above left](G){$G$}
+				\tkzMarkRightAngle[size=0.4](C,D,E)
+			\end{tikzpicture}
+		\end{minipage}
+	\end{center}
+	\begin{enumerate}
+		\item Montrer que la longueur $DE$ est égale à \np[cm]{19,5}.
+		\item Calculer l'aire du triangle $CDE$.
+		\item Calculer la longueur $GF$ arrondie au millimètre près.
+		\item On trace une droite $(d)$ perpendiculaire à $(FC)$ avec un logiciel de géométrie dynamique. La droite $(d)$ coupe le segment $[GC]$ en $A$ et le segment $[FC]$ en $B$. En affichant l'aire du triangle $ABC$ à l'aide du logiciel, on obtient \np[cm^2]{23,4}.
+		\begin{center}
+			\begin{tikzpicture}[scale=0.75]
+				\tkzDefPoints{-1/0/B,0/0/C,5/0/D,5/-5/E,-3/0/F,-3/3/G}
+				\tkzDrawPolygon(F,D,E,G)
+				\tkzDefLine[orthogonal=through B](F,C)\tkzGetPoint{a}
+				\tkzInterLL(B,a)(C,G)\tkzGetPoint{A}
+				\tkzDrawLines[add=2 and 4](A,B)
+				\tkzLabelPoint[above right](A){$A$}
+				\tkzLabelPoint[below left](B){$B$}
+				\tkzLabelPoint[above right](C){$C$}
+				\tkzLabelPoint[above right](D){$D$}
+				\tkzLabelPoint[below right](E){$E$}
+				\tkzLabelPoint[below left](F){$F$}
+				\tkzLabelPoint[above left](G){$G$}
+				\tkzMarkRightAngle[size=0.25](C,D,E)
+				\tkzMarkRightAngle[size=0.25](A,B,C)
+				\path(-1,3)node[right]{$(d)$};
+				\path(3,2)node{$\text{Aire}_{ABC}=\np[cm^2]{23,4}$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{lettre}
+			\item Montrer que l'aire du triangle ABC est égale à $\dfrac{1}{9}$ de l'aire du triangle $CDE$.
+			\item On admet que les triangles $ABC$ et $EDC$ sont semblables.\\
+			Déterminer la longueur $AB$.
+		\end{lettre}
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\begin{enumerate}
+	    \item Dans le triangle $CDE$, rectangle en $D$, on applique le théorème de Pythagore $CE^2=CD^2+DE^2$.\\
+	    Soit, en remplaçant les longueurs connues $29,1^2=21,6^2+DE^2$.\\
+	    Donc $DE^2=29,1^2-21,6^2=846,81-466,56=380,25$.\\
+	    $DE$ est une longueur, donc c'est un nombre positif, $DE=\sqrt{380,25}=\np[cm]{19,5}$ et on trouve bien la longueur annoncée.
+	    \item Puisque le triangle $CDE$ est rectangle en $D$, on va choisir comme base le côté $[CD]$, et la hauteur correspondante $[DE]$.\\
+	    $\mathcal{A}_{CDE}=\dfrac{CD\times DE}{2}=\dfrac{21,6\times 19,5}{2}=\np[cm^2]{210,6}$.
+		\item On sait que :
+		\begin{itemize}
+			\item Les points $G$, $C$ et $E$ sont alignés ;
+			\item Les points $F$, $C$ et $D$ sont alignés ;
+			\item Les droites $(GF)$ et $(DE)$ sont parallèles.
+		\end{itemize}
+		Le théorème de Thalès, appliqué dans cette configuration nous donne $\dfrac{GF}{DE}=\dfrac{FC}{CD} =\dfrac{CG}{CE}$.\\
+		En particulier, $\dfrac{GF}{DE}=\dfrac{FC}{CD}$.\\
+		En remplaçant par les valeurs connues $\dfrac{GF}{19,5}=\dfrac{17,2}{21,6}$.\\
+		On en déduit $GF=19,5\times\dfrac{17,2}{21,6}=\dfrac{559}{36}\approx 15,53$.\\
+		Donc, au millimètre près, on a $GF\approx\np[cm]{15,5}$.D'après le théorème de Thalès, comme les droites $(GF)$ et $(DE)$ sont parallèles,
+	    \item	    
+	    \begin{lettre}
+	        \item On a calculé $\mathcal{A}_{CDE}=\np[cm^2]{210,6}$.\\
+	        Donc $\dfrac{1}{9}\times\mathcal{A}_{CDE}=\dfrac{1}{9}\times 210,6=\np[cm^2]{23,4}$.\\
+	        On a effectivement l'aire de $ABC$ qui est $\dfrac{1}{9}$ de l'aire de $CDE$.
+	        \item Les triangles $ABC$ et $CDE$ sont effectivement semblables, car comme $(AB)$ est perpendiculaires à $(FC)$, et que $(DE)$ l'est aussi, ces deux droites sont parallèles. Les deux triangles $CBA$ et $CDE$ forment donc une configuration où l'on peut appliquer le théorème de Thalès.\\
+	        
+	        Appelons $k$ le rapport de proportionnalité entre les longueurs du triangle $CDE$ et celles de $CBA$. On sait donc que les aires sont proportionnelles, avec le rapport $k^2$.\\
+	        Comme on a calculé à la question précédente que le rapport de proportionnalité des aires est de $\dfrac{1}{9}$, cela signifie que $k^2=\dfrac{1}{9}$.\\
+	        Comme $k$ est un rapport entre des longueurs, qui sont positives, $k$ sera positif aussi, donc $k=\sqrt{\dfrac{1}{9}}=\dfrac{1}{3}$.\\
+			Ainsi, la longueur homologue de $AB$ dans $CDE$ étant $DE$, on a $AB=\dfrac{1}{3}DE=\dfrac{1}{3}\times 19,5=\np[cm]{6,5}$.
+	    \end{lettre}
+	\end{enumerate}
+\end{correction}

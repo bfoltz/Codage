@@ -1,0 +1,395 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+% Cocotte
+\newcommand{\cocotte}[2]{%
+    \path[draw=black,fill=#1](0,2.5)--(2.5,2.5)--(1.25,1.25)--(2.5,0)--(2.5,-2.5)--(1.25,-1.25)--(0,-2.5)--(-2.5,-2.5)--(0,0)--cycle;
+    \fill(1.5,2.1)circle(5pt)coordinate(#2);
+}
+
+% Codage des segments
+\tikzset{
+    codage/.style={
+        postaction={decorate},
+        decoration={
+            markings,
+            mark=at position 0.5 with {
+                \ifnum#1=1 \draw[thick] (0,-2.5pt) -- (0,2.5pt); \fi
+                \ifnum#1=2 \draw[thick] (-1.5pt,-2.5pt) -- (-1.5pt,2.5pt) (1.5pt,-2.5pt) -- (1.5pt,2.5pt); \fi
+                \ifnum#1=3 \draw[thick] (-2.5pt,-2.5pt) -- (-2.5pt,2.5pt) (0,-2.5pt) -- (0,2.5pt) (2.5pt,-2.5pt) -- (2.5pt,2.5pt); \fi
+            }
+        }
+    }
+}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LES TRANSFORMATIONS DU PLAN}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=5pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Symétrie axiale}{bleu}
+            La \textbf{symétrie axiale} d'axe $(d)$ transforme un point $P$ en un point $P'$ tel que $(d)$ est la médiatrice de $[PP']$.\\[5mm]
+            \textbf{Remarque :}\\
+            \quad$(d)$ est la médiatrice du segment $[PP']$.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.4,rotate=35]
+                    \coordinate(A)at(0,-5.5);
+                    \coordinate(B)at(0,5.5);
+                    \draw[ultra thick](A)--(B)node[above right]{$(d)$};
+                    \begin{scope}[shift={(3.2,0)}]
+                        \cocotte{blue!30}{P}
+                    \end{scope}
+                    \begin{scope}[xscale=-1,shift={(3.2,0)}]
+                        \cocotte{red!30}{P'}
+                    \end{scope}
+                    \node[above left]at(P){$P$};
+                    \node[above left]at(P'){$P'$};
+                    \draw[dashed,thick](P)--(P');
+                    \coordinate(H)at($(P)!0.5!(P')$);
+                    \pic[draw,thick,angle radius=2.5mm]{right angle=P--H--B};
+                    \path(P)--(H)node[midway,sloped]{$\parallel$};
+                    \path(H)--(P')node[midway,sloped]{$\parallel$};
+                \end{tikzpicture}
+            \end{center}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[85mm]{Symétrie centrale}{rose}
+            La \textbf{symétrie centrale} de centre $O$ transforme un point $P$ en un point $P'$ tel que $O$ est le milieu de $[PP']$.\\[5mm]
+            \textbf{Remarque :}\\
+            \quad$O$ est le milieu du segment $[PP']$.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.4,rotate=35]
+                    \coordinate(O)at(0,0);
+                    \fill(O)circle(2.5pt)node[above left]{$O$};
+                    \begin{scope}[shift={(3.2,0)}]
+                        \cocotte{blue!30}{P}
+                    \end{scope}
+                    \begin{scope}[rotate=180,shift={(3.2,0)}]
+                        \cocotte{red!30}{P'}
+                    \end{scope}
+                    \node[above left]at(P){$P$};
+                    \node[below right]at(P'){$P'$};
+                    \draw[dashed,thick](P)--(P');
+                    \path(P)--(O)node[midway,sloped]{$\parallel$};
+                    \path(O)--(P')node[midway,sloped]{$\parallel$};
+                \end{tikzpicture}
+            \end{center}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[92.5mm]{Translation}{vert}
+            La \textbf{translation} qui transforme un point $A$ en un point $B$ fait glisser, sans déformation, chaque point d'une figure selon le vecteur $\overrightarrow{AB}$ :
+            \begin{itemize}
+                \item Une direction : celle de la droite (AB) ;
+                \item Un sens : celui de A vers B ;
+                \item Une longueur : la distance AB.
+            \end{itemize}
+            \vspace*{5mm}
+            \textbf{Remarque :}\\
+            \quad$ABP'P$ est un parallélogramme.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.4,rotate=35]
+                    \coordinate(A)at(0,4);
+                    \coordinate(B)at(-6.4,4);
+                    \fill(A)circle(2.5pt)node[above left]{$A$};
+                    \fill(B)circle(2.5pt)node[above left]{$B$};
+                    \draw[pointeF,ultra thick](A)--(B);
+                    \begin{scope}[shift={(3.2,0)}]
+                        \cocotte{blue!30}{P}
+                    \end{scope}
+                    \begin{scope}[shift={(3.2,0)},shift={($(B)-(A)$)}]
+                        \cocotte{red!30}{P'}
+                    \end{scope}
+                    \node[above left]at(P){$P$};
+                    \node[above left]at(P'){$P'$};
+                    \draw[dashed,thick](P)--(P');
+                    \path(A)--(B)node[midway,sloped]{$\parallel$};
+                    \path(P)--(P')node[midway,sloped]{$\parallel$};
+                \end{tikzpicture}
+            \end{center}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[92.5mm]{Rotation}{violet}
+            La \textbf{rotation} de centre $O$ et d'angle $\alpha$ (en degrés), fait pivoter, sans déformation, chaque point d'une figure autour du point $O$, selon l'angle et le sens donnés.\\[5mm]
+            \begin{center}
+                \begin{tikzpicture}[scale=0.5]
+                    \def\angleRot{115}
+                    \coordinate(O)at(0,0);
+                    \fill(O)circle(3pt)node[below left]{$O$};
+                    \begin{scope}[shift={(4,-1)}]
+                        \cocotte{blue!30}{P}
+                    \end{scope}
+                    \begin{scope}[rotate around={\angleRot:(O)},shift={(4,-1)}]
+                        \cocotte{red!30}{P'}
+                    \end{scope}
+                    \node[above=2mm]at(P){$P$};
+                    \node[left=2mm]at(P'){$P'$};
+                    \draw[dashed,thick](O)--(P)node[midway,sloped]{$\parallel$};
+                    \draw[dashed,thick](O)--(P')node[midway,sloped]{$\parallel$};
+                    \pic[draw,pointeF,thick,rouge,angle radius=1.2cm,angle eccentricity=1.15,"$\alpha$"]{angle=P--O--P'};
+                \end{tikzpicture}
+            \end{center}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{5mm}
+    \begin{bloc}[55mm]{Triangles égaux}{jaune}
+        Deux triangles sont égaux lorsqu'ils sont superposables.\\[5mm]
+        \begin{minipage}[t]{0.315\textwidth}
+            \begin{center}
+                \textbf{Critère CCC :}\\
+                Les trois côtés correspondants ont la même longueur.\\
+                \begin{tikzpicture}[scale=0.75]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(3.6,0.2);
+                    \coordinate(C)at(0.8,1.9);
+                    \draw[thick,bleu](A)--(B)--(C)--cycle;
+                    \path[codage=1](A)--(B);
+                    \path[codage=2](B)--(C);
+                    \path[codage=3](C)--(A);
+                    \begin{scope}[shift={(4.5,0.25)},rotate=40]
+                        \coordinate(D)at (0,0);
+                        \coordinate(E)at (3.6,0.2);
+                        \coordinate(F)at (0.8,1.9);
+                        \draw[thick,rouge](D)--(E)--(F)--cycle;
+                        \path[codage=1](D)--(E);
+                        \path[codage=2](E)--(F);
+                        \path[codage=3](F)--(D);
+                    \end{scope}
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.315\textwidth}
+            \begin{center}
+                \textbf{Critère CAC :}\\
+                Deux côtés et l'angle compris entre ces côtés sont égaux.
+                \begin{tikzpicture}[scale=0.75]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(3.6,0.2);
+                    \coordinate(C)at(0.8,1.9);
+                    \draw[thick,bleu](A)--(B)--(C)--cycle;
+                    \path[codage=1](A)--(B);
+                    \path[codage=2](B)--(C);
+                    \pic[draw,thick,angle radius=5mm]{angle=C--B--A};
+                    \begin{scope}[shift={(4.5,0.25)},rotate=40]
+                        \coordinate(D)at (0,0);
+                        \coordinate(E)at (3.6,0.2);
+                        \coordinate(F)at (0.8,1.9);
+                        \draw[thick,rouge](D)--(E)--(F)--cycle;
+                        \path[codage=1](D)--(E);
+                        \path[codage=2](E)--(F);
+                        \pic[draw,thick,angle radius=5mm]{angle=F--E--D};
+                    \end{scope}
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.315\textwidth}
+            \begin{center}
+                \textbf{Critère ACA :}\\
+                Un côté et les deux angles adjacents à ce côté sont égaux.
+                \begin{tikzpicture}[scale=0.75]
+                    \coordinate(A)at(0,0);
+                    \coordinate(B)at(3.6,0.2);
+                    \coordinate(C)at(0.8,1.9);
+                    \draw[thick,bleu](A)--(B)--(C)--cycle;
+                    \path[codage=1](A)--(B);
+                    \pic[draw,thick,angle radius=4.5mm]{angle=B--A--C};
+                    \pic[draw,thick,angle radius=5.5mm]{angle=C--B--A};
+                    \pic[draw,thick,angle radius=7mm]{angle=C--B--A};
+                    \begin{scope}[shift={(4.5,0.25)},rotate=40]
+                        \coordinate(D)at (0,0);
+                        \coordinate(E)at (3.6,0.2);
+                        \coordinate(F)at (0.8,1.9);
+                        \draw[thick,rouge](D)--(E)--(F)--cycle;
+                        \path[codage=1](D)--(E);
+                        \pic[draw,thick,angle radius=4.5mm]{angle=E--D--F};
+                        \pic[draw,thick,angle radius=5.5mm]{angle=F--E--D};
+                        \pic[draw,thick,angle radius=7mm]{angle=F--E--D};
+                    \end{scope}
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+    \end{bloc}
+    \newpage
+    \begin{bloc}[85mm]{Homothétie}{orange}
+        L'\textbf{homothétie} de centre $O$ et de rapport $k$ transforme un point $P$ en un point $P'$ tel que :
+        \[\overrightarrow{OP'}=k\,\overrightarrow{OP}\]
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{center}
+                \textbf{Cas $k>0$ :}\\
+                \begin{tikzpicture}[scale=0.4]
+                    \def\k{1.5}
+                    \coordinate(O)at(0,0);
+                    \fill(O)circle(3pt)node[below left]{$O$};
+                    \begin{scope}[shift={(9,1.5)}]
+                        \cocotte{blue!30}{P}
+                    \end{scope}
+                    \begin{scope}[scale=\k,shift={(9,1.5)}]
+                        \cocotte{red!30}{P'}
+                    \end{scope}
+                    \draw[dashed,thick](O)--(P');
+                    \ifdim\k pt>1pt
+                        \draw[dashed,thick](O)--(P');
+                    \else
+                        \draw[dashed,thick](O)--(P);
+                    \fi
+                    \node[above=2mm]at(P){$P$};
+                    \node[above=2mm]at(P'){$P'$};
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.485\textwidth}
+            \begin{center}
+                \textbf{Cas $k<0$ :}\\
+                \begin{tikzpicture}[scale=0.4]
+                    \def\k{-0.75}
+                    \coordinate(O)at(0,0);
+                    \fill(O)circle(3pt)node[above left]{$O$};
+                    \begin{scope}[shift={(9,1.5)}]
+                        \cocotte{blue!30}{P}
+                    \end{scope}
+                    \begin{scope}[scale=\k,shift={(9,1.5)}]
+                        \cocotte{red!30}{P'}
+                    \end{scope}
+                    \draw[dashed,thick](P)--(P');
+                    \node[above=2mm]at(P){$P$};
+                    \node[below=2mm]at(P'){$P'$};
+                \end{tikzpicture}
+            \end{center}
+        \end{minipage}
+        \vspace*{5mm}\\
+        \textbf{Effet du rapport :}
+        \begin{itemize}
+            \item Si $|k|>1$ : agrandissement.
+            \item Si $0<|k|<1$ : réduction.
+        \end{itemize}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[65mm]{Triangles semblables}{jaune}
+        Deux triangles sont \textbf{semblables} lorsque leurs angles correspondants sont égaux et leurs côtés correspondants sont proportionnels.
+        \begin{center}
+            \begin{tikzpicture}[scale=0.75]
+                \coordinate(A)at(0,0);
+                \coordinate(B)at(3.2,0.4);
+                \coordinate(C)at(1.1,2.3);
+                \draw[thick,bleu](A)--(B)--(C)--cycle;
+                \path[codage=1](A)--(B);
+                \path[codage=2](B)--(C);
+                \path[codage=3](C)--(A);
+                \pic[draw,thick,angle radius=5mm]{angle=B--A--C};
+                \pic[draw,thick,angle radius=4.5mm]{angle=C--B--A};
+                \pic[draw,thick,angle radius=5.5mm]{angle=C--B--A};
+                \pic[draw,thick,angle radius=4mm]{angle=A--C--B};
+                \pic[draw,thick,angle radius=5mm]{angle=A--C--B};
+                \pic[draw,thick,angle radius=6mm]{angle=A--C--B};
+                \begin{scope}[shift={(5.5, -0.3)},scale=1.35,rotate=18]
+                    \coordinate(D)at(0,0);
+                    \coordinate(E)at(3.2,0.4);
+                    \coordinate(F)at(1.1,2.3);
+                    \draw[thick,rouge](D)--(E)--(F)--cycle;
+                    \path[codage=1](D)--(E);
+                    \path[codage=2](E)--(F);
+                    \path[codage=3](F)--(D);
+                    \pic[draw,thick,angle radius=5mm]{angle=E--D--F};
+                    \pic[draw,thick,angle radius=4.5mm]{angle=F--E--D};
+                    \pic[draw,thick,angle radius=5.5mm]{angle=F--E--D};
+                    \pic[draw,thick,angle radius=4mm]{angle=D--F--E};
+                    \pic[draw,thick,angle radius=5mm]{angle=D--F--E};
+                    \pic[draw,thick,angle radius=6mm]{angle=D--F--E};
+                \end{scope}
+            \end{tikzpicture}
+        \end{center}
+        \textbf{À retenir :}\\
+        Pour démontrer que deux triangles sont semblables, il suffit de vérifier :
+        \begin{itemize}
+            \item soit l'égalité de deux paires d'angles correspondants ;
+            \item soit la proportionnalité des longueurs des trois côtés correspondants.
+        \end{itemize}
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[105mm]{Frises et pavages}{marron}
+            Une \textbf{frise} est une répétition régulière d'un motif dans une seule direction.
+            \begin{itemize}
+                \item Le \textbf{motif élémentaire} est le plus petit motif permettant de construire le motif de base.\\
+                \item Le \textbf{motif de base} et le motif reproduit permettant de construire la frise.
+            \end{itemize}
+            \vspace*{2mm}
+            \begin{center}
+				\begin{tikzpicture}
+					\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1,0.5)--(1.5,0.5)--(2,0)--(1.5,1)--(1,0.5)--(0.5,0.5)--cycle;
+					\begin{scope}[xshift=2cm]
+						\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1,0.5)--(1.5,0.5)--(2,0)--(1.5,1)--(1,0.5)--(0.5,0.5)--cycle;
+					\end{scope}
+					\begin{scope}[xshift=4cm]
+						\draw[thick,fill=gris!40](0,1)--(0.5,0)--(1,0.5)--(1.5,0.5)--(2,0)--(1.5,1)--(1,0.5)--(0.5,0.5)--cycle;
+					\end{scope}
+					\draw[step=5mm,gris](0,0)grid(6,1);
+				\end{tikzpicture}
+			\end{center}
+            \vspace*{5mm}
+            Un \textbf{pavage} est un recouvrement du plan par un motif qui se répète, sans trou ni chevauchement.\\
+            \begin{center}
+                \begin{tikzpicture}[scale=0.4,hexagone/.style={thick,fill=gris!40,line join=round}]
+                    % Paramètres du pavage
+                    \def\rayon{1}           % Rayon d'un hexagone (distance centre-sommet)
+                    \def\colonnes{5}        % Nombre de colonnes
+                    \def\lignes{3}          % Nombre de lignes
+                    \foreach\col in {0,...,\colonnes} {
+                        \foreach\lig in {0,...,\lignes}{
+                            \pgfmathsetmacro{\x}{\col*1.5*\rayon}
+                            \pgfmathsetmacro{\y}{\lig*sqrt(3)*\rayon+mod(\col,2)*(sqrt(3)/2)*\rayon}
+                            \draw[hexagone](\x,\y)++(0:\rayon)\foreach\angle in {60,120,180,240,300}{--++(\angle:\rayon)}--cycle;
+                        }
+                    }
+                \end{tikzpicture}
+            \end{center}
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[105mm]{Propriétés des transformations}{rouge}
+            \begin{center}
+                \textbf{Ce qui est conservé}\\[2mm]
+            \end{center}
+            Les quatre isométries et les homothéties conservent :
+            \begin{itemize}
+                \item l'alignement ;
+                \item le parallélisme ;
+                \item l'orthogonalité ;
+                \item la mesure des angles.
+            \end{itemize}
+            \vspace*{5mm}
+            \begin{center}
+                \textbf{Ce qui est modifié}\\[2mm]
+                \begin{tblr}{colspec={lcc},row{1}={font=\bfseries},rowsep=5pt,hline{1}={2-Z}{solid},hline{2-Z}={solid},vline{1}={2-Z}{solid},vline{2-Z}={solid},cell{5}{2}={c=2}{c}}
+                    & Isométrie & {Homothétie\\de rapport $k$}\\
+                    Longueurs $\mathcal{L}$ & $\mathcal{L}$ & $|k|\mathcal{L}$\\
+                    Aires $\mathcal{A}$ & $\mathcal{A}$ & $k^2\mathcal{A}$\\
+                \end{tblr}
+            \end{center}
+            \vspace*{5mm}
+            \textbf{Prolongement :}\\
+            Si toutes les longueurs sont multipliées par $k$, y compris les longueurs qui ne sont pas situées dans le plan étudié, les volumes sont multipliés par $k^3$.
+        \end{bloc}
+    \end{minipage}
+\end{document}

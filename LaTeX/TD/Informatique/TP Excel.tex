@@ -1,0 +1,90 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+	\input{D:/Codage/LateX/commun/article/structure.tex}
+	\input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+	\Titre[TP]{EXCEL}[Master MEEF]
+	\begin{exercice}
+		Cette entreprise emploie 4 représentants. Chacun d'entre eux a effectué un chiffre d'affaires par trimestre.\\
+		Avec le tableur, recopier ce tableau et ajouter les lignes et colonnes nécessaires et les formules pour calculer :
+		\begin{itemize}
+			\item les totaux annuels par représentant (en vert) ;
+			\item le total du chiffre d'affaires de l'entreprise pour chaque trimestre (en bleu) ;
+			\item le chiffre d'affaire total de l'entreprise (en rouge).
+		\end{itemize}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={*{5}{Q[c]}},rows={m,4mm}}
+				Nom du représentant&Trimestre 1&Trimestre 2&Trimestre 3&Trimestre 4\\
+				Maxime&\np[€]{87200}&\np[€]{88200}&\np[€]{75700}&\np[€]{94200}\\
+				Legendre&\np[€]{66200}&\np[€]{72200}&\np[€]{70400}&\np[€]{83700}\\
+				Sertif&\np[€]{104400}&\np[€]{100800}&\np[€]{103100}&\np[€]{109000}\\
+				Martinaud&\np[€]{89200}&\np[€]{80200}&\np[€]{81500}&\np[€]{86900}\\
+			\end{tblr}
+		\end{center}
+	\end{exercice}
+	\begin{exercice}
+		Saisir les notes des 3 élèves dans toutes les matières et calculer leur moyenne (sans coefficient) arrondie au dixième.\\
+		\textbf{Indication : }\textit{On utilisera la fonction Moyenne.}
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[c]*{9}{Q[c,12mm]}Q[c]},rows={m,4mm},row{1}={font=\footnotesize}}
+				Élèves&Maths&Français&Histoire Géo&Anglais&SVT&EPS&Dessin&Musique&Techno&MOYENNE\\
+				Paulo&13&11&13&18&15&15&17&12&15&\\
+				Séverine&12&15&14&12&11&11&14&14&13&\\
+				Malika&17&12&9&14&12&18&15&15&10&\\
+			\end{tblr}
+		\end{center}
+	\end{exercice}
+	\begin{exercice}
+		Voici l'extrait d'un fichier tableur regroupant les notes des élèves de la classe.
+		\begin{center}
+			\begin{tblr}{hlines={gris},vlines={gris},row{2}={bleu!50},row{3}={bleu!20},column{1}={f,gris!20},row{1}={gris!20},colspec={Q[c,4mm]Q[c,30mm]Q[c,15mm]Q[c,15mm]Q[c,20mm]},cell{2}{5}={r=2}{bleu!50}}
+				\raggedleft\Excel&\centering A&B&C&D\\
+				1&Élèves&Note 1&Note 2&Moyenne de l'élève\\
+				2&\bf Coefficients&\bf 2&\bf 3&\\
+				3&Arnaud&11,5&14&\bf\couleur{rouge}{13}\\
+				4&Bernard&13&13,5&\\
+				5&Cécile&14&15&\\
+				6&David&9&11&\\
+				7&Erwan&12&13,5&\\
+				8&Fadila&11&14&\\
+				9&Gilbert&10&15&\\
+				\hline
+				11&Note la plus basse&\bf\couleur{rouge}{9}&&\\
+				12&Note la plus haute&\bf\couleur{rouge}{14}&&\\
+			\end{tblr}
+		\end{center}
+		\begin{questions}
+			\item
+			\begin{questions}
+				\item Quelle formule, taper dans la cellule D3, pour calculer la moyenne d'Arnaud.\\
+				\textbf{Indication : }\textit{Utiliser les coefficients des notes indiqués dans le tableau.}
+				\item Calculer la moyenne des autres élèves, en étendant la formule de calcul de la moyenne d'Arnaud.
+			\end{questions}
+			\item
+			\begin{questions}
+				\item Quelles formules taper, dans les cellules B11 et B12.
+				\item Étendre ces formules aux notes 2.
+			\end{questions}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		On souhaite construire la table de Pythagore de la multiplication de 1 à 12, en réduisant au maximum la saisie au clavier.
+	\end{exercice}
+	\begin{correction}
+		Pour cela, on va utiliser le tableur avec comme données initiales dans la ligne 1 et la colonne A les nombres de 1 à 5.\\
+		On peut procéder par étapes :\\
+		Dans la cellule B2, si on écrit \enquote{=B1*A2},
+		\begin{itemize}
+			\item en recopiant vers la droite, la cellule A2 doit rester fixe, donc la colonne A ne doit pas être modifiée. On écrit alors \enquote{=B1*\$A2} ;
+			\item en recopiant vers le bas, la cellule B1 doit rester fixe, donc la ligne 1 ne doit pas être modifiée. On écrit alors \enquote{=B\$1*A2}.
+		\end{itemize}	
+		Au final, dans la cellule B2, si on écrit \enquote{=B\$1*\$A2} et il suffit de la recopier jusqu'à  F6.
+	\end{correction}
+\end{document}

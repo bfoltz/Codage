@@ -1,0 +1,212 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LaTeX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/article/pagination.tex}
+	\input{D:/Codage/LaTeX/commun/article/structure.tex}
+	\input{D:/Codage/LaTeX/commun/article/exercices.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/personnalisation/USPN.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Licence 1}\hfill\textsc{Institut Galilée, 2021-2022}\\
+		\vspace*{10mm}
+		\textsc{ALGÈBRE 1 : PARTIEL 1}\\
+		\textsc{21 octobre 2021}
+	\end{center}
+	\textbf{Question 1 - Vrai ou faux.} \textit{Indiquez si l'affirmation donnée est vraie (en toute généralité) ou fausse, puis justifiez votre réponse (résultat du cours, démonstration ou contre-exemple). Une réponse non justifiée ne rapporte aucun point. Il n'y a pas de pénalité pour les réponses fausses.}
+	\begin{lettre}
+		\item Soit $E$ est un ensemble et soient $X, Y$ des sous-ensembles de $E$ ; alors $(X\setminus Y)\cup Y=Y$.
+		\item Si $P, Q$ et $R$ sont des propositions, alors $(P\land Q\land\neg R)\implies\left(P\land(Q\lor R)\land\neg(Q\land R)\right)$.
+		\item Soit $E$ un ensemble et $P, Q$ des propriétés portant sur les éléments de $E$. Alors
+		$$(\forall x\in E,\left( P\lor Q)(x)\right)\implies\left(\forall x\in E,P(x)\right)\lor\left(\forall x\in E, Q(x)\right)$$
+		\item Soit $E$ un ensemble, et $A,B$ des sous-ensembles de $E$ avec $A\subset B$. Alors $(E\setminus B) \times A\subset(E\setminus A)\times B$.
+		\item Considérons la relation d'ordre $\ppq$ usuelle sur $\R$. Alors la relation binaire $T$ sur $\R$ définie par $$x\,T\,y\iff x+2\ppq y\quad\forall x,y\in\R$$
+		est transitive.\\
+	\end{lettre}
+	\begin{correction}
+		\begin{lettre}
+			\item\textbf{Faux}\\
+			
+			Soient $E=\{1,2,3\}$ un ensemble et $X=\{1,2\}, Y=\{2,3\}$ des sous-ensembles de $E$.\\
+			Alors :\\
+			$X\setminus Y=\{1\}\quad\text{et}\quad(X\setminus Y)\cup Y=\{1\}\cup\{2,3\}=\{1,2,3\}$.\\
+			Or $Y=\{2,3\}$, donc l'égalité n'est pas vérifiée.
+			\item\textbf{Vrai}\\
+			
+			Soient $P,Q,R$ des propositions logiques et supposons $P\land Q\land\neg R$ est vrai.\\
+			Alors :
+			\begin{itemize}
+    			\item $P$ est vrai.
+    			\item $Q$ est vrai.
+    			\item $\neg R$ est vrai et $R$ est faux.
+    		\end{itemize}
+    		D'où
+    		\begin{itemize}
+    			\item $Q\lor R$ est vrai.
+    			\item $Q\land R$ est faux, car $R$ est faux.
+    			\item $\neg(Q\land R)$ est vrai, d'après ce qui précède.
+    		\end{itemize}
+    		Donc on a $P\land(Q\lor R)\land\neg(Q\land R)$ est vrai et l'implication est vraie.
+    		\item\textbf{Faux}\\
+    		
+    		Soient $E=\{1,2\}$ un ensemble et deux propriétés définies sur $E$ :
+    		\vspace*{-2mm}\begin{align*}
+    			P(1)\iff\top,\quad P(2)\iff\perp\\
+    			Q(1)\iff\perp,\quad Q(2)\iff\top
+    		\end{align*}
+    		Alors pour tout $x\in E, (P(x)\lor Q(x))$ est vrai, mais
+    		\begin{itemize}
+    			\item $\forall x, P(x)\iff\perp$, car $P(2)\iff\perp$
+    			\item $\forall x, Q(x)\iff\perp$, car $Q(1)\iff\perp$
+    		\end{itemize}
+    		Donc la disjonction $\left(\forall x\in E,P(x)\right)\lor\left(\forall x\in E, Q(x)\right)$ est fausse et l'implication est fausse.
+    		\item\textbf{Vrai}\\
+    		
+    		Soit $(x,y)\in(E\setminus B)\times A$\\
+    		Alors :
+    		\begin{itemize}
+    			\item $x\in E\setminus B\implies x\notin B\implies x\notin A\implies x\in E\setminus A$, car $A \subset B$
+    			\item $y\in A\implies y\in B$, car $A \subset B$
+    		\end{itemize}
+    		Donc $(x,y)\in(E\setminus A)\times B$ et l'inclusion démontrée.
+			\item\textbf{Vrai}\\
+			
+			Soit la relation $T$ sur \R définie par $x\,T\,y\iff x+2\leq y$.\\
+			Soient $x,y,z\in\R$ tels que $x+2\ppq y\text{ et }y+2\ppq z$.\\
+			Alors $x+4\ppq y+2\ppq z$ or $x+4\ppq z\implies x+2\ppq z$, d'où $x\,T\, z$.\\
+			Donc la relation $T$ est transitive.
+		\end{lettre}
+	\end{correction}
+	
+	\textbf{Question 2 - Connaissance du cours.} \textit{Les questions suivantes portent sur le cours, veillez à la précision de vos énoncés.}
+	\begin{lettre}
+		\item Donnez l'une des Lois de Morgan (appelées aussi règles pour la négation) et démontrez-la.
+		\item Soit $E$ un ensemble et $R$ une relation binaire sur $E$. Sous quelle condition dit-on que $R$ est antisymétrique ?
+		\item Énoncez la proposition justifiant la démonstration par contraposée et démontrez-la.
+	\end{lettre}
+	\begin{correction}
+		\begin{lettre}
+			\item L'une des lois de De Morgan est $\neg(P\land Q)\iff\neg P\lor\neg Q$\\
+			Sa table de vérité :
+			\begin{center}
+				\begin{tblr}{colspec={*{2}{c}||*{4}{c}},hline{2},vline{2-Y}}
+					$P$&$Q$&$P\land Q$&$\neg(P\land Q)$&$\neg P$&$\neg Q$&$\neg P\lor\neg Q$\\
+					V&V&V&F&F&F&F\\
+					V&F&F&V&F&V&V\\
+					F&V&F&V&V&F&V\\
+					F&F&F&V&V&V&V\\
+				\end{tblr}
+			\end{center}
+			\item Une relation binaire $R$ sur un ensemble $E$ est antisymétrique, si $\forall x,y\in E,\,(x\,R\,y\land y\,R\,x)\implies x = y$.
+			\item $(P\implies Q)\iff(\neg Q\implies\neg P)$\\
+			Sa table de vérité :
+			\begin{center}
+				\begin{tblr}{colspec={*{2}{c}||*{3}{c}},hline{2},vline{2-Y}}
+					$P$&$Q$&$P\implies Q$&$\neg Q$&$\neg P$&$\neg Q\implies\neg P$\\
+					V&V&V&F&F&V\\
+					V&F&F&V&F&F\\
+					F&V&V&F&V&V\\
+					F&F&V&V&V&V\\
+				\end{tblr}
+			\end{center}
+		\end{lettre}
+	\end{correction}
+	
+	\textbf{Question 3.}\\
+	Donnez les propositions suivantes et leur négation en formule :
+	\begin{itemize}
+		\item[$P$ : ]Il existe un sous-ensemble de $\Z$ dont l'intersection avec tout sous-ensemble non-vide de $\Z$ est non-vide.
+		\item[$Q$ : ]Si $x$ est un nombre réel, il existe un entier naturel plus grand ou égal à $x$.
+	\end{itemize}
+	\begin{correction}
+		\begin{itemize}
+			\item[$P$ : ]$\exists A\subseteq\Z,\,\forall B\subseteq\Z,\,(B\neq\varnothing\implies A\cap B\neq\varnothing)$\\
+			\textbf{Négation : }$\forall A\subseteq\Z,\,\exists B\subseteq\Z,\,(B\neq\varnothing\land A\cap B=\varnothing)$
+			\item[$Q$ : ]$\forall x\in\R,\,\exists n\in\N,\,n\pgq x$\\
+			\textbf{Négation : }$\exists x\in\R,\,\forall n\in\N,\,n<x$
+		\end{itemize}
+	\end{correction}
+	
+	\textbf{Question 4.}\\
+	Soit $E=\{1,2,3\}\subset\N$ et soient $A,B$ et $C$ les sous-ensembles de $\parties{E}$ donnés par
+	$$A=\{X\in\parties{E}\,;\,1\in X\},\quad B=\{\varnothing,\{1\},\{2\}, E\}\quad\text{ et }\quad C=\{X\in\parties{E}\,;\,(1\notin X)\land(3\in X)\}$$
+	\begin{enumerate}[label=(\arabic*)]
+		\item Donnez les ensembles $A$ et $C$ en extension.
+		\item Dessinez un diagramme de Venn pour les sous-ensembles $A,B$ et $C$ de $\parties{E}$, et reportez-y tous les éléments de $\parties{E}$.
+	\end{enumerate}
+	\begin{correction}
+		Comme $E=\{1,2,3\}$, alors $\parties{E}=\{\varnothing,\{1\},\{2\},\{3\},\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}\}$
+		\begin{enumerate}[label=(\arabic*)]
+			\item $A=\{X\in\parties{E}\,;\,1\in X\}=\{\{1\},\{1,2\},\{1,3\},E\}$\\
+			$C=\{X\in\parties{E}\,;\,1\notin X\land 3\in X\}=\{\{3\},\{2,3\}\}$
+			\item Diagramme de Venn :
+			\begin{center}
+		    	\begin{tikzpicture}[scale=0.5]
+					\begin{scope}[fill opacity=0.4]
+						\draw(-5,5)rectangle(11.5,-3);
+						\draw(-1.5,1)circle(3);
+						\draw(1.5,1)circle(3);
+						\draw(8,1)circle(3);
+						\node at(-6.5,4){\Large\textbf{\parties{E}}};
+						\node at(-3,4.25){\Large\textbf{A}};
+						\node at(3,4.25){\Large\textbf{B}};
+						\node at(6.5,4.25){\Large\textbf{C}};
+						\node at(-2.75,2){\Large\textbf{$\{1,2\}$}};
+						\node at(-2.75,0){\Large\textbf{$\{1,3\}$}};
+						\node at(2.75,2){\Large\textbf{$\varnothing$}};
+						\node at(2.75,0){\Large\textbf{$\{2\}$}};
+						\node at(8,2){\Large\textbf{$\{3\}$}};
+						\node at(8,0){\Large\textbf{$\{2,3\}$}};
+						\node at(0,2){\Large\textbf{$\{1\}$}};
+						\node at(0,0){\Large\textbf{$E$}};
+	    			\end{scope}
+	    		\end{tikzpicture}
+	    	\end{center}
+		\end{enumerate}
+	\end{correction}
+	\newpage
+	\textbf{Question 5.} Démontrez par disjonction de cas que pour tout $n\in\N, n(2n+1)(7n+1)$ est divisible par 3.
+	\begin{correction}
+		\begin{enumerate}[label=Cas \no\arabic*~:~,leftmargin=2cm]
+			\item $n\equiv 0\,[3]$, alors $n$ est divisible par 3.
+			\item $n\equiv 1\,[3]$, alors $2n+1$ est divisible par 3.
+			\item $n\equiv 2\,[3]$, alors $7n+1$ est divisible par 3.
+		\end{enumerate}
+		Dans tous les cas $n(2n+1)(7n+1)$ est divisible par 3.
+	\end{correction}
+	
+	\textbf{Question 6.}\\
+	Soit $\R$ munit de sa relation d'ordre habituelle, dénotée $\ppq$. On rappelle que si $x,y\in\R$, la notation $x<y$ signifie $(x\ppq y)\land(x\neq y)$.\\
+	On considère sur $\R^2$ la relation $\preceq$ définie par
+	$$\forall\left(x_1,x_2\right)\in\R^2,\forall\left(y_1,y_2\right)\in\R^2,\quad\left(x_1,x_2\right)\preceq\left(y_1,y_2\right)\iff\left(x_1<y_1\right)\text{ ou }\left(x_1=y_1\text{ et }x_2\leq y_2\right)$$
+	\begin{lettre}
+		\item Montrez que $\preceq$,est une relation d'ordre sur $\R^2$.
+		\item Montrez que $\preceq$ est un ordre total sur $\R^2$ (on admettra que $\ppq$ est un ordre total sur $\R$ ).
+		\item Classez les éléments suivant en ordre croissant pour la relation d'ordre $\preceq$ :
+		$$(-1,1),(-1,-1),(1,-1)\text{ et }(0,0)$$
+		\item Indiquez si les sous-ensembles de $\R^2$ suivants admettent un minimum pour la relation d'ordre $\preceq$, et si oui précisez de quel élément il s'agit :
+		$$A=\interff{0;1}\times\interff{1;2},\quad B=\{0\}\times\R, C=\interoo{0,1}\times\interoo{0,1}\quad D=\N\times \N$$
+	\end{lettre}
+	\begin{correction}
+		\begin{lettre}
+			\item La relation $\preceq$ est :
+			\begin{itemize}
+				\item Réflexive, car $\forall x\in\R^2$, on a $x_1=x_1$ et $x_2\ppq x_2$, donc $x\preceq x$.
+				\item Antisymétrique, car comme $x\preceq y$ et $y\preceq x$, alors on ne peut pas avoir $x_1<y_1$ et $y_1<x_1$ sans avoir $x_1=x_2$ et dans ce cas $x_2=y_2$, donc $x=y$.
+				\item Transitive, car comme $x\preceq y$ et $y\preceq z$, on a $x\preceq z$ par discussion sur selon que $x_1<y_1$ ou $x_1=y_1$ et $y_1<z_1$ ou $y_1=z_1$.
+			\end{itemize}
+			Donc $\preceq$ est une relation d'ordre.
+			\item La relation $preceq$ est une relation d'ordre total, car deux couples sont toujours comparables.\\
+			En effet, pour tout $x,y\in\R^2$, soit $x_1<y_1$, soit $x_1=y_1$ puis on compare $x_2$ et $y_2$.
+			\item On a $(-1,-1)\preceq(-1,1)\preceq(0,0)\preceq(1,-1)$
+			\item
+			\begin{itemize}
+				\item $A$ admet un minimum qui est $(0,1)$.
+				\item $B$ n'admet pas de minimum, car \R n'a pas de minimum.
+				\item $C$ n'admet pas de minimum, car les intervalles sont ouverts.
+				\item $D$ admet un minimum qui est $(0,0)$.
+			\end{itemize}
+		\end{lettre}
+	\end{correction}
+\end{document}

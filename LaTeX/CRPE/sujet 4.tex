@@ -1,0 +1,22 @@
+\begin{exercice}
+    On appelle \textbf{fractions égyptiennes} des écritures d'un nombre rationnel comme somme de fractions unitaires, c'est-à-dire de fractions de la forme $\dfrac{1}{n}$, où $n$ est un entier naturel non nul.\\
+    Exemple : $\dfrac{3}{4}=\dfrac{1}{2}+\dfrac{1}{4}$
+    \begin{questions}
+        \item Décompose en somme de fractions unitaires le nombre rationnel $\dfrac{5}{7}$.
+        \item Il existe un algorithme simple permettant de décomposer une fraction rationnelle $\dfrac{a}{b}$ en fractions égyptiennes.
+        \begin{cadre}{14cm}
+            \begin{center}
+                Algorithme glouton
+            \end{center}
+            \begin{enumerate}
+                \item Chercher la plus grande fraction unitaire $\dfrac{1}{n}$ telle que $\dfrac{1}{n}<\dfrac{a}{b}$.
+                \item \dots
+                \item Répéter les étapes 1 et 2 sur la fraction restante jusqu’à obtenir une fraction unitaire.
+                \item L’algorithme s’arrête lorsqu’il ne reste qu’une fraction unitaire.
+            \end{enumerate}
+        \end{cadre}
+        Compléter la deuxième ligne d'instruction de cet algorithme.
+        \item Utiliser cet algorithme, en explicitant chaque étape, pour décomposer la fraction $\dfrac{13}{7}$.
+        \item Montrer que la décomposition obtenue est correcte en effectuant la somme des fractions unitaires trouvées.
+    \end{questions}
+\end{exercice}

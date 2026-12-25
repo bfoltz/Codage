@@ -1,0 +1,695 @@
+\documentclass[10pt]{beamer}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/beamer/beamer-base.tex}
+	\input{D:/Codage/LateX/commun/beamer/beamer-special.tex}
+	\input{D:/Codage/LateX/commun/beamer/beamer-metadata.tex}
+	\input{D:/Codage/LateX/commun/enseignement/compteurs.tex}
+	\input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/decorations.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\title{L'algèbre au cours moyen}
+\begin{document}
+	\maketitle
+	\begin{frame}{Plan}
+		\tableofcontents
+	\end{frame}
+	\section{Le programme}
+	\begin{frame}[t]{Préambule des cours moyens}
+		L'objectif de cette sous-partie est d'initier les élèves à la \enquote{pensée algébrique} et en particulier de développer leur capacité à résoudre des problèmes en raisonnant sur des nombres sans connaître leur valeur.\\
+		\smallskip\pause
+		Les élèves apprennent à désigner ces nombres par des symboles ou par des lettres et à raisonner en écrivant avec ces symboles des relations mathématiques.\\
+		\smallskip\pause
+		Les nombres dont la valeur n'est pas connue peuvent être représentés par des symboles dans deux cas de figure :\\
+		\smallskip\pause
+		\begin{itemize}
+			\alt<6->{
+        		\item D'autre part, dans des situations où le symbole a un caractère générique et représente différentes valeurs que le nombre peut prendre.\\\pause
+        		\only<8>{
+        			\begin{exemple}
+        				si on achète des tee-shirts à 12 € et si le coût de la livraison est 5 € alors, quel que soit le nombre de tee-shirts achetés, le prix à payer, en euro, peut s'écrire $(N\times 12)+5$, où $N$ est le nombre de tee-shirts achetés.
+        			\end{exemple}
+        		} 
+        	}{
+        		\item D'une part dans des situations où on cherche à trouver leur valeur.\\
+        		\only<5->{
+        			\begin{exemple}
+        				On peut écrire : \ding{34}\,\ding{34}\,\ding{49}\,\ding{49}\,\ding{49}\,=\,20 pour traduire que 2 paires de ciseaux et 3 stylos coûtent 20 euros.
+        			\end{exemple}
+        		}
+        	}
+		\end{itemize}
+	\end{frame}
+	\section{Les objectifs d'apprentissage}
+	\begin{frame}[label=retour]{Objectifs d'apprentissage}
+		\begin{itemize}
+			\item \hyperlink{diapo1}{Trouver le nombre manquant dans une égalité à trous}\medskip
+			\item \hyperlink{diapo2}{Déterminer la valeur d'un nombre inconnu en utilisant un symbole ou une lettre pour le représenter}\medskip
+			\item \hyperlink{diapo3}{Résoudre des problèmes algébriques}\medskip
+			\item \hyperlink{diapo4}{Exécuter un programme de calcul}\medskip
+			\item \hyperlink{diapo5}{Identifier et formuler une règle de calcul pour poursuivre une suite de nombres}\medskip
+			\item \hyperlink{diapo6}{Identifier des régularités et poursuivre une suite de motifs évolutive}
+		\end{itemize}
+	\end{frame}
+	\section{Les exemples de réussite}
+	\begin{frame}[label=diapo1]{Trouver le nombre manquant dans une égalité à trou}
+		\CptActivite{0}
+		\begin{activite}
+			Trouve mentalement le nombre manquant :\medskip\pause
+			\begin{itemize}
+				\item $2\times 137\times 5=137\times\dots$\medskip
+				\item $24\times 5=\dots\times 10$\medskip
+				\item $24\times 5=20\times 5+\dots\times 5$\medskip
+				\item $144+237=\dots+239$\medskip
+				\item $142-54=\dots-57$.
+			\end{itemize}
+		\end{activite}
+	\end{frame}
+	\begin{frame}{Trouver le nombre manquant dans une égalité à trou CM1}
+		Dans des cas simples, en utilisant ses connaissances en calcul et les propriétés des opérations, l'élève sait trouver mentalement le nombre manquant dans une égalité comme les suivantes :
+		\begin{itemize}[<*>]
+			\item $347=20+\dots$ ;
+			\item $\np{5760}-\dots=\np{5360}$ ;
+			\item $\np{4000}-\dots=\np{3999}$ ;
+			\item $2\times 137\times 5=137\times\dots$ ;
+			\item $24\times 5=\dots\times 10$ ;
+			\item $144+7=142+\dots$ ;
+			\item $142-14=\dots-17$.
+		\end{itemize}
+		\medskip\pause
+		À l'écrit, l'élève sait trouver le nombre manquant dans une égalité à trou comme $748+\dots=\np{1200} ; 24 \times 5=20\times 5+\dots\times 5 ; 28–18=\dots+5$.
+	\end{frame}
+	\begin{frame}{Trouver le nombre manquant dans une égalité à trou CM2}
+		Dans des cas simples, l'élève sait trouver mentalement le nombre manquant dans une égalité, par exemple à partir d'égalités comme les suivantes :
+		\begin{itemize}[<*>]
+			\item $347=20+\dots$ ;
+			\item $\np{5760}-\dots=\np{5360}$ ;
+			\item $\dots-1=\np{3999}$ ;
+			\item $2\times 137\times 5=137\times\dots$ ;
+			\item $24\times 5=\dots\times 10$ ;
+			\item $24\times 5=20×5+\dots\times 5$ ;
+			\item $144+237=\dots+239$ ;
+			\item $142-54=\dots-57$.
+		\end{itemize}
+		\medskip\pause
+		L'élève sait trouver le nombre manquant dans une égalité à trou comme $(2\times\dots)-5=23$ en utilisant ses connaissances en calcul et les propriétés des opérations. Les membres des égalités proposées contiennent au plus deux opérations comme $8+(2\times\dots)=11$ ou $18=10+(\dots+5)$.\\
+		\hfill\hyperlink{retour}{\beamerbutton{Retour}}
+	\end{frame}
+	\begin{frame}[label=diapo2]{Déterminer la valeur d'un nombre inconnu en utilisant un symbole ou une lettre pour le représenter}
+		\CptActivite{1}
+		\begin{activite}
+			Une créatrice de bijoux réalise des colliers avec des disques en argent et des perles bleues : elle fixe 3 perles bleues sur chaque disque et utilise 4 autres perles pour fermer le collier, comme le montre l'exemple suivant :
+			\begin{center}
+				\begin{tikzpicture}[perle/.style={ball color=bleu!80,circle,inner sep=1.5pt},disque/.style={draw=gris!50, fill=gris!30,inner sep=6pt,outer sep=0pt}]
+					\def\filLength{6}	% Longueur totale du fil
+					\draw[thick,rouge!70,decorate,decoration={snake,amplitude=0.3mm,segment length=5mm}](0,0)--(\filLength,0);
+					\def\disquePositions{{1.5, 3, 4.5}}
+					\foreach \x in {1.5, 3, 4.5}{
+						\draw[disque](\x,0)circle(0.3);
+						\fill[white](\x,0)circle(0.15);
+						\draw[gris!50](\x,0)circle(0.15);
+					}
+					\foreach \x in {1.5,3,4.5}{
+						\foreach \angle in {90,210,330}{
+							\node[perle] at ([shift=(\angle:0.2)]\x,0){};
+	 					}
+	 				}
+					\node[perle] at ([xshift=+0.25cm]0,0){};
+					\node[perle] at ([xshift=+0.5cm]0,0){};
+					\node[perle] at ([xshift=-0.25cm]\filLength,0){};
+					\node[perle] at ([xshift=-0.5cm]\filLength,0){};
+	    		\end{tikzpicture}
+			\end{center}
+			Quel est le nombre de perles nécessaires pour la fabrication d'un collier qui compte 15 disques ?
+		\end{activite}
+		\pause\vspace*{-2mm}
+		\begin{itemize}
+			\item<*> Combien faut-il de perles pour réaliser un collier qui comprend :
+			\begin{itemize}
+				\item 1 disque ?
+				\item 2 disques ?
+				\item 4 disques ?
+				\item 7 disques ?
+			\end{itemize}
+			\item Quelle formule peut utiliser cette créatrice pour calculer le nombre de perles en fonction du nombre de disques ?
+		\end{itemize}
+	\end{frame}
+	\begin{frame}{Déterminer la valeur d'un nombre inconnu en utilisant un symbole ou une lettre pour le représenter CM1}
+		L'élève comprend que des nombres inconnus peuvent être représentés par des symboles ou par des lettres.\\
+		L'élève sait résoudre des problèmes où des nombres sont représentés par des symboles ou des lettres comme :
+		\begin{itemize}
+			\item On dispose de crayons tous identiques. On a le résultat suivant :
+			\balance{\ding{48}\ding{48}\ding{48}\ding{48}\ding{48}}{250 g}
+			\vspace*{-2mm}Quelle est la masse d'un crayon ?
+			\item Maxime a mis trois paires de ciseaux identiques sur un plateau de sa balance et a obtenu l'équilibre en ajoutant différents poids comme indiqué sur le schéma ci-dessous.
+			\balance[140 g]{\ding{34}\ding{34}\ding{34}}{500g}
+			Quelle est la masse d'une paire de ciseaux ?
+			\item Rose a choisi un nombre noté N et a effectué le calcul suivant $3\times(2+N)$.\\
+			Elle a trouvé 27. Quel est le nombre N qu'elle a choisi ?
+		\end{itemize}
+	\end{frame}
+	\begin{frame}{Déterminer la valeur d'un nombre inconnu en utilisant un symbole ou une lettre pour le représenter CM2}
+		L'élève comprend que des nombres inconnus peuvent être représentés par des symboles ou par des lettres.\\
+		L'élève sait résoudre des problèmes où des nombres sont représentés par des symboles ou des lettres comme :
+		\begin{itemize}
+			\item On dispose des paires de ciseaux toutes identiques et des crayons tous identiques. On dispose des résultats suivants issus de deux pesées :
+			\balance{\ding{34}\ding{34}\ding{34}\ding{48}\ding{48}}{460 g}
+			
+			\balance{\ding{34}\ding{34}}{240g}
+			Quelle est la masse d'une paire de ciseaux ? Quelles est la masse d'un crayon ?\\
+		\end{itemize}
+		\smallskip
+		\hfill\hyperlink{retour}{\beamerbutton{Retour}}
+	\end{frame}
+	\begin{frame}[label=diapo3]{Résoudre des problèmes algébriques}
+		\CptActivite{2}
+		\begin{activite}
+			Dans une classe de 32 élèves, chacun est soit droitier, soit gaucher, soit ambidextre.\\
+			Le nombre de droitiers est le triple du nombre de gauchers.\\
+			Le nombre de gauchers est de 7 de moins que le nombre d'ambidextres.\\
+			Combien y a-t-il d'élèves droitiers, gauchers et ambidextres dans la classe ?
+		\end{activite}
+		\medskip\pause
+		On pourra utiliser le schéma :
+		\begin{center}
+			\begin{tikzpicture}
+				\node[right] at (0,1.75){Gauchers};
+				\draw[fill=vert!20](2.5,1.5)rectangle(4,2);
+				\node[right] at (0,1){Droitiers};
+				\foreach \x in {0,1,2}{\draw[fill=vert!20](2.5+1.5*\x,0.75)rectangle(4+1.5*\x,1.25);}
+				\node[right] at (0,0.25){Ambidextres};
+				\draw[fill=vert!20](2.5,0)rectangle(4,0.5);\draw(4,0)rectangle(4.75,0.5)node[midway]{7};
+				\draw[line width=1.5pt,decorate,decoration={brace,amplitude=5pt,raise=5pt,mirror}](7.5,0)--(7.5,2)node[midway,right,xshift=3mm]{32 élèves};
+			\end{tikzpicture}
+		\end{center}
+	\end{frame}
+	\begin{frame}{Résoudre des problèmes algébriques CM1}
+		\textbf{Utiliser des modèles pré-algébriques pour résoudre des problèmes algébriques.}\\
+		\bigskip\pause
+		L'élève sait résoudre des problèmes où des nombres sont représentés par des symboles.\\
+		\smallskip\pause
+		L'élève sait s'appuyer sur des schémas pour représenter des relations entre des nombres connus et une ou plusieurs inconnues.\\
+		\smallskip\pause
+		\begin{itemize}
+			\item Mia a choisi un nombre. En ajoutant 7 au triple du nombre choisi par Mia, on trouve 100.\\
+			 Quel est le nombre choisi par Mia ?
+		\end{itemize}
+		\only<5>{
+			\begin{center}
+				\begin{tikzpicture}
+					\draw(0,0.5)rectangle(8.5,1)node[midway]{100};
+					\draw(0,0)rectangle(2.5,0.5)node[midway]{Nombre de Mia};
+					\draw(2.5,0)rectangle(5,0.5)node[midway]{Nombre de Mia};
+					\draw(5,0)rectangle(7.5,0.5)node[midway]{Nombre de Mia};
+					\draw(7.5,0)rectangle(8.5,0.5)node[midway]{7};
+				\end{tikzpicture}
+			\end{center}
+		}
+	\end{frame}
+	\begin{frame}{Résoudre des problèmes algébriques CM2}
+		L'élève sait s'appuyer sur des schémas pour représenter des relations entre les inconnues d'un problème.\\
+		\medskip\pause
+		\begin{itemize}
+			\item Dans un paquet de billes rouges, vertes et bleues, il y a 179 billes.\\
+			Il y a quatre fois plus de billes rouges que de billes vertes et il y a 17 billes vertes de moins que de billes bleues.\\
+			Combien y a-t-il de billes de chaque couleur ? 
+		\end{itemize}
+		\medskip
+		\only<3>{
+			\begin{center}
+				\begin{tikzpicture}
+					\node[right] at (0,1.75){Billes vertes};
+					\draw[fill=vert!20](2.5,1.5)rectangle(4,2);
+					\node[right] at (0,1){Billes rouges};
+					\foreach \x in {0,1,2,3}{\draw[fill=vert!20](2.5+1.5*\x,0.75)rectangle(4+1.5*\x,1.25);}
+					\node[right] at (0,0.25){Billes bleues};
+					\draw[fill=vert!20](2.5,0)rectangle(4,0.5);\draw(4,0)rectangle(4.75,0.5)node[midway]{17};
+					\draw[line width=1.5pt,decorate,decoration={brace,amplitude=5pt,raise=5pt,mirror}](8.5,0)--(8.5,2)node[midway,right,xshift=3mm]{179 billes};
+				\end{tikzpicture}
+			\end{center}
+			\vspace*{15mm}
+			\hfill\hyperlink{retour}{\beamerbutton{Retour}}
+		}
+	\end{frame}
+	\begin{frame}[label=diapo4]{Exécuter un programme de calcul}
+		\CptActivite{3}
+		\begin{activite}
+			Quel est le nombre obtenu quand on applique le nombre 9 au programme de calcul suivant :
+			\begin{center}
+				\alt<2->{
+	        		\begin{itemize}[<*>]
+						\item Choisir un nombre entier.\smallskip
+						\item Ajouter 2 au nombre choisi.\smallskip
+						\item Multiplier le résultat trouvé à l'étape précédente par 4.\smallskip
+						\item Retirer 3 fois le nombre choisi au nombre obtenu à l'étape précédente.\smallskip
+						\item Écrire le nombre obtenu.
+					\end{itemize}
+	        	}{
+					\begin{scratch}[scale=0.7]
+						\blockinit{quand \greenflag est cliqué}
+						\blocksensing{demander \ovalnum{Quel est ton nombre ?} et attendre}
+						\blocklook{dire \ovalnum{En choisissant} pendant \ovalnum{1} secondes}
+						\blocklook{dire \ovalsensing{réponse} pendant \ovalnum{3} secondes}
+						\blocklook{dire \ovalnum{tu obtiens} pendant \ovalnum{1} secondes}
+						\blocklook{dire \ovaloperator{\ovaloperator{\ovaloperator{\ovalsensing{réponse} + \ovalnum{2}} * \ovalnum{4}} - \ovaloperator{\ovalnum{3} * \ovalsensing{réponse}}} pendant \ovalnum{5} secondes}
+					\end{scratch}
+				}
+			\end{center}
+		\end{activite}\pause
+		\only<3>{$$9\rightarrow 9+2=11\rightarrow 11\times 4=44\rightarrow 44-3\times9=44-27=17\rightarrow 17$$}
+	\end{frame}
+	\begin{frame}{Exécuter un programme de calcul CM1}
+		L'élève sait déterminer le résultat obtenu quand on applique à un nombre donné, comme par exemple 5, un programme de calcul comme le suivant :\\
+		\medskip\pause
+		\begin{itemize}[<*>]
+			\item Choisir un nombre entier.\smallskip
+			\item Ajouter 2 au nombre choisi.\smallskip
+			\item Multiplier le résultat trouvé à l'étape précédente par 4.\smallskip
+			\item Écrire le nombre obtenu.
+		\end{itemize}
+		\medskip\pause
+		Les programmes comprennent au plus deux étapes de calcul.\\
+		\medskip\pause
+		Les programmes de calcul utilisés peuvent être codés avec un logiciel de programmation par bloc comme Scratch ou sur une feuille d'un tableur en faisant apparaitre les différentes étapes, de manière à vérifier les résultats obtenus.
+	\end{frame}
+	\begin{frame}{Exécuter un programme de calcul CM2}
+		L'élève sait déterminer le nombre obtenu quand on applique à un nombre donné, par exemple 9, un programme de calcul comme le suivant :\\
+		\medskip\pause
+		\begin{itemize}[<*>]
+			\item Choisir un nombre entier.\smallskip
+			\item Ajouter 2 au nombre choisi.\smallskip
+			\item Multiplier le résultat trouvé à l'étape précédente par 4.\smallskip
+			\item Retirer 3 au nombre obtenu à l'étape précédente.\smallskip
+			\item Écrire le nombre obtenu.
+		\end{itemize}
+		\medskip\pause
+		Les programmes comprennent au plus trois étapes de calcul.\\
+		\medskip\pause
+		Les programmes de calcul utilisés peuvent être codés avec un logiciel de programmation par bloc comme Scratch ou sur une feuille d'un tableur en faisant apparaitre les différentes étapes, de manière à vérifier les résultats obtenus.\\
+		\smallskip
+		\hfill\hyperlink{retour}{\beamerbutton{Retour}}
+	\end{frame}
+	\begin{frame}[label=diapo5]{Identifier et formuler une règle de calcul pour poursuivre une suite de nombres}
+		\CptActivite{4}
+		\begin{activite}
+			Quels sont les trois nombres qui complètent la suite suivante :\\
+			\medskip
+			2 ; 4 ; 10 ; 28 ; 82 ; \dots
+		\end{activite}\pause
+		Prendre le triple du nombre et retrancher 2, pour trouver le nombre au rang suivant :\\
+	    \begin{center}
+        	\begin{tikzpicture}[node distance=1cm,terme/.style={rectangle,draw=gris,thick,minimum size=8mm},op/.style={font=\footnotesize}]
+	        	\node[terme,bleu](a1){2};
+				\node[terme,right of=a1](a2){4};
+				\node[terme,right of=a2](a3){10};
+				\node[terme,right of=a3](a4){28};
+				\node[terme,right of=a4](a5){82};
+				\node[terme,right of=a5,rouge](a6){244};
+				\node[terme,right of=a6,rouge](a7){730};
+				\node[above of=a1,xshift=0.5cm,node distance=1.5cm](b1){};
+				\node[above of=a2,xshift=0.5cm,node distance=1.5cm](b2){};
+				\node[above of=a3,xshift=0.5cm,node distance=1.5cm](b3){};
+				\node[above of=a4,xshift=0.5cm,node distance=1.5cm](b4){};
+				\node[above of=a5,xshift=0.5cm,node distance=1.5cm](b5){};
+				\node[above of=a6,xshift=0.5cm,node distance=1.5cm](b6){};
+				\draw[pointeF,thick](a1.north) to node[op,above,sloped]{$\times 3$}(b1.north);
+				\draw[pointeF,thick](b1.north) to node[op,below,sloped]{$-2$}(a2.north);
+				\draw[pointeF,thick](a2.north) to node[op,above,sloped]{$\times 3$}(b2.north);
+				\draw[pointeF,thick](b2.north) to node[op,below,sloped]{$-2$}(a3.north);
+				\draw[pointeF,thick](a3.north) to node[op,above,sloped]{$\times 3$}(b3.north);
+				\draw[pointeF,thick](b3.north) to node[op,below,sloped]{$-2$}(a4.north);
+				\draw[pointeF,thick](a4.north) to node[op,above,sloped]{$\times 3$}(b4.north);
+				\draw[pointeF,thick](b4.north) to node[op,below,sloped]{$-2$}(a5.north);
+				\draw[pointeF,thick](a5.north) to node[op,above,sloped]{$\times 3$}(b5.north);
+				\draw[pointeF,thick](b5.north) to node[op,below,sloped]{$-2$}(a6.north);
+				\draw[pointeF,thick](a6.north) to node[op,above,sloped]{$\times 3$}(b6.north);
+				\draw[pointeF,thick](b6.north) to node[op,below,sloped]{$-2$}(a7.north);
+			\end{tikzpicture}
+        \end{center}
+	\end{frame}
+	\begin{frame}{Identifier et formuler une règle de calcul pour poursuivre une suite de nombres CM1}
+		À partir des premiers termes d'une suite de nombres, l'élève sait identifier et formuler une règle expliquant comment la suite est construite, et la poursuivre en donnant les trois termes suivants, comme pour les suites :\\
+		\medskip\pause
+		\begin{itemize}[<*>]
+			\item 3 ; 7 ; 11 ; 15 ; etc.\smallskip
+			\item 4 ; 12 ; 36 ; 108 ; etc.\smallskip
+			\item 80 ; 85 ; 83 ; 88 ; 86 ; 91 ; 89 ; 94 ; 92 ; etc.\smallskip
+			\item 1 ; 2 ; 6 ; 7 ; 11 ; 12 ; 16 ; etc.
+		\end{itemize}
+	\end{frame}
+	\begin{frame}{Identifier et formuler une règle de calcul pour poursuivre une suite de nombres CM1}
+		Pour certaines suites, plusieurs \enquote{règles} de calcul peuvent être trouvées.\\\pause
+		\smallskip
+		\begin{exemple}
+			Pour la suite 1 ; 2 ; 6 ; 7 ; 11 ; 12 ; 16 ; \dots, les élèves peuvent proposer comme règles de calcul :\pause
+			\begin{itemize}
+				\alt<4->{
+	        		\item L'ajout alternatif de 1 et de 4 pour trouver le nombre au rang suivant :
+	        		\begin{center}
+	        			\begin{tikzpicture}[node distance=1cm,terme/.style={rectangle,draw=gris,thick,minimum size=8mm},op/.style={font=\small}]
+	        				\node[terme,bleu](a1){1};
+							\node[terme,right of=a1](a2){2};
+							\node[terme,right of=a2](a3){6};
+							\node[terme,right of=a3](a4){7};
+							\node[terme,right of=a4](a5){11};
+							\node[terme,right of=a5](a6){12};
+							\node[terme,right of=a6](a7){16};
+							\node[terme,right of=a7,rouge](a8){17};
+							\node[terme,right of=a8,rouge](a9){21};
+							\draw[pointeF,thick](a1.north)to[bend left=45]node[op,above]{$+1$}(a2.north);
+							\draw[pointeF,thick](a2.north)to[bend left=45]node[op,above]{$+4$}(a3.north);
+							\draw[pointeF,thick](a3.north)to[bend left=45]node[op,above]{$+1$}(a4.north);
+							\draw[pointeF,thick](a4.north)to[bend left=45]node[op,above]{$+4$}(a5.north);
+							\draw[pointeF,thick](a5.north)to[bend left=45]node[op,above]{$+1$}(a6.north);
+							\draw[pointeF,thick](a6.north)to[bend left=45]node[op,above]{$+4$}(a7.north);
+							\draw[pointeF,thick](a7.north)to[bend left=45]node[op,above]{$+1$}(a8.north);
+							\draw[pointeF,thick](a8.north)to[bend left=45]node[op,above]{$+4$}(a9.north);
+						\end{tikzpicture}
+	        		\end{center}
+	        	}{
+	        		\item L'ajout de 5 pour trouver le nombre situé deux rangs plus loin :
+	        		\only<3>{
+		        		\begin{center}
+		        			\begin{tikzpicture}[node distance=1cm,terme/.style={rectangle,draw=gris,thick,minimum size=8mm},op/.style={font=\small}]
+		        				\node[terme,bleu](a1){1};
+								\node[terme,right of=a1](a2){2};
+								\node[terme,right of=a2](a3){6};
+								\node[terme,right of=a3](a4){7};
+								\node[terme,right of=a4](a5){11};
+								\node[terme,right of=a5](a6){12};
+								\node[terme,right of=a6](a7){16};
+								\node[terme,right of=a7,rouge](a8){17};
+								\node[terme,right of=a8,rouge](a9){21};
+								\draw[pointeF,thick](a1.north)to[bend left=45]node[op,above]{$+5$}(a3.north);
+								\draw[pointeF,thick](a2.south)to[bend right=45]node[op,below]{$+5$}(a4.south);
+								\draw[pointeF,thick](a3.north)to[bend left=45]node[op,above]{$+5$}(a5.north);
+								\draw[pointeF,thick](a4.south)to[bend right=45]node[op,below]{$+5$}(a6.south);
+								\draw[pointeF,thick](a5.north)to[bend left=45]node[op,above]{$+5$}(a7.north);
+								\draw[pointeF,thick](a6.south)to[bend right=45]node[op,below]{$+5$}(a8.south);
+								\draw[pointeF,thick](a7.north)to[bend left=45]node[op,above]{$+5$}(a9.north);
+							\end{tikzpicture}
+		        		\end{center}
+	        		}
+	        	}
+			\end{itemize}
+		\end{exemple}
+	\end{frame}
+	\begin{frame}{Identifier et formuler une règle de calcul pour poursuivre une suite de nombres CM2}
+		L'élève sait déterminer comment va se poursuivre une suite de nombres dans des cas simples et donner les trois termes suivants, comme pour les suites :\\
+		\medskip\pause
+		\begin{itemize}[<*>]
+			\item 3 ; 7 ; 11 ; 15 ; etc.\smallskip
+			\item 4 ; 12 ; 36 ; 108 ; etc.\smallskip
+			\item 3 ; 7 ; 12 ; 18 ; etc.\smallskip
+			\item 7 ; 12 ; 22 ; 42 ; etc.\smallskip
+			\item 7 ; 15 ; 31 ; 63 ; 127 ; etc.
+		\end{itemize}
+	\end{frame}
+	\begin{frame}{Identifier et formuler une règle de calcul pour poursuivre une suite de nombres CM2}
+		Pour certaines suites, plusieurs \enquote{règles} de calcul peuvent être trouvées.\\\pause
+		\smallskip
+		\begin{exemple}
+			Pour la suite 7 ; 15 ; 31 ; 63 ; 127 ; \dots, les élèves peuvent proposer comme règles de calcul :\pause
+			\begin{itemize}
+				\alt<4->{
+	        		\item Ajouter successivement 8, puis le double de 8, puis le double du double de 8, etc. :
+	        		\begin{center}
+	        			\begin{tikzpicture}[node distance=1cm,terme/.style={rectangle,draw=gris,thick,minimum size=8mm},op/.style={font=\small}]
+	        				\node[terme,bleu](a1){7};
+							\node[terme,right of=a1](a2){15};
+							\node[terme,right of=a2](a3){31};
+							\node[terme,right of=a3](a4){63};
+							\node[terme,right of=a4](a5){127};
+							\node[terme,right of=a5,rouge](a6){255};
+							\node[terme,right of=a6,rouge](a7){511};
+							\draw[pointeF,thick](a1.north)to[bend left=45]node[op,above]{$+8$}(a2.north);
+							\draw[pointeF,thick](a2.north)to[bend left=45]node[op,above]{$+16$}(a3.north);
+							\draw[pointeF,thick](a3.north)to[bend left=45]node[op,above]{$+32$}(a4.north);
+							\draw[pointeF,thick](a4.north)to[bend left=45]node[op,above]{$+64$}(a5.north);
+							\draw[pointeF,thick](a5.north)to[bend left=45]node[op,above]{$+128$}(a6.north);
+							\draw[pointeF,thick](a6.north)to[bend left=45]node[op,above]{$+256$}(a7.north);
+						\end{tikzpicture}
+	        		\end{center}
+	        	}{
+	        		\item Prendre le double du nombre et ajouter 1, pour trouver le nombre au rang suivant :
+	        		\only<3>{
+		        		\begin{center}
+		        			\begin{tikzpicture}[node distance=1cm,terme/.style={rectangle,draw=gris,thick,minimum size=8mm},op/.style={font=\footnotesize}]
+			        			\node[terme,bleu](a1){7};
+								\node[terme,right of=a1](a2){15};
+								\node[terme,right of=a2](a3){31};
+								\node[terme,right of=a3](a4){63};
+								\node[terme,right of=a4](a5){127};
+								\node[terme,right of=a5,rouge](a6){255};
+								\node[terme,right of=a6,rouge](a7){511};
+								\node[above of=a1,xshift=0.5cm,node distance=1.5cm](b1){};
+								\node[above of=a2,xshift=0.5cm,node distance=1.5cm](b2){};
+								\node[above of=a3,xshift=0.5cm,node distance=1.5cm](b3){};
+								\node[above of=a4,xshift=0.5cm,node distance=1.5cm](b4){};
+								\node[above of=a5,xshift=0.5cm,node distance=1.5cm](b5){};
+								\node[above of=a6,xshift=0.5cm,node distance=1.5cm](b6){};
+								\draw[pointeF,thick](a1.north) to node[op,above,sloped]{$\times 2$}(b1.north);
+								\draw[pointeF,thick](b1.north) to node[op,below,sloped]{$+1$}(a2.north);
+								\draw[pointeF,thick](a2.north) to node[op,above,sloped]{$\times 2$}(b2.north);
+								\draw[pointeF,thick](b2.north) to node[op,below,sloped]{$+1$}(a3.north);
+								\draw[pointeF,thick](a3.north) to node[op,above,sloped]{$\times 2$}(b3.north);
+								\draw[pointeF,thick](b3.north) to node[op,below,sloped]{$+1$}(a4.north);
+								\draw[pointeF,thick](a4.north) to node[op,above,sloped]{$\times 2$}(b4.north);
+								\draw[pointeF,thick](b4.north) to node[op,below,sloped]{$+1$}(a5.north);
+								\draw[pointeF,thick](a5.north) to node[op,above,sloped]{$\times 2$}(b5.north);
+								\draw[pointeF,thick](b5.north) to node[op,below,sloped]{$+1$}(a6.north);
+								\draw[pointeF,thick](a6.north) to node[op,above,sloped]{$\times 2$}(b6.north);
+								\draw[pointeF,thick](b6.north) to node[op,below,sloped]{$+1$}(a7.north);
+							\end{tikzpicture}
+		        		\end{center}
+	        		}
+	        	}
+			\end{itemize}
+		\end{exemple}
+	\end{frame}
+	\begin{frame}{Identifier et formuler une règle de calcul pour poursuivre une suite de nombres CM2}
+		Dans le cas d'une suite pour laquelle un même nombre est ajouté à chaque étape, l'élève sait déterminer la valeur d'un terme de rang éloigné.\\\pause
+		\begin{exemple}
+			Pour la suite \enquote{5 ; 8 ; 11 ; 14 ; 17 ; etc.}, l'élève sait déterminer le 100\ieme nombre de la suite, en reconnaissant une relation entre le rang d'un terme et sa valeur :\pause
+			\begin{center}
+				\begin{tblr}{hlines,vlines,columns={c}}
+					Place&Valeur\\
+					1&$2+\couleur{rouge}{1}\times 3=5$\\
+					2&$2+\couleur{rouge}{2}\times 3=8$\\
+					3&$2+\couleur{rouge}{3}\times 3=11$\\
+					4&$2+\couleur{rouge}{4}\times 3=14$\\
+					\dots&\dots\\
+					100&$2+\couleur{rouge}{100}\times 3=203$
+				\end{tblr}
+			\end{center}
+			\vspace*{-10mm}\hfill\hyperlink{retour}{\beamerbutton{Retour}}
+		\end{exemple}
+	\end{frame}
+	\begin{frame}[label=diapo6]{Identifier des régularités et poursuivre une suite de motifs évolutive}
+		\CptActivite{4}
+		\begin{activite}
+			On construit un motif évolutif selon le modèle suivant :
+			\begin{center}
+				\begin{tikzpicture}[scale=0.5]
+					\foreach\x/\y in {0/0,1/1,2/2}{
+						\fill[bleu!50](\x,\y)rectangle++(1,1);
+						\draw(\x,\y)rectangle++(1,1);
+					}
+					\node at (1.5,-0.5){Étape 1};
+					\begin{scope}[xshift=4.5cm]
+						\foreach\x/\y in {0/0,1/1,2/2}{
+							\foreach\i/\j in {0/0,0/1,1/0,1/1}{
+								\fill[bleu!50](\x+\i,\y+\j)rectangle++(1,1);
+								\draw(\x+\i,\y+\j)rectangle++(1,1);
+							}
+						}
+						\node at (2,-0.5){Étape 2};
+					\end{scope}
+					\begin{scope}[xshift=10cm]
+						\foreach\x/\y in {0/0,1/1,2/2}{
+							\foreach\i in {0,1,2}{
+								\foreach\j in {0,1,2}{
+									\fill[bleu!50](\x+\i,\y+\j)rectangle++(1,1);
+									\draw(\x+\i,\y+\j)rectangle++(1,1);
+								}
+							}
+						}
+						\node at (2.5,-0.5){Étape 3};
+					\end{scope}
+				\end{tikzpicture}
+			\end{center}
+			Déterminer le nombre d'éléments des motifs que l'on trouvera aux deux étapes suivantes.
+		\end{activite}\pause
+		On a $9-6=3\, ;\, 16-6=10\, ;\, 25-6=19\, ;\, 36-6=\textbf{30}\, ;\, 49-6=\textbf{43}$
+	\end{frame}
+	\begin{frame}{Identifier des régularités et poursuivre une suite de motifs évolutive CM1}
+		L'élève sait, par exemple, déterminer le nombre d'éléments des motifs que l'on trouvera aux trois étapes suivantes pour les suites dont les motifs sont :\\\pause
+		\begin{exemple}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.8]
+					\node at (0,0){$\varheartsuit$};
+					\node at (0,-0.5){$\varheartsuit$};
+					\node at (0,-1){$\varheartsuit$};
+					\node at (0,-1.5){Étape 1};
+					\node at (2,0){$\varheartsuit\,\varheartsuit$};
+					\node at (2,-0.5){$\varheartsuit\,\varheartsuit$};
+					\node at (2,-1){$\varheartsuit\,\varheartsuit$};
+					\node at (2,-1.5){Étape 2};
+					\node at (4,0){$\varheartsuit\,\varheartsuit\,\varheartsuit$};
+					\node at (4,-0.5){$\varheartsuit\,\varheartsuit\,\varheartsuit$};
+					\node at (4,-1){$\varheartsuit\,\varheartsuit\,\varheartsuit$};
+					\node at (4,-1.5){Étape 3};
+				\end{tikzpicture}
+			\end{center}
+		\end{exemple}\pause
+		L'élève sait dire comment le nombre d'éléments pour une étape peut se déduire du nombre d'éléments pour l'étape précédente :\\\pause
+		\begin{exemple}
+			\vspace*{-2mm}
+			À chaque étape, le nombre de cœurs est égal au nombre de cœurs de l'étape précédente plus trois.
+		\end{exemple}
+	\end{frame}
+	\begin{frame}{Identifier des régularités et poursuivre une suite de motifs évolutive CM1}
+		L'élève sait, par exemple, déterminer le nombre d'éléments des motifs que l'on trouvera aux trois étapes suivantes pour les suites dont les motifs sont :\\
+		\begin{exemple}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.8]
+					\node at (0,-1.5){$\square$};
+					\node at (0,-2){Étape 1};
+					\node at (2,-1){$\square$};
+					\node at (2.2,-1.5){$\square\,\square$};
+					\node at (2.2,-2){Étape 2};
+					\node at (4,-0.5){$\square$};
+					\node at (4,-1){$\square$};
+					\node at (4.4,-1.5){$\square\,\square\,\square$};
+					\node at (4.4,-2){Étape 3};
+					\node at (6,0){$\square$};
+					\node at (6,-0.5){$\square$};
+					\node at (6,-1){$\square$};
+					\node at (6.6,-1.5){$\square\,\square\,\square\,\square$};
+					\node at (6.6,-2){Étape 4};
+				\end{tikzpicture}
+			\end{center}
+		\end{exemple}\pause
+		L'élève sait dire comment le nombre d'éléments pour une étape peut se déduire du nombre d'éléments pour l'étape précédente :\\
+		\begin{exemple}
+			\vspace*{-2mm}
+			À chaque étape, le nombre de carrés est égal au nombre de carrés de l'étape précédente plus deux.
+		\end{exemple}
+	\end{frame}
+	\begin{frame}{Identifier des régularités et poursuivre une suite de motifs évolutive CM1}
+		L'élève sait, par exemple, déterminer le nombre d'éléments des motifs que l'on trouvera aux trois étapes suivantes pour les suites dont les motifs sont :\\
+		\begin{exemple}
+			\begin{center}
+				\begin{tikzpicture}[scale=0.85]
+					\node at (0,-1.5){O};
+					\node at (0,-2){Étape 1};
+					\node at (2.2,-1){O\,O};
+					\node at (2,-1.5){O};
+					\node at (2,-2){Étape 2};
+					\node at (4.4,-0.5){O\,O\,O};
+					\node at (4.2,-1){O\,O};
+					\node at (4,-1.5){O};
+					\node at (4,-2){Étape 3};
+					\node at (6.6,0){O\,O\,O\,O};
+					\node at (6.4,-0.5){O\,O\,O};
+					\node at (6.2,-1){O\,O};
+					\node at (6,-1.5){O};
+					\node at (6,-2){Étape 4};
+				\end{tikzpicture}
+			\end{center}
+		\end{exemple}\pause
+		L'élève sait dire comment le nombre d'éléments pour une étape peut se déduire du nombre d'éléments pour l'étape précédente :\\
+		\begin{exemple}
+			\vspace*{-2mm}
+			À chaque étape, le nombre de ronds est égal au nombre de ronds de l'étape précédente plus le numéro de l'étape.
+		\end{exemple}
+	\end{frame}
+	\begin{frame}{Identifier des régularités et poursuivre une suite de motifs évolutive CM2}
+		L'élève sait, par exemple, déterminer le nombre d'éléments des motifs que l'on trouvera aux trois étapes suivantes pour la suite dont les motifs sont :\\\pause
+		\begin{exemple}
+			\begin{center}
+				\begin{tikzpicture}
+					\node at (0,-1.5){\ding{37}\,\ding{37}};
+					\node at (0,-2){Étape 1};
+					\node at (1.85,-1){\ding{37}\,\ding{37}};
+					\node at (2,-1.5){\ding{37}\,\ding{37}\,\ding{37}};
+					\node at (2,-2){Étape 2};
+					\node at (3.85,-0.5){\ding{37}\,\ding{37}};
+					\node at (4,-1){\ding{37}\,\ding{37}\,\ding{37}};
+					\node at (4,-1.5){\ding{37}\,\ding{37}\,\ding{37}};
+					\node at (4,-2){Étape 3};
+					\node at (5.85,0){\ding{37}\,\ding{37}};
+					\node at (6,-0.5){\ding{37}\,\ding{37}\,\ding{37}};
+					\node at (6,-1){\ding{37}\,\ding{37}\,\ding{37}};
+					\node at (6,-1.5){\ding{37}\,\ding{37}\,\ding{37}};
+					\node at (6,-2){Étape 4};
+				\end{tikzpicture}
+			\end{center}
+		\end{exemple}\pause
+		Pour cela, l'élève sait formuler une relation, soit entre le nombre d'éléments à une étape donnée et le nombre d'éléments à l'étape précédente, soit, directement, entre le nombre d'éléments à une étape donnée et le rang de l'étape.
+	\end{frame}
+	\begin{frame}{Identifier des régularités et poursuivre une suite de motifs évolutive CM2}
+		L'élève sait, par exemple, déterminer le nombre d'éléments des motifs que l'on trouvera aux trois étapes suivantes pour la suite dont les motifs sont :\\
+		\begin{exemple}
+			\begin{center}
+				\begin{tikzpicture}
+					\node at (0,-1.5){$\triangle$};
+					\node at (0,-2){Étape 1};
+					\node at (1.8,-1){$\triangle$};
+					\node at (2,-1.5){$\triangle\,\triangle$};
+					\node at (2,-2){Étape 2};
+					\node at (3.8,-0.5){$\triangle\,\triangle$};
+					\node at (4,-1){$\triangle\,\triangle\,\triangle$};
+					\node at (4,-1.5){$\triangle\,\triangle\,\triangle$};
+					\node at (4,-2){Étape 3};
+					\node at (5.8,0){$\triangle\,\triangle\,\triangle$};
+					\node at (6,-0.5){$\triangle\,\triangle\,\triangle\,\triangle$};
+					\node at (6,-1){$\triangle\,\triangle\,\triangle\,\triangle$};
+					\node at (6,-1.5){$\triangle\,\triangle\,\triangle\,\triangle$};
+					\node at (6,-2){Étape 4};
+				\end{tikzpicture}
+			\end{center}
+		\end{exemple}
+		Pour cela, l'élève sait formuler une relation, soit entre le nombre d'éléments à une étape donnée et le nombre d'éléments à l'étape précédente, soit, directement, entre le nombre d'éléments à une étape donnée et le rang de l'étape.
+	\end{frame}
+	\begin{frame}{Identifier des régularités et poursuivre une suite de motifs évolutive CM2}
+		L'élève sait, par exemple, déterminer le nombre d'éléments des motifs que l'on trouvera aux trois étapes suivantes pour la suite dont les motifs sont :\\
+		\begin{exemple}
+			\vspace*{-5mm}\begin{center}
+				\begin{tikzpicture}[scale=0.95]
+					\node at (0,-1.5){$\square$};
+					\node at (0,-3.5){Étape 1};
+					\node at (1.85,-1){$\square$};
+					\node at (2,-1.5){$\square\,\square$};
+					\node at (1.85,-2){$\square$};
+					\node at (2,-3.5){Étape 2};
+					\node at (3.7,-0.5){$\square$};
+					\node at (3.85,-1){$\square\,\square$};
+					\node at (4,-1.5){$\square\,\square\,\square$};
+					\node at (3.85,-2){$\square\,\square$};
+					\node at (3.7,-2.5){$\square$};
+					\node at (4,-3.5){Étape 3};
+					\node at (5.55,0){$\square$};
+					\node at (5.7,-0.5){$\square\,\square$};
+					\node at (5.85,-1){$\square\,\square\,\square$};
+					\node at (6,-1.5){$\square\,\square\,\square\,\square$};
+					\node at (5.85,-2){$\square\,\square\,\square$};
+					\node at (5.7,-2.5){$\square\,\square$};
+					\node at (5.55,-3){$\square$};
+					\node at (6,-3.5){Étape 4};
+				\end{tikzpicture}
+			\end{center}
+		\end{exemple}
+		Pour cela, l'élève sait formuler une relation, soit entre le nombre d'éléments à une étape donnée et le nombre d'éléments à l'étape précédente, soit, directement, entre le nombre d'éléments à une étape donnée et le rang de l'étape.\\
+		\hfill\hyperlink{retour}{\beamerbutton{Retour}}
+	\end{frame}
+	\begin{frame}{Pour la prochaine fois...}
+		\begin{itemize}
+			\item Apporter des activités proposées aux élèves pour introduire l'algèbre
+			\medskip
+			\item Apporter des travaux d'élèves pour étudier leurs procédures et les erreurs commises.
+		\end{itemize}
+	\end{frame}
+\end{document}

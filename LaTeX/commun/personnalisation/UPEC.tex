@@ -1,0 +1,183 @@
+% =====================================================
+% Université (UPEC)
+% =====================================================
+
+% -----------------------------------------------------
+% Contrôles de connaissances
+% -----------------------------------------------------
+  
+\newcommand{\Controle}[1]{
+	% #1 : Groupe
+	\begin{tblr}{hlines,vlines,colspec={Q[c,m,60mm]Q[l,m,75mm]Q[c,m,35mm]},rowspec={Q[c,20mm]}}
+		\vspace*{-10mm}\includegraphics[width=58mm]{"D:/Codage/LaTeX/commun/personnalisation/images/UPEC.png"}
+		& 
+		{
+			{\Large NOM : \reponse{57mm}}\newline
+
+			{\Large Prénom : \reponse{50mm}}
+		}
+		&
+		{
+			\LARGE #1\\\normalsize\bf 1\ier degré
+		}
+		\\
+	\end{tblr}
+	\par{\Large Note :\hspace*{30mm}Appréciation :}\par
+	\par\vspace*{2mm}\textit{La durée du contrôle est d'une heure.\\Les documents, téléphones et appareils électroniques ne sont pas autorisés.}\par
+}
+
+% -----------------------------------------------------
+% Mémoires universitaires
+% -----------------------------------------------------
+
+\def\frenchcontentsname{Sommaire}
+\addtocontents{toc}{\vspace*{-5mm}}
+\setcounter{tocdepth}{3}
+\setcounter{section}{0}
+
+\newcommand{\Dossier}[2]{%
+	% #1 : Type de document
+	% #2 : Titre du document
+
+	% -----------------------------------------------------
+	% Page de garde
+	% -----------------------------------------------------
+	\thispagestyle{empty}
+	\begin{center}
+		\includegraphics[scale=0.55]{D:/Codage/LaTeX/commun/personnalisation/images/upec.png}\\
+		\vspace*{25mm}
+		{\Huge
+		#1\\
+		\bigskip
+		#2
+		}
+	\end{center}
+	\vspace*{50mm}
+	\hrulefill\vspace*{-10mm}
+	\normalsize
+	\tableofcontents
+	\noindent\hrulefill
+	\newpage
+	% -----------------------------------------------------
+	% Page générique
+	% -----------------------------------------------------
+	\pagestyle{fancy}
+	\fancyhf{}
+	\renewcommand{\headrulewidth}{1pt}
+	\renewcommand{\footrulewidth}{1pt}
+	\fancyhead[L]{%
+		\includegraphics[scale=0.3]{D:/Codage/LaTeX/commun/personnalisation/images/upec.png}
+	}
+	\fancyhead[R]{\Large\textbf{#2}}
+	\fancyfoot[L]{UPEC - INSPÉ de Créteil}
+	\fancyfoot[C]{\textsf{\thepage/\pageref{LastPage}}}
+	\fancyfoot[R]{Benoît FOLTZ}
+}
+
+% -----------------------------------------------------
+% Examens universitaires
+% -----------------------------------------------------
+
+\newcommand{\Examen}[9]{
+	% #1 : Année universitaire
+	% #2 : Semestre
+	% #3 : Session
+	% #4 : Unité d'enseignement
+	% #5 : Éléments constitutifs
+	% #6 : Intitulé de l'EC
+	% #7 : Date de l'examen
+	% #8 : Durée de l'examen
+	% #9 : Barème
+	% -----------------------------------------------------
+	% Page de garde
+	% -----------------------------------------------------
+	\pagestyle{fancy}
+	\renewcommand{\headrulewidth}{1pt}
+	\renewcommand{\footrulewidth}{0pt}
+	\fancyhead[C]{
+		\begin{minipage}{18cm}
+			\begin{minipage}{5cm}
+				\includegraphics[scale=0.2]{"D:/Codage/LaTeX/commun/personnalisation/images/upec.png"}
+			\end{minipage}
+			\begin{minipage}{13cm}
+				\begin{center}
+					ANNÉE #1\\
+					MASTER \enquote{Métiers de l'Enseignement, de l'Éducation et de la Formation} 1\ier degré\\
+					EXAMEN TERMINAL
+				\end{center}
+			\end{minipage}
+		\end{minipage}
+	}
+	\fancyfoot[L]{}
+	\fancyfoot[C]{\textsf{Page \thepage~de~\TotalPages}}
+	\fancyfoot[R]{}
+	\vspace*{20mm}\setlength{\fboxsep}{8mm}
+	\begin{center}
+		\fbox{%
+			\begin{minipage}{0.5\textwidth}
+				\begin{center}
+					\begin{Large}
+						SEMESTRE #2 - SESSION #3
+					\end{Large}
+				\end{center}
+			\end{minipage}
+		}
+	\end{center}
+	\vspace*{5mm}\setlength{\fboxsep}{6mm}
+	\begin{center}
+			\fbox{%
+			\begin{minipage}{0.7\textwidth}
+				\begin{center}
+					\begin{Large}
+						UE #4 - EC #5\\
+						\vspace*{2mm}\enquote{#6}
+					\end{Large}
+				\end{center}
+			\end{minipage}
+		}
+	\end{center}
+	\vspace*{10mm}
+	\begin{Large}
+		\begin{tabular}{l@{~:~}l}
+			\textbf{Date de l'épreuve}&#7\\
+			\textbf{Durée de l'épreuve}&#8 heures\\
+			\textbf{Barème}&#9 points\\
+		\end{tabular}
+		
+		\vspace*{12mm}
+		\textbf{Document de \textsf{\TotalPages} pages numérotées de \textsf{1} à \textsf{\TotalPages} (y compris la page de garde).}\\
+		Assurez-vous que cet exemplaire est complet.\\
+		S'il est incomplet, demandez un autre exemplaire au surveillant de salle.\\
+					
+		\vspace*{12mm}
+		\fbox{%
+			\begin{minipage}{0.92\textwidth}
+				\textbf{\textit{L'usage de tout instrument de géométrie et de la calculatrice est autorisé.\\L'usage de tout autre matériel électronique, de tout ouvrage de référence et de tout document est rigoureusement interdit.}}
+			\end{minipage}
+		}
+	\end{Large}
+	\newpage
+	% -----------------------------------------------------
+	% Page générique
+	% -----------------------------------------------------
+	\newgeometry{top=30mm,headsep=20mm,bottom=15mm,footskip=10mm,left=15mm,right=15mm}
+	\pagestyle{fancy}
+	\fancyhf{}
+	\fancyhead[C]{
+		\begin{minipage}{18cm}
+			\begin{minipage}{5cm}
+				\includegraphics[scale=0.2]{"D:/Codage/LaTeX/commun/personnalisation/images/upec.png"}
+			\end{minipage}
+			\begin{minipage}{13cm}
+				\begin{center}
+					ANNÉE #1\\
+					MASTER \enquote{Métiers de l'Enseignement, de l'Éducation et de la Formation} 1\ier degré\\
+					EXAMEN TERMINAL - SEMESTRE #2 - SESSION #3 - UE #4 - EC #5
+				\end{center}
+			\end{minipage}
+		\end{minipage}
+	}
+	\fancyfoot[L]{}
+	\fancyfoot[C]{\textsf{Page \thepage~de~\TotalPages}}
+	\fancyfoot[R]{}
+}

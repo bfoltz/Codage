@@ -1,0 +1,208 @@
+% =====================================================
+% Environnements spécifiques aux épreuves
+% =====================================================
+
+% -----------------------------------------------------
+% Animaux de valeur
+% -----------------------------------------------------
+
+\newcommand{\symbole}[1]{\raisebox{-0.4\height}{\includegraphics[scale=\scale]{#1}}}
+\newcommand{\Ab}{\symbole{abeille.png}}
+\newcommand{\Co}{\symbole{coccinelle.png}}
+\newcommand{\Es}{\symbole{escargot.png}}
+\newcommand{\Pp}{\symbole{papillon.png}}
+
+% -----------------------------------------------------
+% Cubes grignotés
+% -----------------------------------------------------
+
+\usetikzlibrary{3d}
+\def\cx{.85}
+\newcommand{\Cube}[4][black]{
+    \fill[#1!20](#2,#3,#4)--(#2+\cx,#3,#4)--(#2+\cx,#3+\cx,#4)--(#2,#3+\cx,#4)--cycle;
+    \fill[#1!10](#2,#3+\cx,#4)--(#2,#3+\cx,#4-\cx)--(#2+\cx,#3+\cx,#4-\cx)--(#2+\cx,#3+\cx,#4)--cycle;
+    \fill[#1!30](#2+\cx,#3,#4)--(#2+\cx,#3+\cx,#4)--(#2+\cx,#3+\cx,#4-\cx)--(#2+\cx,#3,#4-\cx)--cycle;
+}
+
+% -----------------------------------------------------
+% Rubans bicolores
+% -----------------------------------------------------
+
+\newcommand{\ruban}[6]{%
+    % 1		: Choix de la partie de ruban (D : début ; G : Générique ; F : fin)
+    % 2 à 5 : Points des extrémités de morceau de ruban
+    % 6		: Couleur ou bordure
+    \def\ax{0}\def\ay{0}\def\bx{0}\def\by{0}\def\cx{0}\def\cy{0}\def\dx{0}\def\dy{0}%
+    \ifthenelse{\equal{#1}{F}}{%
+        % Fin du ruban
+        \def\ax{0.2}\def\ay{2.3}%
+        \def\bx{0.1}\def\by{-0.7}%
+        \def\cx{0.1}\def\cy{-0.7}%
+        \def\dx{0.2}\def\dy{1.3}%
+    }{%
+        \ifthenelse{\equal{#1}{Z}}{%
+            % Fin spéciale
+            \def\ax{-0.1}\def\ay{-0.7}%
+            \def\bx{0.2}\def\by{1.3}%
+            \def\cx{0.2}\def\cy{2.3}%
+            \def\dx{-0.1}\def\dy{-0.7}%
+        }{%
+            \ifthenelse{\equal{#1}{D}}{%
+                % Début du ruban
+                \def\ax{0.1}\def\ay{0.7}%
+                \def\bx{-0.2}\def\by{-1.3}%
+                \def\cx{-0.2}\def\cy{-2.3}%
+                \def\dx{0.1}\def\dy{0.7}%
+            }{%
+                % Segments génériques du ruban
+                \def\ax{-0.1}\def\ay{0.7}%
+                \def\bx{0.1}\def\by{-0.7}%
+                \def\cx{0.1}\def\cy{-0.7}%
+                \def\dx{-0.1}\def\dy{0.7}%
+            }%
+        }
+    }%
+    \draw[#6](#2)..controls($(#2)+(\ax,\ay)$)and($(#5)+(\bx,\by)$)..(#5)--(#4)..controls($(#4)+(\cx,\cy)$)and($(#3)+(\dx,\dy)$)..(#3)--cycle;
+}
+
+% -----------------------------------------------------
+% Logix
+% -----------------------------------------------------
+
+\newcommand{\logix}[8][]{%
+    % 1		: indices à colorier (optionnel)
+    % 2 à 8	: labels des hexagones 0..6
+    \def\r{0.4}
+    \def\d{1.74*\r}
+    \def\hextextstyle{}
+    \def\hexfill{white}
+    \foreach\i/\a/\l in {0/0/#2,1/30/#3,2/90/#4,3/150/#5,4/210/#6,5/270/#7,6/330/#8}{%
+        \ifnum\i=0
+            \coordinate (C\i) at (0,0);
+        \else
+            \coordinate (C\i) at ({cos(\a)*\d},{sin(\a)*\d});
+        \fi
+        \if\relax\detokenize{#1}\relax
+        \else
+            \edef\firsttoken{#1}
+            \ifcat\firsttoken1
+                \setsepchar{,}
+                \readlist*\liste{#1}
+                \foreachitem\n\in\liste{
+                    \ifnum\n=\i\def\hexfill{gris!60}\fi
+                }
+            \else
+                \def\hextextstyle{\Huge\color{red}}
+            \fi
+        \fi
+        \draw[shift={(C\i)},fill=\hexfill,draw=black,thick](0:\r)--(60:\r)--(120:\r)--(180:\r)--(240:\r)--(300:\r)--cycle;
+        \ifx\l\empty\else\node at (C\i){\hextextstyle\l};\fi
+    }%
+}
+
+% -----------------------------------------------------
+% Transformations et déformations
+% -----------------------------------------------------
+
+\newcommand{\lettreF}{
+    \draw(0,0)rectangle(4,4);
+    \fill[gris](1,0.5)--(1,3.5)--(3,3.5)--(3,3)--(1.5,3)--(1.5,2.25)--(2.5,2.25)--(2.5,1.75)--(1.5,1.75)--(1.5,0.5)--cycle;
+    \fill(0.25,0.25)circle(0.15);
+    \fill[gris!40](0.25,3.75)circle(0.15);
+    \fill(3.6,0.1)rectangle(3.9,0.4);
+    \fill[gris!40](3.6,3.6)rectangle(3.9,3.9);
+}
+\newcommand{\grilleA}{
+    \draw[step=5mm](0,0)grid(4.5,4.5);
+    \fill(0.25,0.25)circle(0.15);
+    \fill[gris!40](0.25,4.25)circle(0.15);
+    \fill(4.1,0.1)rectangle(4.4,0.4);
+    \fill[gris!40](4.1,4.1)rectangle(4.4,4.4);
+}
+\newcommand{\TrameTriangulaire}[2]{
+    % #1 : longueur du rectangle
+    % #2 : largeur du rectangle
+    \pgfmathsetmacro{\longueur}{#1}
+    \pgfmathsetmacro{\largeur}{#2}
+    \foreach \j in {0,...,\largeur}{
+        \ifodd\j
+            \foreach \i in {1,...,\longueur}{
+                \coordinate (e\i\j) at ({\i-0.5},{\j});
+            }
+        \else
+            \foreach \i in {0,...,\longueur}{
+                \coordinate (e\i\j) at (\i,\j);
+            }
+        \fi
+    }
+}
+\newcommand{\GrilleTriangulaire}[2]{
+    % #1 : longueur du rectangle
+    % #2 : largeur du rectangle
+    \pgfmathsetmacro{\longueur}{#1}
+    \pgfmathsetmacro{\largeur}{#2}
+    % Rectangle de base
+    \draw (0,0) rectangle (\longueur,\largeur);
+    % Lignes horizontales
+    \foreach \i in {1,...,\largeur}{
+        \draw(0,\i)--(\longueur,\i);
+    }
+    % Diagonales
+    \pgfmathtruncatemacro{\nh}{\largeur/2}
+    \foreach \i in {1,...,\nh}{
+        \draw(\i,0)--(0,2*\i);
+        \draw(\i,\largeur)--(0,\largeur-2*\i);
+    }
+    \pgfmathtruncatemacro{\nh}{\largeur/2+1}
+    \foreach \i in {\nh,...,\longueur}{
+        \draw(\i,0)--(\i-\nh+1,\largeur);
+        \draw(\i,\largeur)--(\i-\nh+1,0);
+    }
+    \pgfmathtruncatemacro{\nh}{\longueur-\largeur/2+1}
+    \foreach \i in {\nh,...,\longueur}{
+        \draw(\i,\largeur)--(\longueur,{(\i-\nh+1)*2});
+        \draw(\i,0)--(\longueur,{\largeur-(\i-\nh+1)*2});
+    }
+}
+
+% -----------------------------------------------------
+% Puzzle de Pythagore
+% -----------------------------------------------------
+
+\tikzset{
+	pics/pieceA/.style={
+		code={
+			\fill[fill=gray!70](0,10)--(7,10)--(8.073,6.422)--(0,4)--cycle;
+			\node[above]at(3.5,7){\Huge A};
+			\coordinate(point)at(0,4);
+		}
+	},
+	pics/pieceB/.style={
+		code={
+			\fill[gray!90](0,0)--(10,0)--(8.073,6.422)--(0,4)--cycle;
+			\node[above]at(5,2){\Huge B};
+			\coordinate(point)at(0,0);
+		}
+	},
+	pics/pieceC/.style={
+		code={
+			\fill[gris!50](10,10)--(7,10)--(8.073,6.422)--(10,7)--cycle;
+			\node[above]at(8.75,8.25){\Huge C};
+			\coordinate(point)at(8.073,6.422);
+		}
+	},
+	pics/pieceD/.style={
+		code={
+			\fill[gris!30](10,0)--(10,7)--(8.073,6.422)--cycle;
+			\node[above]at(9.25,4.5){\Huge D};
+			\coordinate(point)at(6,4);
+		}
+	},
+	pics/pieceE/.style={
+		code={
+			\draw[fill=gris!10,rotate around={17:(1.5,1.5)}](0,0)rectangle(3,3);
+			\node[above]at(1.5,1.25){\Huge E};
+			\coordinate(point)at(6,4);
+		}
+	}
+}

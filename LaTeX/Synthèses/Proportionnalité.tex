@@ -1,0 +1,180 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+
+    \usetikzlibrary{matrix,arrows.meta}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            \textbf{\couleur{vert!50!black}{LA PROPORTIONNALITÉ}}
+        \end{Large}\\[5mm]
+        \begin{large}
+            \textit{Fiche de synthèse}
+        \end{large}\\
+        \tikz\draw[vert,line width=2pt](0,0)--(12,0);
+    \end{center}
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[100mm]{Une situation de proportionnalité ?}{bleu}
+            Deux grandeurs $x$ et $y$ sont \textbf{proportionnelles} lorsque l'on passe de l'une à l'autre en multipliant toujours par un même nombre, appelé \textbf{coefficient de proportionnalité}.
+            \[y=k\times x\]
+            \textbf{Exemple :}\\
+            Le périmètre d'un carré est proportionnel à la longueur de son côté.
+            \[\begin{array}{c|ccc}
+                \text{Longueur du côté (cm)}  &1&2&3\\
+                \hline
+                \text{Périmètre du carré (cm)}&4&8&12
+            \end{array}\]
+            Le coefficient de proportionnalité est 4.\\[5mm]
+            \textbf{Contre-exemple :}\\
+            La taille d'une personne n'est pas proportionnelle à son âge.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[100mm]{Reconnaître la proportionnalité}{rose}
+            Dans un tableau de proportionnalité, on passe d'une ligne à l'autre en multipliant toujours par le même nombre.\\
+            Autrement dit, le coefficient de proportionnalité est constant.\\[5mm]
+            \textbf{Exemple :}
+            \[\begin{array}{c|ccc}
+                x & 2 & 4 & 6\\
+                \hline
+                y & 6 & 12 & 18
+            \end{array}\]
+            On constate que :
+            \[\frac{6}{2}=\frac{12}{4}=\frac{18}{6}=3\]
+            Le coefficient de proportionnalité est 3.\\
+            Le tableau est un tableau de proportionnalité.\\
+            
+            \textbf{Attention :}\\
+            \couleur{rouge}{Si une seule colonne ne respecte pas le même coefficient, les deux grandeurs ne sont pas proportionnelles.}
+        \end{bloc}
+    \end{minipage}
+    \vspace*{3mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[90mm]{Linéarité multiplicative}{vert}
+            Si je multiplie (ou divise) une grandeur par un nombre, alors je dois multiplier (ou diviser) l'autre grandeur par ce même nombre.\\[5mm]
+            \textbf{Exemple :}\\
+            Si 6 cahiers coûtent 9 €, alors
+            \begin{itemize}
+                \item 12 cahiers coûtent 18 € : je double.
+                \item 2 cahiers coûtent 3 € : je divise par 3.\\
+            \end{itemize}
+            \begin{center}
+                \vspace*{-3mm}\begin{tikzpicture}[scale=0.8]
+                    \matrix(T)[
+                        matrix of nodes,
+                        nodes={draw,minimum width=11mm,minimum height=8mm,anchor=center},
+                        column 1/.style={nodes={minimum width=34mm}},
+                        row sep=-\pgflinewidth,
+                        column sep=-\pgflinewidth
+                    ]{
+                        Nombre de cahiers & 6 & 12 & 2 \\
+                        Prix (€)          & 9 & 18 & 3 \\
+                    };
+                    \draw[pointeF,thick,bleu](T-1-2.70)to[bend left=40]node[above,inner sep=2pt]{$\times 2$}(T-1-3.110);
+                    \draw[pointeF,thick,rouge](T-1-2.110)to[bend left=55]node[above,inner sep=2pt]{$\div 3$}(T-1-4.90);
+                    \draw[pointeF,thick,bleu](T-2-2.-70)to[bend right=40]node[below,inner sep=2pt]{$\times 2$}(T-2-3.-110);
+                    \draw[pointeF,thick,rouge](T-2-2.-110)to[bend right=55]node[below,inner sep=2pt]{$\div 3$}(T-2-4.-90);
+                \end{tikzpicture}
+            \end{center}
+            \textbf{À retenir :}\\
+            Le même facteur s'applique aux deux grandeurs.
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[90mm]{Linéarité additive}{violet}
+            Si j'additionne (ou soustrais) deux valeurs d'une grandeur, alors je dois additionner les valeurs correspondantes de l'autre grandeur.\\[5mm]
+            \textbf{Exemple :}\\
+            Si 2 cahiers coûtent 3 € et 3 cahiers coûtent 4,5 €, alors 5 cahiers coûtent 7,5 €.
+            \begin{center}
+                \begin{tikzpicture}[scale=0.8]
+                    \matrix(T)[
+                        matrix of nodes,
+                        nodes={draw,minimum width=11mm,minimum height=8mm,anchor=center},
+                        column 1/.style={nodes={minimum width=34mm}},
+                        row sep=-\pgflinewidth,
+                        column sep=-\pgflinewidth
+                    ]{
+                        Nombre de cahiers & 2 & 3   & 5   \\
+                        Prix (€)          & 3 & 4,5 & 7,5 \\
+                    };
+                    \draw[thick,bleu](T-1-2.north)to[bend left=45]coordinate[pos=0.5](M1)(T-1-3.north);
+                    \draw[pointeF,thick,bleu](M1)to[bend left=40]node[above,inner sep=2pt]{$+$}(T-1-4.north);
+                    \draw[thick,bleu](T-2-2.south)to[bend right=45]coordinate[pos=0.5](M2)(T-2-3.south);
+                    \draw[pointeF,thick,bleu](M2)to[bend right=40]node[below,inner sep=2pt]{$+$}(T-2-4.south);
+                \end{tikzpicture}
+            \end{center}
+            \textbf{À retenir :}\\
+            On additionne (ou soustrait) les valeurs des deux grandeurs pour obtenir deux nouvelles grandeurs.
+        \end{bloc}
+    \end{minipage}
+    \vspace*{3mm}\\
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[47mm]{Ratios}{jaune}
+            Un \textbf{ratio} permet de partager une quantité selon une répartition donnée.\\[5mm]
+            \textbf{Exemple :}\\
+            Partager 25 en deux parts dans le ratio $3:2$.\\[2mm]
+            Comme $3+2=5$ et $25\div5=5$, les parts sont :
+            \[\boxed{3\times5=15}\qquad\boxed{2\times5=10}\]
+        \end{bloc}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.485\textwidth}
+        \begin{bloc}[47mm]{Inverse proportionnalité}{orange}
+            Deux grandeurs sont \textbf{inversement proportionnelles} lorsque leur produit reste constant.
+            \[x\times y=k\]
+            \textbf{Exemple :}\\
+            Pour un trajet de distance fixe, lorsque la vitesse augmente, la durée diminue.
+        \end{bloc}
+    \end{minipage}
+    \newpage
+    \begin{bloc}[85mm]{Pourcentages}{bleu}
+        Un pourcentage exprime une fréquence ou une proportion rapportée à 100.
+        \[t \%=\frac{t}{100}\]
+        \textbf{Calculer un pourcentage :}
+        \[t \%\text{ de }A=\frac{t}{100}\times A\]
+        \textbf{Exemples :}\\
+        $5\%\text{ de }80=0,05\times80=4$\\[5mm]
+        \textbf{Augmentation de $t\%$ :}
+        \[\boxed{A\times\left(1+\frac{t}{100}\right)}\]
+        \textbf{Diminution de $t\%$ :}
+        \[\boxed{A\times\left(1-\frac{t}{100}\right)}\]
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[85mm]{Vitesses moyennes}{rose}
+        La vitesse moyenne correspond à la distance parcourue divisée par la durée du trajet.
+        \[v=\frac{d}{t}\]
+        avec $v$ la vitesse moyenne ; $d$ la distance parcourue et $t$ la durée du trajet.\\[5mm]
+        Attention :\\
+        \couleur{rouge}{Pour utiliser les formules, les unités doivent être cohérentes.}\\[5mm]
+        \textbf{Exemple :}\\
+        Si un véhicule parcourt 150 km en 2 h, alors $v=\frac{150}{2}=\np[km/h]{75}$\\[5mm]
+        \textbf{Attention aux unités :}
+        \[\np[h]{1}=\np[min]{60}=\np[s]{3600}\]
+        \[\np[m/s]{1}=\np[km/h]{3,6}\]
+    \end{bloc}
+    \vspace*{5mm}
+    \begin{bloc}[85mm]{Échelles}{vert}
+        Une échelle permet de représenter une réalité en la réduisant ou en l'agrandissant.
+        \[\text{Échelle}=\frac{\text{distance sur le document}}{\text{distance réelle}}\]
+        Attention :\\
+        \couleur{rouge}{Les deux distances doivent être exprimées dans la même unité.}\\[5mm]
+        \textbf{Exemple de réduction :}\\
+        À l'échelle $1/\np{100000}, \np[cm]{1}\text{ sur la carte, représente }\np[cm]{100000}\text{ en réalité ou }\np[km]{1}$.\\[5mm]
+        \textbf{Exemple d'agrandissement}
+        À l'échelle 2, $\np[cm]{1}\text{ en réalité est représenté par }\np[cm]{2}\text{ sur le dessin}$.\\
+        Les longueurs sont multipliées par 2.\\[5mm]
+        \textbf{À retenir :}
+        \begin{itemize}
+            \item Une échelle inférieure à 1 correspond à une réduction.
+            \item Une échelle supérieure à 1 correspond à un agrandissement.
+        \end{itemize}
+    \end{bloc}
+\end{document}

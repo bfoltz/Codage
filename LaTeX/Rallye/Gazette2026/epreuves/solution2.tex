@@ -1,0 +1,91 @@
+\epreuve{Grilles décimales}
+\question{1}
+Écris les nombres a, b, c, d sans zéro inutile.\\
+
+\medskip
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}
+            \draw(0,0)grid(4,4);
+            \foreach \i/\j/\n in {
+                0/0/6,1/0/{,},2/0/4,3/0/3,
+                0/1/{,},1/1/1,2/1/5,3/1/6,
+                0/2/4,1/2/9,2/2/{,},3/2/7,
+                0/3/0,1/3/3,2/3/8,3/3/{,}
+            }{
+                \node at (\i+0.5,\j+0.5){\Large\n};
+            }
+            \draw[pointeF](4,3.5)--(4.5,3.5)node[right]{\bf a};
+            \draw[pointeF](2.5,4)--(2.5,4.5)node[above]{\bf b};
+            \draw[pointeF](0,1.5)--(-0.5,1.5)node[left]{\bf c};
+            \draw[pointeF](1.5,4)--(1.5,4.5)node[above]{\bf d};
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+            Nombre a & \couleur{rouge}{38}\\
+            Nombre b & \couleur{rouge}{45,8}\\
+            Nombre c & \couleur{rouge}{651}\\
+            Nombre d & \couleur{rouge}{0,193}\\
+        \end{tblr}
+    \end{center}
+\end{minipage}
+\question{2}
+Quel est le plus grand nombre que l'on peut lire dans cette grille ? Quel est le plus petit ?\\
+
+\medskip
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}
+            \draw(0,0)grid(5,5);
+            \foreach \i/\j/\n in {
+                0/0/{,}, 1/0/0,	  2/0/9,   3/0/0,   4/0/0,
+                0/1/9,	 1/1/7,	  2/1/{,}, 3/1/8,   4/1/1,
+                0/2/0,   1/2/0,   2/2/5,   3/2/1,   4/2/{,},
+                0/3/1,   1/3/6,   2/3/0,   3/3/{,}, 4/3/5,
+                0/4/0,   1/4/{,}, 2/4/0,   3/4/9,   4/4/6
+            }{
+                \node at (\i+0.5,\j+0.5){\Large\n};
+            }
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+            Plus petit nombre & \couleur{rouge}{0,09}\\
+            Plus grand nombre & \couleur{rouge}{706}\\
+        \end{tblr}
+    \end{center}
+\end{minipage}
+\question{3}
+Quel est le plus grand nombre que l'on peut lire dans cette grille ? Quel est le plus petit ?\\
+
+\medskip
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tikzpicture}
+            \draw(0,0)grid(6,6);
+            \foreach \i/\j/\n in {
+                0/0/{,}, 1/0/0,   2/0/2,   3/0/7,   4/0/2,   5/0/0,
+                0/1/2,   1/1/2,   2/1/{,}, 3/1/3,   4/1/9,   5/1/0,
+                0/2/0,   1/2/7,   2/2/0,   3/2/1,   4/2/{,}, 5/2/9,
+                0/3/8,   1/3/2,   2/3/0,   3/3/{,}, 4/3/0,   5/3/0,
+                0/4/0,   1/4/3,   2/4/1,   3/4/8,   4/4/1,   5/4/{,},
+                0/5/0,   1/5/{,}, 2/5/0,   3/5/2,   4/5/8,   5/5/0
+            }{
+                \node at (\i+0.5,\j+0.5){\Large\n};
+            }
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\begin{minipage}{85mm}
+    \begin{center}
+        \begin{tblr}{hlines,vlines,colspec={Q[c,30mm]Q[c,20mm]},rows={m,8mm}}
+            Plus petit nombre & \couleur{rouge}{0,0272}\\
+            Plus grand nombre & \couleur{rouge}{3181}\\
+        \end{tblr}
+    \end{center}
+\end{minipage}

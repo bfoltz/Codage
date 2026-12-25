@@ -1,0 +1,233 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 4 : Récréations logiques\footnote{Énoncés adaptés de Condamine (1971), livre d'algèbre, terminales C D E. Il y a quelques paradoxes.}}
+	\end{center}
+	\begin{exercice}
+		Camille et Dominique échangent les propos suivants après que Dominique a suivi le cours sur le connecteur $\implies$.
+		\begin{quote}
+			— Camille : Si tu as deux motos, tu m'en donnes une? \\
+			— Dominique : Oui \\
+			— Camille : Si tu as deux rubis, tu m'en donnes un? \\
+			— Dominique : Oui \\
+			— Camille : Si tu as deux écharpes, tu m'en donnes une? \\
+			— Dominique : Non \\
+			— Camille : Ben pourquoi ? \\
+			— Dominique : Parce que j'ai deux écharpes.
+		\end{quote}
+		Dominique a-t-il bien compris le cours ?
+	\end{exercice}
+	\begin{correction}
+		Dominique semble avoir mal compris la logique de l'implication. Une implication $P\implies Q$ signifie que si la $P$ est vraie, alors $Q$ doit être vraie. Mais si $P$ est fausse, $P\implies Q$ est toujours vraie, quelle que soit la valeur de $Q$.\\
+		
+		Voyons les affirmations :
+		\begin{itemize}
+		    \item\enquote{Si tu as deux motos, tu m'en donnes une ?} : Dominique répond \enquote{Oui}, ce qui est cohérent.
+		    \item\enquote{Si tu as deux rubis, tu m'en donnes un ?} : Dominique répond \enquote{Oui}, ce qui est cohérent.
+		    \item\enquote{Si tu as deux écharpes, tu m'en donnes une ?} : Dominique répond \enquote{Non} et justifie cela en disant qu'il a effectivement deux écharpes. Ce raisonnement est erroné. En refusant l'implication sous prétexte que $P$ (il a deux écharpes) est vraie, Dominique ne respecte pas la règle du connecteur $\implies$. S'il accepte les premières implications, il devrait accepter celle sur les écharpes aussi.
+		\end{itemize}
+	\end{correction}
+	\begin{exercice}
+		Sarah, Lie et Marc ont prononcé les phrases suivantes :
+		\begin{quote}
+			— Asma : J'ai 22 ans ; j'ai deux ans de moins que Lie ; j'ai un an de plus que Marc. \\
+			— Lie : Je ne suis pas la plus jeune ; Marc et moi avons trois ans d'écart ; Marc a 25 ans. \\
+			— Marc : Je suis plus jeune qu'Asma ; Asma a 23 ans ; Lie a trois ans de plus qu'Asma.
+		\end{quote}
+		Peut-on déterminer l'âge de chaque personne, sachant qu'une et une seule des trois propositions de chacune est fausse ?
+	\end{exercice}
+	\begin{correction}
+		Réécrivons les déclarations :
+		\begin{itemize}
+		    \item Asma :
+		    \begin{lettre}
+		        \item J'ai 22 ans.
+		        \item J'ai deux ans de moins que Lie.
+		        \item J'ai un an de plus que Marc.
+		    \end{lettre}
+		    \item Lie :
+		    \begin{lettre}%[start=3]
+		        \item Je ne suis pas la plus jeune.
+		        \item Marc et moi avons trois ans d'écart.
+		        \item Marc a 25 ans.
+		    \end{lettre}
+		    \item Marc :
+		    \begin{lettre}%[start=6]
+		        \item Je suis plus jeune qu'Asma.
+		        \item Asma a 23 ans.
+		        \item Lie a trois ans de plus qu'Asma.\\
+		    \end{lettre}
+		\end{itemize}
+		Asma dit qu'elle a 22 ans (a) et Marc dit qu'elle a 23 ans (h).
+		Une des deux est fausse :
+		\begin{itemize}
+		    \item Si (a) est vraie, alors (h) est fausse.
+		    \item Si (h) est vraie, alors (a) est fausse.\\
+		\end{itemize}
+		Lie affirme que Marc a 25 ans (f).
+		
+		Or Marc prétend être plus jeune qu'Asma (g), qui aurait 22 ou 23 ans, donc Marc ne peut pas avoir 25 ans, ce qui signifie que (f) est la fausse déclaration de Lie.\\
+	\end{correction}
+	\begin{correction}
+		La fausse déclaration de Lie est (f), donc les deux autres sont vraies :
+		\begin{itemize}
+		    \item Marc et Lie ont trois ans d'écart (e).
+		    \item Lie n'est pas la plus jeune (d), donc c'est soit Asma soit Marc.\\
+		\end{itemize}
+		Marc dit que Lie a trois ans de plus qu'Asma (i).
+		
+		Or Asma dit que Lie a deux ans de plus qu'elle (b).
+		
+		Ces deux affirmations sont incompatibles : une des deux est donc fausse.\\
+		
+		Supposons qu'Asma ait 23 ans (déclaration (a) fausse), alors Marc a 22 ans selon (c) et Lie doit avoir 25 ans selon (e). La fausse déclaration de chacun :
+		\begin{itemize}
+		    \item Asma : sa fausse déclaration est (a).
+		    \item Lie : sa fausse déclaration est (f).
+		    \item Marc : sa fausse déclaration est (i).\\
+		\end{itemize}
+		
+		Conclusion :
+		\begin{itemize}
+		    \item Asma a 22 ans.
+		    \item Marc a 21 ans.
+		    \item Lie a 24 ans.
+		\end{itemize}
+	\end{correction}
+	\begin{exercice}
+		Parmi le personnel d'une grande librairie, trois employés ont les attributions suivantes :
+		\begin{itemize}
+		    \item Asma s'occupe des livres politiques reliés et des romans étrangers reliés.
+		    \item Moussa s'occupe des livres politiques reliés et des romans anglais, sauf ceux qui sont politiques.
+		    \item Henri s'occupe des livres anglais reliés et des romans politiques non reliés.
+		\end{itemize}
+		Quels sont les livres qui sont de la compétence des trois employés ? de deux seulement ? d'aucun ? (d'après J. Venn)
+	\end{exercice}
+	\begin{correction}
+		\begin{center}
+			\begin{tblr}{hlines,vline{1,2,Z},colspec={Q[c,2cm]Q[l,12cm]}}
+			    Employé&S'occupe de\\
+			    Asma&Livres politiques reliés + Romans étrangers reliés\\
+			    Moussa&Livres politiques reliés + Romans anglais (sauf ceux qui sont politiques)\\
+			    Henri&Livres anglais reliés + Romans politiques non reliés\\
+			\end{tblr}
+		\end{center}
+		
+		Conclusion :
+		\begin{itemize}
+		    \item Aucun livre n'est géré par les trois employés.
+		    \item Les livres politiques reliés sont gérés par Asma et Moussa.
+		    \item Les romans étrangers non reliés et les livres anglais non reliés (sauf romans politiques) ne sont gérés par personne.
+		\end{itemize}
+		\begin{center}
+			\begin{minipage}{9cm}
+		        \begin{center}
+		            \begin{tikzpicture}[scale=0.5]
+					    \draw(-7,5)rectangle(7,-9);
+		    			\draw(-1.5,1)circle(3);
+			    		\draw(1.5,1)circle(3);
+				    	\draw(0,-5)circle(3);
+		    			\node at(-4,4.25){\Large\textbf{Asma}};
+			    		\node at(4,4.25){\Large\textbf{Moussa}};
+				    	\node at(0,-8.5){\Large\textbf{Henri}};
+			    		\node at(-2.75,1){\Large\textbf{$a$}};
+				    	\node at(2.25,1){\Large\textbf{$b$}};
+				    	\node at(0,1){\Large\textbf{$c$}};
+				    	\node at(0,-4){\Large\textbf{$d$}};
+				    	\node at(0,-6){\Large\textbf{$e$}};
+				    	\node at(-4,-4){\Large\textbf{$f$}};
+				    	\node at(4,-4){\Large\textbf{$g$}};
+		            \end{tikzpicture}
+		        \end{center}
+	        \end{minipage}
+		    \begin{minipage}{7cm}
+		        {\Large\textbf{Légende :}}\\
+		        {\Large\textbf{$a$}} : Romans étrangers reliés\\
+		        {\Large\textbf{$b$}} : Romans anglais non politiques\\
+		        {\Large\textbf{$c$}} : Livres politiques reliés\\
+		        {\Large\textbf{$d$}} : Livres anglais reliés\\
+		        {\Large\textbf{$e$}} : Romans politiques non reliés\\
+		        {\Large\textbf{$f$}} : Romans étrangers non reliés\\
+		        {\Large\textbf{$g$}} : Livres anglais non reliés (hors romans)
+		    \end{minipage}
+		\end{center}
+	\end{correction}
+	\begin{exercice}[(d'après Cervantès)]
+		Les cannibales d'une tribu, se préparant à manger un missionnaire, lui proposent de décider lui-même de son sort, en faisant une courte déclaration.
+		
+		Si celle-ci est vraie, il sera rôti. Si elle est fausse, il sera bouilli.
+		
+		Par quelle déclaration le missionnaire pourra-t-il s'en sortir ?
+	\end{exercice}
+	\begin{correction}
+		Le missionnaire doit formuler une phrase qui entraîne un paradoxe. Autrement dit, il doit faire une déclaration qui ne peut être ni vraie ni fausse selon les règles imposées par les cannibales, car si les cannibales ne peuvent pas déterminer si sa phrase est vraie ou fausse, ils seront bloqués et incapables d'appliquer leur punition.\\
+	    
+	    Solution : Le missionnaire peut dire \enquote{Je vais être bouilli}.\\
+	    
+	    Que se passe-t-il ?\\
+	    Supposons que cette phrase soit vraie, il devrait être bouilli. Mais s'il est bouilli, alors sa déclaration est correcte, donc elle est bien vraie. Or, selon les règles, une phrase vraie entraîne la peine du rôti, ce qui est contradictoire !\\
+	    Supposons maintenant que cette phrase soit fausse, il ne sera pas bouilli. Mais si la phrase est fausse, alors il ne peut pas être bouilli, donc il devrait être rôti. Or, cela signifierait que sa déclaration était vraie\dots encore une contradiction !\\
+	    
+	    Puisque les cannibales sont pris dans un paradoxe logique, ils ne peuvent pas exécuter la punition prévue et le missionnaire échappe à son sort.
+	\end{correction}
+	\begin{exercice}
+		Une cellule de prison est munie de deux portes : l'une conduit à la liberté, l'autre à la mort.
+		
+		Devant chaque porte se trouve un gardien qui connaît le rôle des deux portes. Chaque gardien ne répond que par \textit{oui} ou par \textit{non}. L'un dit toujours la vérité, l'autre ment toujours. Le prisonnier ignore lequel des deux ment.
+		
+		Par quelle question peut-il déterminer la porte qui conduit à la liberté ?
+	\end{exercice}
+	\begin{correction}
+		Le prisonnier doit poser une question qui l'amène toujours à la bonne porte, quel que soit le gardien interrogé.\\
+	    Question à poser : \enquote{si je demandais à l'autre gardien quelle porte mène à la liberté, que me répondrait-il ?}\\
+	    Puis, il prend l'autre porte.\\
+	    
+	    Explication du raisonnement :
+	    \begin{itemize}
+	        \item Le prisonnier parle au gardien qui dit toujours la vérité.\\
+	        L'autre gardien est le menteur.\\
+	        Si le prisonnier demandait au menteur quelle est la porte de la liberté, le menteur lui indiquerait la mauvaise porte. Mais comme le gardien véridique rapporte fidèlement cette réponse erronée, il montre la mauvaise porte.\\
+	        Le prisonnier prend donc l'autre porte, qui est la bonne.
+	        \item Le prisonnier parle au gardien menteur.\\
+	        L'autre gardien est celui qui dit la vérité.\\
+	        Si le prisonnier demandait au gardien véridique quelle est la bonne porte, il indiquerait la porte correcte. Mais comme c'est le menteur qui répond, il va donner la réponse opposée et indiquer la mauvaise porte.\\
+	        Le prisonnier prend donc l'autre porte, qui est la bonne.\\
+	    \end{itemize}
+	    
+	    En conclusion, en posant cette question, le prisonnier force toujours un double filtrage :
+	    \begin{itemize}
+	        \item Si c'est le véridique, il rapporte le mensonge du menteur.
+	        \item Si c'est le menteur, il inverse la vérité du véridique.
+	    \end{itemize}
+	    Dans les deux cas, la réponse donnée est la mauvaise porte, et donc il suffit de choisir l'autre porte pour être libre.
+	\end{correction}
+	\begin{exercice}[Conte oriental]
+		Pour choisir un ministre parmi trois candidats, le roi les soumet à l'épreuve suivante : sur la tête de chacun, il fait placer un chapeau qu'il choisit parmi 3 noirs et 2 blancs. Chaque candidat voit les chapeaux des deux autres \textbf{mais pas le sien}. Le premier qui trouvera la couleur de son chapeau sera ministre. Mais s'il se trompe, il sera pendu.
+		
+		L'un d'eux, voyant que les deux autres ont un chapeau noir et qu'ils ne disent rien, dit : \enquote{Mon chapeau est noir !}
+		
+		Expliquer son raisonnement.
+	\end{exercice}
+	\begin{correction}
+		Ce que voit ce candidat : il voit deux chapeaux noirs sur la tête des autres.\\
+		
+	    Que se passera-t-il s'il avait un chapeau blanc ?\\
+	    Les deux autres candidats verraient alors un chapeau blanc et un chapeau noir et alors chacun d’eux pourrait se dire : \enquote{Si mon chapeau était blanc, alors l’autre candidat qui voit les deux aurait immédiatement déduit que son chapeau est noir, et aurait répondu. Or personne ne parle, donc mon chapeau ne peut pas être blanc et il est noir}.\\
+	    
+	    Comme personne n’a fait cette déduction, c'est que le candidat qui parle ne porte pas un chapeau blanc.\\
+	    Il en conclut alors qu'il a aussi un chapeau noir et il le dit immédiatement.\\
+	    
+	    Si un des autres candidats avait vu un chapeau blanc, il aurait pu répondre après réflexion. Mais puisque personne ne répond, cela signifie que tous voient seulement des chapeaux noirs, donc le candidat en déduit que le sien est aussi noir. Donc le candidat a raison de dire \enquote{Mon chapeau est noir !}.
+	\end{correction}
+\end{document}

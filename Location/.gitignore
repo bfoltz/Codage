@@ -1,0 +1,11 @@
+# Dossiers générés automatiquement
+assets/
+data/
+output/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Environnement / secrets
+.env

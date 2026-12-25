@@ -1,0 +1,92 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LaTeX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/article/pagination.tex}
+	\input{D:/Codage/LaTeX/commun/article/structure.tex}
+	\input{D:/Codage/LaTeX/commun/article/exercices.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/personnalisation/USPN.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Licence 1}\hfill\textsc{Institut Galilée, 2024-2025}\\
+		\vspace*{10mm}
+		\textsc{ALGÈBRE PAM 2 : PARTIEL}\\
+		\textsc{13 mai 2025}\\
+		\vspace*{10mm}
+		\begin{tblr}{colspec={Q[l,80mm]*{6}{Q[c,10mm]}},rows={m,8mm},hlines={1,3-Z}{solid},vline{1,2,3,Z},vlines={1,2}{solid}}
+			NOM :&&1&2&3&4&5\\
+		 	Prénom :&&&&&&\\
+		 	Numéro d'étudiant :&&Total :&&&&\\
+		 	Numéro du groupe de TD :&&Note :&&&&
+		\end{tblr}
+	\end{center}
+	\textit{\textbf{Attention aux consignes suivantes :}}
+	\begin{itemize}
+    	\item\textit{Remplissez le tableau de gauche ci-dessus, et laissez le tableau de droite vide.}
+    	\item\textit{La durée du contrôle est de 2 heures.} \textbf{N'écrivez pas en rouge.}
+    	\item\textit{Les documents, calculatrices, téléphones et appareils électroniques ne sont pas autorisés.}
+    	\item\textit{Résolvez les exercices sur le brouillon, rédigez vos réponses pour qu'elles passent dans l'espace donné, puis reportez vos réponses sur le sujet lorsqu'elles sont }\textbf{définitives.} \textit{Un espace est laissé libre à la dernière page si nécessaire (mentionnez \enquote{voir dernière page} à l'endroit prévu pour la réponse.)}
+    	\item\textit{Toute réponse non justifiée ne sera pas prise en compte.}
+    	\item\textit{Tout résultat vu en cours peut-être utilisé sans démonstration, après avoir été correctement énoncé.}
+    \end{itemize}
+	\begin{exercice}
+		Soit un ensemble $E$ muni d'une loi de composition interne $\diamond$ commutative, associative, possédant un élément neutre $e$ et tel que tout élément $x$ possède un inverse noté $x^{-1}$. On dit alors que $(E,\diamond)$ est un groupe commutatif.\\
+		Soit $k\in E$ avec $k\neq e$, on définit une seconde opération $\star_k$ par :
+		$$\begin{array}{lrcl}
+			\star_k~:&E\times E&\longrightarrow&E\\
+			&(x,y)&\longmapsto&x\star_k y=(x\diamond y)\diamond k\\
+		\end{array}$$
+		Le but de cet exercice est d'étudier la structure $(E,\star_k)$ en fonction des propriétés de $(E,\diamond)$. Il faut donc justifier à chaque étape du raisonnement, quelle propriété vous utilisez de $(E,\diamond)$ pour justifier vos réponses. Par exemple, ne négligez pas le fait que $k\neq e$.
+		\begin{questions}
+			\item $\star_k$ est-elle une loi de composition interne ?
+			\begin{correction}
+				Oui, car $\diamond$ est une loi de composition interne sur $E$, donc $x\diamond y\in E$ et $(x\diamond y)\diamond k\in E$.
+			\end{correction}
+			\item $\star_k$ est-elle commutative ?
+			\begin{correction}
+				Oui, car $\diamond$ est commutative et $x\star_k y=(x\diamond y)\diamond k=(y\diamond x)\diamond k=y\star x$.
+			\end{correction}
+			\item $\star_k$ est-elle associative ?
+			\begin{correction}
+				Non en général, car :
+				\begin{itemize}
+					\item $(x\star_k y)\star_k z=((x\diamond y)\diamond k)\diamond z\diamond k$ ;
+					\item $x\star_k(y\star_k z)=x\diamond((y\diamond z)\diamond k)\diamond k$.
+				\end{itemize}
+				Ces expressions sont différentes en général.
+			\end{correction}
+			\item $\star_k$ possède-t-elle un élément neutre ? Si oui, lequel ?
+			\begin{correction}
+				Oui, car tout élément $k$ de $E$ possède un inverse $k^{-1}$ et
+				\begin{align*}
+					x\star_k k^{-1}&=k^{-1}\star_k x\text{ car }\star_k\text{ est commutative}\\
+					&=(x\diamond k^{-1})\diamond k\text{ par définition}\\
+					&=x\diamond(k\diamond k^{-1})\text{ car }\diamond\text{ est associative}\\
+					&=x\diamond e\text{ car }k^{-1}\text{ est l'inverse de }k\\
+					&=x\text{ car }e\text{ est l'élément neutre de }\diamond
+				\end{align*}
+				Donc $k^{-1}$ est l'élément neutre de $\star_k$.
+			\end{correction}
+			\item $\star_k$ possède-t-elle un élément absorbant ? Si oui, lequel ?
+			\begin{correction}
+				$\star_k$ possède un élément absorbant $a\in E$ si et seulement si $\forall x\in E, x\star_k a=a\star_k x=a$.\\
+				Or, $x\star_k a=(x\diamond a)\diamond k$, donc l'équation devient $(x\diamond a)\diamond k=a$ ou $x\diamond a=a\diamond k^{-1}$.\\
+				Cette équation doit être vraie pour tout $x\in E$, ce qui revient à dire que $\forall x\in E, x\diamond a=a\diamond k^{-1}$, or $a\diamond k^{-1}$ ne dépend pas de $x$ (constant), donc tous les $𝑥$ seraient égaux ($x\diamond a=x'\diamond a\implies x=x'$), ce qui n'est possible que si $𝐸$ est un singleton.\\
+				Il n'existe pas d'élément absorbant pour $\star_k$.
+			\end{correction}
+			\item Tout élément $x\in E$ possède-t-il un inverse pour la loi $\star_k$ ? Si oui, donner son expression. Si non, lesquels ont un inverse ?
+			\begin{correction}
+				Oui, pour $x\in E$, son inverse pour la loi $\star_k$, noté $x^{-1}\mid_{\star_k}$, est $x^{-1}\mid_{\star_k}=x^{-1}\diamond k^{-2}$, car $x\star_k x^{-1}\diamond k^{-2}=$
+			\end{correction}
+			\item $(E,\star_k)$ est-il un groupe commutatif ?
+			\begin{correction}
+				Non, car bien que commutatif et possédant un neutre et des inverses, il n'est pas associatif.
+			\end{correction}
+			\item En fonction des paramètres $a,b\in E$, résoudre l'équation $a\star_k x=b$.
+			\begin{correction}
+				$a\star_k x=b\iff(a\diamond x)\diamond k=b\implies a\diamond x=b\diamond k^{-1}\implies x=a^{-1} \diamond b\diamond k^{-1}$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+\end{document}

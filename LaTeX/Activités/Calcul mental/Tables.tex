@@ -1,0 +1,56 @@
+\documentclass[a3paper,landscape]{article}
+
+	\usepackage[margin=1.5cm]{geometry}
+	\usepackage{amsmath}
+	\usepackage{tikz}
+
+	\pagestyle{empty}
+	\parindent 0pt
+	% --- Dimensions des cases ---
+	\newlength{\casewidth}
+	\setlength{\casewidth}{0.3\textwidth}
+	\newlength{\caseheight}
+	\setlength{\caseheight}{8cm} % légèrement augmenté pour mieux contenir les lignes
+	% --- Macro récursive pour écrire les lignes d'une table ---
+	\newcommand{\lignesmultiplication}[2]{%
+    	\ifnum#2>10
+    	\else
+        	#1 \times #2 &= \the\numexpr #1*#2\relax\\
+        	\expandafter\lignesmultiplication\expandafter{#1}{\the\numexpr #2+1\relax}%
+    	\fi
+	}
+	% Macro pour afficher une table complète avec cadre
+	\newcommand{\tablemultiplication}[1]{%
+	    \fbox{%
+	        \begin{minipage}[t][\caseheight][t]{\casewidth}
+	            % Cadre du titre
+	            \fbox{\begin{minipage}{0.98\linewidth}
+	                \centering \Large \textbf{Table de #1}
+	            \end{minipage}}
+	            \vspace{-2.5mm}
+	            % Lignes de multiplication centrées et alignées
+	            \begin{center}
+	                \Large
+	                $\begin{aligned}
+	                    \lignesmultiplication{#1}{1}
+	                \end{aligned}$
+	            \end{center}
+	        \end{minipage}%
+	    }
+	}
+
+\begin{document}
+	\begin{center}
+		\begin{Huge}
+			\textbf{Les premières tables de multiplication}
+		\end{Huge}
+	\end{center}
+	\bigskip
+	% Boucle pour afficher les tables 1 à 9 en grille 3x3
+	\foreach \i in {0,3,6}{%
+	    \tablemultiplication{\the\numexpr \i+1\relax}\hfill
+	    \tablemultiplication{\the\numexpr \i+2\relax}\hfill
+	    \tablemultiplication{\the\numexpr \i+3\relax}%
+	    \par\bigskip % espace vertical suffisant entre les lignes
+	}
+\end{document}

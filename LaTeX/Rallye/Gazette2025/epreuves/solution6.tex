@@ -1,0 +1,186 @@
+\epreuve{Escaliers}
+
+\question1
+
+\begin{minipage}[t]{0.3\linewidth}
+    \begin{center}
+        \begin{tikzpicture}[scale=1]
+            \draw(0,0)rectangle(4.5,4);
+            \draw[fill=gray!10](0.5,0.5)rectangle(2.5,1);
+            \draw[fill=gray!50](0.5,1)--(2.5,1)--(3,1.5)--(1,1.5)--cycle;
+            \draw[fill=gray!10](1,1.5)rectangle(3,2);
+            \draw[fill=gray!50](1,2)--(3,2)--(3.5,2.5)--(1.5,2.5)--cycle;
+            \draw[fill=gray!10](1.5,2.5)rectangle(3.5,3);
+            \draw[fill=gray!50](1.5,3)--(3.5,3)--(4,3.5)--(2,3.5)--cycle;
+            \draw[fill=gray!90](2.5,0.5)--(2.5,1)--(3,1.5)--(3,2)--(3.5,2.5)--(3.5,3)--(4,3.5)--(4,2)--cycle;
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.7\linewidth}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.5]
+            \draw(0,0)rectangle(17,15);
+            \draw[fill=gray!10](1,1)rectangle(9,3);
+            \draw[fill=gray!50](1,3)--(9,3)--(11,5)--(3,5)--cycle;
+            \draw[fill=red!10](3,5)rectangle(11,7);
+            \draw[fill=red!50](3,7)--(11,7)--(13,9)--(5,9)--cycle;
+            \draw[fill=red!10](5,9)rectangle(13,11);
+            \draw[fill=red!50](5,11)--(13,11)--(15,13)--(7,13)--cycle;
+            \draw[fill=red!90](9,1)--(15,7)--(15,13)--(13,11)--(13,9)--(11,7)--(11,5)--(9,3)--cycle;
+            \foreach\x in {1,...,16}
+            \foreach\y in {1,...,14} {
+                \fill(\x,\y)circle[radius=1pt];
+            }
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+
+\question2
+
+\begin{tikzpicture}[scale=0.75]
+    \draw(-1.5,0)rectangle(8.5,5.5);
+    \draw[fill=gray!10](0.5,0.5)rectangle(2.5,1);
+    \draw[fill=gray!50](0.5,1)--(2.5,1)--(3,1.5)--(1,1.5)--cycle;
+    \draw[fill=gray!10](1,1.5)rectangle(3,2);
+    \draw[fill=gray!50](1,2)--(3,2)--(3.5,2.5)--(1.5,2.5)--cycle;
+    \draw[fill=gray!10](1.5,2.5)rectangle(3.5,3);
+    \draw[fill=gray!50](1.5,3)--(3.5,3)--(4,3.5)--(2,3.5)--cycle;
+    \draw[fill=gray!90](2.5,0.5)--(2.5,1)--(3,1.5)--(3,2)--(3.5,2.5)--(3.5,3)--(4,3.5)--(4,2)--cycle;
+    \draw[fill=gray!10](2,3.5)rectangle(4,4);
+    \draw[fill=gray!50](2,4)--(4,4)--(5,5)--(3,5)--cycle;
+    \draw[fill=gray!90](4,4)--(4,3.5)--(5,4.5)--(5,5)--cycle;
+    \draw[fill=gray!50](4,3.5)--(5,3.5)--(6,4.5)--(5,4.5)--cycle;
+    \draw[fill=gray!90](5,3.5)--(5,3)--(6,4)--(6,4.5)--cycle;
+    \draw[fill=gray!50](5,3)--(6,3)--(7,4)--(6,4)--cycle;
+    \draw[fill=gray!90](6,3)--(6,2.5)--(7,3.5)--(7,4)--cycle;
+    \draw[fill=gray!50](8,3.5)--(7,2.5)--(6,2.5)--(7,3.5)--cycle;
+    \draw[fill=gray!90](7,2)--(8,3)--(8,3.5)--(7,2.5)--cycle;
+    \draw[fill=gray!10](4,2)--(7,2)--(7,2.5)--(6,2.5)--(6,3)--(5,3)--(5,3.5)--(4,3.5)--cycle;
+    \draw[fill=gray!50](1,3.5)--(2,3.5)--(2,4)--(2.5,4.5)--(2,4.5)--cycle;
+    \draw[fill=gray!50](0,3)--(1,3)--(1,3.5)--(1.5,4)--(1,4)--cycle;
+    \draw[fill=gray!50](-1,2.5)--(0,2.5)--(0,3)--(0.5,3.5)--(0,3.5)--cycle;
+    \draw[fill=gray!10](-1,2)--(1,2)--(1.5,2.5)--(1.5,3)--(2,3.5)--(1,3.5)--(1,3)--(0,3)--(0,2.5)--(-1,2.5)--cycle;
+    \draw[fill=gray!50](5,5)--(5.5,5)--(5,4.5)--cycle;
+    \draw[fill=gray!90](5,4.5)--(5.5,4.5)--(5.5,5)--cycle;
+    \draw[fill=gray!50](5.5,5)--(6,5)--(5.5,4.5)--cycle;
+    \draw[fill=gray!90](5.5,4.5)--(6,4.5)--(6,5)--cycle;
+    \draw[fill=gray!50](6,5)--(6.5,5)--(6,4.5)--cycle;
+    \draw[fill=gray!90](6,4.5)--(6.5,5)--(6.5,4.5)--(6,4)--cycle;
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=0.48]
+    \draw(0,0)rectangle(38,20);
+    \draw[fill=gray!10](7,1)rectangle(15,3);
+    \draw[fill=gray!50](7,3)--(15,3)--(17,5)--(9,5)--cycle;
+    \draw[fill=red!10](9,5)rectangle(17,7);
+    \draw[fill=red!50](9,7)--(17,7)--(19,9)--(11,9)--cycle;
+    \draw[fill=red!10](11,9)rectangle(19,11);
+    \draw[fill=red!50](11,11)--(19,11)--(21,13)--(13,13)--cycle;
+    \draw[fill=red!90](15,1)--(21,7)--(21,13)--(19,11)--(19,9)--(17,7)--(17,5)--(15,3)--cycle;
+    \draw[fill=red!10](13,13)rectangle(21,15);
+    \draw[fill=red!50](13,15)--(21,15)--(25,19)--(17,19)--cycle;
+    \draw[fill=red!90](21,13)--(25,17)--(25,19)--(21,15)--cycle;
+    \draw[fill=red!50](21,13)--(25,13)--(29,17)--(25,17)--cycle;
+    \draw[fill=red!90](25,13)--(25,11)--(29,15)--(29,17)--cycle;
+    \draw[fill=red!50](25,11)--(29,11)--(33,15)--(29,15)--cycle;
+    \draw[fill=red!90](29,11)--(29,9)--(33,13)--(33,15)--cycle;
+    \draw[fill=red!50](29,9)--(33,9)--(37,13)--(33,13)--cycle;
+    \draw[fill=red!90](33,7)--(37,11)--(37,13)--(33,9)--cycle;
+    \draw[fill=red!10](21,7)--(33,7)--(33,9)--(29,9)--(29,11)--(25,11)--(25,13)--(21,13)--cycle;
+    \draw[fill=red!50](9,13)--(13,13)--(13,15)--(15,17)--(13,17)--cycle;
+    \draw[fill=red!50](5,11)--(9,11)--(9,13)--(11,15)--(9,15)--cycle;
+    \draw[fill=red!50](1,9)--(5,9)--(5,11)--(7,13)--(5,13)--cycle;
+    \draw[fill=red!10](1,7)--(9,7)--(11,9)--(11,11)--(13,13)--(9,13)--(9,11)--(5,11)--(5,9)--(1,9)--cycle;
+    \draw[fill=red!50](25,19)--(27,19)--(25,17)--cycle;
+    \draw[fill=red!90](27,19)--(27,17)--(25,17)--cycle;
+    \draw[fill=red!50](27,19)--(29,19)--(27,17)--cycle;
+    \draw[fill=red!90](29,19)--(29,17)--(27,17)--cycle;
+    \draw[fill=red!50](29,19)--(31,19)--(29,17)--cycle;
+    \draw[fill=red!90](31,19)--(31,17)--(29,15)--(29,17)--cycle;
+    \foreach\x in {1,...,37}
+    \foreach\y in {1,...,19} {
+        \fill(\x,\y)circle[radius=1pt];
+    }
+\end{tikzpicture}
+
+\pagebreak
+\question3
+
+\begin{tikzpicture}[scale=0.75]
+    \draw(0,-1)rectangle(13,8.5);
+    \draw[fill=gray!10](0.5,0.5)rectangle(2.5,1);
+    \draw[fill=gray!50](0.5,1)--(2.5,1)--(3,1.5)--(1,1.5)--cycle;
+    \draw[fill=gray!10](1,1.5)rectangle(3,2);
+    \draw[fill=gray!50](1,2)--(3,2)--(3.5,2.5)--(1.5,2.5)--cycle;
+    \draw[fill=gray!10](1.5,2.5)rectangle(3.5,3);
+    \draw[fill=gray!50](1.5,3)--(3.5,3)--(4,3.5)--(2,3.5)--cycle;
+    \draw[fill=gray!10](2,3.5)rectangle(4,4);
+    \draw[fill=gray!50](2,4)--(4,4)--(4.5,4.5)--(2.5,4.5)--cycle;
+    \draw[fill=gray!90](2.5,0.5)--(2.5,1)--(3,1.5)--(3,2)--(3.5,2.5)--(3.5,3)--(4,3.5)--(4,4)--(4.5,4.5)--(4.5,2.5)--cycle;
+    \draw[fill=gray!10](2.5,4.5)--(2.5,5)--(4.5,5)--(4.5,5.5)--(5.5,5.5)--(5.5,6)--(6.5,6)--(6.5,6.5)--(7.5,6.5)--(7,6)--(7,5.5)--(6.5,5)--(6.5,4.5)--(5.5,3.5)--(5.5,2.5)--(4.5,2.5)--(4.5,4.5)--cycle;
+    \draw[fill=gray!50](2.5,5)--(4.5,5)--(4.5,5.5)--(5,6)--(3.5,6)--cycle;
+    \draw[fill=gray!50](4.5,5.5)--(5.5,5.5)--(5.5,6)--(6,6.5)--(5.5,6.5)--cycle;
+    \draw[fill=gray!50](5.5,6)--(6.5,6)--(6.5,6.5)--(7,7)--(6.5,7)--cycle;
+    \draw[fill=gray!50](6.5,6.5)--(7.5,6.5)--(7.5,7)--(8,7.5)--(7.5,7.5)--cycle;
+    \draw[fill=gray!50](7.5,7)--(9.5,7)--(10.5,8)--(8.5,8)--cycle;
+    \draw[fill=gray!10](7.5,6.5)rectangle(9.5,7);
+    \draw[fill=gray!50](7,6)--(9,6)--(9.5,6.5)--(7.5,6.5)--cycle;
+    \draw[fill=gray!10](7,5.5)rectangle(9,6);
+    \draw[fill=gray!50](6.5,5)--(8.5,5)--(9,5.5)--(7,5.5)--cycle;
+    \draw[fill=gray!10](6.5,4.5)rectangle(8.5,5);
+    \draw[fill=gray!50](5.5,3.5)--(7.5,3.5)--(8.5,4.5)--(6.5,4.5)--cycle;
+    \draw[fill=gray!90](7.5,3)--(7.5,3.5)--(8.5,4.5)--(8.5,5)--(9,5.5)--(9,6)--(9.5,6.5)--(9.5,7)--(10.5,8)--(10.5,3.5)--(9.5,3.5)--(9.5,4)--(8.5,4)--cycle;
+    \draw[fill=gray!50](7.5,3)--(8.5,3)--(9.5,4)--(8.5,4)--cycle;
+    \draw[fill=gray!90](8.5,3)--(8.5,2.5)--(9.5,3.5)--(9.5,4)--cycle;
+    \draw[fill=gray!50](8.5,2.5)--(9.5,2.5)--(10.5,3.5)--(9.5,3.5)--cycle;
+    \draw[fill=gray!90](9.5,2.5)--(9.5,2)--(10.5,3)--(10.5,3.5)--cycle;
+    \draw[fill=gray!50](10.5,3)--(12.5,3)--(11.5,2)--(9.5,2)--cycle;
+    \draw[fill=gray!10](5.5,0.5)--(9,0.5)--(9,1)--(9.5,1.5)--(11.5,1.5)--(11.5,2)--(9.5,2)--(9.5,2.5)--(8.5,2.5)--(8.5,3)--(7.5,3)--(7.5,3.5)--(5.5,3.5)--cycle;
+    \draw[fill=gray!50](9,1)--(11,1)--(11.5,1.5)--(9.5,1.5)--cycle;
+    \draw[fill=gray!10](9,0.5)rectangle(11,1);
+    \draw[fill=gray!50](8.5,0)--(10.5,0)--(11,0.5)--(9,0.5)--cycle;
+    \draw[fill=gray!10](8.5,-0.5)rectangle(10.5,0);
+    \draw[fill=gray!90](10.5,-0.5)--(12.5,1.5)--(12.5,3)--(11.5,2)--(11.5,1.5)--(11,1)--(11,0.5)--(10.5,0)--cycle;
+\end{tikzpicture}
+
+\begin{tikzpicture}[scale=0.365]
+    \draw(0,0)rectangle(50,36);
+    \draw[fill=gray!10](1,5)rectangle(9,7);
+    \draw[fill=gray!50](1,7)--(9,7)--(11,9)--(3,9)--cycle;
+    \draw[fill=red!10](3,9)rectangle(11,11);
+    \draw[fill=red!50](3,11)--(11,11)--(13,13)--(5,13)--cycle;
+    \draw[fill=red!10](5,13)rectangle(13,15);
+    \draw[fill=red!50](5,15)--(13,15)--(15,17)--(7,17)--cycle;
+    \draw[fill=red!10](7,17)rectangle(15,19);
+    \draw[fill=red!50](7,19)--(15,19)--(17,21)--(9,21)--cycle;
+    \draw[fill=red!90](9,5)--(17,13)--(17,21)--(15,19)--(15,17)--(13,15)--(13,13)--(11,11)--(11,9)--(9,7)--cycle;
+    \draw[fill=red!10](9,21)--(17,21)--(17,13)--(21,13)--(21,17)--(25,21)--(25,23)--(27,25)--(27,27)--(29,29)--(25,29)--(25,27)--(21,27)--(21,25)--(17,25)--(17,23)--(9,23)--cycle;
+    \draw[fill=red!50](9,23)--(17,23)--(17,25)--(19,27)--(13,27)--cycle;
+    \draw[fill=red!50](17,25)--(21,25)--(21,27)--(23,29)--(21,29)--cycle;
+    \draw[fill=red!50](21,27)--(25,27)--(25,29)--(27,31)--(25,31)--cycle;
+    \draw[fill=red!50](25,29)--(29,29)--(29,31)--(31,33)--(29,33)--cycle;
+    \draw[fill=red!50](29,31)--(37,31)--(41,35)--(33,35)--cycle;
+    \draw[fill=red!10](29,29)rectangle(37,31);
+    \draw[fill=red!50](27,27)--(35,27)--(37,29)--(29,29)--cycle;
+    \draw[fill=red!10](27,25)rectangle(35,27);
+    \draw[fill=red!50](25,23)--(33,23)--(35,25)--(27,25)--cycle;
+    \draw[fill=red!10](25,21)rectangle(33,23);
+    \draw[fill=red!50](21,17)--(29,17)--(33,21)--(25,21)--cycle;
+    \draw[fill=red!90](41,35)--(37,31)--(37,29)--(35,27)--(35,25)--(33,23)--(33,21)--(29,17)--(29,15)--(33,19)--(37,19)--(37,17)--(41,17)--cycle;
+    \draw[fill=red!50](29,15)--(33,15)--(37,19)--(33,19)--cycle;
+    \draw[fill=red!90](33,15)--(33,13)--(37,17)--(37,19)--cycle;
+    \draw[fill=red!50](33,13)--(37,13)--(41,17)--(37,17)--cycle;
+    \draw[fill=red!90](37,13)--(37,11)--(41,15)--(41,17)--cycle;
+    \draw[fill=red!50](37,11)--(45,11)--(49,15)--(41,15)--cycle;
+    \draw[fill=red!10](45,11)--(45,9)--(37,9)--(35,7)--(35,5)--(21,5)--(21,17)--(29,17)--(29,15)--(33,15)--(33,13)--(37,13)--(37,11)--cycle;
+    \draw[fill=red!50](45,9)--(37,9)--(35,7)--(43,7)--cycle;
+    \draw[fill=red!10](35,7)rectangle(43,5);
+    \draw[fill=gray!50](33,3)--(41,3)--(43,5)--(35,5)--cycle;
+    \draw[fill=gray!10](33,1)rectangle(41,3);
+    \draw[fill=red!90](49,15)--(49,10)--(41,1)--(41,3)--(43,5)--(43,7)--(45,9)--(45,11)--cycle;
+    \foreach\x in {1,...,49}
+    \foreach\y in {1,...,35} {
+        \fill(\x,\y)circle[radius=1pt];
+    }
+\end{tikzpicture}

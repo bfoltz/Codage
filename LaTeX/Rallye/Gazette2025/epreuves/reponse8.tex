@@ -1,0 +1,94 @@
+\question1
+
+Découpez et pliez les deux bandes de papier A et B pour obtenir les formes suivantes :
+
+\begin{minipage}{0.5\linewidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \draw[ultra thick](0,0)rectangle(4.2,4.2);
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\linewidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \tkzDefPoint(0,0){A}
+            \tkzDefPoint(4.2,0){B}
+            \tkzDefPoint(6.3,-2.1){C}
+            \tkzDefPoint(6.3,2.1){D}
+            \tkzDefPoint(2.1,2.1){E}
+            \tkzDefPoint(0,4.2){F}
+            \tkzDrawSegments[ultra thick](A,B B,C C,D D,E E,F F,A)
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+
+\ifthenelse{\boolean{rallye}}{}{\pagebreak}
+\question2
+
+Découpez et pliez les deux bandes de papier C et D pour obtenir les formes suivantes :
+
+\begin{minipage}{0.5\linewidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \tkzDefPoint(0,0){A}
+            \tkzDefPoint(8.4,0){B}
+            \tkzDefPoint(8.4,4.2){C}
+            \tkzDefPoint(10.5,6.3){D}
+            \tkzDefPoint(6.3,6.3){E}
+            \tkzDefPoint(6.3,2.1){F}
+            \tkzDefPoint(2.1,2.1){G}
+            \tkzDrawSegments[ultra thick](A,B B,C C,D D,E E,F F,G G,A)
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\linewidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \tkzDefPoint(0,0){A}
+            \tkzDefPoint(4.2,0){B}
+            \tkzDefPoint(4.2,8.4){C}
+            \tkzDefPoint(0,4.2){D}
+            \tkzDrawSegments[ultra thick](A,B B,C C,D D,A)
+        \end{tikzpicture}
+    \end{center}
+\end{minipage}
+
+\question3
+
+Découpez et pliez les deux bandes de papier E et F pour obtenir les formes suivantes :
+
+\begin{center}
+    \begin{tikzpicture}
+        \tkzDefPoint(0,4.5){A}
+        \tkzDefPoint(4.5,0){B}
+        \tkzDefPoint(6.75,2.25){C}
+        \tkzDefPoint(9,0){D}
+        \tkzDefPoint(11.25,2.25){E}
+        \tkzDefPoint(13.5,2.25){F}
+        \tkzDefPoint(11.25,4.5){G}
+        \tkzDefPoint(9,2.25){H}
+        \tkzDefPoint(6.75,4.5){I}
+        \tkzDefPoint(4.5,2.25){J}
+        \tkzDefPoint(2.25,4.5){K}
+        \tkzDrawSegments[ultra thick](A,B B,C C,D D,E E,F F,G G,H H,I I,J J,K K,A)
+    \end{tikzpicture}
+\end{center}
+\vspace{5mm}
+\begin{center}
+    \begin{tikzpicture}
+        \tkzDefPoint(2.1,0){A}
+        \tkzDefPoint(4.2,0){B}
+        \tkzDefPoint(6.3,2.1){C}
+        \tkzDefPoint(6.3,4.2){D}
+        \tkzDefPoint(4.2,6.3){E}
+        \tkzDefPoint(2.1,6.3){F}
+        \tkzDefPoint(0,4.2){G}
+        \tkzDefPoint(0,2.1){H}
+        \tkzDrawSegments[ultra thick](A,B B,C C,D D,E E,F F,G G,H H,A)
+    \end{tikzpicture}
+\end{center}
+
+\ifthenelse{\boolean{rallye}}{\vspace{17.5cm}\commentaires{2}}{}

@@ -1,0 +1,118 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/article/exercices.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            CRPE BAC + 3\\
+        \end{Large}
+        \bigskip
+        Sujet 8 / Première épreuve d’admission\\
+        \bigskip
+        \begin{large}
+            \textbf{Notion : Organisation et gestion de données}
+        \end{large}
+    \end{center}
+    \textbf{Questions :}
+    \begin{questions}
+        \item Un enseignant a proposé le problème ci-dessous (Document A) à des élèves de cours moyen.\\
+        Analyser la réponse de l'élève (Document B) en termes de réussites et d'erreurs.
+        On pourra noter $x$, le nombre total de livres achetés.
+        \item Un enseignant souhaite travailler la notion \enquote{résoudre des problèmes en utilisant les données d'un tableau à double entrée, d'un diagramme en barres ou circulaire} avec des élèves de cours moyen.\\
+        À cette fin, il propose les deux problèmes présentés dans le document C.\\
+        Résoudre ces problèmes et identifier, pour chacun d'eux, l'intérêt qu'ils présentent pour travailler cette notion.
+    \end{questions}
+    \textbf{Documents :}
+    \begin{enumerate}[label=Document~\Alph*~:,leftmargin=25mm]
+        \item Les deux clubs de lecture
+        \begin{cadre}{14 cm}
+            Emma veut acheter des livres dans un club de lecture.\\
+            Deux clubs de lecture proposent des offres différentes.\\
+            \begin{center}
+                Tarifs des clubs de lecture\\
+                \medskip
+                \begin{tblr}{hlines,vlines}
+                    &Club \enquote{Atoulu}&Club \enquote{Bibliotek}\\
+                    Frais d'inscription&10 €&2 €\\
+                    Prix d'un livre&4 €&6 €\\
+                \end{tblr}
+            \end{center}
+            \begin{questions}
+                \item Emma veut acheter 3 livres, quel club de lecture doit-elle choisir pour payer le moins possible ?
+                \item Emma achète des livres pendant 5 semaines, elle achète deux livres pour commencer puis chaque semaine suivante, elle achète 1 livre de plus que la semaine précédente.\\
+                Quel club doit-elle privilégier pour l'achat de tous ces livres ?
+            \end{questions}
+        \end{cadre}
+        \bigskip
+        \item Réponse d'un élève
+        \begin{cadre}{14 cm}
+            \begin{questions}
+                \item Comme le prix du livre le moins cher est celui du club \enquote{Atoulu}, je pense qu'elle doit choisir ce club.\\
+                La preuve est que $4\times 3+10=22$ euros. Elle paiera 2 € de plus par livre avec le club \enquote{Bibliotek}.\\
+                La preuve est que $6\times 3+2=20$ euros.\\
+                Donc, non, elle doit choisir le club \enquote{Bibliotek}.
+                \item Je commence par calculer le nombre de livres achetés en 5 semaines :
+                $$2+1+2+2+2+3+2+4=18$$
+                Après, je calcule combien devra payer Emma pour \enquote{Atoulu} et pour \enquote{Bibliotek} :
+                \begin{center}
+                    \enquote{Atoulu}\Rightarrow$18\times 4=74$\qquad$74+10=84$\\
+                    \enquote{Bibliotek}\Rightarrow$18\times 6=118$\qquad$118+2=120$
+                \end{center}
+                Emma doit choisir le club \enquote{Atoulu} pour payer moins cher. C'est normal les livres coûte,t moins chers chez \enquote{Atoulu} !
+            \end{questions}
+        \end{cadre}
+        \pagebreak
+        \item ~
+        \begin{cadre}{14 cm}
+            \begin{enumerate}[label=Problème~\arabic*~:,leftmargin=25mm]
+                \item Organisation d'une sortie sportive.\\
+                \medskip
+                Dans une école, les élèves peuvent choisir un seul sport.\\
+                Le diagramme montre le nombre d'élèves inscrits dans chaque sport : athlétisme, gymnastique, judo, football et tennis.
+                \begin{center}
+                    \begin{GraphiqueTikz}[x=1.25cm,y=0.25cm,Xmin=0,Xmax=6,Xgrille=0,Xgrilles=0,Ymin=0,Ymax=16,Ygrille=2,Ygrilles=2]
+                        \TracerAxesGrilles[Elargir=2.5mm,Police=\small]{}{0,2,...,16}
+                        \TracerDiagrammeBatons[Style=histo,Largeur=0.75,Couleurs={gris}]{1/10,2/14,3/8,4/12,5/11}
+                        \node at (0,18){\small effectif};
+                        \node at (1,-0.5)[left,rotate=90]{\small Athlétisme};
+                        \node at (2,-0.5)[left,rotate=90]{\small Gymnastique};
+                        \node at (3,-0.5)[left,rotate=90]{\small Judo};
+                        \node at (4,-0.5)[left,rotate=90]{\small Football};
+                        \node at (5,-0.5)[left,rotate=90]{\small Tennis};
+                    \end{GraphiqueTikz}
+                \end{center}
+                \begin{questions}
+                    \item Le directeur veut organiser une sortie \enquote{multisports}. Mais, pour que la sortie ait lieu, il faut au moins 50 élèves inscrits au total.\\
+                    La sortie pourra-t-elle avoir lieu ?
+                    \item Le directeur décide de supprimer le sport qui a le moins d'élèves et de répartir ces élèves équitablement dans les autres sports.\\
+                    Combien d'élèves y aura-t-il alors en gymnastique ?
+                \end{questions}
+                \item Enquête sur les loisirs préférés.\\
+                \medskip
+                Arthur a fait une enquête auprès de 120 élèves de son école en leur demandant quel était leur loisir préféré.\\
+                70 élèves ont répondu le sport, 20 la lecture et 30 les jeux vidéo.\\
+                Il a donc construit ce diagramme pour présenter les réponses.
+                \begin{center}
+                    \def\DONNEES{sport/2/white/,lecture/1/white/,jeux vidéo/1/white/}
+                    \begin{tikzpicture}[line join=bevel,scale=0.8]
+                        \TracerDiagrammeCirculaire[]{\DONNEES}
+                        \node[left,font=\small] at (cam-1-int){sport};
+                        \node[align=center,font=\small] at (cam-2-int){jeux vidéo};
+                        \node[align=center,font=\small] at (cam-3-int){lecture};
+                    \end{tikzpicture}
+                \end{center}
+                \begin{questions}
+                    \item Siham dit qu'il y a des erreurs sur le diagramme. Qu'en penses-tu ?
+                    \item Clémentine annonce qu'elle a interrogé 100 élèves et qu'elle obtient le même graphique qu'Arthur.\\
+                    Combien d'élèves ont choisi chacun de ces trois loisirs ?
+                \end{questions}
+            \end{enumerate}
+        \end{cadre}
+    \end{enumerate}
+\end{document}

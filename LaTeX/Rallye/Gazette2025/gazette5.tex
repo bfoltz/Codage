@@ -1,0 +1,329 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/graphiques-maths.tex}
+    \input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+    \input{D:/Codage/LateX/commun/personnalisation/IREM.tex}
+    \input{2025.tex}
+
+    \renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+    \pagestyle{fancy}
+    % *****************
+    % * PAGE DE GARDE *
+    % *****************
+    \fancyhead{}
+    \fancyfoot[C]{}
+    % *****************
+    \entetegazette{5}{15 mai 2025}
+    Pour sa \edition édition, notre rallye a rassemblé \textbf{528} classes de tout le cycle 3.\\
+    Nous félicitons toutes les classes ayant participé et remercions leurs enseignant·es d'avoir organisé la préparation et la passation des épreuves.
+    \input{palmares/palmares}
+    \pagebreak
+    Quelques remarques sur les épreuves :\\
+    \begin{itemize}
+        \input{epreuves/commandes}
+        \item\textbf{\Large Épreuve 1 }\niv{3} :\\
+        Une seconde solution était acceptée pour :\\
+        \begin{tblr}{colspec={Q[c,3mm]Q[l]}}
+            \begin{huge}\ding{177}\end{huge}&$\left.
+                \begin{tblr}{*{3}{Q[c]}}
+                    \carteII[red!25][red!25]{\PA{0.3}}{\PA{0.3}}&\carteIII[red!25][red!25][red!25]{\PO{0.3}}{\PO{0.3}}{\PO{0.3}}&\carteII[red!25][red!25]{\CDP{0.3}}{\PDP{0.3}}
+                \end{tblr}
+            \right\}\begin{minipage}{20mm}\text{Il y a 6 pommes}\\\text{et 4 pains.}\end{minipage}$\\
+        \end{tblr}
+        \item\textbf{\Large Épreuve 3 }\niv{3} :\\
+        Plusieurs chemins étaient possibles : celui de la gazette \no 4 et ces deux suivants, par exemple :
+        \begin{center}
+            \begin{tikzpicture}[scale=1.35]
+                \path(-0.75,8.5)node{Entrée $\longrightarrow$};
+                \path(0.5,0.5)node{\Large\bf 0,029};
+                \path(1.5,0.5)node{\Large\bf 0,29};
+                \path(2.5,0.5)node{\Large\bf 0,39};
+                \path(3.5,0.5)node{\Large\bf 0,59};
+                \path(4.5,0.5)node{\Large\bf 0,89};
+                \fill[orange!25](5,0)rectangle(6,1);
+                \fill[red!25](5.5,0.5)rectangle(6,1);
+                \path(5.5,0.5)node{\Large\bf 0,708};
+                \fill[red!25](6,0.5)rectangle(7,1);
+                \fill[orange!25](6,0)rectangle(7,0.5);
+                \path(6.5,0.5)node{\Large\bf 0,831};
+                \fill[red!25](7,0.5)rectangle(8,1);
+                \fill[orange!25](7,0)rectangle(8,0.5);
+                \path(7.5,0.5)node{\Large\bf 0,902};
+                \fill[red!25](8,0.5)rectangle(9,1);
+                \fill[orange!25](8,0)rectangle(9,0.5);
+                \path(8.5,0.5)node{\Large\bf 0,99};
+                \path(0.5,1.5)node{\Large\bf 0,028};
+                \path(1.5,1.5)node{\Large\bf 0,555};
+                \path(2.5,1.5)node{\Large\bf 0,444};
+                \path(3.5,1.5)node{\Large\bf 0,333};
+                \path(4.5,1.5)node{\Large\bf 0,9};
+                \fill[orange!25](5,1)rectangle(5.5,2);
+                \fill[red!25](5.5,1)rectangle(6,2);
+                \path(5.5,1.5)node{\Large\bf 0,681};
+                \path(6.5,1.5)node{\Large\bf 0,925};
+                \path(7.5,1.5)node{\Large\bf 0,91};
+                \path(8.5,1.5)node{\Large\bf 0,999};
+                \path(0.5,2.5)node{\Large\bf 0,027};
+                \path(1.5,2.5)node{\Large\bf 0,63};
+                \path(2.5,2.5)node{\Large\bf 0,741};
+                \path(3.5,2.5)node{\Large\bf 0,902};
+                \path(4.5,2.5)node{\Large\bf 0,901};
+                \fill[orange!25](5,2)rectangle(6,3);
+                \fill[red!25](5.5,2)rectangle(6,2.5);
+                \path(5.5,2.5)node{\Large\bf 0,605};
+                \fill[red!25](6,2)rectangle(7,3);
+                \fill[orange!25](6,2.5)rectangle(6.5,3);
+                \path(6.5,2.5)node{\Large\bf 0,555};
+                \path(7.5,2.5)node{\Large\bf 0,556};
+                \path(8.5,2.5)node{\Large\bf 0,893};
+                \path(0.5,3.5)node{\Large\bf 0,026};
+                \path(1.5,3.5)node{\Large\bf 0,631};
+                \fill[orange!25](2,3)rectangle(3,4);
+                \path(2.5,3.5)node{\Large\bf 0,109};
+                \fill[orange!25](3,3)rectangle(4,4);
+                \path(3.5,3.5)node{\Large\bf 0,111};
+                \fill[orange!25](4,3)rectangle(5,4);
+                \path(4.5,3.5)node{\Large\bf 0,123};
+                \path(5.5,3.5)node{\Large\bf 0,099};
+                \fill[orange!25](6,3)rectangle(6.5,4);
+                \fill[red!25](6.5,3)rectangle(7,4);
+                \path(6.5,3.5)node{\Large\bf 0,506};
+                \path(7.5,3.5)node{\Large\bf 0,507};
+                \path(8.5,3.5)node{\Large\bf 0,782};
+                \path(0.5,4.5)node{\Large\bf 0,025};
+                \path(1.5,4.5)node{\Large\bf 0,632};
+                \fill[orange!25](2,4)rectangle(3,5);
+                \path(2.5,4.5)node{\Large\bf 0,105};
+                \path(3.5,4.5)node{\Large\bf 0,201};
+                \fill[orange!25](4,4)rectangle(5,5);
+                \path(4.5,4.5)node{\Large\bf 0,190};
+                \path(5.5,4.5)node{\Large\bf 0,8};
+                \fill[orange!25](6,4)rectangle(6.5,5);
+                \fill[red!25](6.5,4)rectangle(7,5);
+                \path(6.5,4.5)node{\Large\bf 0,481};
+                \path(7.5,4.5)node{\Large\bf 0,496};
+                \path(8.5,4.5)node{\Large\bf 0,671};
+                \path(0.5,5.5)node{\Large\bf 0,024};
+                \path(1.5,5.5)node{\Large\bf 0,633};
+                \fill[orange!25](2,5)rectangle(3,6);
+                \path(2.5,5.5)node{\Large\bf 0,075};
+                \path(3.5,5.5)node{\Large\bf 0,089};
+                \fill[orange!25](4,5)rectangle(5,6);
+                \path(4.5,5.5)node{\Large\bf 0,204};
+                \path(5.5,5.5)node{\Large\bf 0,077};
+                \fill[orange!25](6,5)rectangle(6.5,6);
+                \fill[red!25](6.5,5)rectangle(7,6);
+                \path(6.5,5.5)node{\Large\bf 0,469};
+                \path(7.5,5.5)node{\Large\bf 0,495};
+                \path(8.5,5.5)node{\Large\bf 0,510};
+                \fill[orange!25](0,6)rectangle(1,7);
+                \path(0.5,6.5)node{\Large\bf 0,023};
+                \fill[orange!25](1,6)rectangle(2,7);
+                \path(1.5,6.5)node{\Large\bf 0,037};
+                \fill[orange!25](2,6)rectangle(3,7);
+                \path(2.5,6.5)node{\Large\bf 0,049};
+                \path(3.5,6.5)node{\Large\bf 0,081};
+                \fill[orange!25](4,6)rectangle(5,7);
+                \path(4.5,6.5)node{\Large\bf 0,212};
+                \path(5.5,6.5)node{\Large\bf 0,037};
+                \fill[orange!25](6,6)rectangle(6.5,7);
+                \fill[red!25](6.5,6)rectangle(7,7);
+                \path(6.5,6.5)node{\Large\bf 0,414};
+                \path(7.5,6.5)node{\Large\bf 0,49};
+                \path(8.5,6.5)node{\Large\bf 0,4};
+                \fill[orange!25](0,7)rectangle(0.5,8);
+                \fill[red!25](0.5,7)rectangle(1,8);
+                \path(0.5,7.5)node{\Large\bf 0,011};
+                \fill[red!25](1,7)rectangle(2,8);
+                \path(1.5,7.5)node{\Large\bf 0,039};
+                \fill[red!25](2,7)rectangle(3,8);
+                \path(2.5,7.5)node{\Large\bf 0,052};
+                \fill[red!25](3,7)rectangle(4,8);
+                \path(3.5,7.5)node{\Large\bf 0,07};
+                \fill[red!25](4,7)rectangle(4.5,8);
+                \fill[orange!25](4.5,7)rectangle(5,8);
+                \path(4.5,7.5)node{\Large\bf 0,221};
+                \path(5.5,7.5)node{\Large\bf 0,092};
+                \fill[orange!25](6,7)rectangle(6.5,8);
+                \fill[red!25](6.5,7)rectangle(7,8);
+                \path(6.5,7.5)node{\Large\bf 0,348};
+                \path(7.5,7.5)node{\Large\bf 0,444};
+                \path(8.5,7.5)node{\Large\bf 0,347};
+                \fill[orange!25](0,8)rectangle(0.5,9);
+                \fill[red!25](0.5,8)rectangle(1,9);
+                \path(0.5,8.5)node{\Large\bf 0,007};
+                \path(1.5,8.5)node{\Large\bf 0,027};
+                \path(2.5,8.5)node{\Large\bf 0,148};
+                \path(3.5,8.5)node{\Large\bf 0,235};
+                \fill[red!25](4,8)rectangle(5,9);
+                \fill[orange!25](4.5,8)rectangle(5,8.5);
+                \path(4.5,8.5)node{\Large\bf 0,222};
+                \fill[red!25](5,8.5)rectangle(6,9);
+                \fill[orange!25](5,8)rectangle(6,8.5);
+                \path(5.5,8.5)node{\Large\bf 0,254};
+                \fill[red!25](6,8)rectangle(7,9);
+                \fill[orange!25](6,8)rectangle(6.5,8.5);
+                \path(6.5,8.5)node{\Large\bf 0,309};
+                \path(7.5,8.5)node{\Large\bf 0,310};
+                \path(8.5,8.5)node{\Large\bf 0,340};
+                \path(9.6,0.5)node{$\longrightarrow$ Sortie};
+                \draw(0,0)grid(9,9);
+            \end{tikzpicture}
+        \end{center}
+        \item\textbf{\Large Épreuve 6} :\\
+        Les dessins en perspective étaient particulièrement difficiles cette année.\\
+        \pagebreak
+        \item\textbf{\Large Épreuve 7}\niv{3} :\\
+        Les coloriages suivants ont, également, été acceptés :\\
+        \echelle{0.75}
+        \begin{minipage}{1cm}
+            \begin{tikzpicture}[scale=0.5]
+                \draw[fill=white](0,15)rectangle(1,16)node[midway]{\LARGE 1};
+                \draw[fill=white](0,7.5)rectangle(1,8.5)node[midway]{\LARGE 2};
+                \draw[fill=white](0,0)rectangle(1,1)node[midway]{\LARGE 3};
+            \end{tikzpicture}
+        \end{minipage}
+        \begin{minipage}{8cm}
+            \begin{tikzpicture}[scale=\scale]
+		        \foreach\i in {0,1,...,4}{
+			        \foreach\j in {0,1,...,4}{
+				        \tkzDefPoint(2*\i,2*\j){P\i\j}
+			        }
+		        }
+		        \tkzInterLL(P20,P44)(P04,P40)\tkzGetPoint{J1}
+		        \tkzInterLL(P24,P40)(P00,P44)\tkzGetPoint{J2}
+		        \tkzInterLL(P02,P44)(P04,P40)\tkzGetPoint{J3}
+		        \tkzInterLL(P04,P20)(P00,P44)\tkzGetPoint{J4}
+		        \tkzDrawPolygon[fill=red!75](P20,J1,P42,J2,P24,J3,P02,J4)
+		        \draw(0,0)rectangle(8,8);
+		        \draw(0,0)--(8,8);
+		        \draw(0,8)--(8,0);
+		        \draw(4,0)--(4,8);
+		        \draw(0,4)--(8,4);
+		        \draw(0,0)--(4,8);
+		        \draw(0,8)--(4,0);
+		        \draw(4,0)--(8,8);
+		        \draw(4,8)--(8,0);
+		        \draw(0,0)--(8,4);
+		        \draw(0,4)--(8,0);
+		        \draw(0,4)--(8,8);
+		        \draw(0,8)--(8,4);
+	        \end{tikzpicture}
+	        
+	        \vspace{2mm}
+	        \begin{tikzpicture}[scale=\scale]
+		        \foreach\i in {0,1,...,4}{
+			        \foreach\j in {0,1,...,4}{
+				        \tkzDefPoint(2*\i,2*\j){P\i\j}
+		        	}
+		        }
+		        \tkzInterLL(P30,P34)(P02,P40)\tkzGetPoint{I1}
+		        \tkzInterLL(P01,P41)(P24,P40)\tkzGetPoint{I2}
+		        \tkzInterLL(P10,P14)(P04,P42)\tkzGetPoint{I3}
+		        \tkzInterLL(P03,P43)(P20,P04)\tkzGetPoint{I4}
+		        \tkzDrawPolygon[fill=red!25](P00,P21,I1,P31,I2,P32,P44,P23,I3,P13,I4,P12)
+		        \tkzInterLL(P04,P12)(P02,P44)\tkzGetPoint{J1}
+		        \tkzInterLL(P00,P24)(P02,P40)\tkzGetPoint{J2}
+		        \tkzInterLL(P04,P20)(P02,P40)\tkzGetPoint{J3}
+		        \tkzInterLL(P04,P20)(P00,P42)\tkzGetPoint{J4}
+		        \tkzInterLL(P20,P44)(P02,P40)\tkzGetPoint{J5}
+		        \tkzInterLL(P20,P44)(P00,P42)\tkzGetPoint{J6}
+		        \tkzInterLL(P00,P42)(P24,P40)\tkzGetPoint{J7}
+		        \tkzInterLL(P20,P44)(P04,P42)\tkzGetPoint{J8}
+		        \tkzInterLL(P24,P40)(P04,P42)\tkzGetPoint{J9}
+		        \tkzInterLL(P24,P40)(P02,P44)\tkzGetPoint{J10}
+		        \tkzInterLL(P00,P24)(P04,P42)\tkzGetPoint{J11}
+		        \tkzInterLL(P00,P24)(P02,P44)\tkzGetPoint{J12}
+		        \tkzDrawPolygon[fill=white](J1,P12,J2,J3,J4,P21,J5,J6,J7,P32,J8,J9,J10,P23,J11,J12)
+		        \draw(0,0)rectangle(8,8);
+		        \foreach\i in {2,4,6}{
+			        \draw(\i,0)--(\i,8);
+		        	\draw(0,\i)--(8,\i);
+		        }
+		        \draw(0,0)--(4,8);
+		        \draw(0,8)--(4,0);
+		        \draw(4,0)--(8,8);
+		        \draw(4,8)--(8,0);
+		        \draw(0,0)--(8,4);
+		        \draw(0,4)--(8,0);
+		        \draw(0,4)--(8,8);
+		        \draw(0,8)--(8,4);
+	        \end{tikzpicture}
+	        
+	        \vspace{2mm}
+	        \begin{tikzpicture}[scale=\scale]
+	            \foreach\i in {0,1,...,4}{
+			        \foreach\j in {0,1,...,4}{
+				        \tkzDefPoint(2*\i,2*\j){P\i\j}
+		        	}
+		        }
+		        \tkzDrawPolygon[fill=red!50](P10,P21,P30,P41,P32,P43,P34,P23,P14,P03,P12,P01)
+		        \tkzDrawPolygon[fill=white](P21,P32,P23,P12)
+		        \draw(0,0)rectangle(8,8);
+		        \foreach\i in {2,4,6}{
+			        \draw(\i,0)--(\i,8);
+			        \draw(0,\i)--(8,\i);
+		        }
+		        \foreach\i in {2,4,6,8}{
+			        \draw(0,\i)--(\i,0);
+			        \draw(0,8-\i)--(\i,8);
+			        \draw(8-\i,8)--(8,8-\i);
+			        \draw(8,\i)--(8-\i,0);
+		        }
+	        \end{tikzpicture}
+        \end{minipage}
+        \begin{minipage}{1.5cm}
+            \begin{tikzpicture}[scale=\scale]
+                \begin{scope}[shift={(0.5,2.3)}]
+                    \draw[fill=white](0,1)rectangle(1,2)node[midway]{\LARGE 3};
+                \end{scope}
+                \begin{scope}[shift={(0.25,2.9)}]
+                    \draw[fill=white](0,1)rectangle(1,2)node[midway]{\LARGE 2};
+                \end{scope}
+                \draw[fill=white](0,4.5)rectangle(1,5.5)node[midway]{\LARGE 1};
+            \end{tikzpicture}
+        \end{minipage}
+        \begin{minipage}{7cm}
+            \begin{LARGE}Résultat :\end{LARGE}\\
+            
+            \begin{tikzpicture}[scale=\scale]
+		        \foreach\i in {0,1,...,4}{
+			        \foreach\j in {0,1,...,4}{
+				        \tkzDefPoint(2*\i,2*\j){P\i\j}
+			        }
+	        	}
+		        \tkzDrawPolygon[fill=black!50](P10,P21,P30,P41,P32,P43,P34,P23,P14,P03,P12,P01)
+		        \tkzInterLL(P30,P34)(P02,P40)\tkzGetPoint{I1}
+		        \tkzInterLL(P01,P41)(P24,P40)\tkzGetPoint{I2}
+		        \tkzInterLL(P10,P14)(P04,P42)\tkzGetPoint{I3}
+		        \tkzInterLL(P03,P43)(P20,P04)\tkzGetPoint{I4}
+		        \tkzDrawPolygon[fill=black!25](P00,P21,I1,P31,I2,P32,P44,P23,I3,P13,I4,P12)
+		        \tkzInterLL(P20,P44)(P04,P40)\tkzGetPoint{J1}
+		        \tkzInterLL(P24,P40)(P00,P44)\tkzGetPoint{J2}
+		        \tkzInterLL(P02,P44)(P04,P40)\tkzGetPoint{J3}
+		        \tkzInterLL(P04,P20)(P00,P44)\tkzGetPoint{J4}
+		        \tkzDrawPolygon[fill=black!75](P20,J1,P42,J2,P24,J3,P02,J4)
+		        \tkzDrawPolygon(P00,P04,P44,P40)
+		        \tkzDrawSegments(P00,P42 P40,P02 P02,P44 P04,P42 P04,P20 P00,P24 P20,P44 P40,P24)
+		        \tkzDrawSegments(P03,P14 P02,P24 P01,P34 P00,P44 P10,P43 P20,P42 P30,P41)
+		        \tkzDrawSegments(P04,P40 P01,P10 P02,P20 P03,P30 P14,P41 P24,P42 P34,P43)
+		        \tkzDrawSegments(P01,P41 P02,P42 P03,P43 P10,P14 P20,P24 P30,P34)
+	        \end{tikzpicture}
+        \end{minipage}
+        
+        \vspace*{5mm}
+        \item\textbf{\Large Épreuve 8} :\\
+        Les pliages, nouveauté 2025, ont différemment été appréciés. Cette épreuve a été, sans doute, victime de la nouveauté et nous pensons le proposer de nouveau l'année prochaine.
+    \end{itemize}
+    \bigskip
+    \textbf{Vous trouverez dans les pages suivantes le classement des groupes par catégorie.}
+    
+    Chaque classe recevra un diplôme à imprimer qui sera envoyé par courriel à l'enseignant·e.
+    \pagebreak
+    \input{palmares/classement}
+\end{document}

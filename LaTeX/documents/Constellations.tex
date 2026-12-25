@@ -1,0 +1,179 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \usepackage{customdice}
+    \usepackage{JeuxCartes}
+
+\geometry{left=1cm,right=1cm,top=1cm,bottom=1cm,headheight=0pt,headsep=0pt,footskip=0pt}
+
+% ------------------------------
+% Constellation du Dé
+% ------------------------------
+
+\setdicefacesize{4.5}
+
+% ------------------------------
+% Dessin d'un chat
+% ------------------------------
+\newcommand{\UnChat}{%
+    \begin{tikzpicture}[scale=0.15]
+        \draw[fill=white,draw=black,line width=0.6pt](0,0)ellipse(0.8 and 1.2);
+        \draw[fill=white,draw=black,line width=0.6pt](0,1.5)circle(0.65);
+        \draw[fill=white,draw=black,line width=0.6pt](-0.55,1.9)--(-0.35,2.5)--(-0.1,2.05);
+        \draw[fill=white,draw=black,line width=0.6pt](0.55,1.9)--(0.35,2.5)--(0.1,2.05);
+        \draw[line width=0.6pt](0.7,-0.8)..controls(1.4,-0.6)and(1.4,0.4)..(1.0,0.6);
+    \end{tikzpicture}%
+}
+
+% ------------------------------
+% Cartes à points
+% ------------------------------
+
+\newcommand{\cartes}[1]{%
+    \begin{tikzpicture}[scale=0.38]
+        \draw[line width=1pt](0,0) grid (5,2);
+        \ifnum#1>0
+            \foreach \i in {1,...,#1} {
+                \pgfmathtruncatemacro{\col}{int((\i-1)/2)}
+                \pgfmathtruncatemacro{\lig}{mod(\i-1,2)}
+                \fill(\col+0.5,\lig+0.5)circle(0.28);
+            }
+        \fi
+    \end{tikzpicture}%
+}
+
+% ------------------------------
+% Cartes Herbinière-Lebert
+% ------------------------------
+
+\newcommand{\cartesHL}[1]{%
+    \begin{tikzpicture}[scale=0.38, baseline=0.5ex]
+        \ifnum#1>0
+            \foreach \i in {1,...,#1} {
+                \pgfmathtruncatemacro{\col}{int((\i-1)/2)}
+                \pgfmathtruncatemacro{\lig}{mod(\i-1,2)}
+                \fill(\col+0.5,\lig+0.5)circle(0.28);
+            }
+            \pgfmathtruncatemacro{\largeur}{int((#1+1)/2)}
+            \ifnum#1=1
+                \draw[line width=1.1pt](0,0)rectangle(1,1);
+            \else
+                \ifodd#1
+                \draw[line width=1.1pt](0,0)--(\largeur,0)--(\largeur,1)--(\largeur-1,1)--(\largeur-1,2)--(0,2)--cycle;
+                \else
+                \draw[line width=1.1pt](0,0)rectangle(\largeur,2);
+                \fi
+            \fi
+        \fi
+    \end{tikzpicture}%
+}
+
+% ------------------------------
+% Écritures en lettres
+% ------------------------------
+\newcommand{\NombreEnLettres}[1]{%
+    \ifcase#1\or un\or deux\or trois\or quatre\or cinq\or six\or sept\or huit\or neuf\or dix\fi%
+}
+
+% ==============================
+% Bandes de 10 cases
+% ==============================
+\newcommand{\BandeNombre}[1]{%
+    \begin{tikzpicture}
+        \tikzset{
+            case/.style={
+                draw=black,
+                line width=1.2pt,
+                rounded corners=5pt,
+                minimum width=2.45cm,
+                minimum height=2.45cm,
+                inner sep=0pt
+            }
+        }
+        % CASE 1 : Écritures chiffrées
+        \node[case](c1)at(0,0){\sffamily\bfseries\fontsize{32}{36}\selectfont #1};
+        % CASE 2 : Dés (version 1)
+        \node[case](c2)at(0,-2.60){};
+        \ifnum#1<6
+            \node at(c2.center){\dice{#1}};
+        \else
+            \pgfmathtruncatemacro{\resteCinq}{#1-5}
+            \node at([shift={(-0.45,0.45)}]c2.center){\dice{5}};
+            \node at([shift={(0.45,-0.45)}]c2.center){\dice{\resteCinq}};
+        \fi
+        % CASE 3 : Doigts (SVG D1 à D10)
+        \node[case](c3)at(0,-5.20){%
+            \includesvg[width=2.05cm,height=2.05cm,keepaspectratio]{mains/D#1}%
+        };
+        % CASE 4 : Collections de chats
+        \node[case](c4)at(0,-7.80){};
+        \foreach\i in {1,...,#1}{
+            \pgfmathtruncatemacro{\col}{mod(\i-1,3)}
+            \pgfmathtruncatemacro{\lig}{int((\i-1)/3)}
+            \pgfmathsetmacro{\decal}{ifthenelse(mod(\col,2)==1,-0.08,0.08)}
+            \node at([shift={(-0.65+\col*0.65,0.8-\lig*0.6+\decal)}]c4.center){\UnChat};
+        }
+        % CASE 5 : Cartes à points
+        \node[case](c5)at(0,-10.40){\cartes{#1}};
+        % CASE 6 : Cartes Herbinière-Lebert
+        \node[case](c6)at(0,-13.00){\cartesHL{#1}};
+        % CASE 7 : Barres obliques
+        \node[case](c7)at(0,-15.60){};
+        \begin{scope}[shift={(c7.center)},rotate=-35]
+            \foreach\i in {1,...,#1}{
+                \pgfmathsetmacro{\xpos}{(\i-(#1+1)/2)*0.175}
+                \draw[line width=2pt,line cap=butt](\xpos,-0.55)--(\xpos,0.55);
+            }
+        \end{scope}
+        % CASE 8 : Cartes à jouer
+        \node[case](c8)at(0,-18.20){%
+            \ifnum#1=1
+                \AffCartesJeu[Hauteur=1.95,StyleJeu=v3]{AP}%
+            \else
+                \AffCartesJeu[Hauteur=1.95,StyleJeu=v3]{#1P}%
+            \fi
+        };
+        % CASE 9 : Dés (version 2)
+        \node[case](c9)at(0,-20.80){};
+        \ifnum#1<7
+            \node at(c9.center){\dice{#1}};
+        \else
+            \pgfmathtruncatemacro{\resteSix}{#1 - 6}
+            \node at([shift={(-0.45,0.45)}]c9.center){\dice{6}};
+            \node at([shift={(0.45,-0.45)}]c9.center){\dice{\resteSix}};
+        \fi
+        % CASE 10 : Écriture en lettres
+        \node[case](c10)at(0,-23.40){\sffamily\Large\NombreEnLettres{#1}};
+    \end{tikzpicture}%
+}
+
+% ------------------------------
+% Trait de découpe
+% ------------------------------
+
+\newcommand{\TraitDecoupe}{%
+    \begin{tikzpicture}
+        \draw[dashed, gray, line width=0.8pt] (0, 1.225) -- (0, -24.625);
+    \end{tikzpicture}%
+}
+
+\begin{document}
+    \pagestyle{empty}
+    \vspace*{\fill}
+    \noindent
+    \foreach\n in {1,...,5}{%
+        \BandeNombre{\n}%
+        \ifnum\n<5\hfill\TraitDecoupe\hfill\fi
+    }%
+    \vspace*{\fill}
+    \newpage
+    \vspace*{\fill}
+    \noindent
+    \foreach\n in {6,...,10}{%
+        \BandeNombre{\n}%
+        \ifnum\n<10\hfill\TraitDecoupe\hfill\fi
+    }%
+    \vspace*{\fill}
+\end{document}

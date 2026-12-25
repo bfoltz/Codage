@@ -1,0 +1,232 @@
+% =====================================================
+% Jeux mathématiques
+% =====================================================
+
+% -----------------------------------------------------
+% Binero
+% -----------------------------------------------------
+
+\newcommand{\binero}[1]{
+	% #1 : Liste des nombres, séparés par des virgules de la forme colonne/ligne/valeur (ligne 1 = haut, ligne 6 = bas), à placer de la grille
+	Remplir les cases blanches de la grille de façon à avoir trois 0 et trois 1 sur chaque ligne et chaque colonne. Attention, il ne peut pas y avoir plus de deux fois de suite le même chiffre.\\
+	\vspace*{5mm}
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\def\thick{2pt}    % épaisseur des zones
+			% Grille
+			\foreach \i in {0,...,6}{
+				\draw(\i,0)--(\i,6);
+				\draw(0,\i)--(6,\i);
+			}
+			\draw[line width=\thick](0,0)rectangle(6,6);
+			% Placement des nombres
+			\foreach \col/\row/\val in {#1}{
+				\node at ({\col-0.5},{6.5-\row}){\Large\val};
+			}
+		\end{tikzpicture}
+	\end{center}
+}
+
+% -----------------------------------------------------
+% Kenken
+% -----------------------------------------------------
+
+\newcommand{\kenken}[4]{
+	% #1 : Nombre de colonnes et de lignes
+	% #2 : Régions définies comme des polygones, donnés en unités "cases", encadrés par des accolades (ligne 0 = haut, ligne #1 = bas)
+	% #3 : Liste des résultats et opérations, séparés par des virgules de la forme colonne/ligne/valeur (ligne 1 = haut, ligne #1 = bas), à placer de la grille
+	% #4 : Liste des nombres, séparés par des virgules de la forme colonne/ligne/valeur (ligne 1 = haut, ligne #1 = bas), à placer de la grille
+	Placer dans chaque case un chiffre de 1 à #1.\\
+	Il ne peut y avoir deux fois le même chiffre sur une ligne ou une colonne.\\
+	Le chiffre inscrit en haut à gauche de chaque bloc est le résultat de l'opération (addition, soustraction, multiplication ou division) effectuée avec les chiffres du même bloc.
+	\begin{center}
+		\begin{tikzpicture}[scale=1]
+			\def\thick{2pt}    	% épaisseur des zones
+			% Grille
+			\foreach \i in {0,...,#1}{
+				\draw[gray](\i,0)--(\i,#1);
+				\draw[gray](0,\i)--(#1,\i);
+			}
+			\draw[line width=\thick](0,0)rectangle(#1,#1);
+			% Régions
+			\foreach \poly in {#2}{
+				\begin{scope}[yshift=#1cm,yscale=-1]
+					\draw[line width=\thick]\poly;
+				\end{scope}
+			}
+			% Placement des opérations
+			\foreach \col/\row/\val in {#3}{\node at ({\col+0.35},{#1-0.25-\row}){\footnotesize\val};}
+			% Placement des nombres
+			\foreach \col/\row/\val in {#4}{\node at ({\col-0.5},{#1+0.5-\row}){\Large\val};}
+		\end{tikzpicture}
+	\end{center}
+}
+
+% -----------------------------------------------------
+% Pentagramme
+% -----------------------------------------------------
+
+\newcommand{\etoile}[2]{%
+	% #1 : Liste des nombres, séparés par des virgules, à placer dans l'étoile
+	% #2 : Liste des nombres, séparés par des virgules, à utiliser pour compléter l'étoile
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\setsepchar{,}
+			\readlist*\nbre{#1}
+			\foreach \i [count=\j from 6] in {1,...,5}{
+				\coordinate (v\i) at ({18+360/5*\i}:4cm);
+				\coordinate (v\j) at ({56+360/5*\i}:1.5cm);
+			}
+			\draw[line width=4pt](v1)--(v3)--(v5)--(v2)--(v4)--cycle;
+			\foreach \i in {1,...,10}{
+				\draw[fill=white](v\i)circle(18pt)node{\Large\nbre[\i]};
+			}
+		\end{tikzpicture}
+	\end{center}
+	\vspace*{5mm}
+	Il faut utiliser les nombres suivants :
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\foreach \x [count=\i from 0] in {#2}{
+				\draw[fill=white]({1.5*\i},0)circle(18pt)node{\Large\x};
+			}
+		\end{tikzpicture}
+	\end{center}
+	afin que les 4 nombres d'une même ligne droite aient la même somme.
+}
+
+% -----------------------------------------------------
+% Sudoku 6x6
+% -----------------------------------------------------
+
+\newcommand{\sudokuSix}[1]{
+	% #1 : Liste des nombres, séparés par des virgules de la forme colonne/ligne/valeur (ligne 1 = haut, ligne 6 = bas), à placer de la grille
+	Chaque chiffre entre 1 et 6 ne doit être présent qu'une fois sur chaque ligne, chaque colonne,
+	et chaque zone entourée par une ligne épaisse.\\
+		\vspace*{5mm}
+		\begin{center}
+			\begin{tikzpicture}[scale=\scale]
+				\def\thick{2pt}    % épaisseur des zones
+			% Grille
+			\foreach \i in {0,...,6}{
+				\draw(\i,0)--(\i,6);
+				\draw(0,\i)--(6,\i);
+			}
+			% Régions
+			\foreach \x in {0,3,6}{
+				\draw[line width=\thick](\x,0)--(\x,6);
+			}
+			\foreach \y in {0,2,4,6}{
+				\draw[line width=\thick](0,\y)--(6,\y);
+			}
+			% Placement des nombres
+			\foreach \col/\row/\val in {#1}{
+				\node at ({\col-0.5},{6.5-\row}){\Large\val};
+			}
+		\end{tikzpicture}
+	\end{center}
+}
+
+
+% -----------------------------------------------------
+% Suguru
+% -----------------------------------------------------
+
+\newcommand{\suguru}[4]{
+	% #1 : Nombre de colonnes
+	% #2 : Nombre de lignes
+	% #3 : Régions définies comme des polygones, donnés en unités "cases", encadrés par des accolades (ligne 0 = haut, ligne #2 = bas)
+	% #4 : Liste des nombres, séparés par des virgules de la forme colonne/ligne/valeur (ligne 1 = haut, ligne #2 = bas), à placer de la grille
+	Compléter la grille avec les chiffres manquants, sachant qu'une zone d'une case contient forcément le chiffre 1, une zone de deux case contient les chiffres 1 et 2, une zone de trois cases contient les chiffres 1 ; 2 et 3, etc.\\
+	Deux chiffres identiques ne peuvent être placés côte à côte, ni en diagonale.
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\def\thick{2pt}    	% épaisseur des zones
+			% Grille
+			\foreach \i in {0,...,#1}{\draw[gray](\i,0)--(\i,#2);}
+			\foreach \j in {0,...,#2}{\draw[gray](0,\j)--(#1,\j);}
+			\draw[line width=\thick](0,0)rectangle(5,6);
+			% Régions
+			\foreach \poly in {#3}{
+				\begin{scope}[yshift=#2cm,yscale=-1]
+					\draw[line width=\thick]\poly;
+				\end{scope}
+			}
+			% Placement des nombres
+			\foreach \col/\row/\val in {#4}{\node at ({\col-0.5},{#2+0.5-\row}){\Large\val};}
+		\end{tikzpicture}
+	\end{center}
+}
+
+% -----------------------------------------------------
+% Tétonor
+% -----------------------------------------------------
+
+\newcommand{\tetonor}[2]{
+	% #1 : Liste de paires de nombres, séparés par des virgules
+	% #2 : Liste des nombres des grilles, séparés par des virgules
+	Remplir les grilles, en additionnant ou en multipliant une paire des nombres suivants :\\
+	À la fin, il ne doit plus rester de nombre non utilisé.
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\foreach \x [count=\i from 0] in {#1}{
+				\draw[fill=white]({1.25*\i},0)circle(15pt)node{\Large\x};
+			}
+		\end{tikzpicture}
+	\end{center}
+	Chaque paire de nombres doit être utilisée deux fois : une fois pour une addition et une fois pour une multiplication, pour remplir deux grilles.	
+	\begin{center}
+		\begin{tikzpicture}[scale=\scale]
+			\foreach \x [count=\i from 0] in {#2}{
+				% calcul colonne et ligne
+				\pgfmathtruncatemacro{\col}{mod(\i,2)} % colonne 0 ou 1
+				\pgfmathtruncatemacro{\row}{int(\i/2)} % ligne 0,1,2
+				% coordonnées (espacements horizontaux = 5, verticaux = -3)
+				\def\xshift{4*\col}
+				\def\yshift{-2.5*\row}
+				% dessin de la grille
+				\draw(\xshift,1+\yshift)rectangle(3+\xshift,2+\yshift) node[midway]{\Large\x};
+				\draw(\xshift,0+\yshift)rectangle(3+\xshift,1+\yshift);
+				\draw(1+\xshift,0+\yshift)rectangle(2+\xshift,1+\yshift);
+			}
+		\end{tikzpicture}
+	\end{center}
+}
+
+% -----------------------------------------------------
+% Yohaku
+% -----------------------------------------------------
+
+\newcommand{\yohaku}[2]{
+	% #1 : Liste des nombres, séparés par des virgules de la forme colonne/ligne/valeur (ligne 1 = haut, ligne 6 = bas), à placer de la grille
+	% #2 : Liste des nombres, séparés par des virgules, à utiliser pour compléter la grille
+	\begin{center}
+		\begin{tikzpicture}[scale=1]
+			\def\thick{2pt}    % épaisseur des zones
+			% Grille
+			\fill[bleu!20](0,0)rectangle(4,1);
+			\fill[bleu!20](3,0)rectangle(4,4);
+			\foreach \i in {0,...,4}{
+				\draw(\i,0)--(\i,4);
+				\draw(0,\i)--(4,\i);
+			}
+			\draw[line width=\thick,white](0,0)--(4,0);
+			\draw[line width=\thick,white](4,0)--(4,4);
+			\draw[line width=\thick](0,1)rectangle(3,4);
+			% Placement des nombres
+			\foreach \col/\row/\val in {#1}{
+				\node at ({\col-0.5},{4.5-\row}){\Large\val};
+			}
+			\end{tikzpicture}
+		\end{center}
+		\vspace*{5mm}
+		Il faut utiliser les nombres suivants :
+		\begin{center}
+			\begin{tikzpicture}[scale=\scale]
+				\foreach \x [count=\i from 0] in {#2}{
+					\draw[fill=white]({1.25*\i},0)circle(15pt)node{\Large\x};
+				}
+			\end{tikzpicture}
+		\end{center}
+		afin d'obtenir, par additions successives, le total indiqué au bout de chaque ligne et de chaque colonne.
+}

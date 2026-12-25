@@ -1,0 +1,628 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 2}
+	\end{center}
+	Les exercices marqués d'un $\blacktriangleright$ sont à préparer en autonomie et à rédiger soigneusement pour le TD suivant. Le chargé de TD pourra en relever et noter certains.
+	\begin{exercice}
+		Soit $p$ et $q$ deux propositions logiques. Montrer à l'aide d'une table de vérité que les deux propositions suivantes ne peuvent être confondues :
+		$$(p\lor q)\land r\quad\text{et}\quad p\lor(q\land r)$$
+	\end{exercice}
+	\begin{correction}
+		Table de vérité :
+		\begin{center}
+			\begin{tblr}{colspec={*{3}{c}||*{4}{c}},hline{2},vline{2-Y}}
+				$p$&$q$&$r$&$p\lor q$&$(p\lor q)\land r$&$q\land r$&$p\lor(q\land r)$\\
+				V&V&V&V&V&V&V\\
+				V&V&F&V&F&F&V\\
+				V&F&V&V&V&F&V\\
+				V&F&F&V&F&F&V\\
+				F&V&V&V&V&V&V\\
+				F&V&F&V&F&F&F\\
+				F&F&V&F&F&F&F\\
+				F&F&F&F&F&F&F
+			\end{tblr}
+		\end{center}
+		On observe que les colonnes $(p\lor q)\land r$ et $p\lor(q\land r)$ ne sont pas identiques (par exemple, la 6$\ieme$ ligne diffère). Donc, ces deux expressions ne sont pas équivalentes.
+	\end{correction}
+	\begin{exercice}
+		Soit $p$ et $q$ deux propositions logiques. On construit les deux propositions :
+		\begin{align*}
+			P_1&=(p\lor q)\land\neg(p\land q)\\
+			P_2&=(p\land\neg q)\lor(q\land\neg p)
+		\end{align*}
+		\begin{questions}
+			\item Donner les tables de vérité de $P_1$ et $P_2$. Qu'en concluez-vous ?
+			\begin{correction}
+				Table de vérité :
+				\begin{center}
+					\begin{tblr}{colspec={*{2}{c}||*{6}{c}},hline{2},vline{2-Y}}
+						$p$&$q$&$p\lor q$&$p\land q$&$\neg(p\land q)$&$P_1$&$p\land\neg q$&$q\land\neg p$&$P_2$\\
+						V&V&V&V&F&F&F&F&F\\
+						V&F&V&F&V&V&V&F&V\\
+						F&V&V&F&V&V&F&V&V\\
+						F&F&F&F&F&F&F&F&F
+					\end{tblr}
+				\end{center}
+				On observe que $P_1$ et $P_2$ ont exactement les mêmes valeurs, donc $P_1\iff P_2$.
+			\end{correction}
+			\item Redémontrer le résultat en utilisant directement les propriétés des connecteurs (en particulier les lois de Morgan).
+			\begin{correction}
+				\begin{alignat*}{2}
+					P_1&\iff(p\lor q)\land\neg(p\land q)&\\
+					&\iff(p\lor q)\land(\neg p\lor\neg q)&\quad&\text{en utilisant la loi de De Morgan}\\
+					&\iff(p\land\neg p)\lor(p\land\neg q)\lor(q\land\neg p)\lor(q\land\neg q)&\quad&\text{en développant avec la distributivité}\\
+					&\iff(p\land\neg q)\lor(q\land\neg p)&\quad&\text{car }p\land\neg p\iff\bot\text{ et }q\land\neg q\iff\bot\\
+					&\iff P_2
+				\end{alignat*}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Donner les tables de vérité des propositions suivantes :
+		\begin{questions}
+			\item$(P \land Q)\lor(\neg P\land\neg Q)$
+			\begin{correction}
+				\begin{center}
+					\begin{tblr}{colspec={*{2}{c}||*{5}{c}},hline{2},vline{2-Y}}
+						$P$&$Q$&$P\land Q$&$\neg P$&$\neg Q$&$\neg P\land\neg Q$&$(P\land Q)\lor(\neg P\land\neg Q)$\\
+						V&V&V&F&F&F&V\\
+						V&F&F&F&V&F&F\\
+						F&V&F&V&F&F&F\\
+						F&F&F&V&V&V&V
+					\end{tblr}
+				\end{center}
+				On remarque que cette proposition est vraie lorsque $P$ et $Q$ sont tous deux vrais ou tous deux faux : $((P\land Q)\lor(\neg P\land\neg Q))\iff(P\iff Q)$.
+			\end{correction}
+			\item $P\land(Q\implies P)$
+			\begin{correction}
+				Table de vérité :
+				\begin{center}
+					\begin{tblr}{colspec={*{2}{c}||*{2}{c}},hline{2},vline{2-Y}}
+						$P$&$Q$&$Q\implies P$&$P\land(Q\implies P)$\\
+						V&V&V&V\\
+						V&F&V&V\\
+						F&V&F&F\\
+						F&F&V&F
+					\end{tblr}
+				\end{center}
+				On remarque que cette proposition est vraie lorsque $P$ est vraie.\\
+				\begin{alignat*}{2}
+					(P\land(Q\implies P))&\iff(P\land(\neg Q\lor P))&\quad&\text{car }Q\implies P\iff\neg Q\lor P\\
+					&\iff(P\land\neg Q)\lor(P\land P)&\quad&\text{en développant par distributivité}\\
+					&\iff(P\land\neg Q)\lor P&\quad&\text{car }P\land P\iff P\\
+					&\iff P
+				\end{alignat*}
+			\end{correction}
+			\item$((P\implies Q)\implies Q)\implies P$
+			\begin{correction}
+				Table de vérité :
+				\begin{center}
+					\begin{tblr}{colspec={*{2}{c}||*{3}{c}},hline{2},vline{2-Y}}
+						$P$&$Q$&$P\implies Q$&$(P\implies Q)\implies Q$&$((P\implies Q)\implies Q)\implies P$\\
+						V&V&V&V&V\\
+						V&F&F&V&V\\
+						F&V&V&V&F\\
+						F&F&V&F&V\\
+					\end{tblr}
+				\end{center}
+				\begin{alignat*}{2}
+					((P\implies Q)\implies Q)\implies P)&\iff((\neg P\lor Q)\implies Q)\implies P)&\quad&\text{car }P\implies Q\iff\neg P\lor Q\\
+					&\iff(\neg(\neg P\lor Q)\lor Q)\implies P&\quad&\text{or }\neg(\neg P\lor Q)\iff P\land\neg Q\\
+					&\iff(P\lor Q)\implies P&\quad&\text{car }(P\land\neg Q)\lor Q\iff P\lor Q\\
+					&\iff P\lor\neg Q&\quad&\text{car }(P\lor Q)\implies P\iff\neg(P\lor Q)\lor P\\
+					&&&\iff(\neg P\land\neg Q)\lor P
+				\end{alignat*}
+			\end{correction}
+			\item$(P\implies(Q\implies R))\implies(R\lor \neg P)$
+			\begin{correction}
+				Table de vérité :
+				\begin{center}
+					\begin{tblr}{colspec={*{3}{c}||*{4}{c}},hline{2},vline{2-Y}}
+						$P$&$Q$&$R$&$Q\implies R$&$P\implies(Q\implies R)$&$R\lor\neg P$&$(P\implies(Q\implies R))\implies(R\lor \neg P)$\\
+						V&V&V&V&V&V&V\\
+						V&V&F&F&F&F&V\\
+						V&F&V&V&V&V&V\\
+						V&F&F&V&V&F&F\\
+						F&V&V&V&V&V&V\\
+						F&V&F&F&V&V&V\\
+						F&F&V&V&V&V&V\\
+						F&F&F&V&V&V&V
+					\end{tblr}
+				\end{center}
+			\end{correction}
+			\item$(P\lor(Q\implies R))\iff((\neg R\land\neg P)\lor Q)$
+			\begin{correction}
+				Table de vérité :
+				\begin{center}
+					\begin{tblr}{colspec={*{3}{c}||*{5}{c}},hline{2},vline{2-Y}}
+						$P$&$Q$&$R$&$Q\implies R$&$P\lor(Q\implies R)$&$\neg R\land\neg P$&Résultat\\
+						V&V&V&V&V&F&V&V\\
+						V&V&F&F&V&F&V&V\\
+						V&F&V&V&V&F&F&V\\
+						V&F&F&F&V&V&V&V\\
+						F&V&V&V&V&F&V&V\\
+						F&V&F&F&F&V&V&V\\
+						F&F&V&V&V&F&F&V\\
+						F&F&F&F&F&V&V&V\\
+					\end{tblr}
+				\end{center}
+				On remarque que cette proposition est une tautologie.\\
+				On sait que $Q\implies R\equiv\neg Q\lor R$, donc $P\lor(Q\implies R)\iff P\lor(\neg Q\lor R)\equiv(\neg Q\lor P)\lor R$.
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soient $P, Q$ et $R$ trois propositions. À l'aide de tables de vérités, montrez que les implications ou équivalences suivantes sont des tautologies.
+		\begin{questions}
+			\item$((P\implies Q)\land(Q\implies R))\implies(P\implies R)$
+			\begin{correction}
+				\begin{center}
+					\begin{tblr}{colspec={*{3}{c}||*{5}{c}},hline{2},vline{2-Y}}
+						$P$&$Q$&$R$&$P\implies Q$&$Q\implies R$&$(P\implies Q)\land(Q\implies R)$&$P\implies R$&Résultat\\
+						V&V&V&V&V&V&V&V\\
+						V&V&F&V&F&F&F&V\\
+						V&F&V&F&V&F&V&V\\
+						V&F&F&F&V&F&F&V\\
+						F&V&V&V&V&V&V&V\\
+						F&V&F&V&F&F&V&V\\
+						F&F&V&V&V&V&V&V\\
+						F&F&F&V&V&V&V&V
+					\end{tblr}
+				\end{center}
+			\end{correction}
+    		\item$(P\implies Q)\iff(\neg Q\implies\neg R)$
+    		\begin{correction}
+				\begin{center}
+					\begin{tblr}{colspec={*{2}{c}||*{5}{c}},hline{2},vline{2-Y}}
+						$P$&$Q$&$P\implies Q$&$\neg Q$&$\neg P$&$\neg Q\implies\neg P$&Résultat\\
+						V&V&V&F&F&V&V\\
+						V&F&F&V&F&F&V\\
+						F&V&V&F&V&V&V\\
+						F&F&V&V&V&V&V
+					\end{tblr}
+				\end{center}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soient $P, Q$ et $R$ des propositions. Donnez la négation de chacune des propositions suivantes :
+		\begin{enumerate}
+		    \item$P\lor\neg Q$
+		    \item$P\land Q\land R$
+		    \item$P\land\neg(Q\lor R)$
+		    \item$(P\land Q)\implies R$
+		    \item$P\land\neg Q$
+		    \item$\neg (P\lor Q)\implies R$
+		    \prefixitem $P\land(Q\lor\neg R)$
+		    \prefixitem $P\lor Q\lor R$
+		    \prefixitem $P\implies\neg Q$
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item$\neg P\land Q$
+			\item$\neg P\lor\neg Q\lor\neg R$
+			\item$\neg P\lor(Q\lor R)$
+			\item$\neg(\neg(P\land Q)\lor R)\iff\neg(\neg P\lor\neg Q\lor R)\equiv P\land Q\land\neg R$
+			\item$\neg P\lor Q$
+			\item$\neg(\neg(P\lor Q)\lor R)\iff\neg(\neg P\land\neg Q\lor R)\equiv P\lor Q\land\neg R$
+			\item$\neg P\lor(\neg Q\land R)\equiv(\neg P\lor\neg Q)\land(\neg P\lor R)$
+			\item$\neg P\land\neg Q\land\neg R$
+			\item$\neg(\neg P\lor\neg Q)\equiv P\land Q$
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		Pour chacune des propriétés $(\mathcal{P}, Q)$ portant sur les éléments de $\mathbb{N}$, dire si l'implication $\mathcal{P} \Rightarrow Q$ et l'implication $\mathcal{P} \Leftarrow Q$ sont vraies ou fausses, et pourquoi.
+		\begin{enumerate}
+		    \item $\mathcal{P}(n): (n \geq 35)$, $Q(n): (n \geq 21)$
+		    \item $\mathcal{P}(n): (n \geq 35)$, $Q(n): (n > 41)$
+		    \item $\mathcal{P}(n): (n \geq 1)$, $Q(n): (n = n^4)$
+		    \item $\mathcal{P}(n): (n \geq n + 1)$, $Q(n): (n = 3)$
+		    \item $\mathcal{P}(n): (n \geq 0)$, $Q(n): (n \leq n + 1)$
+		    \item $\mathcal{P}(n): (n^2 = 3)$, $Q(n): (n > n)$
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item $P(n) : (n\pgq 35)$ et $Q(n) : (n\pgq 21)$
+			\begin{itemize}
+				\item $P(n)\implies Q(n)$ est vraie car $n\pgq 35\implies n\pgq 21$.
+				\item $Q(n)\implies P(n)$ est fausse car $n\pgq 21$ ne garantit pas que $n\pgq 35$.
+			\end{itemize}
+			\item $P(n) : (n\pgq 35)$ et $Q(n) : (n>41)$
+			\begin{itemize}
+				\item $P(n)\implies Q(n)$ est fausse car $n=35$ ne satisfait pas $n\pgq 41$.
+				\item $Q(n)\implies P(n)$ est vraie car $n\pgq 21\implies n\pgq 35$.
+			\end{itemize}
+	 		\item $P(n) : (n\pgq 1)$ et $Q(n) : (n=n^4)$
+			\begin{itemize}
+				\item $P(n)\implies Q(n)$ est fausse car $n=2$ ne satisfait pas $n=n^4$.
+				\item $Q(n)\implies P(n)$ est fausse car $n=n^4$ est vraie uniquement pour $n=0$ ou $n=1$.
+			\end{itemize}
+			\item $P(n) : (n\pgq n+1)$ et $Q(n) : (n=3)$
+			\begin{itemize}
+				\item $P(n)\implies Q(n)$ est vraie car $P$ est fausse, donc l'implication est vraie par convention.
+				\item $Q(n)\implies P(n)$ est fausse car $n=3$ ne satisfait pas $n\pgq n+1$.
+			\end{itemize}
+			\item $P(n) : (n\pgq 0)$ et $Q(n) : (\ppq n+1)$
+			\begin{itemize}
+				\item $P(n)\implies Q(n)$ est vraie car tout entier naturel $n$ satisfait $n\ppq n+1$.
+				\item $Q(n)\implies P(n)$ est fausse car $n\pgq n+1$ est vrai pour tous les entiers $n$, y compris négatifs.
+			\end{itemize}
+			\item $P(n) : (n^2=3)$ et $Q(n) : (n>n)$
+			\begin{itemize}
+				\item $P(n)\implies Q(n)$ est vraie car $n^2=3$ est impossible pour $n\in\N$, donc l'implication est vraie par convention.
+				\item $Q(n)\implies P(n)$ est fausse car $Q(n)$ est toujours fausse.
+			\end{itemize}
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		La conjecture de Goldbach (1742) forte dit que \enquote{tout entier pair, supérieur ou égal à 6 est la somme de deux nombres premiers impairs}. À ce jour, elle n'est pas démontrée.
+		\begin{questions}
+		    \item Exprimer cette conjecture sous la forme Si un entier pair est $P$ alors il est $Q$, où $P$ et $Q$ sont deux propriétés.
+		    \begin{correction}
+		    	La conjecture s'écrit $P(n)\implies Q(n)$ où $P(n) : n$ est un entier pair supérieur à 6 et $Q(n) : n$ est la somme de deux nombres premiers impairs.
+		    \end{correction}
+		    \item Donner la réciproque de cette conjecture. Pouvez-vous la démontrer? Si oui, démontrez-la; si non, justifiez pourquoi.
+		    \begin{correction}
+		    	$Q(n)\implies P(n)$ signifie \enquote{si un entier est la somme de deux nombres premiers impairs, alors il est pair supérieur à 6}.
+				
+				C'est faux, car $2+3=5$, qui est impair et ne satisfait pas $P(n)$.
+		    \end{correction}
+		    \item Donner la contraposée de cette conjecture. Pouvez-vous la démontrer? Si oui, démontrez-la; si non, justifiez pourquoi.
+		    \begin{correction}
+		    	$\neg Q(n)\implies\neg P(n)$ signifie \enquote{si un entier $n$ n'est pas la somme de deux nombres premiers impairs, alors $n$ n'est pas un entier pair supérieur à 6}.
+				
+				Impossible.
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit $A=\{n\in\N, 5\ppq n^2\ppq 25\}$, $B=\{0, 4, 5, 6, 7, 8, 9\}$ et $C=\{n\in\N, 2\mid n\}$. Donner en extension $E=A\cup(B\cap C)$ et $F=(A\cup B)\cap C$ et comparer $E$ et $F$. Commenter par rapport à l'exercice 1.
+	\end{exercice}
+	\begin{correction}
+		$E=\{0,3,4,6,8\}$
+		
+		$F=\{0,4,6,8\}$
+		
+		$F\subset E$
+	\end{correction}
+	\begin{exercice}
+		Soit $E=\{1, \emptyset\}$ et $F=\{1, \{\emptyset\}\}$.
+		\begin{questions}
+		    \item Donner une définition en intention des deux ensembles $E$ et $F$.
+		    \begin{correction}
+		    	$E$ est l'ensemble contenant l'élément 1 et l'ensemble vide.
+		    	
+		    	$F$ est l'ensemble contenant l'élément 1 et le singleton contenant l'ensemble vide.
+		    \end{correction}
+		    \item Les propositions suivantes sont-elles vraies? Justifier.
+		    \begin{multicols}{3}
+			    \begin{lettre}
+			        \item $E = F$
+			        \item $\emptyset \subseteq E$
+			        \item $\emptyset \in E$
+			        \item $\emptyset \subseteq F$
+			        \item $\emptyset \in F$
+			        \item $\{\emptyset\} \subseteq E$
+			        \item $\{\emptyset\} \in E$
+			        \item $\{\emptyset\} \subseteq F$
+			        \item $\{\emptyset\} \in F$
+			    \end{lettre}
+			\end{multicols}
+		    \begin{correction}
+		    	\begin{lettre}
+					\item $E=F$ : Faux, car $F$ ne contient pas l'ensemble vide.
+					\item $\varnothing\subseteq E$ : Vrai, car l'ensemble vide est inclus dans tout ensemble.
+					\item $\varnothing\in E$ : Vrai, car l'ensemble vide appartient à l'ensemble E.
+					\item $\varnothing\subseteq F$ : Vrai, car l'ensemble vide est inclus dans tout ensemble.
+					\item $\varnothing\in F$ : Faux, car $F$ contient le singleton contenant l'ensemble vide et non l'ensemble vide directement.
+					\item $\{\varnothing\}\subseteq E$ : Faux, car $E$ ne contient pas $\{\varnothing\}$. 
+					\item $\{\varnothing\}\in E$ : Faux, car $E$ ne contient que $\varnothing$ et 1.
+					\item $\{\varnothing\}\subseteq F$ : Vrai, car $F$ contient explicitement $\{\varnothing\}$. 
+					\item $\{\varnothing\}\in F$ : Vrai, car $F$ contient $\varnothing$.
+				\end{lettre}
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}[Histoire de Iel.]
+		\begin{cadre}{17cm}
+			Dans un partiel, il fallait répondre aux questions suivantes. VRAI-FAUX : dites si les propositions suivantes sont vraies ou fausses, en justifiant soigneusement vos réponses.
+			\begin{enumerate}
+			    \item $\{a, b, c\} \subset \{a, b, c, \{d\}\}$
+			    \item $\{d\} \subset \{a, b, c, \{d\}\}$
+			\end{enumerate}
+			Iel a répondu : Les deux propositions sont vraies car le symbole d'inclusion met en relation deux ensembles.
+		\end{cadre}
+		Justifier le zéro obtenu pour ces deux questions, et proposer à Iel une correction pour ces questions.
+	\end{exercice}
+	\begin{correction}
+		Iel a mal compris l'inclusion des ensembles. Il faut distinguer l'appartenance ($\in$) et l'inclusion ($\subset$)
+		\begin{enumerate}
+			\item $\{a,b,c\}\subset\{a,b,c,\{d\}\}$ est vraie, car chaque élément de l'ensemble de gauche est bien dans l'ensemble de droite.
+			\item $\{d\}\subset\{a,b,c,\{d\}\}$ est faux, car $d\notin\{a,b,c,\{d\}\}$, seule $\{d\}$ est dans cet ensemble.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		On rappelle que pour un ensemble $A$ quelconque, $\parties{A}$ désigne l'ensemble des parties de $A$. Soit $A=\{a, b, c\}$ et $B=\{a, b, c, d\}$.
+		\begin{questions}
+		    \item Donnez la liste des éléments de $\parties{A}$ et la liste des éléments de $\parties{B}$.
+		    \begin{correction}
+		    	$|\parties{A}|=2^3=8$, donc $\parties{A}=\{\varnothing,\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},A\}$
+		    	
+		    	$|$\parties{B}$|=2^4=16$, donc $\parties{B}=\{\varnothing,\{a\},\{b\},\{c\},\{d\},\{a,b\},\{a,c\},\{a,d\},\{b,c\},\{b,d\},\{c,d\},\{a,b,c\},\{a,b,d\},$ $\{a,c,d\},\{b,c,d\},B\}$
+		    \end{correction}
+		    \item Comparer $\parties{A}$ et $\parties{B}$.
+		    \begin{correction}
+		    	 Puisque $A\subset B$, chaque élément de $\parties{A}$ est aussi un élément de $\parties{B}$, donc $\parties{A}\subset\parties{B}$.
+		    	 
+		    	 Mais $\parties{B}$ contient des sous-ensembles supplémentaires (ceux contenant $d$), donc $\parties{A}\neq\parties{B}$.
+		    \end{correction}
+		    \item Donnez la liste des éléments de $\parties{B}$ ne contenant pas $d$. Donnez une écriture en compréhension de $\parties{A}$ comme sous-ensemble de $\parties{B}$.
+		    \begin{correction}
+		    	Il s'agit des éléments de $\parties{B}$ qui sont aussi dans $\parties{A}$ soit $\varnothing,\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}$.
+		    	
+		    	Donc $\parties{A}=\{X\in\parties{B}|d\notin X\}$.
+		    \end{correction}
+		    \item Montrer que pour deux ensembles quelconques $A$ et $B$,
+		    $$A\subset B\implies\parties{A}\subset\parties{B}$$
+		    \begin{correction}
+		    	Si $A\subset B$, alors tout sous-ensemble de $A$ est aussi un sous-ensemble de $B$.
+		    	
+		    	Donc, tout élément de $$\parties{A}$$ est aussi un élément de $\parties{B}$, ce qui prouve que $\parties{A}\subset\parties{B}$.
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Donner en extension :
+		\begin{enumerate}
+			\item $\parties{\varnothing}$
+    		\item $\parties{\parties{\varnothing}}$
+    		\item $\parties{\parties{\parties{\varnothing}}}$
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item $\parties{\varnothing}=\{\varnothing\}$
+			\item $\parties{\parties{\varnothing}}=\parties{\{\varnothing\}}=\{\varnothing,\{\varnothing\}\}$
+			\item $\parties{\parties{\parties{\varnothing}}}=\parties{\{\varnothing,\{\varnothing\}\}}=\{\varnothing,\{\varnothing\},\{\{\varnothing\}\},\{\varnothing,\{\varnothing\}\}\}$
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		Soit $E$ un ensemble.
+		\begin{questions}
+		    \item Dessinez un diagramme de Venn pour trois sous-ensembles $A, B$ et $C$ de $E$. Combien de plages a-t-il?
+		    \begin{correction}
+		    	Il y a 8 plages.
+		    	\begin{center}
+			    	\vspace*{-8mm}\begin{tikzpicture}[scale=0.5]
+						\begin{scope} [fill opacity = .4]
+							\draw(-5,5)rectangle(5,-5.5);
+							\draw[fill=green,draw=black](-1.5,1)circle(3);
+							\draw[fill=blue,draw=black](1.5,1)circle(3);
+							\draw[fill=red,draw=black](0,-2)circle(3);
+							\node at(-4,5.5){\Large\textbf{E}};
+							\node at(-3,4.25){\Large\textbf{A}};
+							\node at(3,4.25){\Large\textbf{B}};
+							\node at(-3,-4){\Large\textbf{C}};
+	    				\end{scope}
+	    			\end{tikzpicture}
+		    	\end{center}
+		    \end{correction}
+		    \item Posons $E=\{a, b, c, d, e, f, g\}$, $A=\{a, e, f, g\}$, $B=\{b, f, g\}$ et $C=\{c, d, e, g\}$. Placez chaque élément de $E$ dans le diagramme de Venn, dans la plage à laquelle il appartient.
+		    \begin{correction}
+		    	\begin{center}
+			    	\vspace*{-8mm}\begin{tikzpicture}[scale=0.5]
+						\begin{scope} [fill opacity = .4]
+							\draw(-5,5)rectangle(5,-5.5);
+							\draw(-1.5,1)circle(3);
+							\draw(1.5,1)circle(3);
+							\draw(0,-2)circle(3);
+							\node at(-4,5.5){\Large\textbf{E}};
+							\node at(-3,4.25){\Large\textbf{A}};
+							\node at(3,4.25){\Large\textbf{B}};
+							\node at(-3,-4){\Large\textbf{C}};
+							\node at(-2.75,1){\Large\textbf{$a$}};
+							\node at(2.25,1){\Large\textbf{$b$}};
+							\node at(-1.5,-2.75){\Large\textbf{$c$}};
+							\node at(1.5,-2.75){\Large\textbf{$d$}};
+							\node at(-1.75,-0.75){\Large\textbf{$e$}};
+							\node at(0,1.75){\Large\textbf{$f$}};
+							\node at(0,-0.25){\Large\textbf{$g$}};
+		    			\end{scope}
+		    		\end{tikzpicture}
+		    	\end{center}
+		    \end{correction}
+		    \item Combien d'éléments contient la plage $C\setminus(A\cup B)$?
+		    \begin{correction}
+		    	La plage $C\setminus(A\cup B)$ contient 2, car ce sont les éléments qui appartiennent à $C$, mais ni à $A$, ni $B$, donc $c$ et $d$.
+		    \end{correction}
+		    \item Exprimez en termes de $E, A, B, C, \cup, \cap\text{ et }\setminus$ les plages ne contenant aucun élément.
+		    \begin{correction}
+		    	Une plage vide est la plage $(B\cap C)\setminus A$ ou la plage $E\setminus(A\cup B\cup C)$.
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		On considère les sous-ensembles de \R suivants :
+		$$A=\interfo{10 +\infty},\quad B=\interoo{12 +\infty},\quad C=\interoo{-\infty,\dfrac{21}{2}}$$
+		\begin{questions}
+		    \item Donnez les propriétés $P, Q\text{ et }R$ portant sur $x\in\R$ permettant d'écrire $A, B\text{ et }C$ en compréhension, donc sous la forme $A=\{x\in\R ; P(x)\}$, $B=\{x\in\R ; Q(x)\}$, et $C=\{x\in\R ; R(x)\}$.
+		    \begin{correction}
+		    	$A=\{x\in\R,P(x)\}$ où $P(x)\equiv(x\pgq 10)$
+				
+				$B=\{x\in\R,Q(x)\}$ où $Q(x)\equiv(x>12)$
+				
+				$C=\{x\in\R,R(x)\}$ où $R(x)\equiv(x\ppq\dfrac{21}{2})$
+		    \end{correction}
+		    \item Pour chacun des sous-ensembles de \R suivants :
+		    \begin{multicols}{2}
+		    	\begin{itemize}
+		    		\item[]$D=A\cap C$
+		    		\item[]$E=B\cup C$
+		    		\item[]$F=(\R\setminus C)\cap(\R\setminus B)$
+		    		\item[]$G=A\cap(C\cup(\R\setminus B))$
+		    		\item[]$H=B\cap C$
+		    		\item[]$I=\R\setminus G$
+		    		\item[$\blacktriangleright$]$J=C\cap(\R\setminus B)$
+		    		\item[$\blacktriangleright$]$K=\R\setminus J$
+		    	\end{itemize}
+		    \end{multicols}
+		    \begin{lettre}
+		        \item Donnez la propriété qui caractérise ses éléments, à l'aide d'une formule en termes de $P, Q, R$ et des connecteurs logiques.
+		        \item Simplifiez, si possible, la formule obtenue, puis exprimez-la en termes d'inégalités.
+		        \item Écrivez le sous-ensemble comme réunion d'intervalles.
+		    \end{lettre}
+		    \begin{correction}
+		    	\begin{center}
+					\begin{tblr}{hlines,vlines,colspec={Q[l,3cm]*{3}{Q[c,4cm]}}}
+						Ensemble&Propriétés&Inégalités&Intervalles\\
+						$D=A\cap C$&$P(x)\land R(x)$&$10\ppq x\ppq\dfrac{21}{2}$&$\interff{10 \dfrac{21}{2}}$\\
+						$E=B\cup C$&$Q(x)\lor R(x)$&$\R$&$\interoo{-\infty,+\infty}$\\
+						$F=(\R\setminus C)\cap(\R\setminus B)$&$\neg\ R(x)\land\neg Q(x)$&$\dfrac{21}{2}\ppq x\ppq 12$&$\interof{\dfrac{21}{2} 12}$\\
+						$G=A\cap(C\cup(\R\setminus B))$&$P(x)\land(R(x)\lor\neg Q(x))$&$10\ppq x\ppq\dfrac{21}{2}$&$\interff{10 \dfrac{21}{2}}$\\
+						$H=B\cap C$&$Q(x)\land R(x)$&$12\ppq x\ppq\dfrac{21}{2}$&$\interff{12 \dfrac{21}{2}}$\\
+						$I=\R\setminus G$&$\neg(P(x)\land(R(x)\lor\neg Q(x)))$&$x<10\lor x>\dfrac{21}{2}$&$\interoo{-\infty,10}\cup\interoo{\dfrac{21}{2} +\infty}$\\
+						$~J=C\cap(\R\setminus B)$&$R(x)\land\neg Q(x)$&$x\ppq 12$&$\interof{-\infty ,12}$\\
+						$K=\R\setminus J$&$\neg(R(x)\land\neg Q(x))$&$x>12$&$\interoo{12 +\infty}$\\
+					\end{tblr}
+				\end{center}
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit $E$ un ensemble et $A, B\text{ et }C$ des sous-ensembles de $E$. Exprimer les implications existantes entre ces trois propositions.
+		\begin{enumerate}
+			\item $C\subset A\cup B$ ;
+			\item $(C\subset A)\lor(C\subset B)$ ;
+			\item $(C\subset A)\land(C\subset B)$.
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		L'implication correcte est $(C\subset A)\land(C\subset B)\implies(C\subset A)\lor(C\subset B)\implies C\subset A\cup B$, car :
+		\begin{itemize}
+			\item $(C\subset A)\land(C\subset B)\implies C\subset A\cup B$ puisque comme $C\subset A$ et $C\subset B$, alors tous les éléments de $C$ appartiennent à la fois à $A$ et $B$, donc forcément à $A\cup B$.
+			\item $(C\subset A)\lor(C\subset B)\implies C\subset A\cup B$ puisque comme $C\subset A$ ou $C\subset B$, alors tous les éléments de $C$ sont déjà dans $A$ ou dans $B$, donc forcément dans $A\cup B$.
+			\item Non-implication de $C\subset A\cup B$ vers $(C\subset A)\lor(C\subset B)$ ou $(C\subset A)\land(C\subset B)$.
+			
+			$C\subset A\cup B$ signifie simplement que tous les éléments de $C$ sont soit dans $A$, soit dans $B$, mais il est possible qu'un élément de $C$ appartienne à $A$ et un autre à $B$, sans que tout $C$ soit inclus dans l'un des deux.\\
+			Donc, on n'a pas forcément $(C\subset A)\lor(C\subset B)$, ni $(C\subset A)\land(C\subset B)$.
+		\end{itemize}
+	\end{correction}
+	\begin{exercice}
+		On considère un ensemble à trois éléments $E=\{a, b, c\}$, ainsi que les propriétés suivantes portant sur les éléments $x$ de $$\parties{E}$$ : $$P(x) : (a\in x),\quad Q(x) : (c\notin x),\quad R(x) : (x \text{ contient exactement deux éléments})$$
+		Donnez en extension les sous-ensembles de $$\parties{E}$$ suivant :
+	    \begin{itemize}
+			\begin{minipage}{85mm}
+				\item[]$A=\{x\in$\parties{E}$ ; P(x)\}$
+	    		\item[$\blacktriangleright$]$B=\{x\in$\parties{E}$ ; R(x)\}$
+	    		\item[$\blacktriangleright$]$C=\{x\in$\parties{E}$ ; (P\land Q)(x)\}$
+	    		\item[]$D=\{x\in$\parties{E}$ ; \neg(P\lor R)(x)\}$
+			\end{minipage}
+	    	\begin{minipage}{85mm}
+				\item[$\blacktriangleright$]$F=\{x\in$\parties{E}$ ; (\neg P\lor Q)(x)\}$
+	    		\item[$\blacktriangleright$]$G=\{x\in$\parties{E}$ ; (Q\lor R)(x)\}$
+	    		\item[]$H=\{x\in$\parties{E}$ ; \neg(P\lor(\neg Q)))(x)\}$
+	    		\item[]$I=\{x\in$\parties{E}$ ; \neg(P\land R)(x)\}$
+			\end{minipage}	
+	    \end{itemize}
+	\end{exercice}
+	\begin{correction}
+		\begin{itemize}
+			\begin{minipage}{85mm}
+				\item[]$A=\{\{a\},\{a,b\},\{a,c\},\{a,b,c\}\}$.
+	    		\item[]$B=\{\{a,b\},\{a,c\},\{b,c\}\}$.
+	    		\item[]$C=\{\{a\},\{a,b\}\}$.
+	    		\item[]$D=\{\varnothing,\{b\},\{c\}\}$.
+			\end{minipage}
+			\begin{minipage}{85mm}
+	    		\item[]$F=\{\varnothing,\{b\},\{c\},\{b,c\}\}$.
+	    		\item[]$G=\{\varnothing,\{a\},\{b\},\{a,b\},\{a,c\},\{b,c\}\}$.
+	    		\item[]$H=\{\{c\},\{b,c\}\}$
+	    		\item[]$I=\{\varnothing,\{b\},\{c\},\{b,c\}\}$.
+	    	\end{minipage}
+	    \end{itemize}
+	\end{correction}
+	\begin{exercice}
+		On considère les propriétés suivantes portant sur les réels :
+		$$P(x) : (x<2),\quad Q(x) : (-1\ppq x<3)\quad\text{ et }R(x) : (x \pgq 4)$$
+		ainsi que les sous-ensembles de \R suivants :
+		\begin{itemize}
+			\begin{minipage}{85mm}
+	    		\item[]$A=\{x\in\R ; P(x)\}$
+	    		\item[]$B=\{x\in\R ; Q(x)\}$
+	    		\item[]$C=\{x\in\R ; R(x)\}$
+	    		\item[]$D=\{x\in\R ; (P\land Q)(x)\}$
+	    	\end{minipage}
+			\begin{minipage}{85mm}
+	    		\item[$\blacktriangleright$]$E=\{x\in\R ; \neg(P\lor R)(x)\}$
+	    		\item[$\blacktriangleright$]$F=\{x\in\R ; (\neg P\lor Q)(x)\}$
+	    		\item[$\blacktriangleright$]$G=\{x\in\R ; (Q\lor R)(x)\}$
+	    	\end{minipage}
+	    \end{itemize}
+	    Écrire ces sous-ensembles sous forme d'intervalles ou de réunion d'intervalles.
+	\end{exercice}
+	\begin{correction}
+		\begin{itemize}
+			\begin{minipage}{85mm}
+				\item[]$A=\interoo{-\infty,2}$
+				\item[]$B=\interfo{-1,3}$
+				\item[]$C=\interfo{4,+\infty}$
+				\item[]$D=\interoo{-\infty,2}\cap\interfo{-1,3}=\interfo{-1,2}$
+			\end{minipage}
+			\begin{minipage}{85mm}
+				\item[]$E=\{x\in\R|x\pgq 2\land x<4\}=\interfo{2,4}$
+				\item[]$F=\interfo{2,+\infty}\cup\interfo{-1,3}=\interfo{-1,+\infty}$
+				\item[]$G=\interfo{-1,3}\cup\interfo{4,+\infty}$
+			\end{minipage}
+		\end{itemize}
+	\end{correction}
+	\begin{exercice}
+		Soit $E$ un ensemble, soient $P$ et $Q$ des propriétés portant sur les éléments de $E$, et soient $A=\{x\in E ; P(x)\}$ et $B=\{x\in E ; Q(x)\}$ les sous-ensembles de $E$ correspondants. Écrivez formellement (utilisant $P$, $Q$, les quantificateurs et les connecteurs nécessaires) les propositions suivantes :
+		\[R_1 : (A \cap B\neq\emptyset),\quad R_2 : (A\subset B),\quad R_3 : (B\notin A),\quad\blacktriangleright R_4 : (E=A\cup B)\]
+		Puis, formulez leur négation, en terme de sous-ensembles de $E$ et en terme de formule (utilisant $\mathcal{P}, Q$, les quantificateurs et les connecteurs nécessaires).
+	\end{exercice}
+	\begin{correction}
+		\begin{itemize}
+			\item Écriture formelle des propositions
+			\begin{enumerate}[label=$R_\arabic* :$]
+				\item Cela signifie qu'il existe au moins un élément dans $E$ qui appartient à la fois à $A$ et $B$.
+				$$\exists x\in E, P(x)\land Q(x)$$
+				\item Cela signifie que tous les éléments de $A$ sont aussi dans $B$, donc si un élément vérifie $P(x)$, alors il vérifie aussi $Q(x)$.
+				$$\forall x\in E, P(x)\implies Q(x)$$
+				\item Cela signifie qu'il existe au moins un élément qui appartient à $B$ mais pas à $A$, donc un élément $x$ qui vérifie $Q(x)$ mais pas $P(x)$.
+				$$\exists x\in E, Q(x)\land\neg P(x)$$
+				\item Cela signifie que tout élément de $E$ appartient soit à $A$, soit à $B$, donc que pour tout $x\in E$, on a $P(x)\lor Q(x)$.
+				$$\forall x\in E, P(x)\lor Q(x)$$
+			\end{enumerate}
+			\item Négation des propositions
+			\begin{enumerate}[label=$R_\arabic* :$]
+				\item$\neg(\exists x\in E, P(x)\land Q(x))\iff\forall x\in E, \neg P(x)\lor\neg Q(x)$
+				
+				Interprétation : Aucun élément de $E$ n'appartient simultanément à $A$ et $B$, donc $A\cap B=\varnothing$.
+				\item$\neg(\forall x\in E, P(x)\implies Q(x))\iff\exists x\in E, P(x)\land\neg Q(x)$
+				
+				Interprétation : Il existe un élément de $A$ qui n'appartient pas à $B$, donc $A\not\subset B$.				
+				\item$\neg(\exists x\in E, Q(x)\land\neg P(x))\iff\exists x\in E, \neg Q(x)\lor P(x)$
+				
+				Interprétation : Tout élément de $B$ appartient aussi à $A$, donc $B\subset A$.
+				\item$\neg(\forall x\in E, P(x)\lor Q(x))\iff\exists x\in E, \neg P(x)\land\neg Q(x)$
+				
+				Interprétation : Il existe au moins un élément de  $E$ qui n'appartient ni à $A$, ni à $B$, donc $A\cup B\neq E$.
+			\end{enumerate}
+		\end{itemize}
+	\end{correction}
+\end{document}

@@ -1,0 +1,59 @@
+% =====================================================
+% Mathématiques
+% =====================================================
+
+% -----------------------------------------------------
+% Écosystème mathématique enseignant (à mettre en tout premier)
+% -----------------------------------------------------
+
+\usepackage[taupe,suite]{tdsfrmath}
+\usepackage{ProfLycee}
+
+% -----------------------------------------------------
+% Mathématiques de base
+% -----------------------------------------------------
+
+\usepackage{mathtools}
+    \everymath{\displaystyle}
+
+% -----------------------------------------------------
+% Polices et encodage
+% -----------------------------------------------------
+
+\usepackage{unicode-math}
+    \setmathfont{Latin Modern Math}    
+
+% -----------------------------------------------------
+% Outils supplémentaires
+% -----------------------------------------------------
+
+\usepackage{xlop}                                       % Opérations posées
+
+% -----------------------------------------------------
+% Algorithmique scolaire (Scratch)
+% -----------------------------------------------------
+
+\usepackage{scratch3}																				
+	\newfontfamily\myfontScratch[]{Arial}               % Police spécifique pour scratch
+
+% -----------------------------------------------------
+% Macros mathématiques personnelles
+% -----------------------------------------------------
+
+\newcommand{\Angle}[1]{\ensuremath{\widehat{#1}}}					% Angle
+\newcommand{\arccercle}[1]{\ensuremath{\overset{\frown}{#1}}}		% Arc de cercle
+\newcommand{\card}{\ensuremath{\operatorname{Card}}}				% Cardinal d'un ensemble
+\newcommand{\dom}{\ensuremath{\mathrm{Dom}}}						% Domaine d'une relation
+\newcommand{\ssi}{~si, et seulement si,\xspace}						% Expression "si, et seulement si,"
+\newcommand{\id}{\ensuremath{\operatorname{Id}}}					% Identitée
+\newcommand{\Pentier}[1]{\ensuremath{\left\lfloor #1\right\rfloor}} % Partie entière
+\newcommand{\Ientier}[1]{\ensuremath{⟦ #1 ⟧}}                       % Intervalles d'entiers
+\newcommand{\pIm}{\ensuremath{\operatorname{Im}}}					% Partie imaginaire d'un complexe
+\newcommand{\pRe}{\ensuremath{\operatorname{Re}}}					% Partie réelle d'un complexe
+\newcommand{\pgdc}{\ensuremath{\operatorname{PGCD}}}				% PGCD
+\newcommand{\ppmc}{\ensuremath{\operatorname{PPCM}}}				% PPCM
+\NewDocumentCommand{\proba}{o m}{%
+  \ensuremath{\mathbb{P}\IfValueT{#1}{_{#1}}\left(#2\right)}%
+}                                                                   % Probabilité
+\newcommand{\rg}{\mathrm{rg}}										% Rang
+\newcommand{\rel}[1]{\mathscr{#1}}									% Relation

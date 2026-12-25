@@ -1,0 +1,121 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LaTeX/commun/base.tex}
+    \input{D:/Codage/LaTeX/commun/article/pagination.tex}
+    \input{D:/Codage/LaTeX/commun/article/structure.tex}
+    \input{D:/Codage/LaTeX/commun/article/exercices.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+
+    \tikzset{
+        verre/.pic={
+            \draw(-0.15,0.35)--(0,0)--(0.35,0)--(0.5,0.35);
+        }
+    }
+
+\begin{document}
+    \begin{center}
+        \begin{Large}
+            CRPE BAC + 3\\
+        \end{Large}
+        \bigskip
+        Sujet 2 / Première épreuve d’admission\\
+        \bigskip
+        \begin{large}
+            \textbf{Notion : Résolution de problèmes}
+        \end{large}
+    \end{center}
+    \textbf{Questions :}
+    \begin{questions}
+        \item Un enseignant a proposé le problème ci-dessous (Document A) à des élèves de cours moyen.\\
+        Analyser les productions des élèves (Document B) en termes de réussites et d'erreurs.
+        \item Résoudre le problème présenté dans le document A par une mise en équation.
+        \item Résoudre les deux problèmes du document C.\\
+        Identifier l'intérêt disciplinaire qu'ils présentent pour travailler la notion de contenance.
+    \end{questions}
+    \textbf{Documents :}
+    \begin{enumerate}[label=Document~\Alph*~:,leftmargin=25mm]
+        \item ~
+        \begin{cadre}{14 cm}
+            Cinq verres, de même contenance, remplissent un pichet.\\
+            Pour remplir une cuve à jus de fruits, il faut neuf pichets et 3 verres.\\
+            Quelles sont les contenances d'un verre et du pichet ?\\
+            Il est rappelé que la cuve contient six litres et que les réponses sont demandées en centilitres.
+        \end{cadre}
+        \bigskip
+        \item ~
+        \begin{cadre}{14 cm}
+            Réponse de quatre élèves :
+            \begin{center}
+                \begin{tblr}{hlines,vlines,colspec={Q[l,6cm]Q[l,6cm]},cell{1,2}{1}={c=2}{}}
+                    {
+                        \textbf{Élève A :}\\
+                        Il y a 48 verres. La cuve fait 60 cL.\\
+                        $60\div 48=1,25$ cL\\
+                        $1,25\times 5=6,25$ cL\\
+                        La contenance d'un verre est 1,25 cL et la contenance d'un pichet est de 6,25 cL.
+                    }\\
+                    {
+                        \textbf{Élève B :}\\
+                        9 pichets = 45 verres. $600\div 45=13,33$.\\
+                        Un verre contient 13,33 cL et un pichet contient 66,65 cL.
+                    }\\
+                    {
+                        \textbf{Élève C :}
+                        \begin{center}
+                            \begin{tikzpicture}
+                                \foreach \x in {0.5,1.5,2.5,3.5,4.5}\pic at (\x,5){verre};
+                                \foreach \x in {1,2,3,4}\pic at (\x,4.25){verre};
+                                \foreach \x in {0.5,1.5,2.5}\pic at (\x,3){verre};
+                                \node at (0,2){6};\node at (0.5,2){0};\node at (1,2){0};
+                                \draw(1.25,0.5)--(1.25,2.25);\draw(1.25,1.75)--(2.25,1.75);
+                                \node at (1.5,2){1};\node at (2,2){2};
+                                \node at (0,1.5){6};\node at (0.5,1.5){0};\node at (1,1.5){$\downarrow$};
+                                \node at (1.5,1.5){5};\node at (2,1.5){0};
+                                \draw(-0.25,1.25)--(1.15,1.25);
+                                \node at (0,1){0};\node at (0.5,1){0};\node at (1,1){0};
+                                \node at (4,1){verre = 50 cL};
+                                \node at (4,1.5){pichet = 250 cL};
+                            \end{tikzpicture}
+                        \end{center}
+                    }
+                    &
+                    {
+                        \textbf{Élève D :}
+                        \begin{center}
+                            \begin{tikzpicture}
+                                \draw(0,0)rectangle(2,5);\draw(3,0)rectangle(5,5);
+                                \draw(3,1)--(5,1);\draw(3,2)--(5,2);\draw(3,3)--(5,3);\draw(3,4)--(5,4);
+                                \node at (1,2.5){1 L};
+                                \node at (4,0.5){20 cL};\node at (4,1.5){20 cL};\node at (4,2.5){20 cL};\node at (4,3.5){20 cL};\node at (4,4.5){20 cL};
+                                \node at (1,-0.25){pichet};\node at (4,-0.25){verre};
+                            \end{tikzpicture}
+                        \end{center}
+                        Un pichet contient 1 L et un verre contient 20 cL.
+                    }\\
+                \end{tblr}
+            \end{center}
+        \end{cadre}
+        \pagebreak
+        \item ~
+        \begin{cadre}{14 cm}
+            \begin{enumerate}[label=Problème~\arabic*~:,leftmargin=25mm]
+                \item Sachant que le jus contenu dans la cuve a une masse volumique ($\rho$) de 1,05 g/cm$^3$, quelle est la masse totale du liquide ?
+                \medskip
+                \item Une association de parents d'élèves souhaite vendre le jus produit lors de la fête de l'école.\\
+                Pour cela, ils utilisent une nouvelle cuve qui est un cylindre de révolution.\\
+                Ses dimensions intérieures sont les suivantes :
+                \begin{itemize}
+                    \item Diamètre de base : 40 cm
+                    \item Hauteur : 50 cm
+                \end{itemize}
+                \begin{questions}
+                    \item Calculer le volume total de cette cuve en cm$^3$.\\
+                    On considérera $\pi\approx 3,14$.
+                    \item Démontrer que la contenance de cette cuve est d'environ 62,8 litres.\\
+                    Pour rappel : $\np[dm^3]{1}=\np[L]{1}$.
+                \end{questions}
+            \end{enumerate}
+        \end{cadre}
+    \end{enumerate}
+\end{document}

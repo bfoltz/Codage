@@ -1,0 +1,244 @@
+\documentclass[a4paper,10pt]{article}
+
+	\input{D:/Codage/LaTeX/commun/base.tex}
+	\input{D:/Codage/LaTeX/commun/article/pagination.tex}
+	\input{D:/Codage/LaTeX/commun/article/structure.tex}
+	\input{D:/Codage/LaTeX/commun/article/exercices.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LaTeX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+	\input{D:/Codage/LaTeX/commun/graphiques/decorations.tex}
+	\input{D:/Codage/LaTeX/commun/personnalisation/USPN.tex}
+
+\begin{document}
+    \vspace*{5mm}\Controle{2}
+	\question Dessiner l'ensemble $A=\{-2;5\}\times\{-1;3\}$\\
+	\feuillePtKRo{10}
+	\begin{correction}
+		L'ensemble $A=\{(-2,-1),(-2,3),(5,-1),(5,3)\}$
+		\begin{center}
+			\begin{tikzpicture}[scale=0.75]
+				\foreach\x in{-2,5}{
+					\foreach\y in{-1,3}{
+						\fill[rouge](\x,\y)circle(3pt);
+					}
+				}
+				\axeX{-3}{6}\axeY{-2}{4}
+				\Origine\gX{-2}\gX{1}\gX{5}\gY{-1}\gY{1}\gY{3}
+			\end{tikzpicture}
+		\end{center}
+	\end{correction}
+	\question Soient $A,B\text{ et }X$ des sous-ensemble de $\R$.\\
+	\begin{lettre}
+	    \item Indiquer, si l'affirmation est vraie en général ou fausse, puis justifier votre réponse par une démonstration ou un contre-exemple.\\
+	    $(A\cap B)\times X=(A\times X)\cap(B\times X)$\\
+	    \feuillePtKRo[34]{10}
+		\newpage
+	    \begin{correction}
+	    	$(A\cap B)\times X=(A\times X)\cap(B\times X)$, car si $a\in\R$ et $x\in X$, alors
+	    	\begin{align*}
+				(a,x)\in(A\cap B)\times X&\iff a\in A\cap B\text{ et }x\in X\\
+				&\iff a\in A\text{ et }a\in B\text{ et }x\in X\\
+				&\iff(a,x)\in A\times X\text{ et }(a,x)\in B\times X\\
+				&\iff(a,x)\in(A\times X)\cap(B\times X)
+			\end{align*}
+	    \end{correction}
+	    \item Représenter l'ensemble $(A\cap B)\times X$, dans le plan $\R[2]$, en prenant $A=\interff{-3 4}$, $B=\interoo{2 \plusinf}$ et $X=\interof{-3 7}$\\
+	    \feuillePtKRo[34]{10}
+	    \begin{correction}
+	    	On a $A\cap B=\interof{2 4}$ et $(A\cap B)\times X=\ensemble{(a,x)\in\R[2]}{a\in\interof{2 4}\land x\in\interof{-3 7}}$.
+	    	\begin{center}
+				\begin{tikzpicture}[yscale=0.5]
+					\fill[rouge!25](2,-3)rectangle(4,7);
+					\draw[rouge,ultra thick](4,-3)--(4,7);
+					\draw[rouge,ultra thick](2,7)--(4,7);
+					\axeX{-0.5}{5}\axeY{-4}{8}
+					\Origine\gX{1}\gX{2}\gX{4}\gY{-3}\gY{1}\gY{7}
+				\end{tikzpicture}
+			\end{center}
+	    \end{correction}
+	\end{lettre}
+	\question On considère les ensembles $E=\{0;1;2;4;7\}$, $F=\{1;3;5;6;7\}$ et la relation $\rel{R}$ définie par
+	$$\forall(x,y)\in E\times F,~x\rel{R}y\iff |x-y|\ppq 2$$
+	\begin{arabe}
+		\item Donner le graphe, le domaine et l'image ainsi que le diagramme sagittal de :
+	    \begin{lettre}
+	    	\item $\rel{R}$\\
+	        \feuillePtKRo[32]{8}
+	        \begin{correction}
+	        	\begin{itemize}
+	        		\item Le graphe de $\rel{R}$ est l'ensemble $G_{\rel{R}}$ des couples $(x,y)\in E\times F$, tels que $|x-y|\ppq 2$.\\
+	        		$G_{\rel{R}}=\{(0,1),(1,1),(1,3),(2,1),(2,3),(4,3),(4,5),(4,6),(7,5),(7,6),(7,7)\}$
+					\item Le domaine de $\rel{R}$ est l'ensemble des éléments de $E$ qui sont en relation avec au moins un élément de $F$.\\
+					$\dom(\rel{R})=\{0,1,2,4,7\}=E$
+					\item L'image de $\rel{R}$ est l'ensemble des éléments de $F$ qui sont en relation avec au moins un élément de $E$.\\
+					$\Img(\rel{R})=\{1,3,5,6,7\}=F$
+				\end{itemize}
+				\begin{center}
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$0$,$1$,$2$,$4$,$7$},F/{$1$,$3$,$5$,$6$,$7$}}{
+							\begin{scope}[local bounding box=\lseti,x=4cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-1-F);
+						\draw[pointeF](n-2-E)--(n-1-F);
+						\draw[pointeF](n-2-E)--(n-2-F);
+						\draw[pointeF](n-3-E)--(n-1-F);
+						\draw[pointeF](n-3-E)--(n-2-F);
+						\draw[pointeF](n-4-E)--(n-2-F);
+						\draw[pointeF](n-4-E)--(n-3-F);
+						\draw[pointeF](n-4-E)--(n-4-F);
+						\draw[pointeF](n-5-E)--(n-4-F);
+						\draw[pointeF](n-5-E)--(n-5-F);
+					\end{tikzpicture}
+				\end{center}
+	        \end{correction}
+	        \item $\rel{\overline{R}}$\\
+	        \feuillePtKRo[32]{8}
+	        \begin{correction}
+	        	\begin{itemize}
+	        		\item Le graphe de $\overline{\rel{R}}$ est l'ensemble $G_{\overline{\rel{R}}}$ des couples $(x,y)\in E\times F$, tels que $|x-y|>2$.\\
+	        		$G_{\overline{\rel{R}}}=\{(0,3),(0,5),(0,6),(0,7),(1,5),(1,6),(1,7),(2,5),(2,6),(2,7),(4,1),(4,7),(7,1),(7,3)\}$
+					\item Le domaine de $\overline{\rel{R}}$ est l'ensemble des éléments de $E$ qui sont en relation avec au moins un élément de $F$.\\
+					$\dom(\overline{\rel{R}})=\{0,1,2,4,7\}=E$
+					\item L'image de $\overline{\rel{R}}$ est l'ensemble des éléments de $F$ qui sont en relation avec au moins un élément de $E$.\\
+					$\Img(\overline{\rel{R}})=\{1,3,5,6,7\}=F$
+				\end{itemize}
+				\begin{center}
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$0$,$1$,$2$,$4$,$7$},F/{$1$,$3$,$5$,$6$,$7$}}{
+							\begin{scope}[local bounding box=\lseti,x=4cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-1-E)--(n-3-F);
+						\draw[pointeF](n-1-E)--(n-4-F);
+						\draw[pointeF](n-1-E)--(n-5-F);
+						\draw[pointeF](n-2-E)--(n-3-F);
+						\draw[pointeF](n-2-E)--(n-4-F);
+						\draw[pointeF](n-2-E)--(n-5-F);
+						\draw[pointeF](n-3-E)--(n-3-F);
+						\draw[pointeF](n-3-E)--(n-4-F);
+						\draw[pointeF](n-3-E)--(n-5-F);
+						\draw[pointeF](n-4-E)--(n-1-F);
+						\draw[pointeF](n-4-E)--(n-5-F);
+						\draw[pointeF](n-5-E)--(n-1-F);
+						\draw[pointeF](n-5-E)--(n-2-F);
+					\end{tikzpicture}
+				\end{center}
+	        \end{correction}
+	        \item $\rel{R}^{-1}$\\
+	        \feuillePtKRo[32]{8}
+	        \begin{correction}
+	        	\begin{itemize}
+	        		\item Le graphe de $\rel{R}^{-1}$ est l'ensemble $G_{\rel{R}^{-1}}$ des couples $(x,y)\in F\times E$, tels que $|x-y|\ppq 2$.\\
+	        		$G_{\rel{R}^{-1}}=\{(1,0),(1,1),(3,1),(1,2),(3,2),(3,4),(5,4),(6,4),(5,7),(6,7),(7,7)\}$
+					\item Le domaine de $\rel{R}^{-1}$ est l'ensemble des éléments de $F$ qui sont en relation avec au moins un élément de $E$.\\
+					$\dom(\rel{R}^{-1})=\{1,3,5,6,7\}=F$
+					\item L'image de $\rel{R}^{-1}$ est l'ensemble des éléments de $E$ qui sont en relation avec au moins un élément de $F$.\\
+					$\Img(\rel{R}^{-1})=\{0,1,2,4,7\}=E$
+				\end{itemize}
+				\begin{center}
+					\begin{tikzpicture}
+						\foreach[count=\i]\lseti/\lsetmi in {E/{$1$,$3$,$5$,$6$,$7$},F/{$0$,$1$,$2$,$4$,$7$}}{
+							\begin{scope}[local bounding box=\lseti,x=4cm,y=0.5cm]
+								\foreach[count=\j]\lj in \lsetmi{
+									\node[minimum width=1em](n-\j-\lseti)at(\i,-\j){\lj};
+								}
+							\end{scope}
+							\node[ellipse,draw,fit=(\lseti),label={[name=l-\lseti]above:$\lseti$}]{};
+						}
+						\draw[pointeF](n-1-E)--(n-1-F);
+						\draw[pointeF](n-1-E)--(n-2-F);
+						\draw[pointeF](n-1-E)--(n-3-F);
+						\draw[pointeF](n-2-E)--(n-2-F);
+						\draw[pointeF](n-2-E)--(n-3-F);
+						\draw[pointeF](n-2-E)--(n-4-F);
+						\draw[pointeF](n-3-E)--(n-4-F);
+						\draw[pointeF](n-3-E)--(n-5-F);
+						\draw[pointeF](n-4-E)--(n-4-F);
+						\draw[pointeF](n-4-E)--(n-5-F);
+						\draw[pointeF](n-5-E)--(n-5-F);
+					\end{tikzpicture}
+				\end{center}
+	        \end{correction}
+	    \end{lettre}
+	    \item Comment nomme-t-on la relation $\rel{R}^{-1}$ ?\\
+	    \feuillePtKRo[34]{5}
+	    \begin{correction}
+	    	La relation $\rel{R}^{-1}$ est la relation réciproque de la relation $\rel{R}$.
+	    \end{correction}
+	    \item Comparer $\overline{\rel{R}^{-1}}$ et $\left(\overline{\rel{R}}\right)^{-1}$\\
+	    \feuillePtKRo[34]{5}
+	    \begin{correction}
+	    	\begin{itemize}
+	    		\item Le graphe de $\overline{\rel{R}^{-1}}$ est
+	    		$$G_{\overline{\rel{R}^{-1}}}=\{(3,0),(5,0),(6,0),(7,0),(5,1),(6,1),(7,1),(5,2),(6,2),(7,2),(1,4),(7,4),(3,7),(4,7)\}$$
+	    		car le graphe de $\rel{R}^{-1}$ est
+	    		$$G_{\rel{R}^{-1}}=\{(1,0),(1,1),(3,1),(1,2),(3,2),(3,4),(5,4),(6,4),(5,7),(6,7),(7,7)\}$$
+	    		\item Le graphe de $(\overline{\rel{R}})^{-1}$ est
+	    		$$G_{(\overline{\rel{R}})^{-1}}=\{(3,0),(5,0),(6,0),(7,0),(5,1),(6,1),(7,1),(5,2),(6,2),(7,2),(1,4),(7,4),(1,7),(3,7)$$
+	    		car le graphe de $\overline{\rel{R}}$ est
+	    		$$G_{\overline{\rel{R}}}=\{(0,3),(0,5),(0,6),(0,7),(1,5),(1,6),(1,7),(2,5),(2,6),(2,7),(4,1),(4,7),(7,1),(7,3)\}$$
+	    	\end{itemize}
+	    	Les deux ensembles sont égaux.
+	    \end{correction}
+	\end{arabe}
+	\question Écrire formellement les propriétés suivantes pour une relation $\mathcal{R}$ dans un ensemble $E$.
+	\begin{arabe}
+		\item $\rel{R}$ est transitive.\\
+		\feuillePtKRo[34]{5}
+		\begin{correction}
+			$\forall x,y,z\in E,\,(x\rel{R}y\land y\rel{R}z)\implies x\rel{R}z$
+		\end{correction}
+	    \item $\rel{R}$ n'est pas symétrique.\\
+	    \feuillePtKRo[34]{5}
+	    \begin{correction}
+	    	$\exists x,y\in E,\,x\rel{R}y\land y\cancel{\rel{R}}x$
+	    \end{correction}
+	\end{arabe}
+	\question On considère la relation $\rel{R}$ sur l'ensemble $\{1;2;3;4\}$ dont le graphe est
+	$$\mathcal{G_{\rel{R}}}=\{(1,1);(1,2);(2,1);(2,2);(2,3);(2,4);(3,2);(3,3);(4,4)\}$$
+	\begin{lettre}
+        \item La relation est-elle réflexive ?\\
+        \feuillePtKRo[34]{5}
+        \begin{correction}
+        	Oui, car tous les couples $(x,x)$ pour $x\in\{1,2,3,4\}$ sont présents dans le graphe.
+        \end{correction}
+        \item La relation est-elle symétrique ?\\
+        \feuillePtKRo[34]{5}
+        \begin{correction}
+        	Non, car $(2,4)\in\mathcal{G_{\rel{R}}}$ mais $(4,2)\notin\mathcal{G_{\rel{R}}}$.
+        \end{correction}
+        \item La relation est-elle antisymétrique ?\\
+        \feuillePtKRo[34]{5}
+        \begin{correction}
+        	Non, car $(1,2)\in\mathcal{G_{\rel{R}}}\text{ et }(2,1)\in\mathcal{G_{\rel{R}}}$ mais $1\neq 2$.
+        \end{correction}
+        \item La relation est-elle transitive ?\\
+        \feuillePtKRo[34]{5}
+        \begin{correction}
+        	Non, car $(1,2)\in\mathcal{G_{\rel{R}}}\text{ et }(2,3)\in\mathcal{G_{\rel{R}}}$ mais $(1,3)\notin\mathcal{G_{\rel{R}}}$.
+        \end{correction}
+    \end{lettre}
+    \question On considère la relation $\rel{R}$ sur l'ensemble des entiers relatifs définie par :
+    $$\forall x,y\in\Z, x\rel{R}y\iff\exists k\in\Z,x-y=5k$$
+    \espace Montrer que la relation $\mathcal{R}$ est une relation d'équivalence.\\
+    \feuillePtKRo{15}
+    \begin{correction}
+    	La relation $\rel{R}$ est une relation d'équivalence, car elle est
+    	\begin{itemize}
+    		\item\textbf{Réflexive : }$x\rel{R}x$, car $x-x=0=5\cdot 0$.
+    		\item\textbf{Symétrique : }$x\rel{R}y\implies x-y=5k\implies y-x=-5k=5(-k)\implies y\rel{R}x$.
+    		\item\textbf{Transitive : }$x\rel{R}y\land y\rel{R}z\implies x-y=5k\land y-z=5k'\implies x-z=5(k+k')\implies x\rel{R}z$.
+    	\end{itemize}
+    \end{correction}
+\end{document}

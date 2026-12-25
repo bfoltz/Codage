@@ -1,0 +1,176 @@
+% =====================================================
+% Préambule pour le rallye
+% =====================================================lye
+
+% -----------------------------------------------------
+% Packages spécifiques
+% -----------------------------------------------------
+
+\usepackage[default]{comicneue}                         % Polices de caractères
+\usepackage{supertabular}                               % Tableaux volumineux
+
+% -----------------------------------------------------
+% Couleurs spécifiques
+% -----------------------------------------------------
+
+\definecolor{bleuciel}{rgb}{0.584,.706,0.976}
+\definecolor{bleunoir}{rgb}{0.15,0.15,0.40}
+\definecolor{grisbleu}{rgb}{0.55, 0.55, 0.75}
+\definecolor{vertfonce}{rgb}{0.043,0.427,0.043}
+\definecolor{jaune}{rgb}{0.95,0.85,0.25}
+\definecolor{violine}{rgb}{0.501,0.263,0.622}
+
+% -----------------------------------------------------
+% Entête de la Gazette
+% -----------------------------------------------------
+
+\newcommand{\entetegazette}[2]{
+    % #1 : numéro
+    % #2 : Date
+    \begin{center}
+        \begin{tikzpicture}
+            \fill[draw=bleunoir,line width=2pt,rounded corners,left color=grisbleu,right color=white](0,0)rectangle(18,3);
+            \path(3.5,1.5)node{
+                \fontsize{84pt}{100pt}\selectfont
+                \textsf{\color{white}\No #1}
+            };
+            \path(12,1.5)node{
+                \begin{minipage}{11.75cm}
+                    \begin{center}
+                        \fontsize{24pt}{24pt}\selectfont
+                        \textsf{\color{bleunoir}La Gazette\\du Rallye mathématique\\de l'IREM Paris-Nord}
+                    \end{center}
+                \end{minipage}
+            };
+            \node[below right] at (0,0){\scriptsize #2};
+        \end{tikzpicture}
+    \end{center}
+    \medskip
+}
+
+% -----------------------------------------------------
+% Encadrements spécifiques
+% -----------------------------------------------------
+
+\NewEnviron{encadrement}[3]{%
+    % #1 : couleur
+    % #2 : taille en cm
+    % #3 : titre
+    \begin{center}
+        \begin{minipage}[t]{#2cm}
+            \begin{tcolorbox}[colback=#1!15,colframe=#1!50!black,title=#3]
+                \color{#1!40!black}
+                \BODY
+            \end{tcolorbox}
+        \end{minipage}
+    \end{center}
+}
+
+% -----------------------------------------------------
+% Liens du Site IREM
+% -----------------------------------------------------
+
+% \liensite star
+\NewDocumentCommand{\liensite}{s m}{%
+    % #2 : numéro de l'article (optionnel)
+    \IfBooleanTF{#1}{%
+        \IfValueTF{#2}{%
+            \href{https://www-irem.univ-paris13.fr/site_spip/spip.php?article#2}{site de l'IREM Paris-Nord}\hspace*{-5mm}
+        }{%
+            \href{https://www-irem.univ-paris13.fr/site_spip/spip.php?rubrique32}{site de l'IREM Paris-Nord}\hspace*{-5mm}
+        }
+    }{%
+        \liensiteNoStar{#2}
+    }
+}
+
+% \liensite
+\NewDocumentCommand{\liensiteNoStar}{m o}{%
+    % #1 : numéro de l'article
+    % #2 : titre de la page (optionnel)
+    \IfNoValueTF{#2}{%
+        \href{https://www-irem.univ-paris13.fr/site_spip/spip.php?article#1}{Article #1 du site de l'IREM Paris-Nord}%
+    }{%
+        \href{https://www-irem.univ-paris13.fr/site_spip/spip.php?article#1}{#2}%
+    }%
+}
+
+% -----------------------------------------------------
+% Énoncés de l'épreuve
+% -----------------------------------------------------
+
+\newif\ifinternet
+\internetfalse
+\newcommand{\internet}{\internettrue}
+\newcommand{\nointernet}{\internetfalse}
+
+\newcounter{numepreuve}
+\newcommand{\epreuve}[1]{%
+    \par\noindent
+    \stepcounter{numepreuve}%
+    \hspace{-0.5cm}%
+    \ifinternet
+        \hspace{0.5cm}%
+        \textbf{\Large #1\phantom{m}}\hrulefill
+    \else
+        \textbf{\Large Épreuve~\arabic{numepreuve} :}%
+        \hspace{1cm}%
+        \textbf{\Large #1\phantom{m}}\hrulefill
+    \fi
+    \par
+}
+
+% -----------------------------------------------------
+% Niveaux des exercices
+% -----------------------------------------------------
+
+\ExplSyntaxOn
+\NewDocumentCommand{\niv}{m}{%
+    \hbox{
+        \int_step_inline:nn{#1}{
+            \raisebox{-0.5mm}{\Large\ding{77}\ }
+        }
+    }
+}
+\ExplSyntaxOff
+
+\newcommand{\question}[1]{
+    % #1 : Niveau de difficulté
+    \par\medskip\noindent
+    \hbox to \linewidth{%
+        \leaders\hrule height 0.4pt\hfill
+        \hspace{0.8em}
+        \raisebox{-0.5ex}[\height][\depth]{\niv{#1}}
+        \hspace{0.8em}
+        \leaders\hrule height 0.4pt\hfill
+    } %
+    \par\medskip
+}
+
+% -----------------------------------------------------
+% Commandes spéciales
+% -----------------------------------------------------
+
+% Écriture inclusive
+\def\cdt{\kern-0.5pt\ensuremath\cdot\kern-0.5pt}
+
+% Pages blanches
+\newcommand{\pageblanche}{
+    \pagebreak
+    \null\fancyfoot[C]{\thepage/\TotalPagesPartie}
+    \pagebreak
+    \pagestyle{fancy}
+}
+
+% Commentaires
+\usepackage{xparse}
+\ExplSyntaxOn
+    \NewDocumentCommand{\commentaires}{O{Commentaires} m}{
+        \par\medskip
+        \textbf{#1 :~\couleur{gris}{\hrulefill}}\par
+        \int_step_inline:nn {#2-1}{
+            \vspace{5mm}\par\couleur{gris}{\hrulefill}\par
+        }
+        \medskip
+    }
+\ExplSyntaxOff

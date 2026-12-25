@@ -1,0 +1,87 @@
+\begin{exercice}[(19 points)]
+	Un garage propose 2 options au client :\\
+	\begin{itemize}
+		\item Option Achat : prix d'achat de la voiture $22400 $~\euro{}. Assurance obligatoire $75$~\euro{} par mois.
+		\item Option Location : $425$~\euro{} par mois, assurance comprise.\\
+	\end{itemize}
+
+	L'objectif de cet exercice est de comparer ces deux options.\\
+	
+	\textbf{Partie A}\\
+
+	\begin{enumerate}
+		\item Montrer qu'avec l'option Achat la dépense à la fin de la première année est de $\np{23300}$~\euro{}.
+		\item Après 36 mois, calculer l'économie réalisée par le client s'il choisit l'option Location ?
+		\item Afin de comparer les dépenses correspondantes à ces options le client a réalisé le tableau suivant à l'aide d'un tableur :
+		\begin{center}
+			\begin{tblr}{hlines,vlines,colspec={Q[c,5mm]Q[c,50mm]*{5}{Q[c,15mm]}},column{1}={bg=gris!40, font=\bfseries},row{1}={bg=gris!40, font=\bfseries},row{2-Z}={valign=m}}
+				\raggedleft\Excel & A & B & C & D & E &F\\
+				1&Nombre de mois&12&24&36&48&60\\
+	        	2&Dépense en € (Option Achat)&\np{23300}&\np{24200}&\np{25100}&\np{26000}&\np{26900}\\
+	        	3&Dépense en € (Option Location)&&&&&\\
+			\end{tblr}
+		\end{center}
+		Quelle formule doit être saisie dans la cellule \textsf{B3} qui, étendue jusqu'à la cellule \textsf{F3}, permet de compléter le tableau ?\\
+	\end{enumerate}
+
+	\textbf{Partie B}\\
+
+	On souhaite maintenant modéliser les deux options précédentes par des fonctions.\\
+	On note $x$ la durée écoulée en mois depuis la livraison de la voiture.\\
+	La fonction $g$, permettant de calculer la dépense correspondant à l'option Location, peut s'écrire sous la forme : $g(x)=425x$.
+	\begin{enumerate}
+		\item Déterminer l'expression de $f(x)$ permettant de calculer la dépense correspondant à l'option Achat.
+		\item Sur le graphique de la page suivante, on a tracé les courbes représentatives $C_{f}$ et $C_{g}$ des fonctions $f$ et $g$.\\
+		Par lecture graphique, déterminer à partir de combien de mois, l'option Achat est la plus avantageuse.
+		\begin{center}
+			\begin{tikzpicture}[x=1.25mm,y=0.03mm,>=latex]
+				\draw[color=gray!75,line width=0.25pt,xstep=2,ystep=100](0,0)grid(130,4500);
+				\draw[color=gray!75,line width=0.75pt,xstep=10,ystep=500](0,0)grid(130,4500);
+				\draw[<->,line width=1.2pt](0,4500)--(0,0)--(130,0);
+				\node[left,fill=white](x) at (126,150){Durée en mois};
+				\node[right,fill=white](y) at (4,4250){Dépense en euros};
+				\foreach\x in {0,2,...,126}\draw[shift={(\x,0)},color=black,line width=1pt](0pt,2pt)--(0pt,-2pt);
+				\foreach\x in {0,10,...,120}\draw[shift={(\x,0)},color=black,line width=1.2pt](0pt,3pt)--(0pt,-3pt)node[below,fill=white]{\footnotesize $\np{\x}$};
+				\foreach\y in {0,100,...,4400}\draw[color=black,line width=1pt](2pt,\y)--(-2pt,\y);
+				\foreach\y in {500,1000,...,4000}\draw[shift={(0,\y)},color=black,line width=1pt](2pt,0pt)--(-2pt,0pt)node[left,fill=white]{\footnotesize $\np{\y0}$};
+				\draw[line width=1.2pt,color=red](0,0)--(1800/17,4500)node[pos=0.93,above left,fill=white]{$C_g$};
+				\draw[line width=1.2pt,color=teal](0,2240)--(130,3215)node[pos=0.98,above left,fill=white]{$C_f$};
+			\end{tikzpicture}
+		\end{center}
+	\end{enumerate}
+\end{exercice}
+\begin{correction}
+	\textbf{Partie A}\\
+	\begin{enumerate}
+		\item\np{22400}~\euro pour le prix d'achat plus le coût de l'assurance pendant 12 mois soit $12\times 75=900$~\euro, soit un total de $\np{22400}+900=\np{23300}$~\euro.
+		\item De la même façon l'option \emph{Achat} reviendra à : $\np{22400}+36\times 75=\np{2700}$, soit un total de $\np{22400}+\np{2700}=\np{25100}$.\\
+		L'option \emph{Location} reviendra à $36\times 425=\np{15300}$.\\
+		Donc sur une durée de 36 mois la location coûtera $\np{25100}-\np{15300}=\np{9800}$ de moins que l'achat.
+		\item Dans la cellule, il faut écrire =425*B1.\\
+	\end{enumerate}
+	
+	\textbf{Partie B}\\
+	\begin{enumerate}
+		\item Au bout de $x$ mois on aura dépensé \np{22400}~\euro{} et $x\times 75=75x$~\euro{} pour l'assurance obligatoire, soit un total de $f(x)=\np{22400}+75x$.
+		\item On lit sur le graphique que les deux droites sont sécantes au point d'abscisse 64, donc à partir de 65 mois il est préférable, financièrement de choisir l'option \emph{Achat}.
+	\end{enumerate}
+	\begin{center}
+		\begin{tikzpicture}[x=1.25mm,y=0.03mm,>=latex]
+			\draw[color=gray!75,line width=0.25pt,xstep=2,ystep=100](0,0)grid(130,4500);
+			\draw[color=gray!75,line width=0.75pt,xstep=10,ystep=500](0,0)grid(130,4500);
+			\draw[<->,line width=1.2pt](0,4500)--(0,0)--(130,0);
+			\node[left,fill=white](x) at (126,150){Durée en mois};
+			\node[right,fill=white](y) at (4,4250){Dépense en euros};
+			\foreach\x in {0,2,...,126}\draw[shift={(\x,0)},color=black,line width=1pt](0pt,2pt)--(0pt,-2pt);
+			\foreach\x in {0,10,...,120}\draw[shift={(\x,0)},color=black,line width=1.2pt](0pt,3pt)--(0pt,-3pt)node[below,fill=white]{\footnotesize $\np{\x}$};
+			\foreach\y in {0,100,...,4400}\draw[color=black,line width=1pt](2pt,\y)--(-2pt,\y);
+			\foreach\y in {500,1000,...,4000}\draw[shift={(0,\y)},color=black,line width=1pt](2pt,0pt)--(-2pt,0pt)node[left,fill=white]{\footnotesize $\np{\y0}$};
+			\draw[line width=1.2pt,color=red](0,0)--(1800/17,4500)node[pos=0.93,above left,fill=white]{$C_g$};
+			\draw[line width=1.2pt,color=teal](0,2240)--(130,3215)node[pos=0.98,above left,fill=white]{$C_f$};
+			\draw[line width=1.2pt,dashed,pointeF](64,2720)--(64,0);
+			\draw[line width=1.2pt,dashed,pointeD](64,2720)--(0,2720);
+			\node[below,fill=white](x) at (64,-3pt){64};
+			\node[left,fill=white](y) at (-3pt,2720){$\approx\np{27000}$};
+		\end{tikzpicture}
+	\end{center}
+\end{correction}

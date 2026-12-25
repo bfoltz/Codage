@@ -1,0 +1,427 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+	\input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+	\input{D:/Codage/LateX/commun/enseignement/maths.tex}
+	\input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+	\input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+\begin{document}
+	\begin{center}
+		\textsc{Institut Galilée - Licence Informatique et Mathématiques}\\
+		\textsc{Parcours Aménagé 2 Algèbre 2025}\\
+		\textsc{Feuille d'exercices 9 : Indices et récurrence}
+	\end{center}
+	\begin{exercice}
+		Écrire sous la forme $\sum_{k=a}^{b}u_{k}$ ou $\prod_{k=a}^{b}u_{k}$ les sommes suivantes :
+		\begin{enumerate}
+			\begin{minipage}{85mm}
+				\item $1+2+\cdots+n$
+	    		\item $\frac{1}{n+1}+\frac{1}{n+2}+\cdots+\frac{1}{2n}$
+			\end{minipage}
+			\begin{minipage}{85mm}
+				\item $1\times 2\times 2^{2}\cdots\times 2^{n}$
+	    		\item $1\times 3\times 5\times\cdots\times(2 n-1)$
+			\end{minipage}
+		\end{enumerate}
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item$1+2+\cdots +n=\sum_{k=1}^{n}k$
+			\item$\frac{1}{n+1}+\frac{1}{n+2}+\cdots +\frac{1}{2n}=\sum_{k=1}^{n}\frac{1}{n+k}$
+			\item$1\times 2\times 2^{2}\times\cdots\times 2^{n}=\prod_{k=0}^{n}2^k$
+			\item$1\times 3\times 5\times\cdots\times(2n-1)=\prod_{k=1}^{n}(2k-1)$
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		Soit $n\in\N^*$ et $S_{n}=\sum_{i=1}^{n}\frac{1}{i}$. Remplacer ? et ?? dans $S_{n}=\sum_{k=0}^{?}\frac{1}{??}$ ?
+	\end{exercice}
+	\begin{correction}
+		\begin{itemize}
+			\item Quand $i=1$, alors $k=0$
+			\item Quand $i=n$, alors $k=n-1$
+		\end{itemize}
+		Donc $S_n=\sum_{k=0}^{n-1}\frac{1}{k+1}$
+	\end{correction}
+	\begin{exercice}
+		\begin{questions}
+			\item $f$ étant une fonction de $\N$ dans $\N$, exprimer en fonction de $k$ tel que $k=j+4$, la somme $S=\sum_{j=4}^{12}f(j)$.
+			\begin{correction}
+				On pose $k=j+4$, alors $j=k-4$.
+				\begin{itemize}
+					\item Quand $j=4$, alors $k=8$
+					\item Quand $j=12$, alors $k=16$
+				\end{itemize}
+				La somme devient $S=\sum_{k=8}^{16}f(k-4)$.
+			\end{correction}
+    		\item Exprimer en fonction de $k$ tel que $k=j-4$, la somme $S=\sum_{j=4}^{12}4j^{2}$.
+    		\begin{correction}
+				On pose $k=j-4$, alors $j=k+4$.
+				\begin{itemize}
+					\item Quand $j=4$, alors $k=0$
+					\item Quand $j=12$, alors $k=8$
+				\end{itemize}
+				La somme devient $S=\sum_{k=0}^{8}4(k+4)^2$.
+			\end{correction}
+    	\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Exprimer $2^{n}+2^{n-1}+\cdots+2^{2}+2+1$ exactement dans cet ordre sous la forme $\sum_{i=a}^{b}u_{i}$, avec $a\ppq b$.
+	\end{exercice}
+	\begin{correction}
+		On remarque que chaque terme est une puissance de 2 décroissante, que le premier terme est $2^n$ et le dernier terme $2^0=1$.
+		
+		La somme complète devient $\sum_{i=0}^{n}2^{n-i}$
+	\end{correction}
+	\begin{exercice}
+		Calculer\footnote{Penser à la relation de Chasles pour ne pas tout développer.} $T-S$ pour $S=\left(\sum_{k=0}^{n-1}u_{k}\right)^{2}$ et $T=\left(\sum_{k=1}^{n} u_{k}\right)^{2}$.
+	\end{exercice}
+	\begin{correction}
+		Posons $U=\sum_{k=1}^{n-1}u_k$.\\
+		Alors $S=(u_0+U)^2=u_0^2+2u_0U+U^2$ et $T=(U+u_n)^2=U^2+2u_nU+u_n^2$\\
+		Donc $T-S=u_n^2-u_0^2+2(u_n-u_0)U=u_n^2-u_0^2+2(u_n-u_0)\sum_{k=1}^{n-1}u_k$
+	\end{correction}
+	\begin{exercice}[Suites télescopiques]
+		\begin{questions}
+			\item
+    		\begin{lettre}
+        		\item Vérifier que $k\times k!=(k+1)!-k!$.
+        		\item Calculer la somme $S_{n}=\sum_{k=1}^{n}k\times k!$ pour tout entier naturel $n$.
+    		\end{lettre}
+    		\begin{correction}
+    			\begin{lettre}
+    				\item$(k+1)!-k!=(k+1)\times k!-k!=k!\times(k+1-1)=k!\times k$
+    				\item On remplace $k\times k!$ par $(k+1)!-k!$ dans la somme.
+    				
+    				$S_n=\sum_{k=1}^{n}((k+1)!-k!)=[(2!-1!)+(3!-2!)+(4!-3!)+\cdots+((n+1)!-n!)]=(n+1)!-1!$
+    			\end{lettre}
+    		\end{correction}
+    		\item
+    		\begin{lettre}
+        		\item Vérifier que $\frac{1}{k(k+1)}=\frac{1}{k}-\frac{1}{k+1}$.
+        		\item Calculer la somme $T_{n}=\sum_{k=1}^{n}\frac{1}{k(k+1)}$.
+    		\end{lettre}
+    		\begin{correction}
+    			\begin{lettre}
+    				\item$\frac{1}{k}-\frac{1}{k+1}=\frac{k+1-k}{k(k+1)}=\frac{1}{k(k+1)}$
+    				\item On remplace $\frac{1}{k(k+1)}$ par $\frac{1}{k}-\frac{1}{k+1}$ dans la somme.
+    				
+    				$T_n=\sum_{k=1}^{n}(\frac{1}{k}-\frac{1}{k+1})=[1-\frac{1}{2}+\frac{1}{2}-\frac{1}{3}+\frac{1}{3}-\frac{1}{4}+\cdots+\dfrac{1}{n}-\frac{1}{n+1}]=1-\dfrac{1}{n+1}=\dfrac{n}{n+1}$
+    			\end{lettre}
+			\end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Quelles séries de valeurs de vérité d'une proposition $P(n)$ sont compatibles avec le fait que ces propositions satisfont toutes la condition d'hérédité à partir de $n=4$ ?
+		\begin{center}
+			\begin{tblr}{colspec={*{1}{c}||*{12}{c}},hline{2},vline{2-Y}}
+				n&1&2&3&4&5&6&7&8&9&10&11&12\\
+				$P_{1}$&V&V&V&F&F&F&F&F&F&F&F&F\\
+				$P_{2}$&V&V&V&F&F&F&V&V&V&V&V&V\\
+				$P_{3}$&F&F&F&F&F&F&F&F&F&F&F&F\\
+				$P_{4}$&V&V&V&V&F&F&V&V&V&V&V&V\\
+				$P_{5}$&V&V&V&V&V&V&V&V&V&V&V&F\\
+			\end{tblr}
+		\end{center}
+	\end{exercice}
+	\begin{correction}
+		La condition d'hérédité signifie que si $P(n_0)$ est vraie pour un certain $n_0$, et si $P(n)\implies P(n+1)$, alors $P(n+1)$ doit être vraie aussi.
+		\begin{enumerate}[label=$P_\arabic*~:$]
+			\item La proposition devient fausse à $n=4$ et reste fausse après, donc respecte la condition d'hérédité à partir de $n=4$.
+			\item La proposition redevient vraie après être devenue fausse à $n=4$, donc ne respecte pas la condition d'hérédité.
+			\item La proposition est toujours fausse, donc respecte forcément la condition d'hérédité.
+			\item La proposition devient fausse à $n=5$ mais redevient vraie après, donc ne respecte pas la condition d'hérédité.
+			\item La proposition reste vraie jusqu'à $n=11$ puis devient fausse, donc ne respecte pas la condition d'hérédité non plus.
+		\end{enumerate}
+	\end{correction}
+	\begin{exercice}
+		$\forall n\in\N^{*}$,
+		\begin{questions}
+		    \item Montrer par récurrence que $\sum_{k=1}^{n}k=\frac{n(n+1)}{2}$.
+		    \begin{correction}
+		    	\begin{enumerate}[label=Étape~\arabic*~:]
+		    		\item Initialisation\\
+		    		$\sum_{k=1}^{1}k=1\text{ et }\frac{1(1+1)}{2}=1$, donc vrai pour $n=1$.
+		    		\item Hérédité\\
+		    		$\sum_{k=1}^{n}k=\frac{n(n+1)}{2}$ est vraie jusqu'à $n$.
+		    		\item Étape de récurrence\\
+		    		$\sum_{k=1}^{n+1}k=\left(\sum_{k=1}^{n}k\right)+(n+1)=\frac{n(n+1)}{2}+(n+1)=\frac{(n+1)(n+2)}{2}$.
+		    	\end{enumerate}
+		    	Donc $\forall n\in\N^*, \sum_{k=1}^{n}k=\frac{n(n+1)}{2}$.
+		    \end{correction}
+		    \item En déduire $\sum_{k=1}^{n}(2 k-1)=n^{2}$.
+		    \begin{correction}
+		    	$\sum_{k=1}^{n}(2k-1)=2\sum_{k=1}^{n}k-\sum_{k=1}^{n}1=2\times\frac{n(n+1)}{2}-n=n(n+1)-n=n^2$
+		    \end{correction}
+		    \item Montrer par récurrence que $\sum_{k=1}^{n}k^{2}=\frac{n(n+1)(2n+1)}{6}$.
+		    \begin{correction}
+		    	\begin{enumerate}[label=Étape~\arabic*~:]
+		    		\item Initialisation\\
+		    		$\sum_{k=1}^{1}k^2=1\text{ et }\frac{1(1+1)(2\times 1+1)}{6}=1$, donc vrai pour $n=1$.
+		    		\item Hérédité\\
+		    		$\sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}{6}$ est vraie jusqu'à $n$.
+		    		\item Étape de récurrence\\
+		    		\vspace*{-8mm}\begin{align*}
+		    			\sum_{k=1}^{n+1}k^2&=\sum_{k=1}^{n}k^2+(n+1)^2\\
+		    			&=\frac{n(n+1)(2n+1)}{6}+(n+1)^2\\
+		    			&=\frac{n(n+1)(2n+1)+6(n+1)^2}{6}\\
+		    			&=\frac{(n+1)(n(2n+1)+6(n+1))}{6}\\
+		    			&=\frac{(n+1)(2n^2+n+6n+6)}{6}\\
+		    			&=\frac{(n+1)(2n^2+7n+6)}{6}\\
+		    			&=\frac{(n+1)(n+2)(2n+3)}{6}
+		    		\end{align*}
+		    	\end{enumerate}
+		    	Donc $\forall n\in\N^*, \sum_{k=1}^{n}k^{2}=\frac{n(n+1)(2n+1)}{6}$.
+		    \end{correction}
+		    \item En déduire que $\sum_{k=1}^{n}k(k-1)=\frac{(n-1)n(n+1)}{3}$.
+		    \begin{correction}
+		    	On remarque que $k(k-1)=k^2-k$.\\
+		    	Donc
+		    	\vspace*{-8mm}\begin{align*}
+		    		\sum_{k=1}^{n}k(k-1)&=\sum_{k=1}^{n}(k^2-k)\\
+		    		&=\sum_{k=1}^{n}k^2-\sum_{k=1}^{n}k\\
+		    		&=\frac{n(n+1)(2n+1)}{6}-\frac{n(n+1)}{2}\\
+		    		&=\frac{n(n+1)(2n+1)-3n(n+1)}{6}\\
+		    		&=\frac{n(n+1)(2n+1-3)}{6}\\
+		    		&=\frac{n(n+1)(2n-2)}{6}\\
+		    		&=\frac{n(n+1)\times 2(n-1)}{6}=\frac{(n-1)n(n+1)}{3}
+		    	\end{align*}
+		    \end{correction}
+		    \item Montrer par récurrence que $\left(\sum_{k=1}^{n}k\right)^{2}=\sum_{k=1}^{n}k^{3}$.
+		    \begin{correction}
+		    	\begin{enumerate}[label=Étape~\arabic*~:]
+		    		\item Initialisation\\
+		    		$\left(\sum_{k=1}^{1}k\right)^2=1^2=1\text{ et }\sum_{k=1}^{1}k^3=1^3=1$, donc vrai pour $n=1$.
+		    		\item Hérédité\\
+		    		$\left(\sum_{k=1}^{n}k\right)^2=\sum_{k=1}^{n}k^3$ est vraie jusqu'à $n$.
+		    		\item Étape de récurrence\\
+		    		\vspace*{-8mm}\begin{align*}
+		    			\left(\sum_{k=1}^{n+1}k\right)^2&=\left(\sum_{k=1}^{n+1}k+(n+1)\right)^2\\
+		    			&=\left(\sum_{k=1}^{n}k\right)^2+2(n+1)\left(\sum_{k=1}^{n}k\right)+(n+1)^2\\
+		    			&=\sum_{k=1}^{n}k^3+(n+1)\left(2\sum_{k=1}^{n}k+(n+1)\right)\\
+		    			&=\sum_{k=1}^{n}k^3+(n+1)\left(2\frac{n(n+1)}{2}+(n+1)\right)\\
+		    			&=\sum_{k=1}^{n}k^3+(n+1)(n+1)^2\text{ car }2\frac{n(n+1)}{2}+(n+1)=(n+1)^2\\
+		    			&=\sum_{k=1}^{n}k^3+(n+1)^3=\sum_{k=1}^{n+1}k^3
+		    		\end{align*}
+		    	\end{enumerate}
+		    	Donc $\forall n\in\N^*, \left(\sum_{k=1}^{n}k\right)^{2}=\sum_{k=1}^{n}k^{3}$.
+		    \end{correction}
+		    \item En déduire une expression simple de $\sum_{k=1}^{n}k^{3}$.
+		    \begin{correction}
+		    	On a prouvé que :
+		    	\begin{itemize}
+		    		\item$\sum_{k=1}^{n}k^3=\left(\sum_{k=1}^{n}k\right)^2$
+		    		\item$\sum_{k=1}^{n}k=\frac{n(n+1)}{2}$
+		    	\end{itemize}
+		    	Donc $\sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}{2}\right)^2=\frac{n^2(n+1)^2}{4}$
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+	\begin{exercice}
+		Soit la suite $\left(x_{n}\right)_{n\in\N}$ définie par $x_{0}\in\N$ et $x_{n+1}=2 x_{n}+n$. Montrer par un raisonnement par récurrence que $$\forall n\in\N, x_{n}=2^{n}\left(x_{0}+1\right)-(n+1)$$
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}[label=Étape~\arabic*~:,leftmargin=20mm]
+    		\item Initialisation\\
+    		$x_0=2^0(x_0+1)-(0+1)=1\times(x_0+1)-1=x_0$, donc vrai pour $n=0$.
+    		\item Hypothèse de récurrence\\
+    		$x_n=2^n(x_0+1)-(n+1)$ est vraie pour $n$.
+    		\item Étape de récurrence\\
+    		\vspace*{-8mm}\begin{align*}
+    			x_{n+1}&=2x_n+n\\
+    			&=2\times\left(2^n(x_0+1)-(n+1)\right)+n\\
+    			&=2^{n+1}(x_0+1)-2(n+1)+n\\
+    			&=2^{n+1}(x_0+1)-(2n+2-n)\\
+    			&=2^{n+1}(x_0+1)-(n+2)
+    		\end{align*}
+    	\end{enumerate}
+		Donc $\forall n\in\N, x_n=2^n(x_0+1)-(n+1)\text{ avec }x_0\in\N$.
+	\end{correction}
+	\begin{exercice}[Une histoire à la Iel]
+		Étudier la démonstration suivante, dérivée d'un paradoxe proposé par le mathématicien et logicien Alfred Tarski (1901-1983).
+		\begin{cadre}{18cm}
+			Supposons que pour tout paquet $P_{n}$ de $n$ crayons, nous voulons démontrer la proposition suivante :$$\left(p\in P_{n}\text{ et }q\in P_{n}\right)\implies\text{ (p et q ont même couleur)}$$
+			Cette implication est vraie pour $n=1$.
+			
+			Supposons qu'elle est vraie pour $n$, prouvons la pour $n+1$.
+			
+			Soit $P_{n+1}$ un ensemble de $n+1$ crayons notés $p_{1},\cdots p_{n},p_{n+1}$. Notons $P_{n}$ le paquet constitué des $n$ crayons $p_{1},\cdots p_{n}$ et $Q_{n}$ le paquet constitué des $n$ crayons $p_{2}, p_{3},\cdots, p_{n+1}$.
+			
+			D'après l'hypothèse de récurrence, d'une part $p_{1}=p_{2}=\cdots=p_{n}$ et d'autre part $p_{2}=p_{3}=\cdots=p_{n}=p_{n+1}$, ce qui démontre le théorème par récurrence.
+		\end{cadre}
+	\end{exercice}
+	\begin{correction}
+		Le raisonnement semble parfait, mais il y a une faille subtile quand on passe de $n=1$ à $n=2$ :
+		\begin{itemize}
+			\item Avec $n=1$, on a un seul crayon (forcément tous de la même couleur).
+			\item Avec $n=2$ crayons $P_1=\{p_1\}$ et $Q_1=\{p_2\}$ mais il n'y a pas de crayon commun pour lier les deux paquets ! C'est là que tout s'effondre.
+		\end{itemize}
+		Le raisonnement ne marche que pour $n\pgq 2$, mais la base $n=1$ ne permet pas de créer ce lien.
+	\end{correction}
+	\begin{exercice}[Le paradoxe du chauve.\footnote{Paradoxe produit par le Mégarite Eubulide de Milet, au IV$^{e}$ siècle avant l’EC. Ce type de paradoxe est appelé sorite.}]
+		On arrache un cheveu à la tête d'un homme chevelu.
+		
+		Celui-ci est-il devenu chauve ? $\square$ oui $\square$ non.
+		
+		Puis on lui arrache un second cheveu, est-il devenu chauve? $\square$ oui $\square$ non.
+		
+		L'application du principe de récurrence conduit à prouver qu'un homme chauve n'est pas chauve. $\square$ oui $\square$ non.
+		
+		Où réside le paradoxe?
+		
+		Produire un paradoxe similaire qui prouve qu'il n'y a pas de riches.
+	\end{exercice}
+	\begin{correction}
+		\begin{enumerate}
+			\item On arrache un cheveu à un homme avec beaucoup de cheveux. Est-il devenu chauve ?\\
+			Réponse: Non.
+			\item On lui arrache un deuxième cheveu. Est-il devenu chauve ?\\
+			Réponse: Non.
+			\item Si on continue à lui arracher un cheveu à chaque étape, à quel moment devient-il chauve ?
+		\end{enumerate}
+		D'après le principe de récurrence, on pourrait "prouver" qu'il ne devient jamais chauve, même après avoir perdu tous ses cheveux !\\
+		
+		Ce paradoxe est un paradoxe sorite (du grec "soros" = tas), il repose sur une fausse induction :
+		\begin{enumerate}
+			\item On admet qu'une personne avec beaucoup de cheveux n'est pas chauve.
+			\item On suppose que perdre un seul cheveu ne change rien.
+			\item Par induction, on conclut que perdre n'importe quel nombre de cheveux ne change rien.
+		\end{enumerate}
+		À la fin, l'homme n'a plus de cheveux et pourtant, selon notre raisonnement, il ne devrait toujours pas être chauve !\\
+		
+		On peut construire un paradoxe similaire sur la richesse :
+		\begin{enumerate}
+			\item Une personne avec 1 milliard d'euros est riche.
+			\item Si on lui enlève 1 \euro{}, elle reste riche.
+			\item Si on applique cela 1 milliard de fois, la personne n'a plus d'argent mais selon notre raisonnement, elle devrait encore être riche !
+		\end{enumerate}
+		À partir de combien d'euros en moins n'est-on plus riche ?
+	\end{correction}
+	\begin{exercice}
+		Description d'une partie de $\N^{2}$
+		\begin{cadre}{16cm}
+			On considère la somme double suivante sur un ensemble fini $E$ :$$\sum_{(i,j)\in E}p_{i,j}=\sum_{j=1}^{10}\left(\sum_{i=\max(1,j-2)}^{9}p_{i,j}\right)$$
+			Sur l'un des dessins, l'ensemble des points rouges représente l'ensemble des éléments de $E$. Désigner ce dessin :
+			\begin{center}
+				\echelle{0.3}
+				\begin{tikzpicture}[scale=\scale]
+					\draw[gris!80](0,0)grid(10,10);
+					\draw(-1,0)--(11,0)node[below]{i};
+					\draw(0,-1)--(0,11)node[left]{j};
+					\foreach\y in {1,...,4}\foreach\x in {1,...,9}{\fill[rouge](\x,\y)circle[radius=8pt];}
+					\foreach\y in {8,7,...,3}\foreach\x in {1,...,\y}{\fill[rouge](\x,13-\y)circle[radius=8pt];}
+					\path(5,-1.5)node{dessin \no1};
+				\end{tikzpicture}
+				\begin{tikzpicture}[scale=\scale]
+					\draw[gris!80](0,0)grid(10,10);
+					\draw(-1,0)--(11,0)node[below]{i};
+					\draw(0,-1)--(0,11)node[left]{j};
+					\foreach\y in {1,...,3}\foreach\x in {1,...,9}{\fill[rouge](\x,\y)circle[radius=8pt];}
+					\foreach\y in {2,...,8}\foreach\x in {\y,...,9}{\fill[rouge](\x,2+\y)circle[radius=8pt];}
+					\path(5,-1.5)node{dessin \no2};
+				\end{tikzpicture}
+				\begin{tikzpicture}[scale=\scale]
+					\draw[gris!80](0,0)grid(10,10);
+					\draw(-1,0)--(11,0)node[below]{i};
+					\draw(0,-1)--(0,11)node[left]{j};
+					\foreach\y in {1,2}\foreach\x in {1,...,9}{\fill[rouge](\x,\y)circle[radius=8pt];}
+					\foreach\y in {8,7,...,1}\foreach\x in {1,...,\y}{\fill[rouge](\x,11-\y)circle[radius=8pt];}
+					\path(5,-1.5)node{dessin \no3};
+				\end{tikzpicture}
+			\end{center}
+		\end{cadre}
+	\end{exercice}
+	\begin{correction}
+		Dans $\N^2$, un élément est un couple $(i,j)$ où $i$, $j$ sont des nombres naturels.\\
+		
+		De $j=1$ à $j=3$, la somme intérieure dessine 9 points.
+		
+		De $j=4$ à $j=10$, la somme intérieure dessine de 8 points à partir de $i=2$ jusqu'à 2 points à partir de $i=8$.\\
+		
+		C'est le dessin \no2.
+	\end{correction}
+	\begin{exercice}
+		Dessiner la région de $\N^{2}$ représentée.
+		
+		Donner l'ordre de parcours des éléments décrit par l'expression de $S$.$$S=\sum_{j=1}^{10}\sum_{i=1}^{11-j}f(i,j)$$
+	\end{exercice}
+	\begin{correction}
+		\begin{minipage}{8cm}
+			\echelle{0.5}
+			\begin{tikzpicture}[scale=\scale]
+				\draw[gris!80](0,0)grid(11,10);
+				\draw(-1,0)--(12,0)node[below]{i};
+				\draw(0,-1)--(0,11)node[left]{j};
+				\foreach\y in {1,...,10}\foreach\x in {1,...,\y}{\fill[rouge](\x,11-\y)circle[radius=8pt];}
+			\end{tikzpicture}
+		\end{minipage}
+		\begin{minipage}{8cm}
+			Les couples $(i,j)$ sont donc ceux qui respectent les contraintes $1\ppq j\ppq 10, \quad 1\ppq i\ppq 11-j$\\
+			
+			On parcourt chaque ligne $j$ de gauche à droite, puis on passe à la ligne suivante en diminuant la longueur.
+		\end{minipage}
+	\end{correction}
+	\begin{exercice}[Extrait du partiel PAm 2022]
+		\begin{questions}
+			\item Dans $\Z$, ensemble des entiers relatifs, on étudie la relation binaire interne $\equiv_{9}$ définie par :$$x\equiv_{9}y\iff\exists k\in\Z, y-x=9k$$
+			\begin{lettre}
+		        \item Montrer que $\equiv_{9}$ est une relation d'équivalence.
+		        \item Caractériser la classe d'équivalence de 0, notée $[0]_{\equiv 9}$.
+		        \item Montrer que quels que soient les entiers relatifs $m$, les deux entiers relatifs $m-1$ et $m+1$ n'appartiennent pas à la même classe d'équivalence.
+		    \end{lettre}
+		    \begin{correction}
+		    	\begin{lettre}
+					\item Une relation d'équivalence doit être réflexive, symétrique et transitive.
+					\begin{itemize}
+						\item $\equiv_{9}$ est réflexive, car $x-x=0=9\times 0$, donc $x\equiv_{9}x$
+						\item $\equiv_{9}$ est symétrique, car si $x\equiv_9 y$, alors $y-x=9k$ pour un certain $k$.\\
+						Donc $x-y=-9k=9\times(-k)$, avec $-k\in\Z$, ce qui signifie que $y\equiv_9 x$.
+						\item $\equiv_{9}$ est transitive, car si $x\equiv_9 y$ et $y\equiv_9 z$, alors il existe $k, k'\in\Z$ tels que $y-x=9k, z-y=9k'$.\\
+						Donc $(z-y)+(y-x)=9k+9k'=9(k+k')$, avec $k+k'\in\Z$, ce qui signifie que $x\equiv_9 z$.
+					\end{itemize}
+					\item La classe d'équivalence de 0 est composée des multiples de 9, car $$[0]_{\equiv_9}=\{x\in\Z, x\equiv_9 0\}=\{x\in\Z, x=9k\text{ avec }k\in\Z\}$$
+					\item On suppose que $m$ appartient à une classe d'équivalence $[r]_{\equiv_9}$, c'est-à-dire que $m\equiv_9 r$ ou $m=9k+r\text{ avec }0\ppq r < 9$.\\
+					Or $m-1\equiv_9 r-1$ et $m+1\equiv_9 r+1$.\\
+					Donc, si $m-1$ et $m+1$ étaient dans la même classe, on aurait $r-1\equiv_9 r+1$, c'est-à-dire $(r+1)-(r-1)=2\equiv_9 0$, ce qui est impossible, car 2 n'est pas un multiple de 9.\\
+					En conclusion, $m-1$ et $m+1$ sont dans des classes différentes.					
+				\end{lettre}
+		    \end{correction}
+		    \item Dans $\N$, on considère les deux propriétés $P(n)$ et $Q(n)$ ainsi définies :
+		    \begin{itemize}
+		        \item[] $P(n): 9\left|\left(10^{n}-1\right)\right.$
+		        \item[] $Q(n): 9\left|\left(10^{n}+1\right)\right.$
+		    \end{itemize}
+		    \begin{lettre}
+		        \item Montrer que $\forall n\in\N, P(n)\implies P(n+1)$.
+		        \item Montrer que $\forall n\in\N, Q(n)\implies Q(n+1)$.
+		        \item Montrer que $\forall n\in\N, P(n)$.
+		        \item À partir de quel rang a-t-on $Q(n)$ ?
+		    \end{lettre}
+		    \begin{correction}
+		    	\begin{lettre}
+					\item On suppose que 9 divise $10^n-1$, c'est-à-dire que $10^n=9k+1$ avec $k\in\Z$.\\
+					Or $10^{n+1}-1=10\times 10^n-1=10\times(9k+1)-1=90k+9=9(10k+1)$\\
+					Donc $10^{n+1}-1$ est bien divisible par 9.
+					\item On suppose que 9 divise $10^n+1$, c'est-à-dire que $10^n=9k-1$ avec $k\in\Z$.\\
+					Or $10^{n+1}+1=10\times 10^n+1=10\times(9k-1)+1=90k-9=9(10k-1)$\\
+					Donc $10^{n+1}+1$ est bien divisible par 9.
+					\item $P(0)=1-1=0$ qui est divisible par 9 et comme, $\forall n\in\N, P(n)\implies P(n+1)$, alors on a  $\forall n\in\N, P(n)$ par récurrence.
+					\item $Q_n$ est toujours faux, car :
+					\begin{itemize}
+						\item$Q(0)=10^0+1=2$ non divisible par 9
+						\item$Q(1)=10^1+1=11$ non divisible par 9
+						\item$Q(2)=10^2+1=101$ non divisible par 9
+						\item$\cdots$
+					\end{itemize}
+				\end{lettre}
+		    \end{correction}
+			\item Que veut illustrer cet exercice?
+			\begin{correction}
+		    	Il faut vérifier l'initialisation et l'hérédité pour pouvoir conclure.
+		    \end{correction}
+		\end{questions}
+	\end{exercice}
+\end{document}
