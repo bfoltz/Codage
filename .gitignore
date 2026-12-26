@@ -2,6 +2,7 @@
 # Éditeurs / OS
 # -------------------------------------------------
 .vscode/
+.vscode/sftp.json
 *.swp
 *~
 .DS_Store

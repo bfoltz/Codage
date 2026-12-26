@@ -46,6 +46,7 @@
         },
         "code-runner.runInTerminal": true,
         "code-runner.fileDirectoryAsCwd": true,
-        "code-runner.clearPreviousOutput": true
+        "code-runner.clearPreviousOutput": true,
+        "liveServer.settings.multiRootWorkspaceName": "Codage"
     }
 }
