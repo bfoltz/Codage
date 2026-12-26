@@ -5,6 +5,13 @@
             "path": "."
         },
         {
+            "name": "JeuOnline",
+            "path": "Programmes/Python/JeuOnline",
+            "settings": {
+                "python.defaultInterpreterPath": "D:/Codage/stable.venv/Scripts/python.exe"
+            }
+        },
+        {
             "name": "Manim",
             "path": "Programmes/Python/Manim",
             "settings": {
@@ -28,13 +35,6 @@
         {
             "name": "Pyxel",
             "path": "Programmes/Python/Pyxel",
-            "settings": {
-                "python.defaultInterpreterPath": "D:/Codage/stable.venv/Scripts/python.exe"
-            }
-        },
-        {
-            "name": "JeuOnline",
-            "path": "Programmes/Python/JeuOnline",
             "settings": {
                 "python.defaultInterpreterPath": "D:/Codage/stable.venv/Scripts/python.exe"
             }

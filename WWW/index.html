@@ -3,36 +3,311 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mon Site Perso</title>
-    <!-- Lien vers la feuille de style -->
+    <title>Mathématiques & Numérique — Ressources de formation</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <header>
-      <h1>Bienvenue sur mon site</h1>
-      <nav>
-        <ul>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="#apropos">À propos</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+    <header class="hero">
+      <div class="container">
+        <!-- Logo Médaillon Statique & Ajusté -->
+        <div class="brand-logo" aria-hidden="true">
+          <svg
+            width="96"
+            height="96"
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://w3.org"
+          >
+            <defs>
+              <radialGradient id="medallionBg" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </radialGradient>
+              <linearGradient
+                id="tealBorder"
+                x1="0"
+                y1="0"
+                x2="100"
+                y2="100"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stop-color="#2dd4bf" />
+                <stop offset="100%" stop-color="#0d9488" />
+              </linearGradient>
+            </defs>
+
+            <!-- Disque médaillon clair avec bordure vert d'eau -->
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              fill="url(#medallionBg)"
+              stroke="url(#tealBorder)"
+              stroke-width="3.5"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="39"
+              stroke="#0d9488"
+              stroke-opacity="0.25"
+              stroke-width="1"
+              stroke-dasharray="3 3"
+            />
+
+            <!-- Grille millimétrée discrète -->
+            <line
+              x1="16"
+              y1="50"
+              x2="84"
+              y2="50"
+              stroke="#94a3b8"
+              stroke-opacity="0.3"
+              stroke-width="1"
+            />
+            <line
+              x1="50"
+              y1="16"
+              x2="50"
+              y2="84"
+              stroke="#94a3b8"
+              stroke-opacity="0.3"
+              stroke-width="1"
+            />
+
+            <!-- Orbite elliptique inclinée -->
+            <ellipse
+              cx="50"
+              cy="50"
+              rx="38"
+              ry="14"
+              transform="rotate(-28 50 50)"
+              stroke="#0d9488"
+              stroke-opacity="0.4"
+              stroke-width="1.5"
+            />
+
+            <!-- Courbe mathématique -->
+            <path
+              d="M 16 66 C 28 32, 42 32, 50 54 C 58 76, 72 76, 84 44"
+              stroke="#0d9488"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+
+            <!-- Réseau / Graphe géométrique -->
+            <polygon
+              points="50,24 73,64 27,64"
+              stroke="#1e3a8a"
+              stroke-opacity="0.4"
+              stroke-width="1.5"
+              fill="rgba(13, 148, 136, 0.07)"
+            />
+
+            <!-- Nœuds du graphe -->
+            <circle
+              cx="50"
+              cy="24"
+              r="4"
+              fill="#0d9488"
+              stroke="#ffffff"
+              stroke-width="1.5"
+            />
+            <circle
+              cx="27"
+              cy="64"
+              r="4"
+              fill="#d97706"
+              stroke="#ffffff"
+              stroke-width="1.5"
+            />
+            <circle
+              cx="73"
+              cy="64"
+              r="4"
+              fill="#2563eb"
+              stroke="#ffffff"
+              stroke-width="1.5"
+            />
+
+            <!-- Symboles repositionnés et affinés -->
+            <text
+              x="31"
+              y="30"
+              fill="#d97706"
+              font-family="Georgia, serif"
+              font-style="italic"
+              font-weight="bold"
+              font-size="16"
+            >
+              ∑
+            </text>
+            <text
+              x="61"
+              y="41"
+              fill="#2563eb"
+              stroke="#2563eb"
+              stroke-width="0.4"
+              font-family="Consolas, 'Courier New', monospace"
+              font-weight="900"
+              font-size="11.5"
+            >
+              &lt;/&gt;
+            </text>
+          </svg>
+        </div>
+
+        <span class="badge">Mathématiques • Numérique • Didactique</span>
+        <h1>Espace de Formation & Ressources</h1>
+        <p class="subtitle">
+          Supports théoriques, outils didactiques pour la classe et modules de
+          perfectionnement
+        </p>
+
+        <div class="search-box">
+          <input
+            type="search"
+            id="filtreCours"
+            placeholder="Rechercher une notion ou un thème..."
+          />
+        </div>
+
+        <div class="filter-pills" id="filtresPublic">
+          <button class="pill active" data-filter="tous">
+            Tous les parcours
+          </button>
+          <button class="pill" data-filter="concours">
+            Préparation Concours
+          </button>
+          <button class="pill" data-filter="stagiaire">
+            Stagiaires en classe
+          </button>
+          <button class="pill" data-filter="continue">
+            Formation continue
+          </button>
+        </div>
+      </div>
     </header>
 
-    <main>
-      <section id="apropos">
-        <h2>Présentation</h2>
-        <p>Ceci est la première version de mon site hébergé sur Free.</p>
-        <button id="monBouton">Clique ici pour tester le JS</button>
-        <p id="message"></p>
+    <main class="container">
+      <!-- PARCOURS 1 : CONCOURS -->
+      <section class="section" data-categorie="concours">
+        <h2 class="section-title">
+          1. Préparation au concours — Contenus disciplinaires
+        </h2>
+        <p class="section-desc">
+          Apports théoriques fondamentaux en mathématiques et informatique.
+        </p>
+        <div class="grid">
+          <a
+            href="html/maths/angles.html"
+            class="card card-maths"
+            data-tags="concours maths algebre analyse geometrie probabilites fractions"
+          >
+            <div class="card-tag">Mathématiques</div>
+            <h3>Fondamentaux & Théorie</h3>
+            <p>
+              Cours structurés, démonstrations clés et exercices d'entraînement
+              aux épreuves écrites et orales.
+            </p>
+            <span class="card-link">Ouvrir le module →</span>
+          </a>
+
+          <a
+            href="cours/numerique-theorie.html"
+            class="card card-num"
+            data-tags="concours numerique informatique python algorithmique donnees"
+          >
+            <div class="card-tag">Numérique & Informatique</div>
+            <h3>Algorithmique & Programmation</h3>
+            <p>
+              Structures de données, logique algorithmique et mise en œuvre en
+              Python.
+            </p>
+            <span class="card-link">Ouvrir le module →</span>
+          </a>
+        </div>
       </section>
+
+      <!-- PARCOURS 2 : STAGIAIRES -->
+      <section class="section" data-categorie="stagiaire">
+        <h2 class="section-title">
+          2. Stagiaires en classe — Didactique & Pratiques
+        </h2>
+        <p class="section-desc">
+          Concevoir, animer et évaluer son enseignement au quotidien.
+        </p>
+        <div class="grid">
+          <a
+            href="cours/didactique-maths.html"
+            class="card card-maths"
+            data-tags="stagiaire didactique maths sequence seance evaluation"
+          >
+            <div class="card-tag">Didactique des Maths</div>
+            <h3>Construire un cours de mathématiques</h3>
+            <p>
+              Scénarisation de séquences, gestion de l'hétérogénéité, analyse
+              des erreurs d'élèves et évaluation.
+            </p>
+            <span class="card-link">Ouvrir le module →</span>
+          </a>
+
+          <a
+            href="cours/didactique-numerique.html"
+            class="card card-num"
+            data-tags="stagiaire didactique numerique snt nsi classe"
+          >
+            <div class="card-tag">Didactique du Numérique</div>
+            <h3>Enseigner le numérique en classe</h3>
+            <p>
+              Conduite de projets, activités débranchées, gestion de salle
+              informatique et prise en main d'outils.
+            </p>
+            <span class="card-link">Ouvrir le module →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- PARCOURS 3 : FORMATION CONTINUE -->
+      <section class="section" data-categorie="continue">
+        <h2 class="section-title">
+          3. Formation continue — Compétences complémentaires
+        </h2>
+        <p class="section-desc">
+          Approfondissements techniques et outils professionnels pour
+          enseignants en poste.
+        </p>
+        <div class="grid">
+          <a
+            href="cours/perfectionnement-outils.html"
+            class="card card-outils"
+            data-tags="continue latex python automatisation outils"
+          >
+            <div class="card-tag">Approfondissement</div>
+            <h3>Outils avancés & Nouvelles pratiques</h3>
+            <p>
+              Perfectionnement Python, rédaction scientifique (LaTeX), et
+              ressources pour élargir ses compétences.
+            </p>
+            <span class="card-link">Ouvrir le module →</span>
+          </a>
+        </div>
+      </section>
+
+      <p id="aucunResultat" class="empty-msg" hidden>
+        Aucune ressource ne correspond à votre recherche.
+      </p>
     </main>
 
     <footer>
-      <p>&copy; 2026 - Mon Site Perso</p>
+      <div class="container">
+        <p>
+          Benoît Foltz — Ressources pédagogiques en Mathématiques & Numérique
+        </p>
+      </div>
     </footer>
 
-    <!-- Lien vers le script JavaScript -->
     <script src="js/script.js"></script>
   </body>
 </html>

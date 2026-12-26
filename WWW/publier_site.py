@@ -10,7 +10,7 @@ import keyring
 
 FTP_HOST = "ftpperso.free.fr"
 FTP_PORT = 21
-KEYRING_SERVICE = "Infolettres_Free"
+KEYRING_SERVICE = "Site_Perso_Free"
 
 LOCAL_DIR = Path(__file__).resolve().parent
 STATE_FILE = LOCAL_DIR / ".deploy_state.json"

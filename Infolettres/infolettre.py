@@ -690,7 +690,7 @@ def publier_free(fichier_html: Path, numero: str) -> None:
 def obtenir_identifiants_ftp() -> tuple[str, str] | None:
     """Récupère les identifiants FTP depuis Windows."""
 
-    service = "Infolettres_Free"
+    service = "Site_Perso_Free"
 
     # Récupération de l'identifiant enregistré
     identifiant = keyring.get_password(service, "identifiant")
