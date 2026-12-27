@@ -1,0 +1,38 @@
+================================================================================
+CHECK-LIST DES OPÉRATIONS LORS DE LA COPIE DE L'ONGLET (N -> N+1)
+================================================================================
+ÉTAPE A : Nettoyer les anciens locataires soldés
+- Effacer (touche Suppr, ne pas mettre de 0) toutes les données des locataires 
+  déjà partis en N-1 (leur régularisation OM a été soldée sur l'onglet N).
+
+ÉTAPE B : Faire remonter les locataires actuels et remplaçants
+- Ligne 1 : Placer le locataire parti en cours d'année N (il reste uniquement 
+  pour sa régularisation d'Ordures Ménagères de l'année N).
+- Ligne 2 : Placer le locataire entré en cours d'année N et présent en N+1.
+- Ligne 3 : Laisser totalement vide (réserve pour un futur mouvement en N+1).
+
+ÉTAPE C : Mettre à jour les présences et loyers de la nouvelle année (N+1)
+- Pour le locataire parti en N (Ligne 1) :
+  * Effacer (touche Suppr) : Quote-part (Col N), mois et montants de loyers 
+    (Col P à S), mois et avances de provisions (Col U à X).
+  * Grâce aux formules conditionnelles, les colonnes Loyers, Chauffage et 
+    Recettes resteront propres (vides).
+- Pour le locataire en place (Ligne 2) :
+  * Passer le nombre de mois de loyer et d'avances à 12.
+  * Mettre la Quote-part (Col N) à 1.
+  * Vérifier que les formules de calcul (Col T et Y) sont actives.
+
+ÉTAPE D : Opérer le glissement spécifique des Ordures Ménagères (OM)
+1. Transférer les quotités de présence :
+   - Copier les valeurs de la colonne N ("Quote part" de l'onglet N) vers la 
+     colonne AE ("Quotité (A-1)" de l'onglet N+1).
+     * Laisser vide pour les lignes inoccupées.
+2. Transférer les estimations :
+   - Copier les valeurs de la colonne AK ("Estimation (A)" de l'onglet N) vers 
+     la colonne AD ("Estimation (A-1)" de l'onglet N+1).
+3. Réinitialiser les données de la nouvelle facture OM (à recevoir en N+1) :
+   - Effacer (touche Suppr) : Levées (AF), Part incitative (AG), Part fixe (AH), 
+     et Estimation (A) (AK).
+   - Les colonnes Taxes (AI) et Total (AJ) s'effaceront d'elles-mêmes en 
+     attendant la saisie de la prochaine facture.
+================================================================================
