@@ -3,20 +3,21 @@
    ========================================================================== */
 :root {
   /* Couleurs d'interface et de structure */
-  --primary: #1e3a8a; /* Bleu universitaire profond */
+  --primary: #1e3a8a;
   --primary-light: #3b82f6;
-  --accent: #0d9488; /* Vert d'eau scientifique (fil conducteur / actif) */
-  --bg: #f8fafc;
+  --accent: #0d9488;
+  --bg: #ffffff;
   --surface: #ffffff;
+  --btn-bg: #f8fafc;
   --text: #0f172a;
   --text-muted: #475569;
   --border: #e2e8f0;
   --radius: 12px;
 
   /* Couleurs par discipline */
-  --maths-color: #d97706; /* Ambre / Ocre chaleureux */
-  --num-color: #2563eb; /* Bleu électrique */
-  --outils-color: #7c3aed; /* Violet profond */
+  --maths-color: #d97706;
+  --num-color: #2563eb;
+  --outils-color: #7c3aed;
 }
 
 /* ==========================================================================
@@ -319,11 +320,11 @@ body.theme-didac {
 }
 
 .chapter-block {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem 1.75rem;
-  margin-bottom: 1.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.5rem 0;
+  margin-bottom: 2.25rem;
 }
 
 .chapter-block h2 {
@@ -349,7 +350,7 @@ body.theme-didac {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1.1rem;
+  padding: 0.95rem 1.2rem;
   background: var(--bg);
   border: 1px solid var(--border);
   border-left: 4px solid var(--theme-color);
@@ -406,7 +407,7 @@ body.theme-didac {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--surface);
+  background: var(--btn-bg);
   border: 1px solid var(--border);
   border-left: 4px solid var(--theme-color);
   border-radius: 10px;
@@ -530,4 +531,69 @@ body.theme-didac {
 
 .modules-grid .card p {
   margin-bottom: 0; /* Pas de flèche en bas, donc pas de marge inutile */
+}
+
+/* ==========================================================================
+   9. AUTOMATISATION DES RUBRIQUES ET ICÔNES SVG DE RESSOURCES
+   ========================================================================== */
+
+/* Icônes automatiques des titres de sections */
+.bloc-essentiel h2::before {
+  content: "📌 ";
+}
+.bloc-appro h2::before {
+  content: "🚀 ";
+}
+.bloc-cours h2::before {
+  content: "📖 ";
+}
+.bloc-exo h2::before {
+  content: "✍️ ";
+}
+
+/* Style commun des pictogrammes SVG à droite des boutons */
+.resource-btn[href$=".pdf"]::after,
+.type-pdf::after,
+.type-web::after,
+.type-video::after {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-left: 1rem;
+  background-color: var(--theme-color);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.resource-btn:hover::after {
+  background-color: var(--accent);
+  transform: scale(1.15);
+}
+
+/* 1. Pictogramme Document / Fiche synthèse (PDF) */
+.resource-btn[href$=".pdf"]::after,
+.type-pdf::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3Cpolyline points='10 9 9 9 8 9'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3Cpolyline points='10 9 9 9 8 9'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* 2. Pictogramme Globe / Lien externe (Site web) */
+.type-web::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+/* 3. Pictogramme Lecture (Vidéo) */
+.type-video::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3' ry='3'/%3E%3Cpolygon points='10 9 15 12 10 15 10 9'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3' ry='3'/%3E%3Cpolygon points='10 9 15 12 10 15 10 9'/%3E%3C/svg%3E")
+    no-repeat center / contain;
 }

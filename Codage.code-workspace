@@ -5,13 +5,6 @@
             "path": "."
         },
         {
-            "name": "JeuOnline",
-            "path": "Programmes/Python/JeuOnline",
-            "settings": {
-                "python.defaultInterpreterPath": "D:/Codage/stable.venv/Scripts/python.exe"
-            }
-        },
-        {
             "name": "Manim",
             "path": "Programmes/Python/Manim",
             "settings": {
