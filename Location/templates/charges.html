@@ -2,78 +2,106 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Récapitulatif des charges</title>
+    <title>Régularisation des charges</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             font-size: 13px;
-            color: #222;
-            margin: 30px 45px;
+            color: #111;
+            margin: 25px 45px;
             line-height: 1.45;
         }
-        .header-top {
+        /* Bandeau bleu clair tout en haut */
+        .bandeau-haut {
+            background-color: #add8e6;
             text-align: center;
-            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 8px 0;
+            margin: 0 35px 15px 35px;
+            color: #111;
         }
-        .header-top h1 {
-            font-size: 18px;
+        /* Grand cadre bleu marine */
+        .cadre-principal {
+            border: 2.5px solid #000066;
+            padding: 25px 35px 20px 35px;
+        }
+        /* Titre centré dans le cadre */
+        .titre-cadre {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .titre-cadre h1 {
+            font-size: 20px;
             margin: 0 0 4px 0;
-            color: #003366;
+            font-weight: bold;
+            color: #000;
         }
-        .header-top p {
-            margin: 2px 0;
-            font-size: 13px;
+        .titre-cadre p {
+            font-size: 19px;
+            margin: 0;
+            font-weight: bold;
+            color: #000;
         }
-        .adresses {
-            width: 100%;
-            margin-bottom: 20px;
+        /* Bloc adresses en colonne à gauche */
+        .bloc-adresses {
+            margin-bottom: 14px;
+            line-height: 1.35;
         }
-        .bailleur {
-            width: 50%;
-            vertical-align: top;
-        }
-        .locataire {
-            width: 50%;
-            vertical-align: top;
-            padding-left: 80px;
+        .bloc-adresses p {
+            margin: 0 0 12px 0;
         }
         .date-lieu {
-            text-align: right;
-            margin-bottom: 18px;
+            margin-bottom: 24px;
         }
         .objet {
             font-weight: bold;
-            margin-bottom: 16px;
+            margin-bottom: 24px;
         }
+        .section-titre {
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+        /* Tableau centré avec pointillés */
         .tableau-charges {
-            width: 100%;
+            width: 72%;
+            margin: 0 auto 22px auto;
             border-collapse: collapse;
-            margin-bottom: 18px;
         }
         .tableau-charges td {
             padding: 3px 0;
             vertical-align: bottom;
+            font-size: 13.5px;
         }
         .libelle {
-            width: 68%;
+            width: 55%;
+            text-align: left;
         }
         .sous-ligne {
-            padding-left: 20px !important;
+            padding-left: 25px !important;
+        }
+        .pointilles {
+            width: 23%;
+            text-align: center;
+            letter-spacing: 1px;
+            color: #222;
         }
         .montant {
-            width: 32%;
+            width: 22%;
             text-align: right;
+            white-space: nowrap;
         }
-        .total-ligne td {
-            font-weight: bold;
-            padding-top: 8px;
-            border-top: 1px solid #999;
+        /* Texte de bilan et provisions */
+        .texte-formule {
+            margin-bottom: 16px;
+            line-height: 1.4;
         }
-        .bilan-ligne td {
-            font-weight: bold;
-            font-size: 14px;
-            padding-top: 10px;
-            color: #003366;
+        .bloc-provisions {
+            margin-bottom: 25px;
+        }
+        .bloc-provisions strong {
+            display: block;
+            margin-bottom: 10px;
         }
         .note-asterisque {
             font-size: 11px;
@@ -81,120 +109,160 @@
             font-style: italic;
             margin-top: 10px;
         }
+        /* Signature centrée */
         .signature {
-            margin-top: 25px;
-            text-align: right;
+            text-align: center;
+            margin: 25px 0 30px 0;
         }
         .signature img {
-            max-height: 75px;
+            max-height: 85px;
         }
+        /* Note de bas de page dans le cadre */
         .pied-page {
-            margin-top: 30px;
             font-size: 11px;
-            color: #555;
-            border-top: 1px solid #ccc;
-            padding-top: 8px;
+            color: #666;
+            margin-top: 20px;
         }
     </style>
 </head>
 <body>
 
-    <div class="header-top">
-        <h1>Régularisation des charges</h1>
-        <p>{{periode}}</p>
+    <div class="bandeau-haut">
+        Régularisation des charges
     </div>
 
-    <table class="adresses">
-        <tr>
-            <td class="bailleur">
+    <div class="cadre-principal">
+
+        <div class="titre-cadre">
+            <h1>Régularisation des charges</h1>
+            <p>{{periode}}</p>
+        </div>
+
+        <div class="bloc-adresses">
+            <p>
                 Monsieur Jean-Pierre FOLTZ<br>
                 141 route de GAMA<br>
                 54200 TOUL
-            </td>
-            <td class="locataire">
-                à<br>
+            </p>
+            <p>à</p>
+            <p>
                 {{locataire}}<br>
                 {{adresse}}<br>
                 54200 TOUL
-            </td>
-        </tr>
-    </table>
+            </p>
+        </div>
 
-    <div class="date-lieu">
-        Fait à TOUL, le {{date_actuelle}}
-    </div>
+        <div class="date-lieu">
+            Fait à TOUL, le {{date_actuelle}}
+        </div>
 
-    <div class="objet">
-        Adresse de la location : {{adresse}}
-    </div>
+        <div class="objet">
+            Adresse de la location : {{adresse}}
+        </div>
 
-    <p><strong>Détail de la régularisation :</strong></p>
+        <div class="section-titre">
+            Détail de la régularisation :
+        </div>
 
-    <table class="tableau-charges">
-        <tr>
-            <td class="libelle">Provisions pour charges</td>
-            <td class="montant">{{recettes}} euros</td>
-        </tr>
-        <tr>
-            <td class="libelle">Électricité des communs</td>
-            <td class="montant">{{EDF}} euros</td>
-        </tr>
-        <tr>
-            <td class="libelle">Entretien de la chaudière</td>
-            <td class="montant">{{chauffage}} euros</td>
-        </tr>
-        <tr>
-            <td class="libelle" colspan="2">Ordures ménagères :</td>
-        </tr>
-        <tr>
-            <td class="libelle sous-ligne">Part incitative ({{levees}} dépôts)</td>
-            <td class="montant">{{part_incitative}} euros</td>
-        </tr>
-        <tr>
-            <td class="libelle sous-ligne">Part fixe</td>
-            <td class="montant">{{part_fixe}} euros</td>
-        </tr>
-        <tr>
-            <td class="libelle sous-ligne">Communs</td>
-            <td class="montant">{{taxes}} euros</td>
-        </tr>
-        {% if afficher_provision_om %}
-        <tr>
-            <td class="libelle sous-ligne">Provision année {{annee}} *</td>
-            <td class="montant">{{estimation_om}} euros</td>
-        </tr>
+        <table class="tableau-charges">
+            <tr>
+                <td class="libelle">Provisions pour charges</td>
+                <td class="pointilles">....................</td>
+                <td class="montant">{{recettes}} euros</td>
+            </tr>
+
+            {% if afficher_edf %}
+            <tr>
+                <td class="libelle">Électricité des communs</td>
+                <td class="pointilles">....................</td>
+                <td class="montant">{{EDF}} euros</td>
+            </tr>
+            {% endif %}
+
+            {% if afficher_chauffage %}
+            <tr>
+                <td class="libelle">Entretien de la chaudière</td>
+                <td class="pointilles">....................</td>
+                <td class="montant">{{chauffage}} euros</td>
+            </tr>
+            {% endif %}
+
+            {% if afficher_bloc_om %}
+            <tr>
+                <td class="libelle" colspan="3">Ordures ménagères :</td>
+            </tr>
+            {% endif %}
+
+            {% if afficher_part_incitative %}
+            <tr>
+                <td class="libelle sous-ligne">Part incitative ({{levees}} dépôts)</td>
+                <td class="pointilles">....................</td>
+                <td class="montant">{{part_incitative}} euros</td>
+            </tr>
+            {% endif %}
+
+            {% if afficher_part_fixe %}
+            <tr>
+                <td class="libelle sous-ligne">Part fixe</td>
+                <td class="pointilles">....................</td>
+                <td class="montant">{{part_fixe}} euros</td>
+            </tr>
+            {% endif %}
+
+            {% if afficher_taxes %}
+            <tr>
+                <td class="libelle sous-ligne">Communs</td>
+                <td class="pointilles">....................</td>
+                <td class="montant">{{taxes}} euros</td>
+            </tr>
+            {% endif %}
+
+            {% if afficher_provision_om %}
+            <tr>
+                <td class="libelle sous-ligne">Provision année {{annee}} *</td>
+                <td class="pointilles">....................</td>
+                <td class="montant">{{estimation_om}} euros</td>
+            </tr>
+            {% endif %}
+
+            <tr>
+                <td class="libelle">Charges locatives</td>
+                <td class="pointilles">....................</td>
+                <td class="montant">{{charges}} euros</td>
+            </tr>
+
+            <tr>
+                <td class="libelle">{{bilan}}</td>
+                <td class="pointilles">....................</td>
+                <td class="montant">{{régularisation}} euros</td>
+            </tr>
+        </table>
+
+        <div class="texte-formule">
+            {{formule}}
+        </div>
+
+        {% if afficher_nouvelles_provisions %}
+        <div class="bloc-provisions">
+            <strong>Modification de vos provisions :</strong>
+            {{nouvel_appel}} {{nouvelles_avances}} euros par mois.
+        </div>
         {% endif %}
-        <tr class="total-ligne">
-            <td class="libelle">Charges locatives</td>
-            <td class="montant">{{charges}} euros</td>
-        </tr>
-        <tr class="bilan-ligne">
-            <td class="libelle">{{bilan}}</td>
-            <td class="montant">{{régularisation}} euros</td>
-        </tr>
-    </table>
 
-    <p>{{formule}}</p>
+        {% if afficher_provision_om %}
+        <div class="note-asterisque">
+            * Les ordures ménagères de l'année {{annee}} étant facturées par la collectivité en {{annee + 1}}, cette somme correspond à une provision estimée au prorata de votre présence, qui sera régularisée en {{annee + 1}} dès réception de la facture définitive.
+        </div>
+        {% endif %}
 
-    {% if afficher_nouvelles_provisions %}
-    <p>
-        <strong>Modification de vos provisions :</strong><br>
-        {{nouvel_appel}} {{nouvelles_avances}} euros par mois.
-    </p>
-    {% endif %}
+        <div class="signature">
+            <img src="{{signature}}" alt="Signature">
+        </div>
 
-    {% if afficher_provision_om %}
-    <p class="note-asterisque">
-        * Les ordures ménagères de l'année {{annee}} étant facturées par la collectivité en {{annee + 1}}, cette somme correspond à une provision estimée au prorata de votre présence, qui sera régularisée en {{annee + 1}} dès réception de la facture définitive.
-    </p>
-    {% endif %}
+        <div class="pied-page">
+            Les justificatifs sont tenus à votre disposition, à mon domicile, uniquement en prenant rendez-vous.
+        </div>
 
-    <div class="signature">
-        <img src="{{signature}}" alt="Signature">
-    </div>
-
-    <div class="pied-page">
-        Les justificatifs sont tenus à votre disposition, à mon domicile, uniquement en prenant rendez-vous.
     </div>
 
 </body>

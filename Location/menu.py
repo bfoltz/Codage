@@ -31,10 +31,13 @@ def charger_donnees(annee):
     df_loc = pd.read_excel(
         EXCEL_PATH,
         sheet_name=str(annee),
-        usecols="C:AO",
+        usecols="C:AP",
         header=2,
         na_values=["NA", "-", "N/A", ""]
     )
+    # Nettoyage des espaces dans les noms de colonnes
+    df_loc.columns = [str(c).strip() for c in df_loc.columns]
+    
     df_loc = df_loc.dropna(subset=["NOM1"])
     df_loc["NOM1"] = df_loc["NOM1"].astype(str).str.strip().str.upper()
     df_loc["Prénom1"] = df_loc["Prénom1"].fillna("").astype(str).str.strip().str.title()
@@ -203,59 +206,43 @@ def creer_champs_quittance():
     for w in scrollable_frame.winfo_children():
         w.destroy()
     dates_paiement.clear()
-
+    scrollable_frame.columnconfigure(0, minsize=220)
+    scrollable_frame.columnconfigure(1, minsize=160)
     # En-tête au-dessus des zones de saisie
-    entete = tk.Frame(scrollable_frame)
-    entete.pack(fill="x", pady=(0, 8))
     tk.Label(
-        entete,
+        scrollable_frame,
         text="Locataire",
-        width=28,
         anchor="w",
         font=("Arial", 10, "bold"),
         fg="#003366"
-    ).pack(side="left")
+    ).grid(row=0, column=0, sticky="w", padx=(12, 0), pady=(5, 8))
     tk.Label(
-        entete,
-        text="Date de paiement\n(jj/mm/aaaa)",
-        width=18,
-        anchor="center",
+        scrollable_frame,
+        text="Date de paiement\n(JJ/MM/AAAA)",
+        justify="center",
         font=("Arial", 10, "bold"),
         fg="#003366"
-    ).pack(side="left", padx=5)
-    
+    ).grid(row=0, column=1, pady=(5, 8))
     df_courant = charger_donnees(ANNEE_DEFAUT)
     df_quittance = (
         df_courant[df_courant["Quittance"] == "Oui"]
         .sort_values(["NOM1", "Prénom1"])
     )
-
-    for _, row in df_quittance.iterrows():
+    for idx, (_, row) in enumerate(df_quittance.iterrows(), start=1):
         nom = f"{row['NOM1']} {row['Prénom1']}".strip()
-        ligne = tk.Frame(
-            scrollable_frame
-        )
-        ligne.pack(
-            fill="x",
-            pady=3
-        )
+
         tk.Label(
-            ligne,
+            scrollable_frame,
             text=nom,
-            width=28,
             anchor="w"
-        ).pack(
-            side="left"
-        )
+        ).grid(row=idx, column=0, sticky="w", padx=(12, 0), pady=3)
+
         entry = tk.Entry(
-            ligne,
+            scrollable_frame,
             width=15,
             justify="center"
         )
-        entry.pack(
-            side="left",
-            padx=5
-        )
+        entry.grid(row=idx, column=1, pady=3)
         dates_paiement[nom] = entry
 
 # =====================================================
@@ -498,11 +485,15 @@ radio_non.pack(
 )
 
 frame_quittance = tk.Frame(
-    zone_contenu
+    zone_contenu,
+    bd=1,
+    relief="solid"
 )
 canvas = tk.Canvas(
     frame_quittance,
-    height=260
+    width=390,
+    height=260,
+    highlightthickness=0
 )
 scrollbar = ttk.Scrollbar(
     frame_quittance,
