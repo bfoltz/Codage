@@ -172,7 +172,7 @@
 
     <main class="container">
       <!-- PARCOURS 1 -->
-      <details class="parcours-drawer" name="parcours">
+      <details class="parcours-drawer" name="parcours" id="parcours1">
         <summary class="parcours-summary">
           <h2>Préparation au concours</h2>
           <p>
@@ -188,29 +188,32 @@
               class="card card-outils"
             >
               <h3>Programme et modalités du CRPE</h3>
-              <p>
-                Programme de révision des épreuves écrites et orales, textes
-                officiels et arrêtés du BO.
-              </p>
+              <p>Textes officiels cadrant le concours.</p>
             </a>
 
             <a href="html/parcours_1/sommaire.html" class="card card-maths">
               <h3>Cours et exercices d'entraînement</h3>
               <p>
-                Les 24 chapitres fondamentaux : fiches de synthèse, cours
-                complets, vidéos et TD.
+                Les notions essentielles du programme : fiches de synthèse,
+                cours détaillés, vidéos et TD corrigés.
               </p>
             </a>
 
-            <a href="html/parcours_1/annales.html" class="card card-maths">
-              <h3>Examens, concours et annales</h3>
+            <a
+              href="html/parcours_1/annales.html"
+              class="card card-maths card-todo"
+            >
+              <h3>Annales et méthodologie du concours</h3>
               <p>
-                Sujets zéro, annales corrigées et méthodologie de l'épreuve
-                écrite.
+                Sujets zéro, annales corrigées des épreuves écrites et
+                méthodologie des épreuves orales.
               </p>
             </a>
 
-            <a href="html/parcours_1/outils.html" class="card card-num">
+            <a
+              href="html/parcours_1/outils.html"
+              class="card card-num card-todo"
+            >
               <h3>Outils numériques pour le concours</h3>
               <p>
                 Prise en main de Scratch, du tableur et de la géométrie
@@ -222,7 +225,7 @@
       </details>
 
       <!-- PARCOURS 2 -->
-      <details class="parcours-drawer" name="parcours">
+      <details class="parcours-drawer" name="parcours" id="parcours2">
         <summary class="parcours-summary">
           <h2>Préparer et conduire sa classe</h2>
           <p>
@@ -235,7 +238,7 @@
           <div class="modules-grid">
             <a
               href="html/parcours_2/generalite.html"
-              class="card card-outils"
+              class="card card-outils card-todo"
             >
               <h3>Didactique générale</h3>
               <p>
@@ -246,7 +249,7 @@
 
             <a
               href="html/parcours_2/sommaire.html"
-              class="card card-outils"
+              class="card card-outils card-todo"
             >
               <h3>Didactique des mathématiques</h3>
               <p>
@@ -257,7 +260,7 @@
 
             <a
               href="html/parcours_2/numerique.html"
-              class="card card-num"
+              class="card card-num card-todo"
             >
               <h3>Le numérique au service des apprentissages</h3>
               <p>
@@ -270,7 +273,7 @@
       </details>
 
       <!-- PARCOURS 3 -->
-      <details class="parcours-drawer" name="parcours">
+      <details class="parcours-drawer" name="parcours" id="parcours3">
         <summary class="parcours-summary">
           <h2>Prolonger une formation</h2>
           <p>
@@ -283,7 +286,7 @@
           <div class="modules-grid">
             <a
               href="html/parcours_3/supports.html"
-              class="card card-outils"
+              class="card card-outils card-todo"
             >
               <h3>Supports de formation</h3>
               <p>
@@ -294,7 +297,7 @@
 
             <a
               href="html/parcours_3/culture.html"
-              class="card card-maths"
+              class="card card-maths card-todo"
             >
               <h3>Culture mathématique et ressources</h3>
               <p>
@@ -305,7 +308,7 @@
 
             <a
               href="html/parcours_3/boite_outils.html"
-              class="card card-num"
+              class="card card-num card-todo"
             >
               <h3>Boîte à outils numériques du professeur</h3>
               <p>
@@ -327,6 +330,26 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+      function ouvrirRubriqueDepuisUrl() {
+        const hash = window.location.hash; // Ex: "#rubrique1"
+        if (hash) {
+          const cible = document.querySelector(hash);
+          if (cible && cible.tagName.toLowerCase() === "details") {
+            // Ferme les autres rubriques pour ne laisser ouverte que celle demandée
+            document
+              .querySelectorAll("details.parcours-drawer")
+              .forEach((d) => {
+                d.open = false;
+              });
+            cible.open = true;
+            cible.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", ouvrirRubriqueDepuisUrl);
+      window.addEventListener("hashchange", ouvrirRubriqueDepuisUrl);
+    </script>
   </body>
 </html>
