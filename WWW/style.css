@@ -2,662 +2,595 @@
    1. VARIABLES & PALETTE DE COULEURS
    ========================================================================== */
 :root {
-  /* Couleurs d'interface et de structure */
-  --primary: #1e3a8a;
-  --primary-light: #3b82f6;
-  --accent: #0d9488;
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --btn-bg: #f8fafc;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
-  --radius: 12px;
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --accent: #0d9488;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --btn-bg: #f8fafc;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --radius: 12px;
 
-  /* Couleurs par discipline */
-  --maths-color: #d97706;
-  --num-color: #2563eb;
-  --outils-color: #7c3aed;
+    /* Couleurs par discipline */
+    --maths-color: #d97706;
+    --num-color: #2563eb;
+    --outils-color: #7c3aed;
+}
+
+body.theme-maths {
+    --theme-color: var(--maths-color);
+}
+body.theme-num {
+    --theme-color: var(--num-color);
+}
+body.theme-didac {
+    --theme-color: var(--outils-color);
 }
 
 /* ==========================================================================
    2. BASE & MISE EN PAGE GÉNÉRALE
    ========================================================================== */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .container {
-  width: 100%;
-  max-width: 1050px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+main {
+    flex: 1;
+    padding: 2.5rem 0;
+}
+
+footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 1.5rem 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
 
 /* ==========================================================================
-   3. EN-TÊTE (HERO, LOGO, RECHERCHE & FILTRES)
+   3. EN-TÊTE ACCUEIL (HERO, LOGO & RECHERCHE)
    ========================================================================== */
 .hero {
-  background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
-  color: #ffffff;
-  padding: 3rem 0 2.5rem;
-  text-align: center;
+    background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%);
+    color: #ffffff;
+    padding: 3rem 0 2.5rem;
+    text-align: center;
 }
 
 .brand-logo {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.1rem;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.1rem;
 }
 
 .brand-logo svg {
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
+    transition: transform 0.2s ease;
 }
 
 .brand-logo svg:hover {
-  transform: rotate(5deg) scale(1.04);
+    transform: rotate(5deg) scale(1.04);
 }
 
 .badge {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.15);
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  margin-bottom: 1rem;
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
 }
 
 .hero h1 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 800;
-  margin-bottom: 0.5rem;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
 }
 
 .subtitle {
-  color: #cbd5e1;
-  font-size: clamp(1rem, 2.5vw, 1.15rem);
-  max-width: 600px;
-  margin: 0 auto 1.75rem;
+    color: #cbd5e1;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    max-width: 600px;
+    margin: 0 auto 1.75rem;
 }
 
+/* Barre de recherche et suggestions */
 .search-box {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
 .search-box input {
-  width: 100%;
-  padding: 0.9rem 1.2rem;
-  border: none;
-  border-radius: var(--radius);
-  font-size: 1rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  outline: none;
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    outline: none;
 }
 
 .search-box input:focus {
-  box-shadow: 0 0 0 3px var(--primary-light);
+    box-shadow: 0 0 0 3px var(--primary-light);
 }
 
-/* Menu déroulant des suggestions de recherche */
 .suggestions-dropdown {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
-  list-style: none;
-  padding: 0.4rem 0;
-  margin-top: 0.5rem;
-  z-index: 1000;
-  text-align: left;
-  max-height: 320px;
-  overflow-y: auto;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
+    list-style: none;
+    padding: 0.4rem 0;
+    margin-top: 0.5rem;
+    z-index: 1000;
+    text-align: left;
+    max-height: 320px;
+    overflow-y: auto;
 }
 
 .suggestion-lien {
-  display: flex;
-  flex-direction: column;
-  padding: 0.75rem 1.2rem;
-  text-decoration: none;
-  border-bottom: 1px solid var(--border);
-  transition: background-color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1.2rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.15s ease;
 }
 
 .suggestions-dropdown li:last-child .suggestion-lien {
-  border-bottom: none;
+    border-bottom: none;
 }
 
 .suggestion-lien:hover {
-  background-color: #f0fdfa;
+    background-color: #f0fdfa;
 }
 
 .suggestion-titre {
-  color: var(--text);
-  font-weight: 700;
-  font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.95rem;
 }
 
 .suggestion-lien:hover .suggestion-titre {
-  color: var(--accent);
+    color: var(--accent);
 }
 
 .suggestion-parcours {
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  margin-top: 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 0.15rem;
 }
 
 .suggestion-vide {
-  padding: 1rem 1.2rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  font-style: italic;
-}
-
-
-/* ==========================================================================
-   4. CONTENU PRINCIPAL, RUBRIQUES & CARTES
-   ========================================================================== */
-main {
-  flex: 1;
-  padding: 2.5rem 0;
-}
-
-.section {
-  margin-bottom: 3rem;
-}
-
-.section-title {
-  font-size: 1.35rem;
-  margin-bottom: 0.35rem;
-  color: var(--primary);
-  border-left: 4px solid var(--accent);
-  padding-left: 0.75rem;
-}
-
-.section-desc {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  margin-bottom: 1.25rem;
-  padding-left: 1rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  text-decoration: none;
-  color: inherit;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
-  border-color: var(--primary-light);
-}
-
-.card-tag {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
-}
-
-.card h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.6rem;
-  color: var(--text);
-}
-
-.card p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  flex: 1;
-  margin-bottom: 1.25rem;
-}
-
-.card-link {
-  font-weight: 600;
-  color: var(--primary);
-  font-size: 0.95rem;
-}
-
-/* Signatures couleurs par discipline */
-.card-maths {
-  border-top: 4px solid var(--maths-color);
-}
-.card-maths .card-tag,
-.card-maths .card-link {
-  color: var(--maths-color);
-}
-.card-maths:hover {
-  border-color: var(--maths-color);
-}
-
-.card-num {
-  border-top: 4px solid var(--num-color);
-}
-.card-num .card-tag,
-.card-num .card-link {
-  color: var(--num-color);
-}
-.card-num:hover {
-  border-color: var(--num-color);
-}
-
-.card-outils {
-  border-top: 4px solid var(--outils-color);
-}
-.card-outils .card-tag,
-.card-outils .card-link {
-  color: var(--outils-color);
-}
-.card-outils:hover {
-  border-color: var(--outils-color);
-}
-
-.empty-msg {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 2rem;
-  font-style: italic;
-}
-
-/* Carte en attente de contenu (fond rose léger) */
-.card.card-todo {
-  background-color: #fff1f2; /* Rose très doux */
-  border-color: #fecdd3;
-}
-
-.card.card-todo:hover {
-  background-color: #ffe4e6;
+    padding: 1rem 1.2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-style: italic;
 }
 
 /* ==========================================================================
-   5. PIED DE PAGE
-   ========================================================================== */
-footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  text-align: center;
-  padding: 1.5rem 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-/* ==========================================================================
-   6. PAGES CHAPITRES (COURS, ENTRAÎNEMENT, APPROFONDISSEMENT, ESSENTIEL)
-   ========================================================================== */
-body.theme-maths {
-  --theme-color: var(--maths-color);
-}
-body.theme-num {
-  --theme-color: var(--num-color);
-}
-body.theme-didac {
-  --theme-color: var(--outils-color);
-}
-
-.chapter-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  border-top: 5px solid var(--theme-color);
-  padding: 2rem 0;
-}
-
-.back-link {
-  display: inline-block;
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-}
-
-.back-link:hover {
-  color: var(--accent);
-}
-
-.chapter-title {
-  font-size: clamp(1.75rem, 3.5vw, 2.3rem);
-  font-weight: 800;
-  color: var(--theme-color);
-}
-
-.chapter-block {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0.5rem 0;
-  margin-bottom: 2.25rem;
-}
-
-.chapter-block h2 {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--theme-color);
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.resource-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.resource-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.95rem 1.2rem;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--theme-color);
-  border-radius: 8px;
-  text-decoration: none;
-  color: var(--text);
-  font-weight: 700;
-  transition: all 0.2s ease;
-}
-
-.resource-btn:hover {
-  background: #f0fdfa;
-  border-color: var(--accent);
-  border-left-color: var(--accent);
-  color: var(--accent);
-  transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.12);
-}
-
-.resource-meta {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.resource-btn:hover .resource-meta {
-  color: var(--accent);
-}
-
-.crpe-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 0.5rem;
-  font-size: 0.95rem;
-}
-.crpe-table th,
-.crpe-table td {
-  border: 1px solid var(--border);
-  padding: 0.9rem 1rem;
-  text-align: left;
-  vertical-align: top;
-}
-.crpe-table th {
-  background-color: var(--btn-bg);
-  color: var(--primary);
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   7. GRILLE DE CHAPITRES (SOMMAIRES DE MODULES)
-   ========================================================================== */
-.domain-group {
-  margin-bottom: 2.25rem;
-}
-
-.domain-title {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--theme-color);
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.chapters-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 0.85rem;
-}
-
-.chapter-pill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--btn-bg);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--theme-color);
-  border-radius: 10px;
-  padding: 0.9rem 1.1rem;
-  text-decoration: none;
-  color: var(--text);
-  font-weight: 700;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
-}
-
-.chapter-pill:hover {
-  background: #f0fdfa;
-  border-color: var(--accent);
-  border-left-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(13, 148, 136, 0.12);
-}
-
-.chapter-pill .arrow {
-  color: var(--theme-color);
-  font-weight: 800;
-  transition:
-    transform 0.2s ease,
-    color 0.2s ease;
-}
-
-.chapter-pill:hover .arrow {
-  color: var(--accent);
-  transform: translateX(4px);
-}
-
-/* ==========================================================================
-   8. PARCOURS ACCORDÉON
+   4. PARCOURS ACCORDÉON & CARTES MODULES
    ========================================================================== */
 .parcours-drawer {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-  overflow: hidden;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    overflow: hidden;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .parcours-drawer[open] {
-  border-color: var(--accent);
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+    border-color: var(--accent);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
 }
 
 .parcours-summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 1.5rem 2rem;
-  background: var(--surface);
-  transition: background-color 0.2s ease;
+    list-style: none;
+    cursor: pointer;
+    padding: 1.5rem 2rem;
+    transition: background-color 0.2s ease;
 }
 
-/* Suppression totale du triangle par défaut sur tous les navigateurs */
 .parcours-summary::-webkit-details-marker,
 .parcours-summary::marker {
-  display: none;
-  content: "";
+    display: none;
+    content: "";
 }
 
 .parcours-summary:hover {
-  background: #f8fafc;
+    background: var(--btn-bg);
 }
 
 .parcours-summary h2 {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--primary);
-  margin-bottom: 0.25rem;
-  transition: color 0.2s ease;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.25rem;
+    transition: color 0.2s ease;
 }
 
 .parcours-summary:hover h2,
 .parcours-drawer[open] .parcours-summary h2 {
-  color: var(--accent);
+    color: var(--accent);
 }
 
 .parcours-summary p {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
 }
 
 .parcours-content {
-  padding: 1.5rem 2rem 2rem;
-  border-top: 1px solid var(--border);
-  background: var(--bg);
+    padding: 1.5rem 2rem 2rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
 }
 
-/* Grille de modules : 2 cartes par ligne sur grand écran, 1 sur mobile */
 .modules-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
 }
 
 @media (max-width: 680px) {
-  .modules-grid {
-    grid-template-columns: 1fr;
-  }
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
-/* Coloration directe des titres de modules selon la discipline */
-.card-outils h3 {
-  color: var(--outils-color);
-}
-.card-maths h3 {
-  color: var(--maths-color);
-}
-.card-num h3 {
-  color: var(--num-color);
+/* Cartes mutualisées par variable de couleur */
+.card {
+    --card-accent: var(--primary-light);
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--card-accent);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
 }
 
-.modules-grid .card p {
-  margin-bottom: 0; /* Pas de flèche en bas, donc pas de marge inutile */
+.card-maths {
+    --card-accent: var(--maths-color);
+}
+.card-num {
+    --card-accent: var(--num-color);
+}
+.card-outils {
+    --card-accent: var(--outils-color);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+    border-color: var(--card-accent);
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+    color: var(--card-accent);
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    flex: 1;
 }
 
 /* ==========================================================================
-   9. AUTOMATISATION DES RUBRIQUES ET ICÔNES SVG DE RESSOURCES
+   5. PAGES INTÉRIEURES (EN-TÊTE, BLOCS & TABLEAUX)
    ========================================================================== */
+.chapter-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    border-top: 5px solid var(--theme-color);
+    padding: 2rem 0;
+}
 
-/* Icônes automatiques des titres de sections */
+.back-link {
+    display: inline-block;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+.chapter-title {
+    font-size: clamp(1.75rem, 3.5vw, 2.3rem);
+    font-weight: 800;
+    color: var(--theme-color);
+}
+
+.chapter-block,
+.domain-group {
+    margin-bottom: 2.25rem;
+}
+
+.chapter-block {
+    padding: 0.5rem 0;
+}
+
+.chapter-block h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--theme-color);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.domain-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--theme-color);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.crpe-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.crpe-table th,
+.crpe-table td {
+    border: 1px solid var(--border);
+    padding: 0.9rem 1rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.crpe-table th {
+    background-color: var(--btn-bg);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   6. LISTES DE RESSOURCES & GRILLES DE CHAPITRES
+   ========================================================================== */
+.resource-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.85rem;
+}
+
+/* Boutons factorisés */
+.resource-btn,
+.chapter-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--theme-color);
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.resource-btn {
+    padding: 0.95rem 1.2rem;
+    background: var(--bg);
+    border-radius: 8px;
+}
+
+.chapter-pill {
+    padding: 0.9rem 1.1rem;
+    background: var(--btn-bg);
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.resource-btn:hover,
+.chapter-pill:hover {
+    background: #f0fdfa;
+    border-color: var(--accent);
+    border-left-color: var(--accent);
+    color: var(--accent);
+}
+
+.resource-btn:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.12);
+}
+
+.resource-meta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.resource-btn:hover .resource-meta {
+    color: var(--accent);
+}
+
+.chapter-pill .arrow {
+    color: var(--theme-color);
+    font-weight: 800;
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.chapter-pill:hover .arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+}
+
+/* Chapitre en attente de contenu */
+.chapter-pill.card-todo {
+    background-color: #fff1f2;
+    border-color: #fecdd3;
+    cursor: default;
+}
+
+.chapter-pill.card-todo:hover {
+    background-color: #fff1f2;
+    border-color: #fecdd3;
+    transform: none;
+    box-shadow: none;
+    color: inherit;
+}
+
+.chapter-pill.card-todo:hover .arrow {
+    color: var(--theme-color);
+    transform: none;
+}
+
+/* ==========================================================================
+   7. ICÔNES AUTOMATIQUES DES RUBRIQUES & RESSOURCES
+   ========================================================================== */
 .bloc-essentiel h2::before {
-  content: "📌 ";
+    content: "📌 ";
 }
 .bloc-appro h2::before {
-  content: "🚀 ";
+    content: "🚀 ";
 }
 .bloc-cours h2::before {
-  content: "📖 ";
+    content: "📖 ";
 }
 .bloc-exo h2::before {
-  content: "✍️ ";
+    content: "✍️ ";
 }
 
-/* Style commun des pictogrammes SVG à droite des boutons */
 .resource-btn[href$=".pdf"]::after,
 .type-pdf::after,
 .type-web::after,
 .type-video::after {
-  content: "";
-  display: inline-block;
-  flex-shrink: 0;
-  width: 1.35rem;
-  height: 1.35rem;
-  margin-left: 1rem;
-  background-color: var(--theme-color);
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease;
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-left: 1rem;
+    background-color: var(--theme-color);
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
 }
 
 .resource-btn:hover::after {
-  background-color: var(--accent);
-  transform: scale(1.15);
+    background-color: var(--accent);
+    transform: scale(1.15);
 }
 
-/* 1. Pictogramme Document / Fiche synthèse (PDF) */
 .resource-btn[href$=".pdf"]::after,
 .type-pdf::after {
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3Cpolyline points='10 9 9 9 8 9'/%3E%3C/svg%3E")
-    no-repeat center / contain;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3Cpolyline points='10 9 9 9 8 9'/%3E%3C/svg%3E")
-    no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3Cpolyline points='10 9 9 9 8 9'/%3E%3C/svg%3E")
+        no-repeat center / contain;
 }
 
-/* 2. Pictogramme Globe / Lien externe (Site web) */
 .type-web::after {
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E")
-    no-repeat center / contain;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E")
-    no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E")
+        no-repeat center / contain;
 }
 
-/* 3. Pictogramme Lecture (Vidéo) */
 .type-video::after {
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3' ry='3'/%3E%3Cpolygon points='10 9 15 12 10 15 10 9'/%3E%3C/svg%3E")
-    no-repeat center / contain;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3' ry='3'/%3E%3Cpolygon points='10 9 15 12 10 15 10 9'/%3E%3C/svg%3E")
-    no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3' ry='3'/%3E%3Cpolygon points='10 9 15 12 10 15 10 9'/%3E%3C/svg%3E")
+        no-repeat center / contain;
+}
+
+/* Indicateur visuel sur les accordéons */
+.parcours-summary {
+    position: relative;
+    padding-right: 3.5rem;
+}
+
+.parcours-summary::after {
+    content: "";
+    position: absolute;
+    right: 1.75rem;
+    top: 50%;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 3px solid var(--primary);
+    border-bottom: 3px solid var(--primary);
+    transform: translateY(-70%) rotate(45deg);
+    transition:
+        transform 0.25s ease,
+        border-color 0.2s ease;
+}
+
+.parcours-summary:hover::after,
+.parcours-drawer[open] .parcours-summary::after {
+    border-color: var(--accent);
+}
+
+.parcours-drawer[open] .parcours-summary::after {
+    transform: translateY(-30%) rotate(-135deg);
+}
+
+/* Surbrillance de la suggestion sélectionnée au clavier */
+.suggestion-lien.active {
+    background-color: #f0fdfa;
+}
+
+.suggestion-lien.active .suggestion-titre {
+    color: var(--accent);
 }
