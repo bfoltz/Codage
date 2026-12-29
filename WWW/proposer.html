@@ -3,7 +3,17 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Proposer une ressource ou signaler une erreur</title>
+        <title>
+            Proposer une ressource — Espace de formation — Benoît Foltz
+        </title>
+        <meta
+            name="description"
+            content="Contribuez à l'espace de formation en proposant des ressources en mathématiques, didactique ou outils numériques pour le CRPE et l'école primaire."
+        />
+        <link
+            rel="canonical"
+            href="https://benoit-foltz.pages-perso.free.fr/proposer.html"
+        />
         <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
         <link rel="stylesheet" href="style.css" />
         <style>
@@ -225,9 +235,9 @@
                         Préparer l'envoi par courriel
                     </button>
                     <p class="form-note">
-                        Votre logiciel de messagerie s'ouvrira avec le récapitulatif
-                        pré-rempli (vous pourrez y joindre un fichier avant
-                        d'envoyer).
+                        Votre logiciel de messagerie s'ouvrira avec le
+                        récapitulatif pré-rempli (vous pourrez y joindre un
+                        fichier avant d'envoyer).
                     </p>
                 </form>
             </div>
@@ -246,8 +256,10 @@
                     const destinataire = utilisateur + "@" + domaine;
 
                     const objet = document.getElementById("objetDemande").value;
-                    const titre = document.getElementById("titreRessource").value;
-                    const categorie = document.getElementById("categorie").value;
+                    const titre =
+                        document.getElementById("titreRessource").value;
+                    const categorie =
+                        document.getElementById("categorie").value;
                     const publicCible =
                         document.getElementById("publicCible").value ||
                         "Non précisé";

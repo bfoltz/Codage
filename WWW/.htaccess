@@ -1,0 +1,3 @@
+<If "%{HTTPS} != 'on'">
+    Redirect 301 "/" "https://benoit-foltz.pages-perso.free.fr/"
+</If>
