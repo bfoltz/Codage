@@ -1,0 +1,15 @@
+Version 1.0
+Adaptation du Glisse Nombre aux mesures
+
+Version 1.5
+Modification de la CSS
+	- Suppression des boutons x10x100x1000 :10:100:1000
+	- Positionnenement des flèches au niveau de la ligne des cases
+	- Ajout de 2 lignes pour délimiter l'unité choisie pour travailler (colonne centrale du tableau)
+
+Version 1.6
+	- En tête de colonne cliquable afin de sélectionner plus rapidement l'unité choisie
+	- si on clique sur mm, la bande coulisse de façon à ce que l'unité de départ soit les mm (au centre du tableau)
+
+Version 2.0
+	- Ajout d'un menu déroulant pour choisir les mesures voulues (longueur, masse, contenance)

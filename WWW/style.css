@@ -534,6 +534,18 @@ footer {
         transform 0.2s ease,
         background-color 0.2s ease;
 }
+.type-ecran::after {
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-left: 1rem;
+    background-color: var(--theme-color);
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
 
 .resource-btn:hover::after {
     background-color: var(--accent);
@@ -555,8 +567,11 @@ footer {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3' ry='3'/%3E%3Cpolygon points='10 9 15 12 10 15 10 9'/%3E%3C/svg%3E")
         no-repeat center / contain;
 }
+.type-ecran::after {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='20' height='14' rx='2' ry='2'/%3E%3Cline x1='8' y1='21' x2='16' y2='21'/%3E%3Cline x1='12' y1='17' x2='12' y2='21'/%3E%3C/svg%3E")
+        no-repeat center / contain;
+}
 
-/* Indicateur visuel sur les accordéons */
 .parcours-summary {
     position: relative;
     padding-right: 3.5rem;
@@ -593,4 +608,106 @@ footer {
 
 .suggestion-lien.active .suggestion-titre {
     color: var(--accent);
+}
+
+/* ==========================================================================
+   8. GUIDES DIDACTIQUES (CHAPITRES DÉTAILLÉS, ENCARTS & FIGURES)
+   ========================================================================== */
+.guide-body h3 {
+    color: var(--primary);
+    font-size: 1.15rem;
+    margin: 1.5rem 0 0.65rem;
+}
+
+.guide-body h3:first-child {
+    margin-top: 0;
+}
+
+.guide-body h4 {
+    color: var(--theme-color);
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 1.2rem 0 0.45rem;
+}
+
+.guide-body p {
+    margin-bottom: 0.9rem;
+}
+
+.guide-body ul,
+.guide-body ol {
+    margin: 0.5rem 0 1rem 1.5rem;
+}
+
+.guide-body li {
+    margin-bottom: 0.4rem;
+}
+
+/* Encarts pédagogiques (À retenir, Exemples, Points de vigilance) */
+.encart-didac {
+    background: var(--btn-bg);
+    border-left: 4px solid var(--theme-color);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 1.15rem 0;
+}
+
+.encart-didac strong:first-child {
+    display: block;
+    color: var(--theme-color);
+    margin-bottom: 0.35rem;
+}
+
+.encart-didac p:last-child,
+.encart-didac ul:last-child {
+    margin-bottom: 0;
+}
+
+/* Tableaux comparatifs dans les guides */
+.guide-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.25rem;
+    font-size: 0.92rem;
+}
+
+.guide-body th,
+.guide-body td {
+    border: 1px solid var(--border);
+    padding: 0.75rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.guide-body th {
+    background-color: var(--btn-bg);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.guide-figure {
+    text-align: center;
+    margin: 1.25rem 0;
+}
+
+.guide-figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.parcours-drawer.card-todo,
+.parcours-drawer.card-todo .parcours-summary {
+    background-color: #fff1f2;
+    border-color: #fecdd3;
+    cursor: default;
+}
+
+.parcours-drawer.card-todo .parcours-summary:hover h2 {
+    color: var(--primary);
+}
+
+.parcours-drawer.card-todo .parcours-summary::after {
+    display: none;
 }

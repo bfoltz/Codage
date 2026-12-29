@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<widget xmlns="http://www.w3.org/ns/widgets" 
+		xmlns:ub="http://uniboard.mnemis.com/widgets"
+        id="Glisse Nombre" 
+        version="2.5"
+        width="1020"
+        height="200" 
+		ub:resizable="true">
+		
+		<name>Glisse Nombre Cycle 3</name>
+		<author href=""
+	            email="">François Le Cléac'h</author>
+		<description>Multiplier ou diviser un nombre par 10, 100, 1 000</description>
+		<preference name="skin"
+		            value="uniboard"/>
+		<content src="index.html"/> 
+</widget>

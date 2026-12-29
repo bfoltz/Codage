@@ -1,8 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Uniformisation du pied de page sur 100 % des pages
+    // 1. Uniformisation du pied de page sur 100 % des pages + lien de contribution
     const footer = document.querySelector("footer");
     if (footer) {
-        footer.innerHTML = `<div class="container">Benoît Foltz — Ressources en Mathématiques, Didactique &amp; Numérique</div>`;
+        const prefixeRacine = window.location.pathname.includes("/html/")
+            ? "../../"
+            : "";
+        footer.innerHTML = `<div class="container">
+            Benoît Foltz • Ressources en Mathématiques, Didactique &amp; Numérique • 
+            <a href="${prefixeRacine}proposer.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Proposer une ressource / Signaler une erreur</a>
+        </div>`;
     }
 
     // 2. Ouverture automatique des liens externes et PDF dans un nouvel onglet
@@ -21,8 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
             document.title = `${h1.textContent.trim()} — Mathématiques & Numérique`;
         }
 
+        // Ne modifie le bouton retour que s'il n'a pas déjà un lien explicite (ex: retour vers notions.html)
         const lienRetour = document.querySelector(".back-link");
-        if (lienRetour) {
+        if (lienRetour && !lienRetour.getAttribute("href")) {
             let ancreParcours = "";
             if (chemin.includes("parcours_1")) ancreParcours = "#parcours1";
             else if (chemin.includes("parcours_2"))
@@ -34,4 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
             lienRetour.textContent = "← Retour à l'accueil";
         }
     }
+    // 4. Désactivation automatique des liens et accordéons en attente (.card-todo)
+    document.querySelectorAll(".card-todo").forEach((el) => {
+        el.addEventListener("click", (e) => e.preventDefault());
+    });
 });

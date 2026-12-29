@@ -1,0 +1,282 @@
+/* Mise en forme du texte de la boîte de dialogue */
+h1{
+	 font-size:16px;
+	 text-align:center;
+	 color:blue;
+	 }
+h2{
+	 font-size:12px;
+	 text-align:center;
+	 }
+p{
+	font-size:12px;
+	}
+p.commentaire{
+	font-size:10px;
+	font-style:italic;
+	}
+/* Mise en forme des liens */
+ /*  lien vierge*/
+a{
+	background-color:lightgrey;}
+a:link {
+  color: #2E9AFE;
+}
+
+/* lien visité */
+a:visited {
+  color: red;
+}
+
+/* lien survolé */
+a:hover {
+  color: #81BEF7;
+}
+
+/* lien sélectionné */
+a:active {
+  color: #0174DF;
+} 
+/* Lignes verticales délimitant l'unité.*/
+hr{
+	position:absolute;
+top:0px;
+height: 160px;
+width:5px;
+background-color:green;
+border: 0px;
+	}
+
+.ligne_gauche {
+	left:350px;
+	}
+.ligne_droite {
+	left:400px;
+	}
+	
+#licence{
+	 text-align:center;
+}
+@font-face {
+    font-family: 'Script Ecole 2';
+    src: url('scriptecole2-webfont.woff2') format('woff2'),
+         url('scriptecole2-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+
+}
+/****************************/
+/* Mise en forme de la page */
+/****************************/
+body {
+color:black;
+background-color:white;
+}
+/*************************/		
+ /* Tableau de Mesure  */	
+ /***********************/		
+#tableau {
+	position: absolute;
+	background: lightgrey; /* on définit la couleur de fond argent*/
+	height: 200px;
+	width: 505px;
+	left:50px;
+	overflow:hidden;
+}
+table {
+	border-collapse:collapse;
+}
+td.jaune, td.orange, td.vert,td.bleu,td.violet{
+	border:1px solid black;
+		}
+/* Cellules d'entête contenant les cellules (cases) */
+.glisse_mesure {
+	position: absolute;
+	left:150px;
+	display:inline;
+	width: 900px;
+	top:85px; /* on descend les entêtes */	
+}
+/* Cellules d'entête contenant les entêtes d'Unités */
+.mesures {
+	position: absolute;
+	left:150px;
+	display:inline;
+	top:35px;
+	width: 355px;
+}
+.mesures td{
+	cursor:pointer;
+	}
+#choix_mesures{
+	position : absolute;
+	top:10px;
+	left:50px;
+	}
+#longueurs{
+	display:'inline';
+	}
+#masses{
+	display:none;
+	}
+#contenances{
+	display:none;
+	}
+/*****************************************************/
+/* Mise en forme des en-têtes 1000, 100, ... 0,001 */
+/***************************************************/			
+#classes{
+	position:absolute;
+	left:150px;
+	width:350px;	
+	}
+#classes .unites{
+	font-size:10px;
+	}
+	
+.entete_classe {
+	text-align:center;
+	vertical-align : top;
+	font-size:20px;
+	top:5px;
+	width:150px;
+}
+/* Définition des couleurs des classes */			
+.orange{background-color:rgba(255,128,0,0.5);border:1px solid black;}
+.jaune{background-color:rgba(255,255,0,0.5);border:1px solid black;}
+.bleu{background-color:rgba(0,128,255,0.5);border:1px solid black;}
+.vert{background-color:rgba(4,180,4,0.5);border:1px solid black;}
+.violet{background-color:rgba(95,0,191,0.5);border:1px solid black;}
+.rose{background-color:rgba(191,4,95,0.5);border:1px solid black;}
+.rouge{background-color:rgba(255,0,0,0.5);border:1px solid black;}
+
+/******************************/
+/* Mise en forme des unités */
+/****************************/
+.unites {
+position:relative;
+top: 0px;
+width:50px;
+font-size:20px;
+text-align:center;
+}
+
+/**************************************/
+/* Mise en forme des cases chiffres */
+/************************************/			
+.glisse_mesure input{
+	position:absolute;
+	left:5px;
+	width:40px;
+	height:70px;
+	text-align:center;
+	font-size:60px;
+	font-family:'Script Ecole 2', sans-serif;
+}
+/**********************************************************/
+/* Définition des boutons d'incrémentation des chiffres */
+/*********************************************************/
+.moins,.plus{
+	position:relative;
+	width:15px;
+	height:15px;
+	font-size:15px;
+	position: absolute;
+	cursor: pointer;
+	background: white;
+	border:1px solid black;
+	border-radius: 50%;
+	left:40%;
+}
+/* Position du bouton - */
+.moins{
+	top:72px;	
+}
+/* Position du bouton + */
+.plus{
+	bottom:0px;
+}
+/* Contenu du bouton + */
+a.plus:before {
+	content: '\2795';
+}
+/* Contenu du bouton - */
+a.moins:before {
+	content: '\2796';
+}
+/********************************/
+/* Mise en forme de la virgule */
+/*******************************/
+#la_virgule{
+	position: absolute;
+	color:red;
+	font-size:90px;
+	top:80px;
+	left:390px;
+	}
+
+/****************************************************************/
+/* Définition des boutons Multiplier / Diviser / Remise à zéro */
+/**************************************************************/
+a.gauche,a.droite{
+	position: absolute;
+	cursor: pointer;
+	font-size:40px;
+	font-style:bold;
+	width:1em;
+	height:1em;
+	line-height:1em;
+	text-align:center;
+	border-radius: 50%;
+	border:solid 1px black;
+	top:100px;
+}
+a.gauche{
+	left:10px;
+}
+a.gauche:before{
+	content:'\2B60';
+}
+/* Boutons Diviser */
+a.droite{
+	left:555px;
+}
+a.droite:before{
+	content:'\2B62';
+}
+/* Boutons Aide, Effacer et Recommencer */
+a.recommencer,a.effacer,a.apropos{
+	position:absolute;
+	cursor:pointer;
+	left:10px;
+	width:25px;
+	height:25px;
+	line-height:25px;
+	font-size:25px;
+	text-align:center;
+	background-color: black;
+	color:white;
+	border:solid 1px black;
+	border-radius: 50%;
+}
+/* icône Recommencer */
+a.recommencer{
+	top:10px;
+}
+a.recommencer:before{
+	content:'\27F2';
+}
+/* icône Effacer */
+a.effacer{
+	top:40px;
+}
+a.effacer:before{
+	content:'\1F5D1';
+}
+/* icône Aide */
+a.apropos{
+	top:70px;
+}
+a.apropos:before{
+	content:'?';
+}

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Proposer une ressource ou signaler une erreur</title>
+        <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+        <link rel="stylesheet" href="style.css" />
+        <style>
+            .form-card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 2rem;
+                max-width: 750px;
+                margin: 0 auto;
+            }
+            .form-group {
+                margin-bottom: 1.25rem;
+            }
+            .form-group label {
+                display: block;
+                font-weight: 700;
+                margin-bottom: 0.4rem;
+                color: var(--primary);
+            }
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                width: 100%;
+                padding: 0.75rem 0.9rem;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.95rem;
+                background: var(--bg);
+            }
+            .form-group input:focus,
+            .form-group select:focus,
+            .form-group textarea:focus {
+                outline: none;
+                border-color: var(--accent);
+                box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+            }
+            .checkbox-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+                gap: 0.5rem;
+            }
+            .checkbox-item {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.9rem;
+            }
+            .checkbox-item input {
+                width: auto;
+            }
+            .btn-submit {
+                background: var(--primary);
+                color: #ffffff;
+                border: none;
+                border-radius: 8px;
+                padding: 0.9rem 1.5rem;
+                font-size: 1rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background-color 0.2s ease;
+            }
+            .btn-submit:hover {
+                background: var(--accent);
+            }
+            .form-note {
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                margin-top: 0.75rem;
+            }
+        </style>
+    </head>
+    <body class="theme-didac">
+        <header class="chapter-header">
+            <div class="container">
+                <a href="index.html" class="back-link">← Retour à l'accueil</a>
+                <h1 class="chapter-title">
+                    Proposer une ressource ou signaler une erreur
+                </h1>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="form-card">
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted)">
+                    Ce formulaire permet de soumettre une ressource pédagogique
+                    (article, site, jeu, outil numérique...) ou de signaler un
+                    lien cassé ou une coquille sur le site.
+                </p>
+
+                <form id="formContribution">
+                    <div class="form-group">
+                        <label for="objetDemande">Objet du message *</label>
+                        <select id="objetDemande" required>
+                            <option value="Proposition de ressource">
+                                📄 Proposer une nouvelle ressource
+                            </option>
+                            <option value="Signalement d'erreur">
+                                ⚠️ Signaler une erreur ou un lien cassé
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="titreRessource"
+                            >Titre de la ressource (ou page concernée) *</label
+                        >
+                        <input
+                            type="text"
+                            id="titreRessource"
+                            placeholder="Ex. : Jeu de numération au CE1 / Page Nombres et calculs"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categorie">Parcours concerné *</label>
+                        <select id="categorie" required>
+                            <option value="Parcours 1 - Préparation CRPE">
+                                Parcours 1 • Se préparer au concours (CRPE)
+                            </option>
+                            <option value="Parcours 2 - Didactique & Classe">
+                                Parcours 2 • Conduire sa classe (Élémentaire /
+                                Maternelle)
+                            </option>
+                            <option value="Parcours 3 - Formation & Culture">
+                                Parcours 3 • Continuer à se former (Culture &
+                                Outils)
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Type de ressource (si applicable)</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item"
+                                ><input
+                                    type="checkbox"
+                                    value="Document / Article"
+                                />
+                                Document &amp; article</label
+                            >
+                            <label class="checkbox-item"
+                                ><input
+                                    type="checkbox"
+                                    value="Production pédagogique"
+                                />
+                                Production pédagogique</label
+                            >
+                            <label class="checkbox-item"
+                                ><input
+                                    type="checkbox"
+                                    value="Jeu pédagogique"
+                                />
+                                Jeu pédagogique</label
+                            >
+                            <label class="checkbox-item"
+                                ><input type="checkbox" value="Site Internet" />
+                                Site Internet</label
+                            >
+                            <label class="checkbox-item"
+                                ><input type="checkbox" value="Vidéo" />
+                                Vidéo</label
+                            >
+                            <label class="checkbox-item"
+                                ><input
+                                    type="checkbox"
+                                    value="Logiciel / Application"
+                                />
+                                Logiciel &amp; application</label
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="publicCible"
+                            >Cycle(s), niveau(x) et notion(s)</label
+                        >
+                        <input
+                            type="text"
+                            id="publicCible"
+                            placeholder="Ex. : Cycle 2 (CP-CE1) — Numération décimale"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description"
+                            >Description et intérêt pédagogique (ou détail de
+                            l'erreur) *</label
+                        >
+                        <textarea
+                            id="description"
+                            rows="5"
+                            placeholder="Présentez brièvement le contenu, son auteur et son intérêt pour la classe..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lienUrl">Lien Internet (URL)</label>
+                        <input
+                            type="url"
+                            id="lienUrl"
+                            placeholder="https://..."
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motsCles">Mots-clés suggérés</label>
+                        <input
+                            type="text"
+                            id="motsCles"
+                            placeholder="Ex. : manipulation, dizaine, calcul mental, rituel"
+                        />
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        Préparer l'envoi par courriel
+                    </button>
+                    <p class="form-note">
+                        Votre logiciel de messagerie s'ouvrira avec le récapitulatif
+                        pré-rempli (vous pourrez y joindre un fichier avant
+                        d'envoyer).
+                    </p>
+                </form>
+            </div>
+        </main>
+
+        <footer></footer>
+        <script src="js/commun.js"></script>
+        <script>
+            document
+                .getElementById("formContribution")
+                .addEventListener("submit", function (e) {
+                    e.preventDefault();
+
+                    const utilisateur = "benoit.foltz";
+                    const domaine = "u-pec.fr";
+                    const destinataire = utilisateur + "@" + domaine;
+
+                    const objet = document.getElementById("objetDemande").value;
+                    const titre = document.getElementById("titreRessource").value;
+                    const categorie = document.getElementById("categorie").value;
+                    const publicCible =
+                        document.getElementById("publicCible").value ||
+                        "Non précisé";
+                    const description =
+                        document.getElementById("description").value;
+                    const lien =
+                        document.getElementById("lienUrl").value || "Aucun";
+                    const motsCles =
+                        document.getElementById("motsCles").value || "Aucun";
+
+                    const types = Array.from(
+                        document.querySelectorAll(
+                            ".checkbox-grid input:checked",
+                        ),
+                    )
+                        .map((cb) => cb.value)
+                        .join(", ");
+
+                    const sujetMail = encodeURIComponent(
+                        `[Site Maths & Numérique] ${objet} : ${titre}`,
+                    );
+                    const corpsMail = encodeURIComponent(
+                        `Bonjour,
+
+` +
+                            `Objet : ${objet}
+` +
+                            `Titre / Page : ${titre}
+` +
+                            `Parcours : ${categorie}
+` +
+                            `Type(s) : ${types || "Non précisé"}
+` +
+                            `Public / Notions : ${publicCible}
+` +
+                            `Lien URL : ${lien}
+` +
+                            `Mots-clés : ${motsCles}
+
+` +
+                            `Description / Message :
+${description}
+`,
+                    );
+
+                    window.location.href = `mailto:${destinataire}?subject=${sujetMail}&body=${corpsMail}`;
+                });
+        </script>
+    </body>
+</html>

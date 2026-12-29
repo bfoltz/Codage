@@ -103,6 +103,16 @@ if (searchInput && suggestionsListe) {
     document.addEventListener("click", function (e) {
         if (!e.target.closest(".search-box")) {
             suggestionsListe.style.display = "none";
+            searchInput.value = "";
+            indexSelection = -1;
         }
     });
 }
+
+window.addEventListener("pageshow", function () {
+    if (searchInput && suggestionsListe) {
+        searchInput.value = "";
+        suggestionsListe.style.display = "none";
+        indexSelection = -1;
+    }
+});

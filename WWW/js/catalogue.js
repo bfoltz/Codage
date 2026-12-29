@@ -25,10 +25,10 @@ const catalogueRessources = [
     },
     {
         titre: "Outils numériques pour le concours",
-        parcours: "Se préparer au concours • Numérique",
+        parcours: "Se préparer au concours • Scratch, Tableur & Géométrie",
         url: "html/parcours_1/outils.html",
         motsCles:
-            "scratch codage programmation algorithme tableur excel calc geometrie dynamique geogebra",
+            "scratch codage programmation algorithme boucle variable condition lutin bloc code script tableur excel calc cellule formule feuille de calcul somme moyenne etirer dollar geometrie dynamique geogebra cabri",
     },
     {
         titre: "Les angles",
@@ -43,20 +43,6 @@ const catalogueRessources = [
         url: "html/parcours_1/arithmetique.html",
         motsCles:
             "nombre premier diviseur multiple critere divisibilite decomposition pgcd ppcm euclide parite fraction irreductible td m2 meef yvan monka",
-    },
-    {
-        titre: "Codage et programmation (Scratch)",
-        parcours: "Se préparer au concours • Outils numériques",
-        url: "html/parcours_1/scratch.html",
-        motsCles:
-            "algorithme programmation boucle variable condition lutin bloc code script",
-    },
-    {
-        titre: "Tableur (Excel / Calc)",
-        parcours: "Se préparer au concours • Outils numériques",
-        url: "html/parcours_1/tableur.html",
-        motsCles:
-            "cellule formule feuille de calcul somme moyenne etirer dollar",
     },
 
     // =========================================================================
@@ -75,6 +61,20 @@ const catalogueRessources = [
         url: "html/parcours_2/maths.html",
         motsCles:
             "eduscol programme maternelle elementaire cycle 1 cycle 2 cycle 3 nombres calculs problemes grandeurs mesures geometrie proportionnalite pensee informatique",
+    },
+    {
+        titre: "Nombres et calculs (Guide didactique)",
+        parcours: "Conduire sa classe • École élémentaire",
+        url: "html/parcours_2/nombres_calculs.html",
+        motsCles:
+            "nombres entiers numeration decimale positionnelle chiffre dizaine centaine millier cp ce1 ce2 cm1 cm2 erreurs remediation evaluation",
+    },
+    {
+        titre: "Résolution de problèmes (Guide didactique)",
+        parcours: "Conduire sa classe • École élémentaire",
+        url: "html/parcours_2/resolution_problemes.html",
+        motsCles:
+            "problemes additifs multiplicatifs partage comparaison schema en barres modelisation cp ce1 ce2 cm1 cm2 produit cartesien",
     },
     {
         titre: "Le numérique au service des apprentissages",
@@ -101,11 +101,11 @@ const catalogueRessources = [
         motsCles:
             "enigmes defis problemes ouverts jeux histoire maths et tiques yvan monka math n roll jean claude rolland maths en vie mathador calculatice calcul mental",
     },
-    {
+        {
         titre: "Boîte à outils numériques du professeur",
         parcours: "Continuer à se former • Outils enseignant",
         url: "html/parcours_3/boite_outils.html",
         motsCles:
-            "generateurs exercices rituels tni projection manipulation logiciels",
+            "generateurs exercices rituels tni vpi projection manipulation logiciels glisse nombre glisse mesure conversion multiplier diviser par 10 100 1000 cycle 2 cycle 3",
     },
 ];

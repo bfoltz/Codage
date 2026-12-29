@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+ <meta charset="UTF-8"> 
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+		<title>Le Glisse Mesure</title>
+		<link rel="stylesheet" type="text/css" href="css/dialog.css" />
+		<link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+		<link rel="stylesheet" type="text/css" href="css/style.css" />
+</head>
+
+	<body >
+		<div id="tableau">
+			<!-- ##############!-->
+			<!-- Tableau de numération !-->
+			<!-- ############# !-->
+			<table id="classes">
+				
+				<!-- ##################!-->
+				<!-- Lettres des unités de classes !-->
+				<!-- ##################!-->
+				<tr>
+					<td class="unites ">1 000</td>
+					<td class="unites ">100</td>
+					<td class="unites ">10</td>
+				
+					<td class="unites ">1</td>
+					
+					<td class="unites ">0,1</td>
+					<td class="unites ">0,01</td>
+					<td class="unites ">0,001</td>				
+				</tr>
+				<tr>
+					<td class="unites ">kilo</td>
+					<td class="unites ">hecto</td>
+					<td class="unites ">déca</td>
+				
+					<td class="unites "></td>
+					
+					<td class="unites ">déci</td>
+					<td class="unites ">centi</td>
+					<td class="unites ">milli</td>				
+				</tr>
+			</table>
+			<!-- ################## !-->
+			<!-- Bande numérique unités de mesure!-->
+			<!-- ################## !-->			
+			<table class="mesures">
+				<tr id="longueurs" class="type_mesure">
+					<!-- id correspond au décallage de l'unité de mesure par rapport à l'unité légale !-->
+					<!-- m est l'unité légale donc id=0 !-->
+					<!-- km se trouve à +3 par rapport à m !-->
+					<!-- mm se trouve à -3 par rapport à m !-->
+					<td class="unites orange" id="3" title="kilomètre" >km</td>
+					<td class="unites jaune" id="2" title="hectomètre">hm</a></td>
+					<td class="unites vert" id="1" title="décamètre">dam</td>
+					<td class="unites bleu" id="0" title="mètre">m</td>
+					<td class="unites violet" id="-1" title="décimètre">dm</td>
+					<td class="unites rose" id="-2" title="centimètre">cm</a></td>
+					<td class="unites rouge" id="-3" title="millimètre">mm</td>
+				</tr>
+				<tr id="masses" class="type_mesure">
+					<!-- id correspond au décallage de l'unité de mesure par rapport à l'unité légale !-->
+					<!-- m est l'unité légale donc id=0 !-->
+					<!-- km se trouve à +3 par rapport à m !-->
+					<!-- mm se trouve à -3 par rapport à m !-->
+					<td class="unites orange" id="3" title="kilogramme">kg</td>
+					<td class="unites jaune" id="2" title="hectogramme">hg</a></td>
+					<td class="unites vert" id="1" title="décagramme">dag</td>
+					<td class="unites bleu" id="0" title="gramme">g</td>
+					<td class="unites violet" id="-1" title="décigramme">dg</td>
+					<td class="unites rose" id="-2" title="centigramme">cg</a></td>
+					<td class="unites rouge" id="-3" title="milligramme">mg</td>
+				</tr>
+				<tr id="contenances" class="type_mesure">
+					<!-- id correspond au décallage de l'unité de mesure par rapport à l'unité légale !-->
+					<!-- m est l'unité légale donc id=0 !-->
+					<!-- km se trouve à +3 par rapport à m !-->
+					<!-- mm se trouve à -3 par rapport à m !-->
+					<td class="unites orange" id="3" title="">...</td>
+					<td class="unites jaune" id="2" title="hectolitre">hl</a></td>
+					<td class="unites vert" id="1" title="décalitre">dal</td>
+					<td class="unites bleu" id="0" title="litre">l</td>
+					<td class="unites violet" id="-1" title="décilitre">dl</td>
+					<td class="unites rose" id="-2" title="centilitre">cl</a></td>
+					<td class="unites rouge" id="-3" title="millilitre">ml</td>
+				</tr>
+			</table>
+			<!-- ################## !-->
+			<!-- Bande numérique coulissante!-->
+			<!-- ################## !-->			
+			<table class="glisse_mesure">
+				<tr >
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text"value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+				</tr>
+			</table>
+		</div>
+			<!-- ##########################!-->
+			<!--   Encadrement de la colonne des UNITÉS !-->
+			<!-- ##########################!-->
+			<hr class="ligne_gauche">
+			<hr class="ligne_droite">
+			<!-- ##################!-->
+			<!-- Positionnement de la virgule !-->
+			<!-- ##################!-->
+			<div id="la_virgule">,</div>
+		
+		<!-- ####################!-->
+		<!-- Ajout des boutons de commande !-->
+		<!-- ###################!-->
+		<!-- Choix des mesures : longueur/masse/contenance !-->
+		<select id="choix_mesures">
+                <option value="longueurs">Longueurs</option>
+                <option value="masses">Masses</option>
+                <option value="contenances">Contenances</option>
+            </select>
+		<!-- Menu !-->
+		<a class="recommencer" title="Revenir en position initiale"></a>
+		<a class="effacer" title="Effacer"></a>
+		<a class="apropos" title="À propos ...."></a>
+		
+		<!-- Multiplication !-->		
+		<a class="gauche"></a>		
+		<!-- Division !-->
+		<a class="droite"></a>
+
+
+		<!-- #################!-->
+		<!-- Boîte de dialogue "A propos" !-->
+		<!-- #################!-->
+	<div id="aide" title="Glisse Mesure"style="display: none; width:auto">
+		<h1>Glisse Mesure</h1> 
+			Application OPEN SANKORÉ permettant d'illustrer la conversion d'unités de mesures...<br>
+			Adaptation pour VPI de l'outil présenté sur <a href="http://site.ac-martinique.fr/pole-maths/?p=3507" target="blank">la Mission Mathématique de la Martinique.</a><br>
+			Le Glisse Mesure est une déclinaison du Glisse Nombre, dont il utilise les mêmes propriétés mathématiques (&#10006 10, &#10006 100, &#10006 1 000 / &#10135 10,&#10135 100,&#10135 100.
+			Il est possible de transformer l'apllication en <b>OUTIL</b> afin de le rendre accessible sur toutes les pages. Pour cela, cliquer sur <b>l'icône triangle</b> en haut à gauche, du cadre de cette application.
+			<ul>
+				<li>Déplacer la bande à l'aide des boutons &#8594 et &#8592 .</li>
+				<li>&#10226 Replace le Glisse Mesure en position initiale.</li>
+				<li>&#128465 Vide les cases du Glisse Mesure.</li>
+				<br>
+				<li><i><ins><b>Exemple</b></ins></i> : Convertir <b>5 cm</b> en <b>m</b>.</li>
+				<ul><li>Déplacer la bande pour amener la colonne <b>cm</b> dans celle des unités (entre les 2 lignes vertes).</li></ul>
+				<ul><li>Afficher 5 dans la case <b>cm</b>.</li></ul>
+				<ul><li>Déplacer la bande pour amener la colonne <b>m</b> dans celle des unités (entre les 2 lignes vertes).</li></ul>
+				<ul><li>Compélter les cases vides par des <b>0</b>.</li></ul>
+			</ul>
+			<h2>réalisation F. Le Cléac'h Décembre 2018</h2>
+			<div id="licence">Version 2.0 Licence <a href="http://creativecommons.org/licenses/by-nc-sa/3.0/fr/legalcode" target="blank"><img src="icones/by-nc-sa.eu.png" width="50px"></a></div>
+			<p class="commentaire">Le titulaire des droits autorise l'exploitation de l'oeuvre originale à des fins non commerciales, ainsi que la création d'oeuvres dérivées, à condition qu'elles soient distribuées sous une licence identique à celle qui régit l'oeuvre originale.</p>
+		</div>
+	</body>
+		<script type="text/javascript" src="scripts/jquery-1.9.1.js"></script>
+		<script type="text/javascript" src="scripts/jquery-ui.min.js"></script>
+		<script type="text/javascript" src="scripts/glisse_mesure.js"></script>
+</html>

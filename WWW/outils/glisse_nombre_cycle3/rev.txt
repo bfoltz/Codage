@@ -1,0 +1,36 @@
+Version 1.0
+Création d'une bande glissante
+
+Version 1.1
+Modification de la CSS
+	- Forme des cases des chiffres
+	- Mise en forme du tableau de numération
+	- Réglage du pas de décallage
+	- Ajout de la virgule et de la partie décimale
+
+Version 1.2
+	- Création des boutons Multiplier et diviser
+
+Version 1.3
+	- Mise en forme des boutons
+
+Version 1.4
+	- Ajout des boutons 10, 100, 1 000 sous celui de la multiplication et la division
+
+Version 1.5
+	- Ajout des boutons + et - sur chaque case permettant d'incrémenter les chiffres
+	
+Version 1.6
+	- Limitation de chaque case à 1 seul chiffre
+	- Passage du 9 au 0 puis à la case vide dans l'incrémentation
+	- Passage de 0 à la case vide puis au 9 dans la décrémentation
+
+Version 2.0
+	- Création du bouton "recommencer" replacçant la bande dans sa position initiale
+	- Création du bouton "effacer", remettant le tableau à l'état vierge
+
+Version 2.1
+	- Ajout d'un menu "Aide"
+
+Version 2.5
+	- Correction des problèmes d'affichage (sous Chrome)

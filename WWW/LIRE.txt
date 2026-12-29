@@ -1,0 +1,1 @@
+Les trois illustrations principales sont référencées par URL dans contenus.csv.\nLe dossier images est conservé pour accueillir d'éventuelles images locales.\n

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+ <meta charset="UTF-8"> 
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+		<title>Le Glisse Nombre Cycle 2</title>
+		<link rel="stylesheet" type="text/css" href="css/style.css" />
+		<link rel="stylesheet" type="text/css" href="css/dialog.css" />
+		<link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+</head>
+
+	<body >	
+		<div id="tableau">
+			<!-- ##############!-->
+			<!-- Tableau de numération !-->
+			<!-- ############# !-->
+			<table id="classes">
+				<!-- ####################### !-->
+				<!-- Noms des classes en haut de colonnes !-->
+				<!-- ####################### !-->
+				<tr>			
+				<td colspan=3 class="entete_classe vert">Mille</td>
+				<td colspan=3 class="entete_classe bleu">Unités</td>
+				</tr>
+				<!-- ##################!-->
+				<!-- Lettres des unités de classes !-->
+				<!-- ##################!-->
+				<tr>
+					<td class="unites vert">C</td>
+					<td class="unites vert">D</td>
+					<td class="unites vert">U</td>
+				
+					<td class="unites bleu">C</td>
+					<td class="unites bleu">D</td>
+					<td class="unites bleu">U</td>
+				</tr>
+			</table>
+			<!-- ################## !-->
+			<!-- Bande numérique coulissante!-->
+			<!-- ################## !-->			
+			<table class="glisse_nombre">
+				<tr >
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text"value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+					<td class="unites"><input type="text" value="" maxlength=1><a  class="plus"></a><a  class="moins"></a></td>
+				</tr>
+			</table>
+		</div>
+		<!-- ####################!-->
+		<!-- Ajout des boutons de commande !-->
+		<!-- ###################!-->
+		<!-- Menu !-->
+		<a class="recommencer" title="Revenir en position initiale"></a>
+		<a class="effacer" title="Effacer"></a>
+		<a class="apropos" title="À propos ...."></a>
+		
+		<!-- Multiplication !-->		
+		<a class="multiplie"></a>
+		<a class="fois_10">10</a>
+		<a class="fois_100">100</a>
+		<a class="fois_1000">1 000</a>
+		<!-- Division !-->
+		<a class="divise"></a>
+		<a class="divise_10">10</a>
+		<a class="divise_100">100</a>
+		<a class="divise_1000">1 000</a>
+		<!-- #################!-->
+		<!-- Boîte de dialogue "A propos" !-->
+		<!-- #################!-->
+	<div id="aide" title="Glisse Nombre Cycle 2"style="display: none; width:auto">
+		<h1>Glisse Nombre Cycle 2</h1> 
+			Application permettant d'illustrer la multiplication ou la division d'un nombre par 10, 100, 1 000...<br>
+			Adaptation pour VPI et Cycle 2 de l'outil présenté sur <a href="http://cache.media.education.gouv.fr/file/Fractions_et_decimaux/42/2/RA16_C3_MATH_frac_dec_annexe_4_673422.pdf" target="blank">Eduscol Cycle 3</a><br>
+			<ul>
+				<li>&#10133 et &#10134 pour modifier les chiffres.</li>
+				<li>&#10006 pour multiplier le nombre par 10.</li>
+				<li>&#10135 pour diviser le nombre par 10.</li>
+				<li>&#10226 Replace le glisse nombre en position initiale.</li>
+				<li>&#128465 Vide les cases du glisse nombre.</li>
+			</ul>
+			<h2>réalisation F. Le Cléac'h Décembre 2018</h2>
+			<div id="licence">Version 2.5 Licence <a href="http://creativecommons.org/licenses/by-nc-sa/3.0/fr/legalcode" target="blank"><img src="icones/by-nc-sa.eu.png" width="50px"></a></div>
+			<p class="commentaire">Le titulaire des droits autorise l'exploitation de l'oeuvre originale à des fins non commerciales, ainsi que la création d'oeuvres dérivées, à condition qu'elles soient distribuées sous une licence identique à celle qui régit l'oeuvre originale.</p>
+		</div>
+	</body>
+		<script type="text/javascript" src="scripts/jquery-1.9.1.js"></script>
+		<script type="text/javascript" src="scripts/jquery-ui.min.js"></script>
+		<script type="text/javascript" src="scripts/glisse_nombre.js"></script>
+</html>
