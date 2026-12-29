@@ -12,8 +12,10 @@ FTP_HOST = "ftpperso.free.fr"
 FTP_PORT = 21
 KEYRING_SERVICE = "Site_Perso_Free"
 
-LOCAL_DIR = Path(__file__).resolve().parent
-STATE_FILE = LOCAL_DIR / ".deploy_state.json"
+SCRIPT_DIR = Path(__file__).resolve().parent
+LOCAL_DIR = SCRIPT_DIR.parent / "WWW"
+STATE_FILE = SCRIPT_DIR / ".deploy_state.json"
+
 IGNORE = {
     ".git",
     ".vscode",
@@ -22,9 +24,20 @@ IGNORE = {
     ".deploy_state.json",
 }
 
+# Dossiers sur Free à ne jamais supprimer (même s'ils sont absents de WWW/)
+PROTECTED_PREFIXES = ("infolettre_", "stats", "cgi-bin")
+
+
+def est_protege(chemin_relatif: str) -> bool:
+    """Vérifie si le chemin appartient à un dossier protégé sur le serveur."""
+    return any(
+        part.lower().startswith(PROTECTED_PREFIXES)
+        for part in Path(chemin_relatif).parts
+    )
+
 
 def obtenir_identifiants_ftp() -> tuple[str, str] | None:
-    """Récupère les identifiants FTP depuis Windows."""
+    """Récupère les identifiants FTP depuis le gestionnaire Windows."""
     root = tk.Tk()
     root.withdraw()
 
@@ -68,12 +81,15 @@ def sauvegarder_etat(etat: dict[str, str]) -> None:
 
 
 def publier_site(forcer_tout: bool = False) -> None:
-    """Envoie uniquement les fichiers nouveaux ou modifiés sur Free."""
+    """Synchronise les ajouts, modifications et suppressions de WWW/ vers Free."""
+    if not LOCAL_DIR.is_dir():
+        raise FileNotFoundError(f"Dossier introuvable : {LOCAL_DIR}")
+
     ancien_etat = {} if forcer_tout else charger_etat()
     nouvel_etat: dict[str, str] = {}
     fichiers_a_envoyer: list[Path] = []
 
-    # 1. Analyse locale ultra-rapide avant même de se connecter à Free
+    # 1. Analyse locale de WWW/
     for element in LOCAL_DIR.rglob("*"):
         if any(
             part in IGNORE or part.startswith(".")
@@ -89,11 +105,18 @@ def publier_site(forcer_tout: bool = False) -> None:
             if ancien_etat.get(rel_path) != empreinte:
                 fichiers_a_envoyer.append(element)
 
-    if not fichiers_a_envoyer:
-        print("Aucun fichier modifié détecté. Le site est déjà à jour !")
+    # 2. Détection des fichiers supprimés de WWW/ (hors dossiers protégés)
+    fichiers_a_supprimer = [
+        chemin
+        for chemin in ancien_etat
+        if chemin not in nouvel_etat and not est_protege(chemin)
+    ]
+
+    if not fichiers_a_envoyer and not fichiers_a_supprimer:
+        print("Aucun fichier modifié ou supprimé. Le site est déjà à jour !")
         return
 
-    # 2. Connexion FTP uniquement s'il y a quelque chose à envoyer
+    # 3. Connexion FTP uniquement s'il y a des opérations à effectuer
     identifiants = obtenir_identifiants_ftp()
     if identifiants is None:
         raise RuntimeError("Publication annulée : identifiants non renseignés.")
@@ -109,9 +132,9 @@ def publier_site(forcer_tout: bool = False) -> None:
         ftp.set_pasv(True)
         ftp.cwd("/")
 
+        # Envoi des fichiers nouveaux ou modifiés
         for fichier in fichiers_a_envoyer:
             rel_path = fichier.relative_to(LOCAL_DIR)
-            # Crée et entre dans les sous-dossiers si nécessaire
             ftp.cwd("/")
             for dossier in rel_path.parent.parts:
                 try:
@@ -124,10 +147,20 @@ def publier_site(forcer_tout: bool = False) -> None:
                 print(f"Envoi : {rel_path.as_posix()}")
                 ftp.storbinary(f"STOR {fichier.name}", f)
 
+        # Suppression des anciens fichiers retirés de WWW/
+        for rel_str in fichiers_a_supprimer:
+            try:
+                ftp.cwd("/")
+                ftp.delete(rel_str)
+                print(f"Supprimé sur Free : {rel_str}")
+            except ftplib.error_perm:
+                pass
+
         ftp.quit()
         sauvegarder_etat(nouvel_etat)
         print(
-            f"\n{len(fichiers_a_envoyer)} fichier(s) publié(s) avec succès sur http://{identifiant}.free.fr"
+            f"\nPublication terminée : {len(fichiers_a_envoyer)} envoyé(s), "
+            f"{len(fichiers_a_supprimer)} supprimé(s) sur http://{identifiant}.free.fr"
         )
 
     except Exception:
@@ -139,5 +172,4 @@ def publier_site(forcer_tout: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    # Passe forcer_tout=True si tu veux tout renvoyer un jour
     publier_site(forcer_tout=False)
