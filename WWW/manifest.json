@@ -1,0 +1,26 @@
+{
+    "name": "Mathématiques, Didactique & Numérique — Benoît Foltz",
+    "short_name": "Maths & Numérique",
+    "description": "Espace de formation et ressources pédagogiques : préparation au CRPE, didactique des mathématiques et usages du numérique.",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#1e3a8a",
+    "icons": [
+        {
+            "src": "images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "images/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}
