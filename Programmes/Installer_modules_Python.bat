@@ -25,7 +25,7 @@ pymanager exec -m pip install --upgrade --no-warn-script-location pip
 
 echo.
 echo [3/6] Installation des modules principaux (global - wheels uniquement)...
-pymanager exec -m pip install --upgrade --no-warn-script-location --only-binary=:all: numpy pandas matplotlib sympy openpyxl pywin32 playwright pypdf jupyterlab notebook
+pymanager exec -m pip install --upgrade --no-warn-script-location --only-binary=:all: numpy pandas matplotlib sympy openpyxl pywin32 playwright pypdf python-docx jupyterlab notebook
 if errorlevel 1 (
     echo ATTENTION : Certains modules n'ont pas encore de wheel pour cette version tres recente.
     echo Ils seront utilisables dans stable.venv.
@@ -54,7 +54,7 @@ if not exist "%VENV_DIR%" (
 )
 
 "%VENV_DIR%\Scripts\python.exe" -m pip install --upgrade --no-warn-script-location pip
-"%VENV_DIR%\Scripts\python.exe" -m pip install --upgrade --no-warn-script-location manim py5 pygame pyxel numpy pandas matplotlib sympy openpyxl pywin32 playwright pypdf
+"%VENV_DIR%\Scripts\python.exe" -m pip install --upgrade --no-warn-script-location manim py5 pygame pyxel numpy pandas matplotlib sympy openpyxl pywin32 playwright pypdf python-docx
 "%VENV_DIR%\Scripts\python.exe" -m playwright install chromium
 
 echo.
