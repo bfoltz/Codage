@@ -373,6 +373,14 @@ footer {
     gap: 0.5rem;
 }
 
+.chapter-block h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.65rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--theme-color, var(--primary));
+}
+
 .domain-title {
     font-size: 1.15rem;
     font-weight: 800;
@@ -483,7 +491,7 @@ footer {
     transform: translateX(4px);
 }
 
-/* Chapitre en attente de contenu */
+/* En attente de contenu */
 .chapter-pill.card-todo {
     background-color: #fff1f2;
     border-color: #fecdd3;
@@ -501,6 +509,22 @@ footer {
 .chapter-pill.card-todo:hover .arrow {
     color: var(--theme-color);
     transform: none;
+}
+
+.resource-btn.card-todo {
+    background-color: #fff1f2;
+    border-color: #fecdd3;
+    color: inherit;
+    cursor: default;
+    pointer-events: none;
+}
+
+.resource-btn.card-todo:hover {
+    background-color: #fff1f2;
+    border-color: #fecdd3;
+    transform: none;
+    box-shadow: none;
+    color: inherit;
 }
 
 /* ==========================================================================
