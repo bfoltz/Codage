@@ -3,6 +3,7 @@ from datetime import datetime
 import ftplib
 import hashlib
 import html as html_lib
+import io
 import json
 import re
 import ssl
@@ -16,10 +17,12 @@ FTP_HOST = "ftpperso.free.fr"
 FTP_PORT = 21
 KEYRING_SERVICE = "Site_Perso_Free"
 SITE_URL = "https://" + "benoit-foltz.pages-perso.free.fr"
+FICHIER_CONTRIBUTIONS = "contributions_recues.txt"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 LOCAL_DIR = SCRIPT_DIR.parent / "WWW"
 STATE_FILE = SCRIPT_DIR / ".deploy_state.json"
+ARCHIVE_CONTRIBUTIONS = SCRIPT_DIR / "contributions_archive.txt"
 
 IGNORE = {
     ".git",
@@ -371,6 +374,34 @@ def sauvegarder_etat(etat: dict[str, str]) -> None:
     STATE_FILE.write_text(json.dumps(etat, indent=2), encoding="utf-8")
 
 
+def verifier_contributions_ftp(ftp: ftplib.FTP_TLS, vider_apres_lecture: bool = True) -> None:
+    """Télécharge, affiche et archive les contributions reçues sur Free."""
+    ftp.cwd("/")
+    tampon = io.BytesIO()
+    try:
+        ftp.retrbinary(f"RETR {FICHIER_CONTRIBUTIONS}", tampon.write)
+    except ftplib.error_perm:
+        return
+
+    contenu = tampon.getvalue().decode("utf-8", errors="replace").strip()
+    if not contenu:
+        return
+
+    print("\n" + "=" * 65)
+    print("NOUVELLES CONTRIBUTIONS / SIGNALEMENTS REÇUS :")
+    print("=" * 65 + "\n")
+    print(contenu)
+
+    horodatage = datetime.now().strftime("%d/%m/%Y à %H:%M")
+    with ARCHIVE_CONTRIBUTIONS.open("a", encoding="utf-8") as f:
+        f.write(f"--- Récupéré le {horodatage} ---\n{contenu}\n\n")
+    print(f"Messages archivés localement dans : {ARCHIVE_CONTRIBUTIONS}")
+
+    if vider_apres_lecture:
+        ftp.storbinary(f"STOR {FICHIER_CONTRIBUTIONS}", io.BytesIO(b""))
+        print("Fichier distant vidé sur Free (prêt pour les prochains messages).\n")
+
+
 def publier_site(forcer_tout: bool = False) -> None:
     """Synchronise les ajouts, modifications et suppressions de WWW/ vers Free."""
     if not LOCAL_DIR.is_dir():
@@ -406,10 +437,6 @@ def publier_site(forcer_tout: bool = False) -> None:
         for chemin in ancien_etat
         if chemin not in nouvel_etat and not est_protege(chemin)
     ]
-
-    if not fichiers_a_envoyer and not fichiers_a_supprimer:
-        print("Aucun fichier modifié ou supprimé. Le site est déjà à jour !")
-        return
 
     # 3. Connexion FTP uniquement s'il y a des opérations à effectuer
     identifiants = obtenir_identifiants_ftp()
@@ -450,6 +477,9 @@ def publier_site(forcer_tout: bool = False) -> None:
                 print(f"Supprimé sur Free : {rel_str}")
             except ftplib.error_perm:
                 pass
+
+        # Récupération et archivage automatique des contributions reçues
+        verifier_contributions_ftp(ftp, vider_apres_lecture=True)
 
         ftp.quit()
         sauvegarder_etat(nouvel_etat)
