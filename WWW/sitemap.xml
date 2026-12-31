@@ -33,6 +33,18 @@
     <loc>https://benoit-foltz.pages-perso.free.fr/html/parcours_1/arithmetique.html</loc>
     <priority>0.7</priority>
   </url>
+    <url>
+    <loc>https://benoit-foltz.pages-perso.free.fr/html/parcours_1/fonctions.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://benoit-foltz.pages-perso.free.fr/html/parcours_1/proportionnalite.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://benoit-foltz.pages-perso.free.fr/html/parcours_1/solides.html</loc>
+    <priority>0.7</priority>
+  </url>
   <!-- Parcours 2 -->
   <url>
     <loc>https://benoit-foltz.pages-perso.free.fr/html/parcours_2/generalite.html</loc>
@@ -40,6 +52,10 @@
   </url>
   <url>
     <loc>https://benoit-foltz.pages-perso.free.fr/html/parcours_2/maths.html</loc>
+    <priority>0.8</priority>
+  </url>
+    <url>
+    <loc>https://benoit-foltz.pages-perso.free.fr/html/parcours_2/maternelle_formes.html</loc>
     <priority>0.8</priority>
   </url>
   <url>

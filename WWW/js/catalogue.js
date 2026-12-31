@@ -86,6 +86,13 @@ const catalogueRessources = [
             "eduscol programme maternelle elementaire cycle 1 cycle 2 cycle 3 nombres calculs problemes grandeurs mesures geometrie proportionnalite pensee informatique",
     },
     {
+        titre: "Exploration des formes en maternelle",
+        parcours: "Conduire sa classe • Cycle 1 (Maternelle)",
+        url: "html/parcours_2/maternelle_formes.html",
+        motsCles:
+            "maternelle cycle 1 ps ms gs exploration formes solides figures planes classement tri manipulation reconnaissance tactile eduscol didactique",
+    },
+    {
         titre: "Nombres et calculs (Guide didactique)",
         parcours: "Conduire sa classe • École élémentaire",
         url: "html/parcours_2/nombres_calculs.html",
