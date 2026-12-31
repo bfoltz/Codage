@@ -44,6 +44,22 @@ const catalogueRessources = [
         motsCles:
             "nombre premier diviseur multiple critere divisibilite decomposition pgcd ppcm euclide parite fraction irreductible yvan monka",
     },
+    {
+        titre: "Les fonctions",
+        parcours:
+            "Se préparer au concours • Organisation et gestion de données, fonctions",
+        url: "html/parcours_1/fonctions.html",
+        motsCles:
+            "fonction numerique image antecedent courbe graphique repere abscisse ordonnee lineaire affine constante coefficient directeur ordonnee a l origine proportionnalite equation inequation tableau de valeurs yvan monka",
+    },
+    {
+        titre: "La proportionnalité",
+        parcours:
+            "Se préparer au concours • Organisation et gestion de données, fonctions",
+        url: "html/parcours_1/proportionnalite.html",
+        motsCles:
+            "proportionnalite coefficient tableau produit en croix quatrieme proportionnelle pourcentage augmentation reduction echelle vitesse moyenne debit grandeur quotient fonction lineaire graphique yvan monka",
+    },
 
     // =========================================================================
     // 2. PARCOURS 2 — CONDUIRE SA CLASSE
@@ -101,7 +117,7 @@ const catalogueRessources = [
         motsCles:
             "enigmes defis problemes ouverts jeux histoire maths et tiques yvan monka math n roll jean claude rolland maths en vie mathador calculatice calcul mental",
     },
-        {
+    {
         titre: "Boîte à outils numériques du professeur",
         parcours: "Continuer à se former • Outils enseignant",
         url: "html/parcours_3/boite_outils.html",
