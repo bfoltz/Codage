@@ -42,7 +42,7 @@ const catalogueRessources = [
         parcours: "Se préparer au concours • Nombres et calculs",
         url: "html/parcours_1/arithmetique.html",
         motsCles:
-            "nombre premier diviseur multiple critere divisibilite decomposition pgcd ppcm euclide parite fraction irreductible td m2 meef yvan monka",
+            "nombre premier diviseur multiple critere divisibilite decomposition pgcd ppcm euclide parite fraction irreductible yvan monka",
     },
 
     // =========================================================================
