@@ -11,7 +11,20 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>`;
     }
 
-    // 2. Ouverture automatique des liens externes et PDF dans un nouvel onglet
+    // 2. Centralisation des préfixes d'URL
+    const basesURL = {
+        free: "https://" + "benoit-foltz.pages-perso.free.fr",
+        github: "https://" + "bfoltz.github.io",
+    };
+
+    document.querySelectorAll("[data-base]").forEach((el) => {
+        const base = basesURL[el.dataset.base];
+        if (base && el.dataset.path) {
+            el.href = base + el.dataset.path;
+        }
+    });
+
+    // 3. Ouverture automatique des liens externes et PDF dans un nouvel onglet
     document
         .querySelectorAll('a[href^="http"], a[href$=".pdf"]')
         .forEach((lien) => {
@@ -19,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
             lien.setAttribute("rel", "noopener noreferrer");
         });
 
-    // 3. Uniformisation des pages intérieures (Titre + Bouton Retour)
+    // 4. Uniformisation des pages intérieures (Titre + Bouton Retour)
     const chemin = window.location.pathname;
     if (chemin.includes("/html/")) {
         const h1 = document.querySelector("h1");
@@ -41,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
             lienRetour.textContent = "← Retour à l'accueil";
         }
     }
-    // 4. Désactivation automatique des liens et accordéons en attente (.card-todo)
+    // 5. Désactivation automatique des liens et accordéons en attente (.card-todo)
     document.querySelectorAll(".card-todo").forEach((el) => {
         el.addEventListener("click", (e) => e.preventDefault());
     });

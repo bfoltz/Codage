@@ -60,6 +60,13 @@ const catalogueRessources = [
         motsCles:
             "proportionnalite coefficient tableau produit en croix quatrieme proportionnelle pourcentage augmentation reduction echelle vitesse moyenne debit grandeur quotient fonction lineaire graphique yvan monka",
     },
+    {
+        titre: "Les solides et la géométrie dans l'espace",
+        parcours: "Se préparer au concours • Espace et géométrie",
+        url: "html/parcours_1/solides.html",
+        motsCles:
+            "solide espace maternelle cycle 1 formes cube pave droit prisme cylindre pyramide cone sphere boule patron perspective cavaliere section volume arete face sommet yvan monka",
+    },
 
     // =========================================================================
     // 2. PARCOURS 2 — CONDUIRE SA CLASSE
