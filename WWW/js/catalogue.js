@@ -28,6 +28,12 @@ const catalogueRessources = [
     motsCles: "fonction numerique image antecedent courbe graphique repere abscisse ordonnee lineaire affine constante coefficient directeur origine proportionnalite equation inequation tableau de valeurs yvan monka fonctions fiche synthese cours generalites sur les affines td corrige du notion images antecedents et courbes lineaires parcours video la",
   },
   {
+    titre: "Les nombres et les opérations",
+    parcours: "Se préparer au concours • Nombres et calculs",
+    url: "html/parcours_1/nombres-operations.html",
+    motsCles: "nombres operations addition soustraction multiplication division euclidienne decimale dividende diviseur quotient reste priorites operatoires calcul mental pose yvan monka les et fiche synthese cours td corrige du maths tiques parcours video durees sur la poser une avec",
+  },
+  {
     titre: "Cours et exercices d'entraînement",
     parcours: "Se préparer au concours • Mathématiques & Numérique",
     url: "html/parcours_1/notions.html",
@@ -94,7 +100,7 @@ const catalogueRessources = [
     titre: "Résolution de problèmes",
     parcours: "Conduire sa classe • École élémentaire",
     url: "html/parcours_2/resolution_problemes.html",
-    motsCles: "problemes additifs multiplicatifs partage comparaison schema en barres modelisation cp ce1 ce2 cm1 cm2 produit cartesien resolution de la mathematiques au cours moyen guide eduscol",
+    motsCles: "problemes additifs multiplicatifs partage comparaison schema en barres modelisation cp ce1 ce2 cm1 cm2 produit cartesien resolution de la mathematiques au cours moyen guide eduscol les du champ additif multiplicatif structures multiplicatives",
   },
   // =========================================================================
   // 3. PARCOURS 3 — CONTINUER À SE FORMER
