@@ -1,4 +1,5 @@
 <?php
+header("Content-Type: text/html; charset=UTF-8");
 $messageStatut = "";
 $typeStatut = "";
 
@@ -7,17 +8,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
-    $objet       = htmlspecialchars(trim(isset($_POST["objetDemande"]) ? $_POST["objetDemande"] : ""));
-    $titre       = htmlspecialchars(trim(isset($_POST["titreRessource"]) ? $_POST["titreRessource"] : ""));
-    $categorie   = htmlspecialchars(trim(isset($_POST["categorie"]) ? $_POST["categorie"] : ""));
-    $types       = (isset($_POST["types"]) && is_array($_POST["types"])) ? implode(", ", array_map("htmlspecialchars", $_POST["types"])) : "Non précisé";
-    $publicCible = htmlspecialchars(trim(!empty($_POST["publicCible"]) ? $_POST["publicCible"] : "Non précisé"));
-    $description = htmlspecialchars(trim(isset($_POST["description"]) ? $_POST["description"] : ""));
-    $lien        = htmlspecialchars(trim(!empty($_POST["lienUrl"]) ? $_POST["lienUrl"] : "Aucun"));
-    $motsCles    = htmlspecialchars(trim(!empty($_POST["motsCles"]) ? $_POST["motsCles"] : "Aucun"));
+    $objet       = trim(isset($_POST["objetDemande"]) ? $_POST["objetDemande"] : "");
+    $titre       = trim(isset($_POST["titreRessource"]) ? $_POST["titreRessource"] : "");
+    $categorie   = trim(isset($_POST["categorie"]) ? $_POST["categorie"] : "");
+    $types       = (isset($_POST["types"]) && is_array($_POST["types"])) ? implode(", ", $_POST["types"]) : "Non précisé";
+    $publicCible = trim(!empty($_POST["publicCible"]) ? $_POST["publicCible"] : "Non précisé");
+    $description = trim(isset($_POST["description"]) ? $_POST["description"] : "");
+    $lien        = trim(!empty($_POST["lienUrl"]) ? $_POST["lienUrl"] : "Aucun");
+    $motsCles    = trim(!empty($_POST["motsCles"]) ? $_POST["motsCles"] : "Aucun");
 
     if ($titre !== "" && $description !== "") {
-        $date = date("Y-m-d H:i:s");
+        $date = date("d/m/Y H:i");
         $entree = "=== [$date] $objet ===\n"
                 . "Titre / Page : $titre\n"
                 . "Parcours     : $categorie\n"
@@ -28,18 +29,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 . "Description  :\n$description\n"
                 . "----------------------------------------\n\n";
 
-        @file_put_contents("contributions_recues.txt", $entree, FILE_APPEND | LOCK_EX);
+        // Écriture sans LOCK_EX (compatible NFS Free)
+        $fp = @fopen("contributions_recues.txt", "a");
+        if ($fp) {
+            fwrite($fp, $entree);
+            fclose($fp);
+        }
 
+        // Envoi vers l'adresse Free
         $destinataireFree = "benoit.foltz" . "@" . "free.fr";
-        $sujet = "[Site Maths & Numérique] $objet : $titre";
+        $sujet = "=?UTF-8?B?" . base64_encode("[Site Maths] $objet : $titre") . "?=";
         $entetes = "From: $destinataireFree\r\n"
                  . "Reply-To: $destinataireFree\r\n"
+                 . "MIME-Version: 1.0\r\n"
                  . "Content-Type: text/plain; charset=UTF-8\r\n";
 
-        @mail($destinataireFree, $sujet, $entree, $entetes);
+        @mail($destinataireFree, $sujet, $entree, $entetes, "From: $destinataireFree");
 
-        $messageStatut = "Merci ! Votre message a bien été enregistré et transmis.";
-        $typeStatut = "succes";
+        echo "<script>alert('Merci ! Votre message a bien \u00e9t\u00e9 enregistr\u00e9 et transmis.'); window.location.href = 'index.html';</script>";
+        exit;
     } else {
         $messageStatut = "Veuillez remplir tous les champs obligatoires (*).";
         $typeStatut = "erreur";
