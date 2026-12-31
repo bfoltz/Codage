@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
             : "";
         footer.innerHTML = `<div class="container">
             Benoît Foltz • Ressources en Mathématiques, Didactique &amp; Numérique • 
-            <a href="${prefixeRacine}proposer.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Proposer une ressource / Signaler une erreur</a>
+            <a href="${prefixeRacine}proposer.php" style="color: var(--primary); font-weight: 600; text-decoration: none;">Proposer une ressource / Signaler une erreur</a>
         </div>`;
     }
 

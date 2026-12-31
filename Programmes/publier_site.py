@@ -30,7 +30,7 @@ IGNORE = {
 }
 
 # Dossiers sur Free à ne jamais supprimer (même s'ils sont absents de WWW/)
-PROTECTED_PREFIXES = ("infolettre_", "stats", "cgi-bin")
+PROTECTED_PREFIXES = ("infolettre_", "stats", "cgi-bin", "contributions_recues.txt")
 
 PAGES_PRINCIPALES_PARCOURS_1 = {
     "programme_crpe.html",
@@ -279,10 +279,10 @@ def generer_sitemap() -> None:
     ).strftime("%Y-%m-%d")
     entrees.append((f"{SITE_URL}/", date_index, "1.0"))
 
-    proposer_file = LOCAL_DIR / "proposer.html"
+    proposer_file = LOCAL_DIR / "proposer.php"
     if proposer_file.is_file():
         date_prop = datetime.fromtimestamp(proposer_file.stat().st_mtime).strftime("%Y-%m-%d")
-        entrees.append((f"{SITE_URL}/proposer.html", date_prop, "0.5"))
+        entrees.append((f"{SITE_URL}/proposer.php", date_prop, "0.5"))
 
     html_dir = LOCAL_DIR / "html"
     if html_dir.is_dir():
