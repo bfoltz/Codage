@@ -1,3 +1,5 @@
+php 1
+
 <If "%{HTTPS} != 'on'">
     Redirect 301 "/" "https://benoit-foltz.pages-perso.free.fr/"
 </If>

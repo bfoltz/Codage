@@ -7,14 +7,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
-    $objet       = htmlspecialchars(trim($_POST["objetDemande"] ?? ""));
-    $titre       = htmlspecialchars(trim($_POST["titreRessource"] ?? ""));
-    $categorie   = htmlspecialchars(trim($_POST["categorie"] ?? ""));
-    $types       = isset($_POST["types"]) ? implode(", ", array_map("htmlspecialchars", $_POST["types"])) : "Non précisé";
-    $publicCible = htmlspecialchars(trim($_POST["publicCible"] ?? "Non précisé"));
-    $description = htmlspecialchars(trim($_POST["description"] ?? ""));
-    $lien        = htmlspecialchars(trim($_POST["lienUrl"] ?? "Aucun"));
-    $motsCles    = htmlspecialchars(trim($_POST["motsCles"] ?? "Aucun"));
+    $objet       = htmlspecialchars(trim(isset($_POST["objetDemande"]) ? $_POST["objetDemande"] : ""));
+    $titre       = htmlspecialchars(trim(isset($_POST["titreRessource"]) ? $_POST["titreRessource"] : ""));
+    $categorie   = htmlspecialchars(trim(isset($_POST["categorie"]) ? $_POST["categorie"] : ""));
+    $types       = (isset($_POST["types"]) && is_array($_POST["types"])) ? implode(", ", array_map("htmlspecialchars", $_POST["types"])) : "Non précisé";
+    $publicCible = htmlspecialchars(trim(!empty($_POST["publicCible"]) ? $_POST["publicCible"] : "Non précisé"));
+    $description = htmlspecialchars(trim(isset($_POST["description"]) ? $_POST["description"] : ""));
+    $lien        = htmlspecialchars(trim(!empty($_POST["lienUrl"]) ? $_POST["lienUrl"] : "Aucun"));
+    $motsCles    = htmlspecialchars(trim(!empty($_POST["motsCles"]) ? $_POST["motsCles"] : "Aucun"));
 
     if ($titre !== "" && $description !== "") {
         $date = date("Y-m-d H:i:s");
@@ -162,8 +162,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <main class="container">
             <div class="form-card">
                 <?php if ($messageStatut !== ""): ?>
-                    <div class="alert-box <?= $typeStatut === 'succes' ? 'alert-succes' : 'alert-erreur' ?>">
-                        <?= $messageStatut ?>
+                    <div class="alert-box <?php echo ($typeStatut === 'succes') ? 'alert-succes' : 'alert-erreur'; ?>">
+                        <?php echo $messageStatut; ?>
                     </div>
                 <?php endif; ?>
 
