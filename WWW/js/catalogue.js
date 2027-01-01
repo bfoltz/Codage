@@ -58,10 +58,22 @@ const catalogueRessources = [
     motsCles: "proportionnalite coefficient tableau produit en croix quatrieme proportionnelle pourcentage augmentation reduction echelle vitesse moyenne debit grandeur quotient fonction lineaire graphique yvan monka fiche synthese cours la pourcentages td corrige du et parcours video grandeurs quotients sur",
   },
   {
+    titre: "Théorèmes de Pythagore et de Thalès",
+    parcours: "Se préparer au concours • Mathématiques & Numérique",
+    url: "html/parcours_1/pythagore-thales.html",
+    motsCles: "theoremes de pythagore et thales fiche synthese cours td corrige du le theoreme reciproque sa parcours video yvan monka",
+  },
+  {
     titre: "Les solides & l'espace",
     parcours: "Se préparer au concours • Espace et géométrie",
     url: "html/parcours_1/solides.html",
     motsCles: "solide espace maternelle cycle formes cube pave droit prisme cylindre pyramide cone sphere boule patron perspective cavaliere section volume arete face sommet yvan monka les solides cours exploration des en td corrige du fiche synthese et geometrie dans volumes sections de parcours video sur",
+  },
+  {
+    titre: "Transformations du plan",
+    parcours: "Se préparer au concours • Mathématiques & Numérique",
+    url: "html/parcours_1/transformations.html",
+    motsCles: "transformations du plan fiche synthese cours td corrige symetries translation et rotation les homotheties parcours video yvan monka",
   },
   // =========================================================================
   // 2. PARCOURS 2 — CONDUIRE SA CLASSE
