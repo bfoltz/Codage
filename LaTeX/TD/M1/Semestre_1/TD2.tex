@@ -1,0 +1,1365 @@
+\documentclass[a4paper,10pt]{article}
+
+    \input{D:/Codage/LateX/commun/base.tex}
+    \input{D:/Codage/LateX/commun/article/pagination.tex}
+    \input{D:/Codage/LateX/commun/article/structure.tex}
+    \input{D:/Codage/LateX/commun/article/exercices.tex}
+    \input{D:/Codage/LateX/commun/enseignement/environnements.tex}
+    \input{D:/Codage/LateX/commun/enseignement/utilitaires.tex}
+    \input{D:/Codage/LateX/commun/enseignement/maths.tex}
+    \input{D:/Codage/LateX/commun/graphiques/graphiques-maths.tex}
+
+    % Numération Babylonienne
+    \newcommand{\babUn}{%
+        \begin{tikzpicture}[scale=0.32, baseline=-0.4ex]
+            \fill (0,0.45) -- (-0.20,0.68) -- (0.20,0.68) -- cycle;
+            \fill (-0.04,0.52) -- (0.04,0.52) -- (0.015,-0.45) -- (-0.015,-0.45) -- cycle;
+        \end{tikzpicture}\,%
+    }
+    \newcommand{\babDix}{%
+        \begin{tikzpicture}[scale=0.32, baseline=-0.4ex]
+            \fill (-0.28,0.05) -- (0.22,0.58) -- (0.04,0.05) -- (0.22,-0.48) -- cycle;
+        \end{tikzpicture}\,%
+    }
+    % Numération Égyptienne
+    \usepackage{hieroglf}
+        \newcommand{\hun}{{\LARGE\pmglyph{\Hone}}}
+        \newcommand{\hdix}{{\LARGE\pmglyph{\Hten}}}
+        \newcommand{\hcent}{{\LARGE\pmglyph{\Hhundred}}}
+        \newcommand{\hmil}{{\LARGE\pmglyph{\Hthousand}}}
+        \newcommand{\hdixmil}{{\LARGE\pmglyph{\HXthousand}}}
+        \newcommand{\hcentmil}{{\LARGE\pmglyph{\HCthousand}}}
+        \newcommand{\hmillion}{{\LARGE\pmglyph{\Hmillion}}}
+        % Numération Maya avec couleur optionnelle (noir par défaut)
+    \newcommand{\mayaZero}[1][black]{%
+        \begin{tikzpicture}[scale=0.52, baseline=-0.5ex, color=#1]
+            \draw[line width=0.95pt, fill=white] (-0.72,0) .. controls (-0.65,0.42) and (0.65,0.42) .. (0.72,0) .. controls (0.65,-0.38) and (-0.65,-0.38) .. (-0.72,0);
+            \draw[line width=0.85pt] (-0.66,0.03) -- (0.66,0.03);
+            \draw[line width=0.6pt] (-0.58,-0.06) -- (0.58,-0.06);
+            \draw[line width=0.75pt] (-0.36,0.03) .. controls (-0.32,0.18) .. (-0.28,0.28);
+            \draw[line width=0.75pt] (-0.12,0.03) .. controls (-0.10,0.20) .. (-0.08,0.32);
+            \draw[line width=0.75pt] (0.12,0.03) .. controls (0.10,0.20) .. (0.08,0.32);
+            \draw[line width=0.75pt] (0.36,0.03) .. controls (0.32,0.18) .. (0.28,0.28);
+        \end{tikzpicture}%
+    }
+    \newcommand{\mayaChiffre}[3][black]{%
+        % #1 : couleur optionnelle
+        % #2 : nombre de points (0 à 4)
+        % #3 : nombre de barres (0 à 3)
+        \begin{tikzpicture}[baseline=-0.3ex, color=#1]
+            % Dessin des barres
+            \ifnum#3>0
+                \foreach \b in {1,...,#3} {
+                    \draw[line width=2.2pt] (-0.4,{(\b-1)*0.13}) -- (0.4,{(\b-1)*0.13});
+                }
+            \fi
+            % Dessin des points
+            \ifnum#2>0
+                \pgfmathsetmacro{\yPoints}{#3*0.13+(#3>0?0.03:0.05)}
+                \foreach \p in {1,...,#2} {
+                    \pgfmathsetmacro{\xPoint}{(\p-(#2+1)/2)*0.21}
+                    \fill (\xPoint,\yPoints) circle (2.4pt);
+                }
+            \fi
+        \end{tikzpicture}%
+    }
+
+\corrige
+
+\begin{document}
+    \Titre[TD]{Numération}[Master 1]
+    \begin{objectifs}
+        \begin{puce}{43}
+            \item Découvrir des systèmes de numération et comprendre leur fonctionnement.
+            \item Comprendre les difficultés rencontrées par les élèves lors de cet apprentissage pour pouvoir adapter votre enseignement.
+        \end{puce}
+    \end{objectifs}
+    \bandeau{LES DIFFÉRENTES NUMÉRATIONS}
+    \begin{exercice}[d'après sujet d'examen Master MEEF Créteil 2013]
+        Les questions portent sur l'extrait pages 12 et 13 de \emph{La tribu des maths CE2, Magnard, 2008} relatifs à une numération égyptienne.
+        \begin{center}
+            \includegraphics[width=0.49\textwidth]{TD2exo1a.jpg}
+            \includegraphics[width=0.49\textwidth]{TD2exo1b.jpg}
+        \end{center}
+        \begin{arabe}
+            \item Répondre à la question \enquote{Combien y a-t-il de galettes et de mesures de blé ?} et analyser le choix des nombres.
+            \item Répondre à la question \enquote{Combien de volailles sont élevées dans le village ?} et dire ce que les auteurs ont voulu mettre en évidence dans l'écriture des deux nombres en hiéroglyphes.
+            \item 
+            \begin{lettre}
+                \item Décrire deux procédures que peuvent mettre en œuvre des élèves pour comparer les nombres de jarres rondes et de jarres allongées.
+                \item Quelle est parmi les deux procédures que vous proposez celle qui est la plus intéressante par rapport à la construction du nombre ?
+            \end{lettre}
+            \item Les auteurs proposent une addition effectuée puis demandent à l'élève d'en effectuer une à son tour. Modifier le nombre de gros ou de petits poissons de façon à rendre la question plus intéressante.
+            \item Il n'y a aucune mention des numérations étrangères dans les programmes. Avec quelles intentions interviennent-elles dans de nombreux manuels de l'école élémentaire ?
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item Il y a 363 galettes rondes et 3\,066 mesures de blé.\\
+            Le premier nombre ne pose pas de réelle difficulté à ceci près que les hiéroglyphes ne sont pas dessinés dans l'ordre de leur valeur. Cela montre l'indifférence de l'ordre dans la numération égyptienne qui est additive.\\
+            Le deuxième nombre se traduit avec un zéro intercalé. Ce nombre permet de mettre en évidence le rôle du zéro dans notre numération.\\
+            Les deux nombres utilisent, dans leur transcription dans notre numération, les chiffres 3 et 6 à diverses positions ce qui permet d'insister sur la valeur d'un chiffre en fonction de sa position.
+            \item Il y a 163 canards et 233 poules et donc 396 volailles. Ici les auteurs insistent sur l'indifférence de l'ordre des hiéroglyphes. L'enseignant pourra faire la différence avec notre numération de position.
+            \item 
+            \begin{lettre}
+                \item \textbf{Procédure 1 :} Ils peuvent traduire chaque nombre dans notre numération (12 jarres rondes et 203 jarres allongées) puis comparer ces deux nombres ($12 < 203$) pour conclure qu'il y a plus de jarres allongées.\\
+                \textbf{Procédure 2 :} Ils peuvent comparer les nombres en utilisant la numération égyptienne : il y a deux symboles centaines pour les jarres allongées mais aucun pour les jarres rondes, il y a donc plus de jarres allongées. La conversion pouvant servir de validation.
+                \item L'objectif étant de mettre en évidence les propriétés de notre numération par comparaison des deux systèmes, la deuxième procédure est la plus intéressante. On compare les hiéroglyphes de plus grande valeur comme on compare les chiffres de plus haut rang.
+            \end{lettre}
+            \item En tenant toujours compte des intentions énoncées au 1, il faudrait que l'addition amène à faire des échanges pour travailler le sens de la retenue. Il faut donc au total plus de dix unités d'au moins un ordre. On peut par exemple choisir ce nombre de petits poissons :
+            \begin{center}
+                \begin{Large}
+                    \hun\hun\hun\hun\hun\hun\hun\hdix\hdix\hdix\hdix\hdix\hdix\hdix\hdix\hcent\hcent
+                \end{Large}
+            \end{center}
+            \item Outre les aspects historiques et de culture générale, les activités avec les numérations étrangères permettent de faire travailler les paramètres définissant notre numération décimale de position :
+            \begin{itemize}
+                \item la règle des groupements ou échanges par 10 (en particulier, sens de la retenue).
+                \item la définition, le rôle et la signification des chiffres dans notre numération.
+                \item les propriétés de notre numération, relativement aux problèmes de comparaison des nombres (rôle de la longueur de l'écriture, puis de la place du « plus grand chiffre »).
+                \item le rôle du zéro.
+            \end{itemize}
+        \end{arabe}
+    \end{correction}
+    \begin{exercice}
+        Voici cinq nombres écrits dans différents systèmes de numération :
+        \begin{center}
+            \begin{tblr}{hlines,vlines,colspec={X[1.3,l,m]X[0.9,c,m]X[1.1,c,m]X[1,c,m]X[1.1,c,m]X[1.4,c,m]},row{1}={font=\bfseries}}
+                Système actuel & 13 & 40 & 248 & 360 & \np{3019} \\
+                {Égyptien\\(-3000)} & 
+                \hdix\hun\hun\hun & 
+                \hdix\hdix\hdix\hdix & 
+                {\hcent\hcent\\\hdix\hdix\hdix\hdix\\\hun\hun\hun\hun\hun\hun\hun\hun} & 
+                {\hcent\hcent\hcent\\\hdix\hdix\hdix\hdix\\\hdix\hdix} & 
+                {\hmil\hmil\hmil\\\hdix\hun\hun\hun\hun\hun\hun\hun\hun\hun} \\
+                {Babylonien\\(-2000)\\\footnotesize Issu de la numération\\\footnotesize sumérienne (-10000)} & 
+                \babDix\;\babUn\babUn\babUn & 
+                \babDix\babDix\babDix\babDix &
+                \babUn\babUn\babUn\babUn\;\;\;\babUn\babUn\babUn\babUn\babUn\babUn\babUn\babUn & 
+                \babUn\babUn\babUn\babUn\babUn\babUn & 
+                \babDix\babDix\babDix\babDix\babDix\;\;\;\babDix\babUn\babUn\babUn\babUn\babUn\babUn\babUn\babUn\babUn \\
+                {Romain\\(-100)} & XIII & XL & CCXLVIII & CCCLX & MMMXIX \\
+                {Maya\\(-400 à +900)} & 
+                \mayaChiffre{3}{2} & 
+                {\mayaChiffre{2}{0}\\[4pt]\mayaZero} & 
+                {\mayaChiffre{2}{2}\\[6pt]\mayaChiffre{3}{1}} & 
+                {\mayaChiffre{3}{3}\\[4pt]\mayaZero} & 
+                {\mayaChiffre{2}{1}\\[6pt]\mayaChiffre{0}{2}\\[6pt]\mayaChiffre{4}{3}}\\
+            \end{tblr}
+        \end{center}
+        \begin{arabe}
+            \item Utiliser les informations sur ces cinq nombres pour compléter le tableau suivant :\\
+            \begin{tblr}{hlines,vlines,colspec={X[1.3,l,m]X[0.9,c,m]X[1,c,m]X[1.1,c,m]X[1.3,c,m]X[1.1,c,m]},row{1}={font=\bfseries}}
+                Système actuel & & 99 & & & \\
+                {Égyptien\\(-3000)} & & & & & 
+                {\hmil\hmil\hmil\\\hcent\hcent\hcent\hcent\hcent\hcent\hun}\\
+                {Babylonien\\(-2000)} & & & & 
+                \babDix\babUn\babUn\babUn\babUn\babUn\babUn\,\,\babDix\babDix\babDix\babDix\babUn\babUn & \\
+                {Romain\\(-100)} & & & CXXI & & \\
+                {Maya\\(-400 à +900)} & 
+                {\mayaChiffre{2}{0}\\[2pt]\mayaChiffre{0}{2}} & & & & \\
+            \end{tblr}
+            \item\textbf{Analyse et comparaison de ces systèmes de numération :}\\
+            Pour étudier et comparer plusieurs systèmes de numération, on prendra en compte les éléments suivants :
+            \begin{itemize}
+                \item le nombre de signes pour écrire les nombres et leur signification ;
+                \item la présence ou l'absence de zéro ;
+                \item la base utilisée (type de groupements sous-jacents) ;
+                \item est-ce une numération de position ;
+                \item contraintes et limites : aisance pour lire, écrire un nombre, comparer les nombres ou pour calculer avec les nombres écrits.
+            \end{itemize}
+        \end{arabe}
+        \begin{center}
+            \begin{tblr}{hlines,vlines,colspec={Q[wd=25mm,c,m,leftsep=0pt,rightsep=0pt]*{6}{X[1,l,t]}},abovesep=2pt,belowsep=2pt,cell{1}{2-Z}={halign=c,valign=m,font=\scriptsize},row{1}={ht=18mm,abovesep=0pt,belowsep=0pt},row{2-Z}={ht=10mm},rows={font=\scriptsize},column{1}={halign=c,valign=m}}
+                    \begin{tikzpicture}[baseline=(box.center)]
+                        \useasboundingbox(0,0)rectangle(25mm,18mm);
+                        \node[inner sep=0pt,minimum width=25mm,minimum height=18mm](box)at(12.5mm,9mm){};
+                        \draw[line width=0.4pt](-0.2pt,18mm+0.2pt)--(25mm+0.2pt,-0.2pt);
+                        \node[anchor=north east,inner sep=2pt,font=\scriptsize]at(25mm,18mm){Caractéristiques};
+                        \node[anchor=south west,inner sep=2pt,font=\scriptsize]at(0,0){Civilisation};
+                    \end{tikzpicture} &
+                Nombres de symboles & 
+                Présence ou absence de zéro & 
+                Base utilisée & 
+                Opérations implicites liées à la juxtaposition des symboles & 
+                Numération de position & 
+                Contraintes et limites \\
+                {Égyptienne\\(-3000)} & & & & & & \\
+                {Babylonienne\\(-2000)} & & & & & & \\
+                {Romaine\\(-100)} & & & & & & \\
+                Système actuel & & & & & & \\
+            \end{tblr}
+        \end{center}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item Tableau complété :
+            \begin{center}
+                \begin{tblr}{hlines,vlines,colspec={X[1.3,l,m]X[1,c,m]X[1.1,c,m]X[1,c,m]X[1.1,c,m]X[1.2,c,m]},row{1}={font=\bfseries},rowsep=6pt}
+                    Système actuel & 50 & \couleur{rouge}{99} & 121 & \np{1002} & \np{3601} \\
+                    {Égyptien\\(-3000)} & 
+                    {\hdix\hdix\hdix\\\hdix\hdix} & 
+                    {\hdix\hdix\hdix\\\hdix\hdix\hdix\\\hdix\hdix\hdix\\\hun\hun\hun\hun\hun\hun\hun\hun\hun} & 
+                    \hcent\hdix\hdix\hun & 
+                    \hmil\hun\hun & 
+                    {\couleur{rouge}{\hmil\hmil\hmil\\\hcent\hcent\hcent\hcent\hcent\hcent\hun}} \\
+                    {Babylonien\\(-2000)} & 
+                    \babDix\babDix\babDix\babDix\babDix & 
+                    {\babUn\;\;\babDix\babDix\babDix\babUn\babUn\babUn\babUn\babUn\babUn} & 
+                    {\babUn\babUn\;\;\babUn} & 
+                    {\textcolor{rouge}{\babDix\babUn\babUn\babUn\babUn\babUn\babUn\\\babDix\babDix\babDix\babDix\babUn\babUn}} & 
+                    {\babUn\;\;\babUn} \\
+                    {Romain\\(-100)} & L & XCIX & \couleur{rouge}{CXXI} & MII & MMMDCI \\
+                    {Maya\\(-400 à +500)} & 
+                    {\mayaChiffre[rouge]{2}{0}\\[8pt]\mayaChiffre[rouge]{0}{2}} & 
+                    {\mayaChiffre{4}{0}\\[8pt]\mayaChiffre{4}{3}} & 
+                    {\mayaChiffre{1}{1}\\[8pt]\mayaChiffre{1}{0}} & 
+                    {\mayaChiffre{2}{0}\\[8pt]\mayaChiffre{0}{2}\\[8pt]\mayaChiffre{2}{0}} & 
+                    {\mayaChiffre{4}{1}\\[8pt]\mayaZero\\[8pt]\mayaChiffre{1}{0}} \\
+                \end{tblr}
+            \end{center}
+            \item Comparaison des systèmes de numération :
+            \begin{center}
+                \begin{tblr}{hlines,vlines,colspec={Q[wd=25mm,c,m,leftsep=0pt,rightsep=0pt]*{6}{X[1,l,t]}},abovesep=2pt,belowsep=2pt,cell{1}{2-Z}={halign=c,valign=m,font=\scriptsize},row{1}={ht=18mm,abovesep=0pt,belowsep=0pt},rows={font=\scriptsize},column{1}={halign=c,valign=m}}
+                    \begin{tikzpicture}[baseline=(box.center)]
+                        \useasboundingbox(0,0)rectangle(25mm,18mm);
+                        \node[inner sep=0pt,minimum width=25mm,minimum height=18mm](box)at(12.5mm,9mm){};
+                        \draw[line width=0.4pt](-0.2pt,18mm+0.2pt)--(25mm+0.2pt,-0.2pt);
+                        \node[anchor=north east,inner sep=2pt,font=\scriptsize]at(25mm,18mm){Caractéristiques};
+                        \node[anchor=south west,inner sep=2pt,font=\scriptsize]at(0,0){Civilisation};
+                    \end{tikzpicture} &
+                    Nombres de symboles & 
+                    Présence ou absence de zéro, absence de changement d'ordre donné & 
+                    Base utilisée (type de groupement) & 
+                    Opérations implicites liées à la juxtaposition des symboles & 
+                    Numération de position (rôle de la position des symboles)* & 
+                    Contraintes et limites \\
+                    {Égyptienne\\(-3000)} &
+                    7 symboles hiéroglyphiques 1 à un milliard &
+                    absence &
+                    dix &
+                    + (la juxtaposition de signes signifie l'addition des valeurs) &
+                    Additif (les unités de chaque ordre sont indiquées par la répétition du symbole) &
+                    Nombres inférieurs à \np{9999999} ($9 \times 10^6$) \\
+                    {Babylonienne\\(-2000)} &
+                    59 unités pour 2 symboles, le clou et le chevron &
+                    absence &
+                    {Base dix \\ Base soixante} &
+                    + et $\times$ &
+                    Additif et position &
+                    Une écriture peut représenter deux nombres différents : \babUn\ c'est 1 ou 60. Espace vide pour marquer l'absence d'ordre donné. Comment faire pour plusieurs ordres d'unités manquantes ? \\
+                    {Romaine\\(-100)} &
+                    7, 1 signe différent pour chaque puissance de 10 et des symboles pour 5, 50, 500 &
+                    absence &
+                    &
+                    + et - &
+                    Additif (position : tout signe placé à gauche d'un signe d'une valeur supérieure s'en retranche) &
+                    Déchiffrage compliqué pour les nombres importants 1 à 4999 ; deux écritures possibles (997) \\
+                    {Maya\\(-400 +900)} &
+                    3 &
+                    Oui &
+                    &
+                    + et $\times$, en tenant compte de la position &
+                    Additif et position &
+                    Difficulté avec 360 au lieu de 400. (puis 7200) \\
+                    {Système\\actuel} &
+                    10 &
+                    oui &
+                    dix &
+                    + et $\times$ en tenant compte de la position &
+                    position &
+                    Avantage, unicité de l'écriture et de la quantité, lecture gauche-droite \\
+                \end{tblr}
+            \end{center}
+        \end{arabe}
+    \end{correction}
+    \bandeau{VERS NOTRE NUMÉRATION ÉCRITE}
+    \begin{exercice}
+        Déterminer l'écriture chiffrée dans notre numération du nombre de cailloux de la collection.
+        \begin{center}
+            \includegraphics[angle=-90,scale=0.5]{TD2exo3.png}
+        \end{center}
+        Quelle organisation des objets permet de trouver cette écriture chiffrée sans faire le moindre calcul ?
+    \end{exercice}
+    \begin{correction}
+        Pour dénombrer aisément une grande collection, on peut l'organiser en paquets de 10 unités, puis rassembler les dizaines par dix et obtenir des centaines, et ainsi de suite. Les nombres de paquets de chaque ordre permettent d'écrire directement le nombre.
+    \end{correction}
+    \begin{exercice}
+        Le texte encadré ci-dessous est un extrait du guide mathématiques CP édité par le ministère en 2021.\\
+        \begin{cadre}{15cm}
+            \textbf{\couleur{rouge}{Le système de numération écrit chiffré utilisé dans le monde : une écriture partagée des nombres}}\\
+            La numération écrite chiffrée n'est pas la version écrite de la numération orale. Différents systèmes écrits ont coexisté avec les numérations orales d'origine latine.\footnote{Cette histoire des numérations est relatée par Georges Ifrah dans son ouvrage \emph{Histoire universelle des chiffres} (1981).}\\
+            Ce n'est que très tardivement que l'écriture chiffrée a été utilisée dans le monde occidental\footnote{Gerbert d'Aurillac (vers 946-1003), savant et humaniste pape sous le nom de Sylvestre II, y joue un rôle important.}, et encore plus tardivement qu'elle s'est vraiment imposée, notamment pour faciliter les calculs. La numération écrite chiffrée dite « indo-arabe » a été élaborée en Inde vers le VI\textsuperscript{e} siècle et transmise par le monde arabe en Occident.\\
+            Elle est actuellement la numération écrite qui s'est imposée dans le monde entier alors même que les numérations orales ont leur logique propre, parfois bien éloignée de la numération orale utilisée en France.\\
+            Le système de numération écrit chiffré est un système de désignation des nombres qui utilise dix symboles\footnote{Graphie indienne transformée par les Arabes. Voir note 1 sur Georges Ifrah.}, les chiffres 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Une suite de chiffres alignés va désigner un nombre selon un principe décimal et un principe positionnel.\\
+            Le principe décimal prend en compte des unités de numération successives pour désigner un nombre. La dizaine, c'est dix unités simples. C'est la première facette du principe décimal. La centaine, nouvelle unité de numération, c'est dix dizaines. La suivante, c'est le millier, défini comme étant dix centaines, etc. On voit ici à l'œuvre la deuxième facette du principe décimal : l'utilisation de dix pour générer les unités de numérations supérieures.\\
+            Le principe positionnel renvoie au fait qu'en partant de la droite chaque chiffre est à référer à une unité de numération supérieure.\\
+            Le système de numération écrit chiffré ne requiert pas une connaissance de la numération orale. [...]\\
+            \textbf{\couleur{rouge}{Deux itinéraires d'enseignement}}\\
+            \textbf{Le premier itinéraire} consiste à enseigner la numération écrite chiffrée à partir de la numération orale. [...]\\
+            \textbf{Le second itinéraire} consiste à construire les deux systèmes de numération de manière indépendante pour ensuite faire des liens.
+        \end{cadre}
+        Vous trouverez ci-dessous des sommaires et extraits de fichiers de CP :
+        \begin{itemize}
+            \item\emph{Pour comprendre les maths CP}, Hachette Éducation, 2022 ;
+            \begin{center}
+                \includegraphics[angle=-90,width=0.9\textwidth]{TD2exo4a.jpg}
+            \end{center}
+            \item\emph{Haut les maths}, RETZ, 2021 (fiche 14).
+            \begin{center}
+                \includegraphics[angle=-90,width=0.9\textwidth]{TD2exo4b.jpg}
+            \end{center}
+        \end{itemize}
+        \begin{arabe}
+            \item Préciser quel itinéraire a été choisi dans chacune des collections.
+            \item Quel avantage présente le deuxième itinéraire ?
+            \item La dizaine a été introduite par la nécessité de faire des groupements dans le cadre de comparaison de collections. Que cherche à faire comprendre l'encadré ci-dessous qui permet d'institutionnaliser le savoir ?
+            \begin{center}
+                \includegraphics[width=0.75\textwidth]{TD2exo4c.png}
+            \end{center}
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item Dans l'ouvrage \emph{Pour comprendre les maths}, c'est le premier itinéraire qui est choisi. Les nombres sont décomposés avec les dizaines et les unités restantes d'abord de 11 à 19 (fiche 21), puis de 21 à 29 (fiche 43), etc.\\
+            Ces séquences sont toujours précédées de séquences dans lesquelles les élèves travaillent le « Lire, dire, écrire » les nombres en question (fiches 20, 36, etc.).\\
+            Dans l'ouvrage \emph{Haut les maths}, c'est le second itinéraire qui est choisi.\\
+            Le sens des écritures chiffrées est introduit en séquence 14 avec des nombres allant au moins jusqu'à 70 (99 en fait) alors qu'on voit dans le sommaire des rituels sur la suite orale que celle-ci n'a encore été travaillée que jusqu'à 40. Cette écriture est une convention.
+            \item Cet itinéraire permet de travailler l'écriture chiffrée pour elle-même, c'est-à-dire de renforcer la compréhension et l'apprentissage du fait que dans un nombre à 2 chiffres, le premier écrit (celui de gauche) est le nombre (maximum) de dizaines et que le second (celui de droite) est le nombre d'unités restantes.\\
+            Ceci peut être compris pour les nombres jusqu'à 99 directement puisqu'il n'est pas nécessaire de savoir lire ces nombres avec leur nom de la suite orale française.\\
+            On peut ainsi, également, travailler tout de suite avec des nombres plus grands. 72 sera lu « 7 dizaines et 2 unités », ce qui permet la mémorisation de la convention.
+            \item Il s'agit d'introduire le mot dizaine comme 10 unités et insister sur le fait qu'une dizaine de cubes n'est pas la barre, les 10 cubes emboîtés mais bien les 10 cubes. Autrement dit que les 10 soient emboîtés ou non.\\
+            On n'échange pas dix unités contre une dizaine. 10 unités, c'est une dizaine.\\
+            \begin{remarque}
+                En revanche, on peut considérer, lors de manipulations, qu'on échange, on casse une barre dizaine suivant le matériel utilisé.
+            \end{remarque}
+        \end{arabe}
+    \end{correction}
+    \begin{exercice}
+        Voici un extrait de la séquence 8 du fichier de l'élève \emph{Haut les maths CE1}, RETZ 2021.
+        \begin{center}
+            \includegraphics[angle=-90,width=0.9\textwidth]{TD2exo5a.jpg}
+        \end{center}
+        \begin{arabe}
+            \item Avant d'ouvrir le fichier, les élèves ont fait un jeu dans lequel ils gagnent des carrés (cubes), des barres et des plaques (comme le matériel de numération utilisé en TD). Ils remplissent des tableaux de score similaires à ceux illustrés dans l'exercice 3.\\
+            Le mot centaine n'est pas encore utilisé. Par quoi est-il remplacé ?
+            \item Le mot centaine est introduit lors de la séance qui suit la séance lors de laquelle l'exercice 2 a été résolu. Après l'activité de recherche, l'encadré suivant est rempli par les élèves.\\
+            Compléter cet encadré.
+            \begin{center}
+                \includegraphics[width=0.6\textwidth]{TD2exo5b.png}
+            \end{center}
+            \item L'exercice reproduit ci-dessous est extrait de la séquence 11 du même fichier.
+            \begin{center}
+                \includegraphics[width=0.6\textwidth]{TD2exo5c.png}
+            \end{center}
+            \begin{lettre}
+                \item Réaliser l'exercice et écrire toutes les décompositions de 136 trouvées en utilisant les abréviations c, d, u. Par exemple $136=\text{1c 3d 6u}$.
+                \item À quelle organisation correspond le mieux la désignation orale du nombre : cent-trente-six ?
+                \item Cette collection n'utilise pas de couleurs différentes pour les différentes unités de numération. Pourquoi ?
+            \end{lettre}
+            \item Quel type de décomposition manque-t-il dans les pages 48 et 49 du fichier \emph{J'aime les maths CE1}, Belin ?
+            \begin{center}
+                \includegraphics[angle=-90,width=0.9\textwidth]{TD2exo5d.jpg}
+            \end{center}
+            \item
+            \begin{lettre}
+                \item Quel est le chiffre des centaines de \np{1515} ? Celui des dizaines ?
+                \item Quel est le nombre de centaines de \np{1515} ? Celui des dizaines ?
+                \item Décomposer \np{1515} de 10 façons possibles en utilisant les unités de numération (unités, dizaines, etc.).
+            \end{lettre}
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item La centaine est désignée par « plaque de dix dizaines ». Cela correspond au matériel dont disposent les élèves.\\
+            Une plaque représente dix dizaines assemblées.
+            \item~
+            \begin{center}
+                \includegraphics[width=0.6\textwidth]{TD2exo5e.png}
+            \end{center}
+            \item
+            \begin{lettre}
+                \item~
+                \begin{center}
+                    \includegraphics[width=0.6\textwidth]{TD2exo5f.png}
+                \end{center}
+                \item La désignation orale correspond à la décomposition 1c 36u puisque dans trente-six le nombre de dizaines n'est pas explicite, on ne dit pas trois-dix, on sait (ou pas) que trente c'est trois dizaines.\\
+                Trente-six est un nombre d'unités.
+                \item Lorsque les unités de numération sont identifiées par des couleurs, les élèves ne se réfèrent plus qu'à cela plutôt qu'à la quantité qu'elles représentent.\\
+                Cela est supposé aider l'élève à repérer la position mais en fait l'élève ne s'occupe pas de la position, simplement de la couleur.\\
+                Cela est aggravé lorsque les exercices sont systématiquement résolus à l'aide d'un tableau de numération qui reprend ce code couleur.\\
+                De plus, si l'aspect positionnel est mis en valeur (en fait même pas comme expliqué), l'aspect décimal (ce qui est dans le \emph{Ce que j'ai découvert} plus haut) ne l'est pas.
+            \end{lettre}
+            \item En prenant l'exemple du nombre 945 dans le \emph{Retenons ensemble}, il manque les décompositions des types 9c 45u, 9c 3d 15u, etc.\\
+            Il n'y a que des décompositions des types \dots c \dots d \dots u ; \dots d \dots u ; \dots u.\\
+            De plus on peut remarquer que les ordres ne sont jamais mélangés, c'est pourtant essentiel pour réellement travailler l'aspect positionnel sans demander un travail mécanique. Il faut obliger à réfléchir.\\
+            \begin{remarque}
+                \begin{itemize}
+                    \item Le tableau de numération est utilisé de manière trop systématique et mécanique.
+                    \item L'interdiction d'écrire plusieurs chiffres dans une case gêne la construction de l'aspect décimal.\\
+                \end{itemize}
+                Il est fortement recommandé (pour ne pas dire plus) de ne plus utiliser ce type de tableau.\\
+            \end{remarque}
+            On peut noter l'utilisation de couleurs dans ces tableaux mais pas dans les énoncés, c'est donc un moindre mal.\\
+            Enfin, il y a un travail sur le sens du 0 dans les écritures chiffrées.
+            \item
+                \begin{lettre}
+                \item Le chiffre des centaines de \np{1515} est 5. Celui des dizaines est 1.
+                \item Le nombre de centaines de \np{1515} est 15. Celui des dizaines est 151.
+                \item $\np{1515}=\text{1m 5c 1d 5u}=\text{1m 515u}=\text{1m 5c 15u}=\text{1m 51d 5u}=\text{15c 1d 5u}=\text{15c 15u}=\text{151d 5u}=\text{1,515u}=\text{14c 11d 5u}=\text{1m 50d 15u}=\dots$
+                \end{lettre}
+        \end{arabe}
+    \end{correction}
+    \begin{exercice}
+        \begin{arabe}
+            \item Je suis un nombre, je contiens 5 unités, 42 unités de mille et 7 dizaines. Qui suis-je ?
+            \item Je suis un nombre, je contiens 52 centaines et 18 unités. Qui suis-je ?
+            \item Je suis un nombre, je contiens 391 centaines, 47 dizaines et 51 unités. Qui suis-je ?
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item\np{42075}
+            \item\np{5218}
+            \item\np{39621}
+        \end{arabe}
+    \end{correction}
+    \begin{exercice}
+        Il est demandé à un élève d'écrire ces quatre nombres du plus petit au plus grand : 32\qquad ;\qquad 102 \qquad ;\qquad 23 \qquad ; \qquad 200.\\
+        Réponse de l'élève : $102<200<23<32$.
+        \begin{arabe}
+            \item Quelles hypothèses peut-on faire sur la procédure erronée que l'élève a utilisée et sur son origine ?
+            \item Comment peut-on aider l'élève à corriger son erreur ?
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+        \item On remarque que l'élève ne tient pas du tout compte de la valeur des nombres, il réalise probablement un travail mécanique à partir d'une leçon qu'il a apprise sans la comprendre.\\
+        L'élève a sans doute comparé les nombres en commençant par comparer les chiffres de gauche, donc, sans tenir compte de la valeur des chiffres. Les nombres commençant par 1 sont inférieurs à ceux commençant par 2, etc.\\
+        Puis pour comparer 200 et 23, il procède de la même manière avec le deuxième chiffre à partir de la gauche puisque les deux commencent par 2 (comment aurait-il comparé 203 et 20 ? On l'ignore.).\\
+        Il compare donc sans tenir compte de la valeur d'un chiffre en fonction de son rang dans l'écriture chiffrée.
+        \item Pour aider cet élève, on peut donner du matériel de numération pour qu'il réalise ces quantités.\\
+        On pourra lui demander d'utiliser le matériel unité, dizaine, centaine et aussi seulement unité, dizaine pour lui faire travailler le fait que dans 102, il y a 10 dizaines.\\
+        Une fois les différentes quantités réalisées (simultanément), il pourra comparer les quantités, par exemple d'abord les nombres de dizaines et, si nécessaire, les nombres d'unités restantes.
+        \begin{remarque}
+            Ne pas donner aux élèves de recettes pour comparer les nombres !\\
+            Il faut impérativement s'appuyer sur la valeur de ces nombres.\\
+            Par exemple 200 est supérieur à 102 car il y a 2 centaines dans l'un et 1 seule dans l'autre. 200 est supérieur à 23 car il y a 2 centaines dans l'un et aucune dans l'autre, ou parce qu'il y a 20 dizaines dans l'un et 2 seulement dans l'autre.
+            \end{remarque}
+            Le matériel aura permis de se construire des images mentales des quantités.\\
+            Faire comparer le nombre de chiffres sera mécanique pour beaucoup sans s'intéresser à la valeur. Donc à éviter.
+        \end{arabe}
+    \end{correction}
+    \begin{exercice}
+        Je suis un nombre à deux chiffres. La somme de mes chiffres vaut 11 et je suis impair.
+        \begin{arabe}
+            \item Je suis le plus grand des nombres correspondants. Qui suis-je ?
+            \item Je suis le plus petit des nombres correspondants. Qui suis-je ?
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item 83
+            \item 29
+        \end{arabe}
+    \end{correction}
+    \begin{exercice}
+        On recherche un nombre. Voici ce qu'on sait de lui :
+        \begin{itemize}
+            \item il est compris entre \np{15000} et \np{16000} ;
+            \item tous ses chiffres sont différents ;
+            \item son chiffre des centaines est un multiple de 3 ;
+            \item son chiffre des unités est un nombre pair supérieur à 5 ;
+            \item son chiffre des dizaines est le successeur du chiffre des centaines.
+        \end{itemize}
+        Quel peut être ce nombre ? Donner toutes les possibilités.
+    \end{exercice}
+    \begin{correction}
+        On cherche un nombre de 5 chiffres compris entre \np{15000} et \np{16000} donc il a 15 milliers : 15\,...
+        Le chiffre des centaines est un multiple de 3 donc 0, 3, 6 ou 9. Donc 15\,0.. ou 15\,3.. ou 15\,6.. ou 15\,9..
+        Son chiffre des dizaines est le successeur du chiffre des centaines.\\
+        Le chiffre 0 pour les centaines ne convient pas puisque son successeur est 1 or le 1 est déjà utilisé.\\
+        Le 9 ne convient pas non plus puisqu'il n'a pas de successeur dans la suite des chiffres. Reste 3 et 6.\\
+        Les nombres s'écrivent donc 15\,34. et 15\,67.
+        Le chiffre des unités est pair et supérieur à 5 donc 6 ou 8.\\[2mm]
+        On obtient donc les solutions suivantes \np{15346} ; \np{15348} ; \np{15678}.
+    \end{correction}
+    \bandeau{VERS LA NUMÉRATION ORALE}
+    \begin{exercice}
+        \begin{arabe}
+            \item La suite orale des nombres comporte des irrégularités mais aussi des régularités. Lesquelles ?
+            \item Les frises numériques affichées dans les classes servent d'appui pour l'apprentissage de la suite orale des nombres tout en permettant le lien avec l'écriture des nombres en chiffres.\\
+            Que fait apparaître le jeu de couleurs de cette frise numérique (\emph{Haut les maths}, RETZ) ?
+            \begin{center}
+                \includegraphics[width=0.75\textwidth]{TD2exo10a.png}
+            \end{center}
+            \item Que fait apparaître cette autre frise (site \emph{Les clés de ma classe}) ?
+            \begin{center}
+                \includegraphics[width=0.5\textwidth]{TD2exo10b.png}
+            \end{center}
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item On peut voir la suite des nombres avec des irrégularités ou des régularités suivant comment on la regarde.\\
+            On dit souvent que cette suite n'est pas régulière entre un et vingt car les noms au-delà de dix ne sont pas dix-un, dix-deux, etc. mais des mots spécifiques (et ce dans de nombreuses langues et loin en français).\\
+            Cette construction ne colle pas avec l'écriture chiffrée décimale car la langue orale a précédé le code écrit.\\
+            Ensuite, des noms spécifiques existent pour désigner les nombres entiers de dizaines jusqu'à soixante, mais la langue française en usage en France n'a pas retenu septante, octante (ou huitante) et nonante. Dommage !\\
+            De plus si soixante-dix relève d'un système additif, quatre-vingts relève à la fois des systèmes multiplicatif et additif.\\
+            Cependant, on peut voir une régularité dans la construction de ces désignations si on considère que la suite des mots de un à neuf est la petite comptine et la suite de un à dix-neuf est la grande comptine (cf. guide orange CP). Aux mots vingt, trente, quarante et cinquante, on associe la petite comptine. À soixante et quatre-vingts, on associe la grande comptine.
+            \item Le jeu de couleur fait apparaître les petite et grande comptines. Cela permet aux élèves de comprendre la construction des noms des nombres et donc en facilite l'apprentissage. Restera néanmoins à retenir le nom quatre-vingts.
+            \item Sur cette frise, les chiffres des unités et des dizaines sont de couleurs différentes pour mettre en valeur la position du chiffre dans le nombre. Cependant, comme écrit à propos du matériel, ceci est contre-productif car les élèves ne regardent pas la position, censée être mise en évidence, mais la couleur et seulement la couleur.
+        \end{arabe}
+    \end{correction}
+    \begin{exercice}
+        Je suis un nombre pair à quatre chiffres qui contient 2 fois le chiffre 2 mais dans lequel on entend seulement une fois le mot « deux ».\\
+        Les autres chiffres sont 5 et 9.\\
+        Quels sont tous les nombres ?
+    \end{exercice}
+    \begin{correction}
+        \np{2592} ; \np{5292} ; \np{5922} ; \np{9522}
+    \end{correction}
+    \begin{exercice}
+        Combien de mots différents sont nécessaires pour exprimer oralement tous les nombres jusqu'à \np{999999999} ?
+    \end{exercice}
+    \begin{correction}
+        Il y a 25 mots-nombres : zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize, vingt, trente, quarante, cinquante, soixante, cent, mille, million, auquel on peut ajouter le « et » utilisé dans « vingt et un » par exemple.\\[5mm]
+        \textbf{Règles d'orthographe :}\\
+        On met un tiret entre tous les mots même autour de \enquote{et} lorsqu'il fait partie du nom du nombre (vingt-et-un).\\
+        Par ailleurs, il n'y a jamais de trait d'union entre le numérateur et le dénominateur d'une fraction (il faut donc toujours écrire « deux tiers » ou « un quart »).
+        \begin{exemple}
+            $\dfrac{61}{100}$ s'écrit soixante-et-un centièmes et $60,01 = 60 + \dfrac{1}{100}$ s'écrit soixante et un centième.
+        \end{exemple}
+        20 et 100 s'accordent quand ils sont multipliés par un nombre sans être suivis par un autre nombre :
+        \begin{itemize}
+            \item quatre-vingts
+            \item quatre-vingt-trois
+            \item quatre-cents
+            \item quatre-cent-vingt-et-un
+        \end{itemize}
+        Sauf s'ils représentent un rang.
+        \begin{exemple}
+            Page deux cent ; page quatre-vingt.
+        \end{exemple}
+        \couleur{rouge}{Mille} est toujours invariable :
+        \begin{itemize}
+            \item trois-mille
+            \item dix-mille-deux\\
+        \end{itemize}
+        Millier, million et milliard sont des noms et non des adjectifs cardinaux. Ils ne font pas vraiment partie du nombre et laissent place à l'accord :
+        \begin{itemize}
+            \item deux-cents-millions
+            \item deux-cent-mille
+            \item deux-cents-milliers
+        \end{itemize}
+    \end{correction}
+    \begin{exercice}
+        Donner en écriture chiffrée tous les nombres possibles qui s'écrivent en lettres avec les mots-nombres : cent(s), quatre, trente, mille.
+    \end{exercice}
+    \begin{correction}
+        4, 30, 34, 100, 104, 130, 134, 400, 430,\\
+        \np{1000}, \np{1004}, \np{1030}, \np{1034}, \np{1100}, \np{1104}, \np{1130}, \np{1134}, \np{1400}, \np{1430},\\
+        \np{4000}, \np{4030}, \np{4100}, \np{4130},\\
+        \np{30000}, \np{30004}, \np{30100}, \np{30104}, \np{30400}, \np{34000}, \np{34100},\\
+        \np{100000}, \np{100004}, \np{100030}, \np{100034}, \np{104000}, \np{130000}, \np{130004}, \np{134000},\\
+        \np{400000}, \np{400030}, \np{430000}.
+    \end{correction}
+    \bandeau{NUMÉRATIONS ORALES ET ÉCRITES CHIFFRÉES}
+    \begin{exercice}
+        Un manuel destiné aux élèves de CP (\emph{« J'apprends les maths avec Tchou », Rémi Brissiaud, éditions Retz}) préconise d'enseigner tôt dans l'année à la fois la comptine numérique traditionnelle et une comptine régulière que voici :
+        \begin{cadre}{10cm}
+            Un, deux, trois\dots huit, neuf, dix,\\
+            Dix et un, dix et deux, dix et trois,\dots dix et neuf, deux dix,\\
+            Deux dix et un, deux dix et deux,\dots deux dix et neuf, trois dix,\\
+            Trois dix et un, trois dix et deux\dots
+        \end{cadre}
+        Expliciter deux avantages que l'on peut attendre de l'usage d'une telle comptine.
+    \end{exercice}
+    \begin{correction}
+        \emph{Corrigé du site Primaths}\\
+        Cette comptine présente les avantages suivants :
+        \begin{itemize}
+            \item Cette comptine régulière correspond bien à l'écriture en chiffres des nombres dans le système décimal usuel. « Quatre dix et deux » explicite le sens de l'écriture « 42 », ce que « quarante-deux » ne fait que très partiellement (entendre « quatre » dans « quarante » n'est pas immédiat, de plus rien ne signale qu'il s'agit de quatre dizaines).\\
+            C'est encore plus vrai pour « sept dix et trois ».\\
+            Cette comptine aide donc probablement à la compréhension du système décimal.
+            \item Cette comptine régulière permet de travailler rapidement avec des « grands » nombres (jusqu'à 99) puisqu'elle s'affranchit des irrégularités des noms de nombres de la langue française (de onze à seize, soixante-dix, quatre-vingts, quatre-vingt-dix).
+            \item Elle permet de travailler facilement l'addition en calcul réfléchi avec des nombres de deux chiffres (trois dix et deux plus quatre dix et un, cela fait sept dix et trois, est plus clair que trente-deux plus quarante et un égal soixante-treize).
+            \item Elle est compréhensible facilement par toute personne parlant le français (la communication avec les parents est possible).\\
+        \end{itemize}
+        Voici une analyse plus détaillée du fonctionnement de cette comptine régulière :
+        \begin{itemize}
+            \item La comptine exploite sans irrégularité la numération décimale : il suffit de connaître les onze premiers mots-nombres (en incluant le zéro ; les dix premiers sinon) et la logique du système décimal pour être capable de construire la suite et de compter jusqu'à 99.
+            \item Les régularités additive et multiplicative de la comptine, exploitée essentiellement à l'oral, renvoient à la signification des chiffres des unités et des dizaines des nombres dans l'écriture chiffrée : par exemple, « trois dix et deux » se traduit par 32, c'est-à-dire 3 dizaines et 2 unités ou encore $3 \times 10 + 2$.
+            \item La comptine régulière correspond bien à l'idée des groupements par 10 des unités pour constituer un « dix » supplémentaire : pas de nouvelles appellations telles que « dizaine » ou « paquet de dix unités ». On retrouve ainsi les manipulations de base avec les cubes isolés des unités et les barres de dizaines.
+            \item De cette comptine régulière sont exclus les noms des nombres qui ne font pas référence à leur structure décimale et qu'il faut apprendre pour eux-mêmes dans la comptine traditionnelle. Quelques exemples : onze, douze, quinze, vingt\dots
+            \item Dans cette comptine n'apparaissent pas non plus les mots-nombres qui coexistent dans la comptine traditionnelle avec des logiques internes diverses (multiplicatives ou additives cependant). On dit, par exemple, vingt-et-un mais vingt-deux, on dit soixante-dix ($60 + 10$) au lieu de septante ($7 \times 10$) ; par ailleurs quatre-vingts correspond à 4 paquets de 20 (!) et quatre-vingt-dix à $4 \times 20 + 10$\dots
+        \end{itemize}
+    \end{correction}
+    \begin{exercice}[Analyse de production écrite chiffrée et numération orale (CRPE LILLE 1999)]
+        \begin{cadre}{16cm}
+            Les exercices suivants ont été proposés au tableau dans une classe de CM1 au mois d'octobre :\\
+            \begin{cadre}{14cm}
+                \begin{arabe}
+                    \item Écrire en chiffres le nombre deux millions trois cent quarante mille cent cinq.
+                    \item Écrire en chiffres le nombre dix-sept millions deux mille cinquante-huit.
+                \end{arabe}
+            \end{cadre}
+            \vspace*{5mm}
+            L'exercice 1 est corrigé collectivement avant que l'exercice 2 ne soit donné aux élèves.\\[2mm]
+            Dans les séances précédentes, les élèves ont travaillé l'écriture des grands nombres, ce qui a conduit à l'introduction, pour faciliter la lecture, d'un espace entre les classes qui correspondent à des tranches de trois chiffres, et l'enseignant a conclu : \enquote{on remplace les mots millions et mille par des espaces}.\\[2mm]
+            Voici les productions relevées pour chacun des exercices :\\
+            \begin{center}
+                \begin{tblr}{
+                    colspec={l@{:\;\;}l|l@{:\;\;}l},
+                    hline{1,2,Z}={solid},
+                    hline{3-Y}={solid},
+                    vline{1,3,Z}={solid},
+                    row{1}={font=\bfseries},
+                    column{1,3}={rightsep=12pt},
+                    column{2,4}={leftsep=0pt},
+                    rowsep=2pt,
+                }
+                    \SetCell[c=2]{l} Exercice 1 : & & \SetCell[c=2]{l} Exercice 2 : & \\
+                    2 340 105       & 17 élèves & 17 002 058  & 11 élèves\\
+                    2 340 500       & 6 élèves  & 17 200 058  & 5 élèves\\
+                    2 340 050       & 1 élève   & 17 200 58   & 2 élèves\\
+                    200003004015015 & 1 élève   & 17 2 058    & 1 élève\\
+                    234500          & 1 élève   & 17 2000 058 & 1 élève\\
+                                    &           & 17 2000 58  & 1 élève\\
+                                    &           & 17 2 58     & 5 élèves\\
+                \end{tblr}
+            \end{center}
+        \end{cadre}
+        \begin{arabe}
+            \item Expliquer la différence de réussite entre ces deux exercices.\footnote{Les exercices et productions d'élèves proposés dans cet exercice sont tirés de l'ouvrage \emph{\enquote{Variations sur une leçon de mathématiques} paru aux éditions L'Harmattan, sous la direction de C. Blanchard-Laville}. La séquence s'est déroulée à l'école J. Michelet à Bordeaux.}
+            \item Faire une hypothèse d'interprétation des réponses dans le premier exercice :
+            \begin{lettre}
+                \item Pour la réponse 2 340 500 ;
+                \item Pour la réponse 200003004015015.
+            \end{lettre}
+            \item Dans l'exercice 2, pour chacune des réponses 17 200 058 et 17 2 58, indiquer en quoi elle respecte ou non les conventions usuelles d'écriture et la conclusion du maître.
+            \item Quel argument devrait permettre aux élèves de rejeter la réponse 17 200 058 ? Permet-il de rejeter 17 2 58 ? Pourquoi ?
+            \item Proposer un nombre qui pourrait poser problème aux adeptes de la réponse 17 2 58 et les inciter à repérer les inconvénients de leur proposition. Justifier votre réponse.
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \emph{Corrigé de la COPIRELEM}\\
+        \begin{arabe}
+            \item La différence de réussite tient principalement au fait qu'il est plus difficile de placer correctement les chiffres zéro dans l'écriture en chiffres du second nombre que dans celle du premier : quand on oralise l'écriture en lettres du premier nombre, on entend les nombres constituant les tranches de trois chiffres (trois cent quarante, cent cinq). Il suffit dans ce cas de savoir écrire les nombres de trois chiffres.\\
+            La lecture orale du second nombre n'indique pas qu'il faut placer des zéros en début de tranche pour obtenir trois chiffres (à l'exception de la première) : on entend « deux mille » et il faut écrire 002, on entend « cinquante-huit » et il faut écrire 058 (ces zéros sont inutiles pour écrire un nombre ayant moins de trois chiffres).
+            \item 
+            \begin{lettre}
+                \item On peut imaginer que les six élèves ayant répondu 2\,340\,500 ont simplement inversé les mots cinq et cent en fin de nombre, écrivant 500 au lieu de 105. En effet, la structure du nombre a été correctement perçue et seuls les trois derniers chiffres ne sont pas ceux attendus.
+                \item Pour la réponse 200003004015015, on peut faire l'hypothèse qu'elle ait été produite en accolant les écritures successives de chacun des nombres « deux millions », « trois cents », « quarante » et « mille cent cinq », avec quelques incertitudes puisque le nombre obtenu selon ce principe aurait dû être 2000000300401105. Cet élève tente de retranscrire ce qui est dit oralement et n'utilise pas les règles d'écriture.
+            \end{lettre}
+            \item Pour la réponse 17\,200\,058, les élèves ont respecté la convention d'écriture par tranche de trois chiffres (à l'exception de la première) séparées par un espace remplaçant les mots millions et mille. Cependant la position des chiffres de la seconde tranche n'est pas correcte. On y voit 200 au lieu de 002 : il est possible que ces élèves aient d'abord écrit la suite des chiffres correspondant à 17, 2000 et 58 puis aient placé les espaces pour séparer les tranches de trois chiffres.\\
+            Pour la réponse 17 2 58, les élèves ont appliqué à la lettre la conclusion des leçons précédentes en remplaçant les mots millions et mille par des espaces ! Cependant ils n'ont pas respecté la convention d'écriture par tranche de trois chiffres.
+            \item La simple lecture de la réponse 17\,200\,058 fait entendre la différence avec le nombre donné : on entend « deux cent mille » et non « deux mille ». Ce qui n'est pas le cas pour 17 2 58. En remplaçant à la lecture les espaces par les mots millions et mille, on lirait bien dix-sept-millions-deux-mille-cinquante-huit. La lecture seule ne permet donc pas de rejeter cette réponse !
+            \item En restant dans le contexte de l'exercice et en gardant les mêmes chiffres, on peut proposer à ces élèves de comparer les écritures de dix-sept-millions-cinquante-huit et de dix-sept-mille-cinquante-huit. On pourrait également leur demander d'écrire deux mille un en appliquant le même principe.
+        \end{arabe}
+        \begin{remarque}
+            \begin{itemize}
+                \item Sur la question 2 : l'inversion des mots pourrait être due à une mauvaise lecture ou à la non compréhension de l'importance de l'ordre des mots-nombres (contrairement au cas d'un système d'écriture purement additif où chaque symbole désigne un nombre).
+                \item Sur la question 4 :
+                \begin{itemize}
+                    \item Si un élève dit dix-sept-millions-deux-mille-cinquante-huit lorsqu'on lui demande de lire 17\,200\,058 (sans doute parce qu'il a écrit 200 0 pour deux-mille), alors on peut lui faire remarquer que la conclusion du maître n'est pas respectée. Mais attention, il faudrait également bien insister sur le fait que cette règle n'est pas suffisante.
+                    \item On pourrait aussi proposer d'écrire 17\,200\,058 dans un tableau de numération et demander si 2 représente bien deux-mille.
+                \end{itemize}
+                \item Sur la question 5 : le corrigé propose de faire écrire deux nombres qui ne peuvent pas être différenciés si l'élève fait toujours la même erreur, mais la consigne demande de proposer un nombre donc cette réponse n'est qu'à moitié convaincante. En imaginant que l'élève en question utilise toujours la même règle (fausse) pour écrire tous les nombres (ce qui est loin d'être certain), on pourrait proposer par exemple :
+                \begin{itemize}
+                    \item Sept-millions-deux-mille-huit que cet élève écrirait 7 2 8 ; on pourrait espérer qu'il voit que cette écriture pourrait poser problème, sept-cent-vingt-huit étant un nombre plus familier (mais ce n'est pas garanti à cause des espaces effectivement présents).
+                    \item Dix-sept-milliards-deux-mille-cinquante-huit qui s'écrirait également 17 2 58, mais les nombres au programme sont plus petits qu'un milliard et la règle énoncée par le maître ne traite pas du cas des milliards.
+                    \item Mille que l'élève ne pourrait pas écrire ou un-million ou un-million-mille qu'il écrirait 1.
+                    \item 7\,001\,258 ou 7\,000\,258 qu'il écrirait 7\,258 (éventuellement avec deux espaces) et qu'il pourrait lire sept-mille-deux-cent-cinquante-huit.
+            \end{itemize}
+            \end{itemize}
+        \end{remarque}
+    \end{correction}
+    \bandeau{RECHERCHE DE NOMBRES}
+    \begin{exercice}
+        \begin{arabe}
+            \item Dans \np{5069}, quel est le chiffre des centaines ? Le nombre de centaines ? Le chiffre des dizaines ? Le nombre de dizaines ?
+            \item Dans \np{48032}, combien y a-t-il de centaines ? D'unités de mille ?
+            \item Je suis un nombre, je contiens 485 centaines et 7 unités. Qui suis-je ?
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item Dans \np{5069}, le chiffre des centaines est 0. Le nombre de centaines est 50. Le chiffre des dizaines est 6. Le nombre de dizaines est 506.
+            \item Dans \np{48032}, il y a 480 centaines. Il y a 48 unités de mille.
+            \item Je suis $485\times 100+7\times 1=\np{48507}$.
+        \end{arabe}
+    \end{correction}
+    \begin{exercice}[Vrai ou faux ?]
+        \begin{enumerate}[label=\bfseries Affirmation~\arabic*~:,leftmargin=25mm]
+            \item Il existe un seul nombre à deux chiffres dont le chiffre des dizaines est égal à la différence de ce nombre et du nombre obtenu en permutant les deux chiffres.
+            \item Tout nombre entier de trois chiffres dont les chiffres des centaines, dizaines et unités sont les mêmes est divisible par 37.
+        \end{enumerate}
+    \end{exercice}
+    \begin{correction}
+        \begin{enumerate}[label=\bfseries Affirmation~\arabic*~:,leftmargin=25mm]
+            \item Vraie : le nombre cherché existe, est unique et égal à 98.\\
+            \textbf{Méthode essais-erreurs : }\\
+            On teste pour les nombres à deux chiffres (donc de 10 à 99).\\
+            C'est un peu long\dots \emph{(Inconvénient : coûteuse en temps)}.\\
+            \textbf{Méthode essais-erreurs organisée : }\\
+            En testant pour quelques exemples, on s'aperçoit que la différence entre un nombre à deux chiffres et celui obtenu en permutant les deux chiffres est un multiple de 9 :
+            \begin{center}
+                \begin{tblr}{colspec={X[c]X[c]X[c]}}
+                    $21-12=9$  & $54-45=9$  & $52-25=27$ \\
+                    $31-13=18$ & $73-37=36$ & \\
+                \end{tblr}
+            \end{center}
+            Donc il semble que le chiffre des dizaines du nombre cherché doit être 9.\\
+            On teste :
+            $90-09=81$ (ne convient pas) ;\\
+            $91-19=72$ (ne convient pas) ; \dots ;\\
+            $98-89=9$ (convient) ;\\
+            $99-99=0$ (ne convient pas).\\
+            Donc le nombre 98 convient. \emph{(Inconvénient : on ne sait pas si ce nombre est unique)}.\\
+            \textbf{Méthode algébrique :}\\
+            Supposons que ce nombre existe.\\
+            Notons $\overline{du}$ l'écriture en base dix du nombre cherché avec $1\ppq d\ppq 9$ et $0\ppq u\ppq 9$ ($d,u\in\N$).\\
+            Le nombre cherché vérifie $\overline{du}-\overline{ud}=d$, c'est-à-dire, en utilisant les décompositions canoniques :
+            \begin{align*}
+                (10d+u)-(10u+d) &=d\\
+                10d+u-10u-d     &=d\\
+                9d-9u           &=d\\
+                8d-9u           &=0
+            \end{align*}
+            Seules les valeurs $d=9$ et $u=8$ conviennent.
+            \item Vraie, car :\\
+            On peut tester les nombres 111, 222, 333, \dots, 999 et conclure.\\
+            Mais on peut aussi dire que ces nombres peuvent s'écrire sous la forme $\overline{aaa}$ avec $a$ compris entre 1 et 9.\\
+            Or $\overline{aaa}=100a+10a+a=a(100+10+1)=111a=37\times 3\times a$ qui est un multiple de 37.\\
+            \emph{Autrement dit, 111 est un multiple de 37 donc les multiples de 111 le sont aussi.}
+        \end{enumerate}
+    \end{correction}
+    \begin{exercice}
+        Un nombre s'écrit sous la forme $\overline{a97b}$ dans le système décimal.
+        \begin{arabe}
+            \item Donner tous les couples de valeurs possibles pour $a$ et $b$ sachant que la somme des chiffres de ce nombre est égale à 29.
+            \item On ajoute les deux conditions suivantes :
+            \begin{itemize}
+                \item le produit des chiffres de ce nombre est égal à 2\,268 ;
+                \item le nombre $\overline{ab}$ est impair.
+            \end{itemize}
+            Quelles sont les valeurs respectives de $a$ et $b$ ?
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item Si la somme des chiffres est 29 alors $a+b+9+7=29$, soit $a+b=13$ avec $0\ppq a\ppq 9$ et $0\ppq b\ppq 9$.\\
+            Les possibilités sont donc :
+            \begin{center}
+                \begin{tblr}{colspec={X[c]X[c]}}
+                    $a=9$ et $b=4$ & $a=4$ et $b=9$\\
+                    $a=8$ et $b=5$ & $a=5$ et $b=8$\\
+                    $a=7$ et $b=6$ & $a=6$ et $b=7$
+                \end{tblr}
+            \end{center}
+            \item Le produit des chiffres étant égal à \np{2268}, on a $a\times 9\times 7\times b=\np{2268}$, soit $a\times b=36$.\\
+            Les possibilités pour le produit sont :
+            \begin{itemize}
+                \item $a=9$ et $b=4$, soit \np{9974} avec $\overline{ab}=94$ donc pair (ne convient pas) ;
+                \item $a=4$ et $b=9$, soit \np{4979} avec $\overline{ab}=49$ donc impair (convient) ;
+                \item $a=6$ et $b=6$, qui ne respecte pas la première contrainte ($6+6\neq 13$).
+            \end{itemize}
+            On a donc $a=4$ et $b=9$.
+        \end{arabe}
+    \end{correction}
+    % ---------------- ======================== -----------------------
+\begin{exercice}
+\textbf{Vrai ou faux ?} Justifier la réponse.
+\begin{arabe}
+    \item Soit $N$ un nombre entier naturel écrit dans le système décimal avec deux chiffres et se terminant par 3. On note $d$ son chiffre des dizaines. Alors le nombre de dizaines de $N^2$ est toujours pair.
+    \item Soit $N$ un nombre entier positif se terminant par 5. On note $d$ le chiffre des dizaines. Alors le nombre $N^2$ est un multiple de 25.
+\end{arabe}
+\end{exercice}
+
+\begin{correction}
+\begin{arabe}
+    \item \textbf{Vrai.} $N$ peut s'écrire $10d + 3$ avec $1 \leqslant d \leqslant 9$.
+    \begin{align*}
+        N^2 &= (10d + 3)^2 \\
+            &= (10d)^2 + 2 \times 10d \times 3 + 3^2 \\
+            &= 100d^2 + 60d + 9 \\
+            &= 10(10d^2 + 6d) + 9
+    \end{align*}
+    Le nombre de dizaines est donc $10d^2 + 6d = 2(5d^2 + 3d)$, qui est toujours pair (car c'est un multiple de 2).
+    
+    \item \textbf{Vrai.} $N$ peut s'écrire $10d + 5$ avec $d \in \mathbb{N}$ (si $N$ a deux chiffres, $0 \leqslant d \leqslant 9$, ou plus généralement $d$ est le nombre de dizaines).
+    \begin{align*}
+        N^2 &= (10d + 5)^2 \\
+            &= (10d)^2 + 2 \times 10d \times 5 + 5^2 \\
+            &= 100d^2 + 100d + 25 \\
+            &= 25(4d^2 + 4d + 1)
+    \end{align*}
+    Donc $N^2$ est un multiple de 25.
+\end{arabe}
+\end{correction}
+
+
+% --- Exercice 6 (TD 3) ---
+\begin{exercice}
+Choisir un nombre entier à trois chiffres. Écrire côte à côte deux fois le même nombre de façon à obtenir un nombre à 6 chiffres. Diviser ce nombre par 7, puis le quotient par 11, puis le quotient par 13. Comparer. Faire une conjecture. Prouver-la.
+\end{exercice}
+\begin{correction}
+De manière générale, le nombre s'écrit :
+\(\overline{cducdu}=100\,000c+10\,000d+1\,000u+100c+10d+u\)
+En regroupant les $c$ ensemble, les $d$ ensemble et les $u$ ensemble, on obtient :
+\(\overline{cducdu}=100\,100c+10\,010d+1\,001u=1\,001(100c+10d+u)\)
+Or $7 \times 11 \times 13 = 1,001$ et $100c + 10d + u = \overline{cdu}$.
+Donc en divisant successivement par 7, 11 et 13 on retrouve le nombre entier de trois chiffres choisi au départ.
+\end{correction}
+% --- Exercice 7 (TD 3) ---
+\begin{exercice}
+Un nombre à trois chiffres a 4 pour chiffre des centaines. Ce nombre est 26 fois plus grand que le nombre à deux chiffres obtenu en enlevant le chiffre des centaines. Trouver ce nombre.
+\end{exercice}
+\begin{correction}
+\textbf{\underline{Méthode 1}} : Ce nombre s'écrit en base dix $\overline{4du}$ avec $d$ et $u$ des entiers naturels compris entre 0 et 9.
+Ce nombre est tel que $\overline{4du} = 26 \times \overline{du}$. Le produit $26 \times \overline{du}$ est donc strictement inférieur à 500 et strictement supérieur à 399.
+Or, $26 \times 20 = 520$ et $26 \times 15 = 390$. Donc on a $26 \times 15 < 26 \times \overline{du} < 26 \times 20$.
+$\overline{du}$ ne peut donc être égal qu'à 16, 17, 18 ou 19. Seul 16 convient car $416 = 26 \times 16$.
+\medskip
+\textbf{\underline{Méthode 2}} : Le nombre $N$ s'écrit $N = 400 + 10d + u$ et $N = 26(10d + u)$.
+Il faut résoudre l'équation dans l'ensemble des nombres entiers :
+\(400+10d+u=260d+26u\iff 250d+25u=400\)
+La seule solution possible est avec $d = 1$ car si $d > 1$, alors $250d > 400$.
+On en déduit donc $25u = 400 - 250 = 150$, donc $u = 6$. Ainsi $N = 416$.
+\end{correction}
+% --- Exercice 8 (TD 3) ---
+\begin{exercice}
+$A$ et $B$ sont deux nombres entiers strictement inférieurs à 100 dont les écritures à deux chiffres utilisent les mêmes chiffres dans l'ordre inverse (comme par exemple 21 et 12 ou bien 40 et 04).
+\textbf{\underline{Affirmation}} : Le nombre $A + B$ est divisible par 11.
+Dire si cette affirmation est vraie ou si elle est fausse, puis justifier la réponse.
+\textbf{\underline{Variante}} : Olivier a constaté que, pour tout nombre à trois chiffres qui s'écrit $\overline{abc}$ en base dix, si $b = a + c$ alors le nombre est divisible par 11. A-t-il raison ? Justifier la réponse.
+\end{exercice}
+\begin{correction}
+\textbf{\underline{Affirmation}} : \textbf{Vraie.} Le nombre $A$ qui s'écrit $\overline{du}$ est égal à $10d + u$, et le nombre $B$ qui s'écrit $\overline{ud}$ est égal à $10u + d$.
+Leur somme est :
+\(A+B=10d+u+10u+d=11d+11u=11(d+u)\)
+qui est divisible par 11.
+\medskip
+\textbf{\underline{Variante}} : \textbf{Oui, il a raison.} Le nombre qui s'écrit $\overline{abc}$ est égal à $100a + 10b + c$. Si $b = a + c$, alors :
+\(100a+10b+c=100a+10(a+c)+c=110a+11c=11(10a+c)\)
+qui est divisible par 11.
+\end{correction}
+% --- Exercice 9 (TD 3) ---
+\begin{exercice}[Pour aller plus loin]
+On recherche un nombre $N$ à trois chiffres.
+\begin{itemize}
+\item En permutant, dans l'écriture de $N$, le chiffre des dizaines et celui des unités, on obtient l'écriture d'un nombre $M$.
+\item En permutant, dans l'écriture de $N$, le chiffre des dizaines et celui des centaines, on obtient l'écriture d'un nombre $P$.
+\end{itemize}
+Les nombres $M$ et $P$ restent des nombres à trois chiffres.
+Déterminer tous les nombres $N$ qui vérifient simultanément les relations : $N + 36 = M$ et $N - 270 = P$.
+\end{exercice}
+\begin{correction}
+De façon implicite, le nombre est dans le système décimal à base 10.
+Soient $c, d, u$ trois entiers tels que $0 < c \leqslant 9$, $0 < d \leqslant 9$, $0 \leqslant u \leqslant 9$, avec $N = \overline{cdu}$, $M = \overline{cud}$ et $P = \overline{dcu}$.
+À partir de la décomposition canonique des nombres :
+$N = 100c + 10d + u$ ; $M = 100c + 10u + d$ ; $P = 100d + 10c + u$.
+Remplaçons $N$, $M$ et $P$ par leur expression dans les deux relations :
+\begin{align*}
+100c + 10d + u + 36 &= 100c + 10u + d \iff 9u - 9d = 36 \iff u - d = 4 \iff u = d + 4 \
+100c + 10d + u - 270 &= 100d + 10c + u \iff 90c - 90d = 270 \iff c - d = 3 \iff c = d + 3
+\end{align*}
+Testons les valeurs possibles sachant que $d > 0$ (car $P$ a trois chiffres) et $u \leqslant 9$ (donc $d \leqslant 5$) :
+\begin{center}
+\includegraphics[width=0.5\textwidth]{Num_26.png}
+\end{center}
+\textbf{$N$ prend donc pour valeurs : 859, 748, 637, 526, 415.}
+\underline{Vérification} : $859 + 36 = 895$ et $859 - 270 = 589$ (idem pour les autres).
+\end{correction}
+% --- Exercice 10 (TD 3) ---
+\begin{exercice}[Pour aller plus loin]
+\begin{arabe}
+\item Voici deux propositions concernant des nombres donnés en écriture décimale. Dire, pour chacune d'elles, si elle est vraie ou fausse et justifier :
+\begin{itemize}
+\item \textbf{\underline{Proposition A}} : si l'écriture d'un nombre entier se termine par 2 alors l'écriture du carré de ce nombre se termine par 4.
+\item \textbf{\underline{Proposition B}} : si l'écriture d'un nombre entier se termine par 4 alors l'écriture du carré de ce nombre se termine par 16.
+\end{itemize}
+\item L'écriture d'un nombre entier $n$ est de la forme $\overline{a5}$ où $a$ est le chiffre des dizaines, différent de zéro.
+\begin{lettre}
+\item Démontrer que $n^2$ s'écrit avec quatre chiffres au plus.
+\item Démontrer que l'écriture de $n^2$ se termine par 25 et que le nombre de centaines de $n^2$ est égal à $a(a + 1)$.
+\end{lettre}
+\end{arabe}
+\end{exercice}
+\begin{correction}
+\begin{arabe}
+\item
+\begin{itemize}
+\item \textbf{\underline{Proposition A}} : \textbf{Vraie.} Tout nombre $N$ se terminant par 2 s'écrit $N = 10n + 2$, avec $n \in \mathbb{N}$ représentant le nombre de dizaines.
+\(N^{2}=(10n+2)^{2}=100n^{2}+40n+4=10(10n^{2}+4n)+4\)
+Le carré du nombre se termine donc toujours par 4.
+\item \textbf{\underline{Proposition B}} : \textbf{Fausse.} On teste quelques valeurs : $4^2 = 16$, mais $14^2 = 196$ et $24^2 = 576$. \textbf{Un contre-exemple suffit à prouver que la proposition B est fausse.}
+\end{itemize}
+\item
+\begin{lettre}
+\item $n = \overline{a5}$ avec $a$ entier et $1 \leqslant a \leqslant 9$. Sous sa décomposition canonique, $n = 10a + 5$. Au plus, $n = 95$, donc au plus $n^2 = 95^2 = 9,025$. Il s'écrit donc avec au plus 4 chiffres.
+\item Calculons le carré de $n$ :
+\(n^{2}=(10a+5)^{2}=100a^{2}+100a+25=100a(a+1)+25\)
+$n^2$ est constitué de $a(a + 1)$ centaines, 2 dizaines et 5 unités. Il se termine donc par 25 et son nombre de centaines est $a(a + 1)$.
+\end{lettre}
+\end{arabe}
+\end{correction}
+\begin{exercice}[Pour aller plus loin]
+On s'intéresse aux nombres entiers de 0 à \np{9999}. On convient de les écrire tous avec quatre chiffres, même quand cela n'est pas nécessaire (par exemple 357 sera écrit 0357 et 49 sera écrit 0049).
+Soit $N$ un nombre de quatre chiffres écrit selon ces conventions. On note $m$ le chiffre des milliers de $N$, $c$ son chiffre des centaines, $d$ son chiffre des dizaines et $u$ son chiffre des unités. $N$ s'écrit $\overline{mcdu}$.
+On note $N'$ le nombre obtenu en échangeant d'une part le chiffre des milliers de $N$ avec celui des dizaines et d'autre part celui des centaines avec celui des unités. $N'$ s'écrit donc $\overline{dumc}$.
+\begin{arabe}
+\item Expliciter les conditions nécessaires et suffisantes portant sur les chiffres $m, c, d$ et $u$ pour que l'on ait $N > N'$.
+\item On suppose désormais que $N - N' > 0$.
+\begin{lettre}
+\item Démontrer que $N - N'$ est un multiple de 99.
+\item Existe-t-il un entier $N$ tel que $N - N' = 999$ ?
+\item Déterminer le(s) nombre(s) $N$ tel(s) que $N - N' = 5,940$.
+\end{lettre}
+\end{arabe}
+\end{exercice}
+\begin{correction}
+$N = \overline{mcdu}$ et $N' = \overline{dumc}$.
+\begin{arabe}
+\item Les conditions nécessaires et suffisantes pour que $N > N'$ sont : $m > d$, ou bien $m = d$ et $c > u$.
+\item On suppose désormais que $N - N' > 0$.
+\begin{lettre}
+\item $N = 1,000m + 100c + 10d + u$ et $N' = 1,000d + 100u + 10m + c$. On a :
+\begin{align*}
+N - N' &= 1,000m + 100c + 10d + u - (1,000d + 100u + 10m + c) \
+&= 990m + 99c - 990d - 99u \
+&= 99(10m + c - 10d - u)
+\end{align*}
+Donc $N - N'$ est toujours un multiple de 99.
+\item 999 n'est pas un multiple de 99 (car $\dfrac{999}{99} = \dfrac{111}{11}$ n'est pas entier), donc il n'existe pas de nombre $N$ tel que $N - N' = 999$.
+\item $N - N' = 5,940 \iff 99(10m + c - 10d - u) = 5,940 \iff 10m + c - 10d - u = 60$, soit :
+\(10(m-d)+(c-u)=60\)
+Or $-9 \leqslant c - u \leqslant 9$. Pour que $10(m - d) + (c - u) = 60$, il faut nécessairement $c - u = 0$ (car 60 est un multiple de 10) et donc $m - d = 6$.
+Les différentes valeurs possibles de $N$ sont donc :
+\begin{itemize}
+\item 6000, 6101, 6202, 6303, 6404, 6505, 6606, 6707, 6808, 6909 ;
+\item 7010, 7111, 7212, 7313, 7414, 7515, 7616, 7717, 7818, 7919 ;
+\item 8020, 8121, 8222, 8323, 8424, 8525, 8626, 8727, 8828, 8929 ;
+\item 9030, 9131, 9232, 9333, 9434, 9535, 9636, 9737, 9838, 9939.
+\end{itemize}
+\end{lettre}
+\end{arabe}
+\end{correction}
+    \bandeau{ANALYSE DES PROGRAMMES}
+    \begin{exercice}
+        \begin{arabe}
+        \item Chercher dans les programmes des cycles 1 à 3 les éléments relatifs à l'enseignement de la numération et renseigner le tableau suivant :
+        \begin{center}
+            \begin{tblr}{hlines,vlines,colspec={X[1,c,m]X[2.5,c,m]X[2.5,c,m]X[2,c,m]},row{1}={font=\bfseries}}
+            & Verbes (mobilisation du nombre, problèmes pour lesquels le nombre est un outil de résolution) & Registres de représentation du nombre (oral, écrit, dessins, matériel...) & Taille et nature des nombres\\
+            Cycle 1 & & & \\
+            Cycle 2 & & & \\
+            Cycle 3 & & & \\
+            \end{tblr}
+        \end{center}
+        \item À l'aide des programmes et du tableau rempli, répondre aux questions suivantes :
+        \begin{itemize}
+            \item Qu'est-ce qui progresse sur l'enseignement du nombre à travers les 3 cycles ?
+            \item Qu'est-ce qui reste présent quel que soit le cycle ?
+        \end{itemize}
+        \end{arabe}
+    \end{exercice}
+    \begin{correction}
+        \begin{arabe}
+            \item L'objectif est de faire retrouver les différents types d'exercices en lien avec le nombre, et de voir ce qui reste, ce qui apparaît, ce qui progresse au fil des cycles :
+            \begin{itemize}
+                \item Estimer une quantité
+                \item Donner la quantité d'une collection (aspect cardinal), la position dans une suite ordonnée (aspect ordinal)
+                \item Comparer, classer des quantités, des positions, des nombres
+                \item Transformer une quantité, une position, pour la rendre égale à une autre
+                \item Représenter une quantité, une position dans différents registres (dessins de collections plus ou moins organisées, numération chiffrée, numération orale, matériel de numération, tableau, droite graduée...)
+                \item Faire des opérations sur les quantités, positions, nombres : calculer ou anticiper le résultat d'une transformation
+            \end{itemize}
+            \begin{center}
+                \begin{tblr}{hlines,vlines,colspec={X[1,c,m]X[2.5,c,m]X[2.5,c,m]X[2,c,m]},row{1}={font=\bfseries}}
+                    & Verbes (mobilisation du nombre, problèmes pour lesquels le nombre est un outil de résolution) & Registres de représentation du nombre (oral, écrit, dessins, matériel...) & Taille et nature des nombres \\
+                    Cycle 1 & Nommer - Lire - Écrire - Représenter - Dénombrer - Ordonner - Comparer & {Dessins de collections plus ou moins organisées (objets, mains, constellations)\\Numération orale\\Numération chiffrée} & {Nombres entiers\\Jusqu'à 3, 10, 50}\\
+                    Cycle 2 & Nommer - Lire - Écrire - Représenter - Dénombrer - Ordonner - Comparer - Interpréter le nom des nombres & {Dessins de collections organisées\\Matériel de numération\\Numération chiffrée\\Numération orale\\Tableau, droite graduée} & {Nombres entiers\\Jusqu'à 100, puis 1,000 puis 100,000}\\
+                    Cycle 3 & Nommer - Lire - Écrire - Représenter - Dénombrer - Ordonner - Comparer - Interpréter le nom des nombres & {Matériel de numération\\Numération chiffrée\\Numération orale\\Tableau, droite graduée} & {Nombres entiers, fractions, décimaux\\Million et grands nombres}\\
+                \end{tblr}
+            \end{center}
+            \item Ce qui progresse sur l'enseignement du nombre à travers les 3 cycles :
+            \begin{itemize}
+                \item La taille des nombres
+                \item L'usage progressif de la numération écrite chiffrée (la numération orale étant présente avant)
+            \end{itemize}
+            Ce qui reste présent quel que soit le cycle :
+            \begin{itemize}
+                \item Les types de problèmes à résoudre avec le nombre
+            \end{itemize}
+        \end{arabe}
+    \end{correction}
+\bandeau{ANALYSE D'EXERCICES}
+
+% --- Exercice 3 (TD 3) ---
+\begin{exercice}
+Dans une classe de CE2, avant de commencer la première période de travail sur la connaissance des nombres, plus particulièrement sur les nombres à quatre chiffres, l'enseignant procède à l'évaluation diagnostique reproduite ci-dessous :
+\begin{center}
+\includegraphics[width=0.9\textwidth]{TD2exo27.png}
+\end{center}
+\begin{arabe}
+\item Quelles sont les fonctions d'une évaluation diagnostique et quelles en sont les conséquences pratiques au niveau de l'organisation de la classe ?
+\item Précisez la consigne que peut donner le maître pour l'exercice 3.
+\item En cherchant dans les programmes, indiquez pour chaque exercice la compétence de l'élève que l'enseignant souhaite vérifier.
+\item Quelles sont les difficultés que peut rencontrer l'élève ?
+\item Proposer une trace écrite correspondant à l'exercice 4, exploitable avec les nombres décimaux.
+\end{arabe}
+\end{exercice}
+\begin{correction}
+\begin{arabe}
+\item Une \textbf{évaluation diagnostique} intervient avant l'introduction d'une notion nouvelle ; elle a pour objet d'apprécier les prérequis nécessaires des élèves. Elle est donc utile à l'enseignant pour concevoir les activités et exercices d'introduction à la nouvelle notion et mettre éventuellement en place des outils de remédiation. Elle est aussi utile à l'élève pour qu'il comprenne ses erreurs et les corrige ; dans ce sens elle l'est aussi pour les parents. Elle n'est pas notée.
+Elle se distingue de l'\textbf{évaluation formative} où durant une séquence, un enseignant va tester les connaissances acquises ou pas. Elle permet aussi d'aménager sa progression.
+Elle se distingue aussi de l'\textbf{évaluation sommative} qui est notée : elle intervient à la fin d'une séquence pour contrôler l'acquisition ou non par les élèves des nouvelles connaissances. Au niveau de la classe pratiquement, l'enseignant doit pouvoir mettre en place des exercices de remédiation pour l'ensemble de la classe si c'est nécessaire sinon de manière plus individualisée.
+\item La consigne pourrait être : « \emph{Écrire les nombres dictés en chiffres.} »
+\item
+\begin{itemize}
+\item \underline{Exercice 1} : dénombrer en utilisant le comptage de un en un ou en utilisant des procédures de groupements par dizaines.
+\item \underline{Exercice 2} : encadrer des nombres entiers à l'unité près ; produire des suites écrites de un en un, en particulier citer le nombre qui suit et le nombre qui précède.
+\item \underline{Exercice 3} : associer les désignations orales et écrites (en chiffres) des nombres : ici, écrire en chiffres des nombres dictés.
+\item \underline{Exercice 4} : ranger des nombres entiers : ici du plus petit au plus grand.
+\item \underline{Exercice 5} : comprendre et déterminer la valeur des chiffres en fonction de leur position dans l'écriture décimale d'un nombre. Ici, savoir distinguer chiffre et nombre (chiffre des dizaines et nombre de dizaines\dots).
+\item \underline{Exercice 6} : produire des suites écrites de $n$ en $n$ ; ici $n = 2$, $n = 5$ ou $n = 10$.
+\end{itemize}
+\item Le premier exercice peut présenter une difficulté liée à la gestion d'un nombre relativement important dans une configuration très désordonnée : réaliser les paquets, dénombrer sans en oublier\dots Les variables didactiques sont un nombre plus petit, 113 par exemple, pour voir si le passage à la centaine est acquis avec une configuration plus simple (points sur un quadrillage).
+Les autres exercices proposent des nombres supérieurs à 100 qui ne sont peut-être pas connus de tous les élèves au vu des exigences du programme. De plus il y a beaucoup d'implicites dans les consignes données aux exercices 2 et 6.
+\begin{itemize}
+\item Dans \underline{l'exercice 2}, les élèves peuvent encadrer le nombre mais pas à l'unité. La présence du zéro et du neuf en chiffre des unités peut provoquer des difficultés pour trouver respectivement le précédent et le suivant.
+\item Dans \underline{l'exercice 3}, il s'agit de repérer les difficultés liées aux distorsions entre l'énoncé oral et l'écriture des nombres. Les élèves pourraient écrire tous les mots-nombres qu'ils entendent (ainsi sept-cent-neuf pourrait être écrit 7009). La présence de zéros intercalaires (absence de rangs) est également source de difficultés. De plus, les nombres de la « zone à risques » de 70 à 99 où il y a rupture entre les numérations orales et écrites provoquent de nombreuses erreurs.
+\item Dans \underline{l'exercice 4}, les élèves rencontrent surtout des difficultés pour s'organiser : ils doivent repérer le plus petit, l'écrire, repérer le plus petit parmi les nombres qui restent\dots Des difficultés peuvent apparaître avec les nombres que l'élève oralise mais pour des raisons évoquées précédemment.
+\item Dans \underline{l'exercice 5}, la distinction entre « chiffre des » et « nombre de » est source de difficultés.
+\item Dans \underline{l'exercice 6}, on doit repérer la règle avec peu d'exemples. De plus, les franchissements de dizaines et de centaines sont sources de difficultés.
+\end{itemize}
+\item Une possibilité de trace écrite :
+\begin{center}
+\includegraphics[width=0.5\textwidth]{Num_24.png}
+\end{center}
+\end{arabe}
+\textbf{D'une manière générale :}
+\begin{center}
+\includegraphics[width=0.65\textwidth]{Num_25.png}
+\end{center}
+\end{correction}
+% --- Exercice 3 (TD 2) ---
+\begin{exercice}
+\begin{arabe}
+    \item À quoi sert le nombre dans chacun des exercices suivants ?
+    \item Y a-t-il différentes procédures pour résoudre chacun de ces exercices ?
+    \item Sur quelles variables didactiques a-t-on joué pour rendre l'usage du nombre plus ou moins complexe ?
+\end{arabe}
+
+\medskip
+\textbf{\underline{Sous-exercice 1}} : Comparer les quantités\par\smallskip
+\includegraphics[width=0.4\textwidth]{num_29.png}
+
+\medskip
+\textbf{\underline{Sous-exercice 2}} : Écrire les nombres en chiffres sur une frise\par\smallskip
+\includegraphics[width=0.5\textwidth]{num_30.png}
+
+\medskip
+\textbf{\underline{Sous-exercice 3}} : Associer des dominos avec différentes représentations du nombre\par\smallskip
+\includegraphics[width=0.4\textwidth]{num_31.png}
+
+\medskip
+\textbf{\underline{Sous-exercice 4}} : Placer des nombres dans le tableau de numération\par\smallskip
+\includegraphics[width=0.4\textwidth]{num_32.png}
+
+\medskip
+\textbf{\underline{Sous-exercice 5}} : Faire des commandes (paquets de dix et de cent)\par\smallskip
+\includegraphics[width=0.7\textwidth]{num_33.png}
+\end{exercice}
+
+\begin{correction}
+\textbf{\underline{Sous-exercice 1}} : Le nombre sert à comparer des quantités (ici le dénombrement est un outil pour résoudre le problème).
+\begin{itemize}
+    \item \textbf{\underline{Plusieurs procédures possibles}} :
+    \begin{puce}{52}
+        \item Comparer visuellement (pas opérationnel ici) ;
+        \item Comparer terme à terme en barrant ou entourant un élément de chaque côté ;
+        \item Dénombrer un par un avec ou sans numérotation (de tout ou partie de la collection) pour en faciliter l'énumération et garder la mémoire du comptage ;
+        \item Faire des paquets (de 10 ou autre), pour aboutir ou non au nombre représentant la quantité totale (oral, chiffré, en unités de numération).
+    \end{puce}
+    \item \textbf{\underline{Variables didactiques}} : La grande quantité de points, non manipulables, oblige à trouver une stratégie d'énumération.
+\end{itemize}
+
+\medskip
+\textbf{\underline{Sous-exercice 2}} : Utiliser le nombre (écriture chiffrée) pour déterminer une place dans la suite numérique (aspect cardinal). Ici, la connaissance de la suite numérique et de sa construction est un outil pour résoudre le problème plus rapidement.
+\begin{itemize}
+    \item \textbf{\underline{Plusieurs procédures possibles}} :
+    \begin{puce}{52}
+        \item Remplir toute la file un par un ;
+        \item Pointer chaque case en prononçant le nombre oralement (jusqu'à arriver aux mots pour dire les nombres donnés) ;
+        \item Remplir seulement les cases grises (dizaines, 10 en 10) puis compter de 1 en 1 à partir de la dizaine inférieure ;
+        \item Utiliser les cases grises pour compter de 10 en 10, puis de 1 en 1.
+    \end{puce}
+    \item \textbf{\underline{Variables didactiques}} : Taille des nombres ; le fait de faire d'abord remplir les cases grises incite à utiliser certaines procédures ensuite pour répondre aux questions suivantes.
+\end{itemize}
+
+\medskip
+\textbf{\underline{Sous-exercice 3}} : Associer différentes représentations de la quantité (ici le nombre est un objet de travail plus qu'un outil pour réussir à trouver une solution).
+\begin{itemize}
+    \item \textbf{\underline{Plusieurs procédures possibles}} : Reconnaissance de la quantité ; dénombrement ; correspondance terme à terme pour la comparaison des quantités représentées par des collections.
+    \item \textbf{\underline{Variables didactiques}} : Taille des nombres ; variété des représentations, y compris chiffrée ou en unités de numération (billets).
+\end{itemize}
+
+\medskip
+\textbf{\underline{Sous-exercice 4}} : Décomposer / recomposer un nombre à l'aide des unités de numération (ici le nombre n'est pas un outil pour résoudre un problème).
+\begin{itemize}
+    \item \textbf{\underline{Plusieurs procédures}} : Convertir avant de mettre dans le tableau le nombre obtenu ; mettre dans le tableau les différentes unités de numération et faire la somme.
+    \item \textbf{\underline{Variables didactiques}} : Zéro ; ordre ou désordre des unités ; quantités supérieures à 9 dans une ou plusieurs unités de numération.
+\end{itemize}
+
+\medskip
+\textbf{\underline{Sous-exercice 5}} : Décomposer le nombre en unités de numération, passage à la dizaine supérieure (ici la décomposition en dizaines et centaines, ou le nombre de / chiffre de dizaines ou centaines, est un outil non indiqué pour résoudre le problème).
+\begin{itemize}
+    \item \textbf{\underline{Plusieurs procédures}} : Dessiner et faire des paquets ; retrancher 100 un certain nombre de fois, puis 10 un certain nombre de fois ; diviser par 100, puis le reste par 10 ; décomposer en unités, dizaines, centaines (difficulté du passage à la dizaine supérieure).
+    \item \textbf{\underline{Variables didactiques}} : Taille des nombres ; donnée du nombre non décomposé ; zéros.
+\end{itemize}
+\end{correction}
+
+\bandeau{ANALYSE D'UNE SITUATION}
+
+% --- Exercice 4 (TD 2) ---
+\begin{exercice}
+\textbf{\underline{https://laclasse.com}}
+
+\medskip
+\begin{minipage}{0.68\linewidth}
+Le jeu de base consiste à chercher un nombre mystère à partir d'un tirage de cartes \textbf{unités de numération} et de cartes \textbf{nombre} associées. Il se joue à 2 joueurs de manière collaborative.
+
+Le but du jeu est d'écrire ensemble le nombre représenté par un tirage de plusieurs cartes \textbf{Unité de numération} et cartes \textbf{Nombre} associées, déposées sur le plateau.
+
+La durée moyenne d'une partie varie de 5 à 15 minutes.
+\end{minipage}\hfill
+\begin{minipage}{0.28\linewidth}
+\includegraphics[width=\textwidth]{num_34.png}
+\end{minipage}
+
+\begin{arabe}
+    \item Après explication du jeu, faites une partie avec votre voisin.
+    \item Quelles sont les connaissances relatives au nombre qu'un tel jeu peut faire travailler ?
+    \item Sur quelles variables didactiques joue-t-on ici pour faire travailler le nombre ?
+    \item Que peut apporter la dimension collaborative ici aux apprentissages ?
+\end{arabe}
+\end{exercice}
+
+\begin{correction}
+\includegraphics[width=0.49\textwidth]{num_34.png}\hfill
+\includegraphics[width=0.49\textwidth]{num_35.png}
+
+\medskip
+L'objectif ici est de faire jouer les étudiants avec le matériel (à construire) pour découvrir les potentialités d'un tel jeu (travail de la numération écrite, nombre de / chiffre de, décomposition et recomposition, échange 10 contre 1, diversité des écritures d'un même nombre) et les difficultés éventuellement rencontrées par les élèves.
+
+Le fait d'avoir un tableau sans indicateur pour les colonnes amène les élèves à retrouver l'ordre des unités de numération.
+
+Utilisez le code avec précaution.
+Le fait d'avoir des valeurs numériques supérieures à 9 amène à faire des conversions entre les unités de numération pour retrouver l'écriture ou la décomposition canonique.
+Dans le travail collaboratif, on peut attendre une verbalisation de ces échanges entre unités et des quantités elles-mêmes.
+\begin{center}
+\includegraphics[width=0.8\textwidth]{num_36.png}
+\end{center}
+\end{correction}
+\bandeau{ANALYSE DE MATÉRIEL DIDACTIQUE}
+% --- Exercice 5 (TD 2) ---
+\begin{exercice}
+\textbf{\Large \underline{Les puzzles}}
+Voici des puzzles proposés lors de l'accueil en maternelle. Pour chacun, expliquer :
+\begin{itemize}
+\item Quelle(s) compétence(s) sur le nombre il permet de faire éventuellement travailler ;
+\item Dans quelle classe le proposer (ou pas) ?
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.48\textwidth]{num_37.png}\hfill
+\includegraphics[width=0.48\textwidth]{num_38.png}\par\smallskip
+\includegraphics[width=0.48\textwidth]{num_39.png}\hfill
+\includegraphics[width=0.48\textwidth]{num_40.png}\par\smallskip
+\includegraphics[width=0.48\textwidth]{num_41.png}\hfill
+\includegraphics[width=0.48\textwidth]{num_42.png}\par\smallskip
+\includegraphics[width=0.48\textwidth]{num_43.png}\hfill
+\includegraphics[width=0.48\textwidth]{num_44.png}
+\end{center}
+\medskip
+\textbf{\Large \underline{Les cartes trouées}}
+\begin{arabe}
+\item À quel niveau scolaire peut-on proposer ce matériel pour faire travailler la numération ? Avec quels objectifs ?
+\item Rappeler les principales difficultés dans le travail du nombre écrit.
+\item Proposer une séquence de 3 ou 4 séances permettant de tirer parti de ce matériel pour faire travailler ces difficultés, en expliquant précisément les consignes données aux élèves et les modalités de travail, ainsi que les connaissances qui seront mises en avant.
+\end{arabe}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{num_45.png}
+\end{center}
+\end{exercice}
+\begin{correction}
+\textbf{\Large \underline{Les puzzles}}\par\medskip
+\begin{minipage}{0.2\linewidth}
+\includegraphics[width=0.8\textwidth]{num_37.png}
+\end{minipage}\hfill
+\begin{minipage}{0.78\linewidth}
+Association entre quantité et écriture chiffrée (mais la couleur peut aider, ainsi que l'ordre), plutôt MS (taille des nombres, reconnaissance de l'écriture chiffrée).
+\end{minipage}\par\medskip
+\begin{minipage}{0.2\linewidth}
+\includegraphics[width=0.8\textwidth]{num_38.png}
+\end{minipage}\hfill
+\begin{minipage}{0.78\linewidth}
+Forme des chiffres : encore faut-il les reconnaître ici si on veut utiliser l'ordre de la suite des nombres ; l'encastrement permet d'avancer à tâtons, pas de réel travail sur les quantités ici, éventuellement sur l'ordre.
+\end{minipage}\par\medskip
+\begin{minipage}{0.2\linewidth}
+\includegraphics[width=0.8\textwidth]{num_39.png}
+\end{minipage}\hfill
+\begin{minipage}{0.78\linewidth}
+Association de différentes représentations (doigts, points, chiffres, objets...), mais la forme de l'encastrement peut aider.
+\end{minipage}\par\medskip
+\begin{minipage}{0.2\linewidth}
+\includegraphics[width=0.8\textwidth]{num_40.png}
+\end{minipage}\hfill
+\begin{minipage}{0.78\linewidth}
+Ordre des quantités représentées et écrites en chiffres : pas d'association ici puisque les deux sont attachés, mais on doit reconstituer l'ordre, à partir des quantités, des chiffres ou des formes des encastrements (peut se faire dans le désordre donc pas besoin de connaître l'ordre pour réussir).
+\end{minipage}\par\medskip
+\begin{minipage}{0.2\linewidth}
+\includegraphics[width=0.8\textwidth]{num_41.png}
+\end{minipage}\hfill
+\begin{minipage}{0.78\linewidth}
+Ordre des quantités représentées et écrites en chiffres : pas d'association ici puisque les deux sont attachés, mais on doit reconstituer l'ordre, à partir des quantités, des chiffres ou des formes des encastrements (difficile à faire dans le désordre donc impose de connaître l'ordre).
+\end{minipage}\par\medskip
+\begin{minipage}{0.2\linewidth}
+\includegraphics[width=0.8\textwidth]{num_42.png}
+\end{minipage}\hfill
+\begin{minipage}{0.78\linewidth}
+Décomposition additive et forme du chiffre : pas facile à lire !! Le nombre total d'éléments dessinés sur la pièce reconstituée n'est pas celui représenté (c'est le double) donc il faut comprendre les signes opératoires pour que ça ait du sens. Mais la couleur peut aider.
+\end{minipage}\par\medskip
+\begin{minipage}{0.2\linewidth}
+\includegraphics[width=0.8\textwidth]{num_43.png}
+\end{minipage}\hfill
+\begin{minipage}{0.78\linewidth}
+Associer quantité d'objets représentés et écriture chiffrée : la couleur et la forme peuvent aider, mais cela va plus vite en associant quantité et chiffre.
+\end{minipage}\par\medskip
+\begin{minipage}{0.2\linewidth}
+\includegraphics[width=0.8\textwidth]{num_44.png}
+\end{minipage}\hfill
+\begin{minipage}{0.78\linewidth}
+Associer quantité d'objets représentés et écriture chiffrée : la couleur et la forme ne peuvent pas aider, mais on ne sait pas trop quels sont les objets dont il faut déterminer la quantité !
+\end{minipage}\par\medskip
+\textbf{\Large \underline{Les cartes trouées}}
+\begin{itemize}
+\item Proposé au cycle 2 (nombres à trois chiffres) à partir du CE1.
+\item Permet un travail du passage entre numération orale et écrite chiffrée, et la décomposition ($356 = 300 + 50 + 6$), et en particulier de difficultés telles que :
+\begin{puce}{52}
+\item Le zéro, matérialisé ici par une absence d'une carte unité ou dizaine ;
+\item Les exceptions (11\dots 16, 70\dots 99), pour lesquelles les mots-nombres ne correspondent pas à ce qu'on écrit (seize = un seul mot mais on écrit des unités et des dizaines, quatre-vingt-dix-sept = 4 mots mais on n'écrit que 2 chiffres).
+\end{puce}
+\end{itemize}
+\end{correction}
+\bandeau{ANALYSE DE MANUELS}
+% --- Exercice 6 (TD 2) ---
+\begin{exercice}
+Vous trouverez ci-dessous quatre exercices issus d'autant de fichiers destinés à la classe de CP.
+Analyser les points communs et les différences entre ces exercices en termes d'objectif, de tâche de l'élève et de procédure. En particulier :
+\begin{itemize}
+\item Quels choix de variables didactiques par les concepteurs des exercices peuvent avoir une incidence sur les procédures des élèves ?
+\item Quelle progression d'un exercice à l'autre ?
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{num_47.png}
+\end{center}
+\end{exercice}
+\begin{correction}
+\begin{itemize}
+\item \textbf{\underline{Définir les différentes phases d'apprentissage}} : séance de découverte, entraînement, d'activité mathématiques.
+\item \textbf{\underline{Notion de variables didactiques}} :
+\begin{puce}{52}
+\item Le nombre présente-t-il une unité « nulle » ;
+\item Intérêt du choix d'un tableau pour les coccinelles.
+\end{puce}
+\item \textbf{\underline{Chronologie}} des exercices proposés (C--D--B et A) : pourquoi un exemple est donné en plus de la consigne « entoure les papillons par 10 ».
+\end{itemize}
+\end{correction}
+\bandeau{ANALYSE DE PRODUCTIONS D'ÉLÈVES}
+% --- Exercice 7 (TD 2) ---
+\begin{exercice}
+Analyser les productions suivantes :
+\begin{center}
+\includegraphics[width=0.85\textwidth]{num_48.png}
+\end{center}
+\begin{arabe}
+\item Analyser les réponses des élèves.
+\item Que pensez-vous des retours de l'enseignant ?
+\end{arabe}
+\end{exercice}
+\begin{correction}
+\begin{arabe}
+\item Problème de compréhension de consigne : l'élève prend au sens premier les mots « moitié » et « suivant ».
+\item L'enseignant fait preuve de bienveillance.
+\end{arabe}
+\end{correction}
+\bandeau{ANALYSE DE VIDÉOS -- À FAIRE POUR LE PROCHAIN TD}
+% --- Exercice 8 (TD 2) ---
+\begin{exercice}
+\textbf{\underline{Vidéos}} :
+\begin{itemize}
+\item Les bûchettes (voir DVD Fénichel et Mazollier, \emph{Le nombre au cycle 2}, disponible au CDI) ;
+\item Les fourmillons : \underline{ac-bordeaux.fr}
+\end{itemize}
+Dans une classe de CP, une enseignante propose l'activité suivante : elle a apporté un grand nombre de bâtonnets et on veut savoir combien il y en a (bûchettes) ou qui en a le plus (fourmillons).
+\begin{lettre}
+\item \textbf{\underline{Analyse a priori}}
+\begin{arabe}
+\item Quel peut être l'objectif d'apprentissage mathématique de l'enseignante en proposant une telle situation à ses élèves de CP ?
+\item Quelles sont les procédures possibles pour les élèves pour résoudre cette tâche ? Les lister et les classer de la moins pertinente à la plus experte en expliquant.
+\item Proposer une fiche de préparation pour cette séance, en détaillant les consignes et les modalités de travail ainsi que les éléments qui peuvent être institutionnalisés.
+\end{arabe}
+\item \textbf{\underline{Visionnage des vidéos}}
+Comparer votre fiche de préparation avec la mise en œuvre observable dans chacune des vidéos :
+\begin{arabe}
+\item Quelles sont les activités des élèves tout au long du travail sur les bûchettes ?
+\item De quelle façon (comment et à quel moment) l'enseignante fait-elle ressortir la connaissance visée ?
+\item Quelle place pour le nombre écrit / oral dans cette séance ?
+\end{arabe}
+\end{lettre}
+\end{exercice}
+\begin{correction}
+\begin{lettre}
+\item \textbf{\underline{Analyse a priori}}
+\begin{arabe}
+\item Objectif d'apprentissage mathématique en CP :
+\begin{itemize}
+\item Intérêt du groupement par 10 pour dénombrer de grandes quantités plus facilement ;
+\item Introduction des notions de dizaine et unité ;
+\item Passage du groupement par 10 à la désignation orale ou écrite du nombre.
+\end{itemize}
+\item Procédures hiérarchisées :
+\begin{itemize}
+\item Dire au hasard (voir ensuite première activité dans la vidéo) ;
+\item Compter un par un (première proposition d'élève) sans mémoire du comptage ;
+\item Compter $n$ par $n$ sans mémoire du comptage ;
+\item Compter 10 en 10 en regroupant au fur et à mesure pour garder la mémoire du comptage ;
+\item Grouper par 10 avant de compter le tout (choix fait dans la vidéo) : puis pour passer ensuite au total, il y a plusieurs façons.
+\end{itemize}
+\item Fiche de préparation :
+\begin{center}
+\includegraphics[width=0.65\textwidth]{num_49.png}
+\end{center}
+\end{arabe}
+\item \textbf{\underline{Visionnage des vidéos}}
+\begin{arabe}
+\item \textbf{Activités des élèves} :
+\begin{itemize}
+\item \textbf{\underline{Bûchettes}} : Compter pour faire des paquets de 10. Finalement assez peu d'initiatives, un long temps de manipulation mais qui ne constitue pas une recherche pour les élèves, pour qui la procédure, déterminée collectivement, a été imposée.
+\item \textbf{\underline{Fourmillons}} : Chercher une stratégie pour dénombrer.
+\end{itemize}
+\item \textbf{\underline{Bûchettes}} : L'idée de groupement par 10 émerge collectivement pour faciliter le comptage de 10 en 10 (même si un élève propose de 20 en 20 ensuite). Mais sa pertinence pour donner la quantité totale, une fois le groupement effectué, ne semble pas évidente, si on en juge par le fait que les enfants ne l'utilisent pas spontanément pour changer la quantité proposée au jugé au départ. L'enseignante introduit le terme de dizaine pour désigner les fagots de 10 bûchettes.
+\textbf{\underline{Fourmillons}} : La mise à l'épreuve du dénombrement 1 en 1 (qui n'a pas permis d'arriver à une quantité) ou du groupement $n$ en $n$ (pour lequel les élèves sont rapidement bloqués pour compter de $n$ en $n$) est organisée par l'enseignante lors de la seconde mise en commun.
+\item \textbf{\underline{Bûchettes}} : Les élèves donnent d'abord la quantité à l'oral, que l'enseignante traduit par une écriture chiffrée (on peut soupçonner que les élèves n'auraient pas su écrire les nombres qu'ils disent). Le passage du groupement au nombre dit oralement se fait par comptage de 10 en 10 puis de 1 en 1. Le passage du groupement par 10 à l'écrit va se faire en associant les objets de numération (dizaine, unité) à une convention d'écriture, sans appui explicite sur la quantité trouvée à l'oral.
+\textbf{\underline{Fourmillons}} : L'enseignante écrit les propositions des élèves en chiffres (même si elles lui sont données oralement) ou en nombre de paquets de $n$. Le passage du nombre oral au nombre écrit pose cependant souci comme on peut le voir au sujet du nombre 70 (extrait à montrer à la fin, en guise de conclusion, pour montrer que ce passage ne va pas de soi, et qu'il est difficile d'amener les élèves à mobiliser la logique de la structure dans le cas des exceptions, on est obligé de s'appuyer sur une convention).
+\end{arabe}
+\end{lettre}
+\end{correction}
+% ==============================================================================
+% TD 3
+% ==============================================================================
+\newpage
+\end{document}

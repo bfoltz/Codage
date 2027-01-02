@@ -117,7 +117,7 @@
 % Listes avec chiffres arabes
 \newenvironment{arabe}[1][]{%
     \renewcommand{\numberformat}{\arabic*}%
-    \begin{enumerate}[label=\protect\labelprefix~\numberformat., leftmargin=10mm, #1]%
+    \begin{enumerate}[label=\protect\labelprefix~\bfseries\numberformat., leftmargin=10mm, #1]%
 }{%
     \end{enumerate}%
     \resetlabelprefix%

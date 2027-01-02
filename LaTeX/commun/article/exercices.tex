@@ -132,18 +132,6 @@
 	\par\smallskip
 }
 
-% --------------------------------------------------
-% Correction conditionnelle
-% --------------------------------------------------
-
-\NewEnviron{correction}{%
-	\ifcorrection
-		\begin{tcolorbox}[colback=orange!10,colframe=orange,title=Correction,fonttitle=\bfseries,breakable]
-			\BODY
-		\end{tcolorbox}
-	\fi
-}
-
 % =====================================================
 % Gestion globale de la correction
 % =====================================================
@@ -162,3 +150,15 @@
 % Détection de l'option de compilation "correction"
 \DeclareOption{correction}{\correctiontrue}
 \ProcessOptions\relax
+
+% --------------------------------------------------
+% Correction conditionnelle
+% --------------------------------------------------
+
+\NewEnviron{correction}{%
+	\ifcorrection
+		\begin{tcolorbox}[colback=orange!10,colframe=orange,title=Correction,fonttitle=\bfseries,breakable]
+			\BODY
+		\end{tcolorbox}
+	\fi
+}

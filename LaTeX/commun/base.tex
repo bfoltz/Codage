@@ -72,7 +72,7 @@
         booktabs,
         counter,
         functional,
-        diagbox,
+        tikz,
         nameref,
         siunitx,
         varwidth,
@@ -130,7 +130,8 @@
             fontupper=\itshape,
             title={#1},
         },
-    }
+    }  
+    \renewcommand{\thempfootnote}{\arabic{mpfootnote}}
 
 % -----------------------------------------------------
 % Graphiques et TikZ

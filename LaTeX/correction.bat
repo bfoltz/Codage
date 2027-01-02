@@ -1,34 +1,46 @@
 @echo off
-set TEXFILE=%~1
+chcp 65001 >nul
+setlocal
 
-if "%TEXFILE%"=="" (
-    echo Usage: .\correction.bat chemin\fichier.tex
+set "TARGET=%~1"
+
+:: Si aucun fichier n'est passe en argument, ouvre l'explorateur Windows
+if "%TARGET%"=="" (
+    echo Selectionnez le fichier .tex dans la fenetre...
+    for /f "usebackq delims=" %%I in (`powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; $f = New-Object System.Windows.Forms.OpenFileDialog; $f.InitialDirectory = '%~dp0'; $f.Filter = 'Fichiers LaTeX (*.tex)|*.tex'; if ($f.ShowDialog() -eq 'OK') { $f.FileName }"`) do set "TARGET=%%I"
+)
+
+:: Si l'utilisateur a annule la selection
+if "%TARGET%"=="" (
+    echo Aucun fichier selectionne. Annulation.
     exit /b 1
 )
 
-:: Récupère le chemin absolu du fichier .tex
-set ABSOLUTE_TEXFILE=%~f1
-:: Récupère le dossier parent du fichier .tex
-for %%I in ("%ABSOLUTE_TEXFILE%") do set TEXDIR=%%~dpI
-:: Récupère le nom du fichier sans extension
-for %%I in ("%ABSOLUTE_TEXFILE%") do set NAME=%%~nI
-:: Se déplacer dans le répertoire du fichier .tex
+if not exist "%TARGET%" (
+    echo ERREUR : Le fichier "%TARGET%" est introuvable.
+    pause
+    exit /b 1
+)
+
+for %%I in ("%TARGET%") do (
+    set "TEXDIR=%%~dpI"
+    set "NAME=%%~nI"
+)
+
 cd /d "%TEXDIR%"
 
-echo === Compilation SANS correction ===
+echo === Compilation SANS correction : %NAME%.tex ===
 latexmk -lualatex -f -jobname="%NAME%" "%NAME%.tex"
 
 echo.
-echo === Compilation AVEC correction ===
-(
-    echo \def\correctionmode{1}
-    type "%NAME%.tex"
-) > "%NAME%_correction.tex"
-latexmk -lualatex -f -jobname=%NAME%_correction "%NAME%_correction.tex"
+echo === Compilation AVEC correction : %NAME%_correction.pdf ===
+latexmk -lualatex -f -jobname="%NAME%_correction" -usepretex="\def\correctionmode{1}" "%NAME%.tex"
 
 echo.
 echo === Nettoyage ===
-del /q "%TEXDIR%*.aux" "%TEXDIR%*.log" "%TEXDIR%*.synctex.gz" "%TEXDIR%*.fls" "%TEXDIR%*.fdb_latexmk" 2>nul
-del /q "%TEXDIR%%NAME%_correction.tex" 2>nul
+latexmk -c -jobname="%NAME%" "%NAME%.tex" >nul 2>&1
+latexmk -c -jobname="%NAME%_correction" "%NAME%.tex" >nul 2>&1
+del /q "%NAME%.synctex.gz" "%NAME%_correction.synctex.gz" 2>nul
 
-echo FIN.
+echo.
+echo FIN : "%NAME%.pdf" et "%NAME%_correction.pdf" generes.
